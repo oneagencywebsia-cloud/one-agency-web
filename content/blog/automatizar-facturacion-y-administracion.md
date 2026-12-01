@@ -7,6 +7,7 @@ cluster: administracion-facturacion
 type: pillar
 keyword: automatizar facturación
 date: 2026-09-21
+modified: 2026-12-01
 ---
 
 La administración de una pyme suele recaer en una o dos personas, o directamente en el propietario. Y consume tiempo en tareas que se repiten cada semana: registrar facturas, pasar datos entre programas, perseguir cobros, preparar la documentación para la gestoría.
@@ -16,6 +17,8 @@ Son tareas con reglas bastante claras y con datos muy estructurados, lo que las 
 :::tip En 30 segundos
 Lo que más tiempo devuelve: leer y registrar facturas de proveedores, emitir y enviar facturas a clientes, reclamar cobros con recordatorios y preparar informes y documentación para la gestoría. La clave no es quitar a las personas del circuito, sino que revisen solo las excepciones.
 :::
+
+Si tu caso es más concreto, mira cómo [automatizar un despacho de abogados o una gestoría](/blog/automatizar-un-despacho-de-abogados-o-gestoria/) o una [empresa de construcción y obra](/blog/automatizar-una-empresa-de-construccion-y-obra/).
 
 ## Qué tareas administrativas se pueden automatizar
 

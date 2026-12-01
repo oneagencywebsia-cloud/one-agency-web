@@ -22,6 +22,8 @@ Son tareas con reglas bastante claras y con datos muy estructurados, lo que las 
 
 Lo que más tiempo devuelve: leer y registrar facturas de proveedores, emitir y enviar facturas a clientes, reclamar cobros con recordatorios y preparar informes y documentación para la gestoría. La clave no es quitar a las personas del circuito, sino que revisen solo las excepciones.
 
+Si tu caso es más concreto, mira cómo [automatizar un despacho de abogados o una gestoría](https://one-agency.es/blog/automatizar-un-despacho-de-abogados-o-gestoria/) o una [empresa de construcción y obra](https://one-agency.es/blog/automatizar-una-empresa-de-construccion-y-obra/).
+
 ## Qué tareas administrativas se pueden automatizar
 
 | Tarea | Qué hace el sistema | Qué revisa una persona |

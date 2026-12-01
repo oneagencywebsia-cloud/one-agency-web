@@ -7,7 +7,7 @@ cluster: chatbots-whatsapp
 type: pillar
 keyword: chatbot whatsapp empresas
 date: 2026-09-21
-modified: 2026-11-04
+modified: 2026-12-01
 ---
 
 En España WhatsApp es el canal donde tus clientes ya están. Preguntan horarios, piden cita, consultan el estado de un pedido o solicitan presupuesto. El problema es que un mensaje sin respuesta durante horas suele ser un cliente perdido, y atender el móvil fuera de horario no es sostenible.
@@ -69,6 +69,7 @@ Dos conceptos que conviene conocer: la **ventana de atención de 24 horas** (den
 - **Clínicas y servicios con cita:** reservar, cambiar y recordar citas. Lo vemos en [automatizar una clínica](/blog/automatizar-una-clinica-citas-y-recordatorios/).
 - **Comercios y tiendas:** consultas de stock, pedidos y estado de envío. Ver [automatizar un comercio](/blog/automatizar-un-comercio-pedidos-stock-y-clientes/).
 - **Empresas de servicios y obra:** recoger datos para presupuestos y agendar visitas. Ver [automatizar una empresa de construcción](/blog/automatizar-una-empresa-de-construccion-y-obra/).
+- **Despachos y gestorías:** recoger la consulta inicial y pedir documentación. Ver [automatizar un despacho de abogados o una gestoría](/blog/automatizar-un-despacho-de-abogados-o-gestoria/).
 - **Inmobiliarias:** filtrar interesados y programar visitas.
 - **Academias:** información de cursos, matrícula y recordatorios.
 

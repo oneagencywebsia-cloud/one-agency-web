@@ -559,14 +559,20 @@ function clusterPage(c) {
   const url = `/blog/${c.id}/`;
   const list = articles.filter((a) => a.fm.cluster === c.id).sort((x, y) => (x.fm.type === 'pillar' ? -1 : 1) - (y.fm.type === 'pillar' ? -1 : 1) || x.fm.title.localeCompare(y.fm.title));
   const relatedCases = cases.filter((cs) => cs.fm.cluster === c.id);
+  // Texto ampliado opcional del tema: content/clusters/<id>.md (se publica bajo las tarjetas)
+  const bodyFile = path.join(ROOT, 'content/clusters', `${c.id}.md`);
+  const blocks = fs.existsSync(bodyFile) ? parseBlocks(fs.readFileSync(bodyFile, 'utf8'), url) : [];
+  const faq = extractFaq(blocks);
+  const body = bodyWithCtas({ blocks, fm: {}, kind: 'cluster' }, c.id).replace('@@FAQ@@', renderFaq(faq));
   const ld = [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: c.name, description: c.desc, url: SITE + url, inLanguage: 'es-ES', isPartOf: { '@type': 'Blog', '@id': SITE + '/blog/' } },
     breadcrumbLd([['Inicio', '/'], ['Blog', '/blog/'], [c.name, url]]),
   ];
+  if (faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
   return `${head({ title: c.seoTitle || `${c.name}: guías y artículos | O.N.E Agency`, desc: c.seoDesc || c.desc, url, jsonld: ld })}<body>${header()}
 ${crumbsHtml([['Inicio', '/'], ['Blog', '/blog/'], [c.name, url]])}
 <main class="hub" id="main"><span class="kick">${esc(c.name)}</span><h1>${esc(c.name)}</h1><p class="lead" style="max-width:760px">${esc(c.desc)}</p>${c.intro ? `<p style="max-width:760px">${esc(c.intro)}</p>` : ''}
-<div class="grid">${list.map(cardHtml).join('')}</div>
+<div class="grid">${list.map(cardHtml).join('')}</div>${body ? `\n<div style="max-width:820px">${body}</div>` : ''}
 ${relatedCases.length ? `<h2>Casos de éxito de este tema</h2><p class="sub">Empresas reales a las que ya se lo hemos construido.</p><div class="grid">${relatedCases.map(caseCardHtml).join('')}</div>` : ''}
 ${ctaBox(c.id, 'cluster-' + c.id, '', 'cluster')}
 </main>${footer()}`;
