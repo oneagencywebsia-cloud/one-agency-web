@@ -12,11 +12,19 @@ Fuente: https://one-agency.es/blog/que-procesos-automatizar-primero/
 
 El primer proyecto de automatización marca el tono de todos los demás. Esta es la forma de elegirlo con datos: una matriz sencilla y siete candidatos que casi siempre funcionan.
 
-Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/)Actualizado el 21 de septiembre de 20263 min de lectura
+Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/)Actualizado el 7 de diciembre de 20263 min de lectura
 
 Casi todas las empresas tienen decenas de tareas automatizables y recursos para atacar una o dos. Elegir mal el primer proyecto es la causa más habitual de que la automatización se perciba como "algo que no funciona". Elegir bien crea confianza y financia los siguientes pasos.
 
 Este artículo propone un método de priorización simple. Para el contexto completo, lee la [guía de automatización de procesos con IA para pymes](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/).
+
+## ¿Qué procesos puede automatizar una pyme?
+
+Sobre todo las tareas repetitivas con reglas claras: registrar y responder contactos, enviar recordatorios, hacer seguimiento de presupuestos, registrar facturas de proveedores, contestar preguntas frecuentes, preparar informes y avisar cuando algo se atasca. Conviene empezar por una sola, frecuente y fácil de corregir si falla.
+
+El orden correcto depende de cómo trabaja tu empresa. Más abajo tienes el método para decidirlo; si prefieres hacerlo con ayuda, lo vemos juntos con tus tareas delante.
+
+**¿No tienes claro cuál va primero?** [Reserva tu diagnóstico gratuito →](https://one-agency.es/?fuente=que-procesos-automatizar-primero&utm_source=blog&utm_medium=cta-respuesta&utm_campaign=coste-roi#contacto) En 30 minutos te decimos qué automatizar primero y cuánto tiempo ahorrarías.
 
 ## Paso 1: haz un inventario de tareas repetitivas
 

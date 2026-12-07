@@ -12,11 +12,19 @@ Fuente: https://one-agency.es/blog/cuanto-cuesta-un-chatbot-de-whatsapp-para-emp
 
 El precio de un chatbot de WhatsApp no es un número: es la suma de varias partes. Te explicamos cuáles son, cuáles son variables y cómo calcular si te compensa.
 
-Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/)Actualizado el 21 de septiembre de 20264 min de lectura
+Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/)Actualizado el 7 de diciembre de 20264 min de lectura
 
 Cuando una empresa pide "un chatbot de WhatsApp" suele esperar un precio único, como el de una suscripción. En la práctica, un asistente que atiende de verdad a tus clientes se compone de piezas con costes distintos, algunas puntuales y otras que dependen del uso.
 
 Este artículo desglosa esas piezas para que puedas presupuestar con criterio y comparar propuestas. Si quieres entender primero qué es y cómo funciona, empieza por la [guía de chatbots de WhatsApp para empresas](https://one-agency.es/blog/chatbot-whatsapp-empresas/).
+
+## ¿Cuánto cuesta un chatbot de WhatsApp para una pyme?
+
+Se paga en dos bloques: una implantación puntual, que depende de lo que deba hacer y de los sistemas que conecte, y un coste mensual de mensajes, IA y mantenimiento que varía con el uso. Por eso el presupuesto se acuerda tras un diagnóstico gratuito, con tu caso delante.
+
+Lo que más cambia el resultado es si solo responde preguntas frecuentes o también agenda citas y actualiza tu CRM, cuántas conversaciones recibes y lo ordenada que esté tu información. En el diagnóstico revisamos tu caso y te decimos qué puede responder solo un asistente de IA y qué debe seguir en manos de tu equipo.
+
+**¿Quieres un presupuesto pensado para tus conversaciones reales?** [Reserva tu diagnóstico gratuito →](https://one-agency.es/?fuente=cuanto-cuesta-un-chatbot-de-whatsapp-para-empresas&utm_source=blog&utm_medium=cta-respuesta&utm_campaign=chatbots-whatsapp#contacto) Son 30 minutos, sin compromiso.
 
 ## Las cinco partes del coste
 

@@ -8,11 +8,22 @@ type: satellite
 keyword: automatizar despacho abogados gestoría
 sector: Legal / Consultoría
 date: 2026-09-21
+modified: 2026-12-07
 ---
 
 Un despacho de abogados o una gestoría opera con un volumen enorme de información que debe estar ordenada: documentos de clientes, plazos, notificaciones, presupuestos, facturas. Buena parte del tiempo de los profesionales, y sobre todo del personal administrativo, se va en pedir documentación, clasificar correos y recordar fechas.
 
 Aquí está una de las mayores oportunidades de automatización, con una condición irrenunciable: **el criterio jurídico o fiscal y la confidencialidad no se automatizan**. Se automatiza todo lo que rodea a esos dos elementos. Para otros sectores, mira la [guía de automatización por sectores](/blog/automatizacion-con-ia-por-sectores/).
+
+## ¿Qué se puede automatizar en un despacho de abogados o una gestoría?
+
+Se pueden automatizar la recepción de consultas, la petición y el archivo de documentación, los avisos de plazos, la clasificación del correo, los borradores a partir de modelos, la facturación y las comunicaciones periódicas con clientes. El criterio jurídico o fiscal y la revisión final siguen en manos del profesional.
+
+### ¿Puede un agente de IA ayudar a gestionar los expedientes?
+
+Sí, en las tareas que rodean al expediente: archivar en su carpeta lo que envía el cliente, avisar cuando la documentación está completa, registrar los plazos en un calendario central y rellenar modelos con sus datos. No decide la estrategia ni sustituye la revisión del profesional.
+
+<p><strong>¿Cuál de estas tareas le quita más horas a tu despacho?</strong> <a data-cta="respuesta" href="/?sector=Legal+%2F+Consultor%C3%ADa&amp;fuente=automatizar-un-despacho-de-abogados-o-gestoria&amp;utm_source=blog&amp;utm_medium=cta-respuesta&amp;utm_campaign=sectores#contacto">Cuéntanoslo en un diagnóstico gratuito →</a> En 30 minutos te proponemos por dónde empezar, sin compromiso.</p>
 
 ## 1. Recepción y primer filtro de consultas
 

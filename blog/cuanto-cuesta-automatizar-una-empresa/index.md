@@ -12,11 +12,23 @@ Fuente: https://one-agency.es/blog/cuanto-cuesta-automatizar-una-empresa/
 
 No existe una tarifa única, pero sí una forma clara de entender el coste, compararlo con el ahorro y detectar presupuestos poco claros. Te la explicamos con transparencia.
 
-Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/)Actualizado el 21 de septiembre de 20266 min de lectura
+Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/)Actualizado el 7 de diciembre de 20266 min de lectura
 
 "¿Cuánto cuesta automatizar mi empresa?" es la primera pregunta de cualquier propietario, y la respuesta honesta es **"depende"**. Pero "depende" no ayuda a decidir. Lo que sí puedes hacer es entender de qué se compone el coste, qué factores lo mueven y cómo compararlo con lo que te devuelve la automatización.
 
 En esta guía no verás precios inventados. Verás cómo se estructura un presupuesto de automatización, cómo evaluar si te compensa con tus propias cifras y cómo detectar propuestas poco claras.
+
+## ¿Cuánto cuesta automatizar procesos con IA en una empresa?
+
+El coste depende de cuántos procesos incluyas, de las herramientas que haya que conectar y del volumen de trabajo, así que no hay una tarifa única que sirva. Se compone de una implantación puntual y de gastos recurrentes. En O.N.E Agency el presupuesto se acuerda tras un diagnóstico gratuito, con el alcance ya definido.
+
+En ese diagnóstico, de 30 minutos, ponemos números a tu caso:
+
+- Qué proceso conviene automatizar primero.
+- Cuántas horas se podrían liberar.
+- Qué costaría el proyecto y en qué plazo se amortizaría.
+
+**¿Quieres saber cuánto costaría en tu empresa y si compensa?** [Reserva tu diagnóstico gratuito →](https://one-agency.es/?fuente=cuanto-cuesta-automatizar-una-empresa&utm_source=blog&utm_medium=cta-respuesta&utm_campaign=coste-roi#contacto) Sin compromiso.
 
 **En 30 segundos**
 

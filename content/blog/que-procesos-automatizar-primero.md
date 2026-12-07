@@ -7,11 +7,20 @@ cluster: coste-roi
 type: satellite
 keyword: qué procesos automatizar primero
 date: 2026-09-21
+modified: 2026-12-07
 ---
 
 Casi todas las empresas tienen decenas de tareas automatizables y recursos para atacar una o dos. Elegir mal el primer proyecto es la causa más habitual de que la automatización se perciba como "algo que no funciona". Elegir bien crea confianza y financia los siguientes pasos.
 
 Este artículo propone un método de priorización simple. Para el contexto completo, lee la [guía de automatización de procesos con IA para pymes](/blog/automatizacion-de-procesos-con-ia-pymes/).
+
+## ¿Qué procesos puede automatizar una pyme?
+
+Sobre todo las tareas repetitivas con reglas claras: registrar y responder contactos, enviar recordatorios, hacer seguimiento de presupuestos, registrar facturas de proveedores, contestar preguntas frecuentes, preparar informes y avisar cuando algo se atasca. Conviene empezar por una sola, frecuente y fácil de corregir si falla.
+
+El orden correcto depende de cómo trabaja tu empresa. Más abajo tienes el método para decidirlo; si prefieres hacerlo con ayuda, lo vemos juntos con tus tareas delante.
+
+<p><strong>¿No tienes claro cuál va primero?</strong> <a data-cta="respuesta" href="/?fuente=que-procesos-automatizar-primero&amp;utm_source=blog&amp;utm_medium=cta-respuesta&amp;utm_campaign=coste-roi#contacto">Reserva tu diagnóstico gratuito →</a> En 30 minutos te decimos qué automatizar primero y cuánto tiempo ahorrarías.</p>
 
 ## Paso 1: haz un inventario de tareas repetitivas
 
