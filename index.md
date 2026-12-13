@@ -326,7 +326,7 @@ que contratar a nadie más.
 CEO & Fundador
 
 [in](https://www.linkedin.com/in/%C3%A1ngel-carrillo-7260013b7/)
-[ig](https://www.instagram.com/an.carrilloo)
+[ig](https://www.instagram.com/one.agency.es)
 
 QUIÉN HAY DETRÁS
 
