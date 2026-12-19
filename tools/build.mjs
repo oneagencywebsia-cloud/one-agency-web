@@ -348,7 +348,7 @@ const ctaUrl = (slug, sector, cluster, pos) => {
 
 function head({ title, desc, url, ogImage, jsonld = [], noindex = false, type = 'website' }) {
   const canon = SITE + url;
-  const img = SITE + (ogImage || '/og-image.jpg?v=5');
+  const img = SITE + (ogImage || '/og-image.jpg?v=6');
   return `<!DOCTYPE html>
 <html lang="es"><head>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}var po=false;try{po=localStorage.getItem('priv_ok')==='1'}catch(e){}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:po?'granted':'denied'});gtag('js',new Date());gtag('config','G-H3Y3WFCTL6');(function(){var d=0;function g(){if(d)return;d=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-H3Y3WFCTL6';document.head.appendChild(s)}

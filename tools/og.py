@@ -16,12 +16,28 @@ def font(path, size):
     return ImageFont.truetype(path, size) if path else ImageFont.load_default()
 
 
-def background():
-    img = Image.new('RGB', (W, H), (12, 16, 24))
-    d = ImageDraw.Draw(img)
-    for y in range(H):
-        t = y / H
-        d.line((0, y, W, y), fill=(int(13 - 3 * t), int(18 - 4 * t), int(28 - 6 * t)))
+# Fondos generados con IA (tools/og-bg); se elige según la ruta de la página.
+TEMAS = [('chat', ('chatbot', 'whatsapp')), ('obra', ('obra', 'construccion', 'electricidad')),
+         ('comercio', ('comercio', 'tienda', 'logistica')),
+         ('gestion', ('factura', 'administracion', 'despacho', 'gestoria', 'presupuesto', 'coste', 'cuesta', 'roi', 'ayudas', 'calculadora'))]
+
+
+def background(out):
+    ruta = os.path.relpath(out, ROOT).replace(os.sep, '/')
+    tema = next((t for t, claves in TEMAS if any(c in ruta for c in claves)), 'home')
+    photo = Image.open(os.path.join(ROOT, 'tools/og-bg', tema + '.jpg')).convert('RGB')
+    k = max(W / photo.width, H / photo.height)
+    photo = photo.resize((round(photo.width * k), round(photo.height * k)), Image.LANCZOS)
+    x, y = (photo.width - W) // 2, (photo.height - H) // 2
+    img = photo.crop((x, y, x + W, y + H))
+    # velo oscuro a la izquierda y abajo para que el texto se lea
+    side = Image.new('L', (W, 1))
+    side.putdata([int(215 * max(0, min(1, (860 - i) / 420))) for i in range(W)])
+    foot = Image.new('L', (1, H))
+    foot.putdata([int(190 * max(0, (j - 470) / 160)) for j in range(H)])
+    dark = Image.new('RGB', (W, H), (9, 12, 20))
+    img.paste(dark, (0, 0), side.resize((W, H)))
+    img.paste(dark, (0, 0), foot.resize((W, H)))
     return img
 
 
@@ -40,7 +56,7 @@ def wrap(draw, text, fnt, maxw):
 
 
 def make(title, kicker, out):
-    img = background().convert('RGBA')
+    img = background(out).convert('RGBA')
     d = ImageDraw.Draw(img)
     M = 88
     mask = Image.new('L', (84 * 4, 84 * 4), 0)
@@ -48,11 +64,11 @@ def make(title, kicker, out):
     small = logo.resize((60, 60), Image.LANCZOS)
     img.paste(small, (M, 72), mask.resize((60, 60), Image.LANCZOS))
     d.text((M + 78, 86), 'O.N.E Agency', font=font(FONT_S, 28), fill=(255, 255, 255))
-    size = 66
-    while size > 38:
+    size = 58
+    while size > 34:
         tf = font(FONT_S, size)
-        lines = wrap(d, title, tf, W - 2 * M - 80)
-        if len(lines) <= 3:
+        lines = wrap(d, title, tf, 560)
+        if len(lines) <= 4:
             break
         size -= 2
     lh = int(size * 1.2)
@@ -61,11 +77,11 @@ def make(title, kicker, out):
     for ln in lines:
         d.text((M, y), ln, font=tf, fill=(248, 250, 252))
         y += lh
-    d.line((M, H - 112, W - M, H - 112), fill=(38, 46, 62), width=1)
     ff = font(FONT_R, 24)
     d.text((M, H - 86), 'one-agency.es', font=ff, fill=(203, 213, 225))
-    txt = 'Diagnóstico gratuito'
-    d.text((W - M - d.textlength(txt, font=ff), H - 86), txt, font=ff, fill=(148, 163, 184))
+    txt = 'Imagen generada con IA'
+    ff = font(FONT_R, 17)
+    d.text((W - M - d.textlength(txt, font=ff), H - 80), txt, font=ff, fill=(148, 163, 184))
     os.makedirs(os.path.dirname(out), exist_ok=True)
     img.convert('RGB').save(out, 'JPEG', quality=92, optimize=True, progressive=True, subsampling=0)
 
