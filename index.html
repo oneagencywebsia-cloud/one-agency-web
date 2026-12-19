@@ -4218,6 +4218,25 @@ html body #wa-direct.wa-hide{opacity:1!important;transform:none;pointer-events:a
 .sa-fly{opacity:0;animation:saFly 2.4s ease-in-out infinite}@keyframes saFly{0%{transform:translateX(0);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translate(78px,-6px) scale(.6);opacity:0}}
 .sa-pulse{fill:none;stroke-dasharray:.12 1;animation:saPulse 2.5s linear infinite}@keyframes saPulse{from{stroke-dashoffset:.12}to{stroke-dashoffset:-1}}
 </style>
+<style>
+.proceso .steps-grid{display:flex!important;flex-direction:column;align-items:stretch;gap:0!important;max-width:880px;margin:0 auto}
+.proceso .step-card{display:grid!important;grid-template-columns:160px minmax(0,1fr);grid-template-areas:"a n" "a t" "a p";column-gap:32px;align-content:center;text-align:left!important;padding:26px 32px!important;width:100%}
+.proceso .step-card:nth-of-type(even){grid-template-columns:minmax(0,1fr) 160px;grid-template-areas:"n a" "t a" "p a"}
+.proceso .step-num{grid-area:n;justify-self:start;margin:0 0 6px}.proceso .step-card h3{grid-area:t;margin:0 0 8px}.proceso .step-card p{grid-area:p;margin:0}
+.proceso .step-scene{grid-area:a;align-self:center;width:160px;height:160px;min-height:0;flex:none;border-radius:50%;background:none;margin:0}
+.proceso .step-connector{display:block!important;position:relative;width:4px!important;height:54px!important;margin:0 auto!important;padding:0;border-radius:4px;background:#DBEAFE!important;overflow:hidden;flex:none}
+.proceso .step-connector::before{content:""!important;display:block;position:absolute;left:0!important;top:0!important;width:4px!important;height:22px!important;border:0;border-radius:4px;background:linear-gradient(#2563EB,#F97316)!important;transform:translateY(-22px);animation:saDown 1.6s linear infinite!important}
+.proceso .step-connector::after{display:none!important}
+@keyframes saDown{to{transform:translateY(54px)}}
+@media(max-width:640px){.proceso .step-card,.proceso .step-card:nth-of-type(even){grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "n" "t" "p";justify-items:center;text-align:center!important;padding:24px 18px!important}.proceso .step-num{justify-self:center}.proceso .step-scene{width:150px;height:150px;margin-bottom:12px}}
+.cierre{padding:72px 0 88px;text-align:center}
+.cierre-anim{max-width:880px;margin:32px auto 0;min-height:0;aspect-ratio:900/160;background:none}
+.cierre-pasos{display:grid;grid-template-columns:repeat(4,1fr);max-width:880px;margin:0 auto 34px;padding:0;list-style:none;font-weight:600;font-size:clamp(.72rem,2.6vw,.95rem);color:var(--text2)}
+.cierre-btn{display:inline-block;padding:15px 28px;border-radius:999px;background:linear-gradient(100deg,#2563EB,#EA580C);color:#fff;font-weight:700;text-decoration:none}
+.sa-write{animation:saWrite 4s ease infinite both}.svc-anim .sa-write{transform-origin:left center}@keyframes saWrite{0%{transform:scaleX(.35)}30%,85%{transform:scaleX(1)}100%{transform:scaleX(.35)}}
+.sa-load{animation:saWrite 3.2s ease-in-out infinite}.svc-anim .sa-load{transform-origin:left center}
+.step-scene .sa-bar{transform-origin:bottom!important}
+</style>
 </head>
 
 <body>
@@ -4638,7 +4657,7 @@ html body #wa-direct.wa-hide{opacity:1!important;transform:none;pointer-events:a
       </div>
       <figure class="split-media reveal"><video id="v-noche" data-auto muted loop playsinline preload="none" width="1280" height="704" poster="/media/video/mensaje-de-noche.webp" aria-label="Un móvil recibe un mensaje en el mostrador de una clínica cerrada por la noche: el momento en que un asistente de WhatsApp puede responder por ti."><source src="/media/video/mensaje-de-noche.mp4" type="video/mp4"></video><figcaption>Un mensaje a las once de la noche: un <a href="/servicios/chatbots-whatsapp/">asistente de WhatsApp</a> puede contestarlo. Vídeo generado con IA.</figcaption></figure>
       </div>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Un mensaje que llega fuera de horario", "description": "Un móvil recibe un mensaje en el mostrador de una clínica cerrada por la noche: el momento en que un asistente de WhatsApp puede responder por ti.", "thumbnailUrl": "https://one-agency.es/media/video/mensaje-de-noche.webp", "contentUrl": "https://one-agency.es/media/video/mensaje-de-noche.mp4", "uploadDate": "2026-12-19T12:00:00+01:00", "duration": "PT5S"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Un mensaje que llega fuera de horario", "description": "Un móvil recibe un mensaje en el mostrador de una clínica cerrada por la noche: el momento en que un asistente de WhatsApp puede responder por ti.", "thumbnailUrl": "https://one-agency.es/media/video/mensaje-de-noche.webp", "contentUrl": "https://one-agency.es/media/video/mensaje-de-noche.mp4", "uploadDate": "2026-12-19T12:00:00+01:00", "duration": "PT10S"}</script>
       <div class="ia-grid reveal reveal-delay-1">
         <div class="ia-card">
           <h3>Procesamiento de Lenguaje</h3>
@@ -4900,7 +4919,7 @@ html body #wa-direct.wa-hide{opacity:1!important;transform:none;pointer-events:a
       <div class="steps-grid">
         <div class="step-card glass-card reveal">
           <div class="step-num">01</div>
-          <div class="step-icon"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+          <div class="svc-anim step-scene" aria-hidden="true"><svg viewBox="0 0 160 160" focusable="false"><circle cx="80" cy="80" r="74" fill="#fff" stroke="#2563EB" stroke-opacity=".25" stroke-width="2"/><g class="sa-spin"><circle cx="80" cy="80" r="74" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-dasharray="70 395"/></g><g class="sa-float"><rect x="30" y="44" width="70" height="30" rx="15" fill="#2563EB" /><rect x="42" y="55" width="44" height="3" rx="1.5" fill="#DBEAFE" /><rect x="42" y="63" width="30" height="3" rx="1.5" fill="#DBEAFE" /></g><g class="sa-float" style="animation-delay:-2s"><rect x="60" y="84" width="70" height="30" rx="15" fill="#FFEDD5" /><rect x="72" y="95" width="44" height="3" rx="1.5" fill="#F97316" /><rect x="72" y="103" width="30" height="3" rx="1.5" fill="#F97316" /></g><circle cx="68" cy="130" r="4" fill="#2563EB" class="sa-hop" style="animation-delay:-1.0s"/><circle cx="80" cy="130" r="4" fill="#2563EB" class="sa-hop" style="animation-delay:-0.8200000000000001s"/><circle cx="92" cy="130" r="4" fill="#2563EB" class="sa-hop" style="animation-delay:-0.64s"/></svg></div>
           <h3>Hablamos</h3>
           <p>Nos cuentas cómo funciona tu negocio. Nosotros te decimos exactamente qué podemos hacer por ti y cuánto
             tiempo y dinero ahorrarías.</p>
@@ -4908,7 +4927,7 @@ html body #wa-direct.wa-hide{opacity:1!important;transform:none;pointer-events:a
         <div class="step-connector"></div>
         <div class="step-card glass-card reveal reveal-delay-1">
           <div class="step-num">02</div>
-          <div class="step-icon"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+          <div class="svc-anim step-scene" aria-hidden="true"><svg viewBox="0 0 160 160" focusable="false"><circle cx="80" cy="80" r="74" fill="#fff" stroke="#F97316" stroke-opacity=".25" stroke-width="2"/><g class="sa-spin"><circle cx="80" cy="80" r="74" fill="none" stroke="#F97316" stroke-width="3" stroke-linecap="round" stroke-dasharray="70 395"/></g><rect x="48" y="34" width="64" height="86" rx="8" fill="#fff" stroke="#94A3B8" stroke-width="2"/><rect x="58" y="44" width="30" height="7" rx="3" fill="#2563EB" /><rect x="58" y="60" width="44" height="4" rx="2" fill="#94A3B8" class="sa-write" style="animation-delay:0.0s"/><rect x="58" y="72" width="36" height="4" rx="2" fill="#94A3B8" class="sa-write" style="animation-delay:0.35s"/><rect x="58" y="84" width="42" height="4" rx="2" fill="#94A3B8" class="sa-write" style="animation-delay:0.7s"/><rect x="58" y="96" width="28" height="4" rx="2" fill="#94A3B8" class="sa-write" style="animation-delay:1.0499999999999998s"/><g class="sa-msg3"><circle cx="108" cy="116" r="15" fill="#059669"/><path d="M103 116l4 4 6-8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
           <h3>Te proponemos soluciones</h3>
           <p>Te presentamos un plan claro y sencillo. Te explicamos qué se va a hacer, cómo funciona y qué resultados
             puedes esperar. Tú decides.</p>
@@ -4916,7 +4935,7 @@ html body #wa-direct.wa-hide{opacity:1!important;transform:none;pointer-events:a
         <div class="step-connector"></div>
         <div class="step-card glass-card reveal reveal-delay-2">
           <div class="step-num">03</div>
-          <div class="step-icon"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div>
+          <div class="svc-anim step-scene" aria-hidden="true"><svg viewBox="0 0 160 160" focusable="false"><circle cx="80" cy="80" r="74" fill="#fff" stroke="#059669" stroke-opacity=".25" stroke-width="2"/><g class="sa-spin"><circle cx="80" cy="80" r="74" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-dasharray="70 395"/></g><g class="sa-spin"><rect x="62" y="42" width="8" height="12" rx="3" fill="#2563EB" transform="rotate(0 66 70)"/><rect x="62" y="42" width="8" height="12" rx="3" fill="#2563EB" transform="rotate(45 66 70)"/><rect x="62" y="42" width="8" height="12" rx="3" fill="#2563EB" transform="rotate(90 66 70)"/><rect x="62" y="42" width="8" height="12" rx="3" fill="#2563EB" transform="rotate(135 66 70)"/><rect x="62" y="42" width="8" height="12" rx="3" fill="#2563EB" transform="rotate(180 66 70)"/><rect x="62" y="42" width="8" height="12" rx="3" fill="#2563EB" transform="rotate(225 66 70)"/><rect x="62" y="42" width="8" height="12" rx="3" fill="#2563EB" transform="rotate(270 66 70)"/><rect x="62" y="42" width="8" height="12" rx="3" fill="#2563EB" transform="rotate(315 66 70)"/><circle cx="66" cy="70" r="21" fill="#2563EB"/><circle cx="66" cy="70" r="8.4" fill="#fff"/></g><g class="sa-spin" style="animation-direction:reverse;animation-duration:4.3s"><rect x="101" y="74" width="8" height="12" rx="3" fill="#F97316" transform="rotate(0 105 96)"/><rect x="101" y="74" width="8" height="12" rx="3" fill="#F97316" transform="rotate(45 105 96)"/><rect x="101" y="74" width="8" height="12" rx="3" fill="#F97316" transform="rotate(90 105 96)"/><rect x="101" y="74" width="8" height="12" rx="3" fill="#F97316" transform="rotate(135 105 96)"/><rect x="101" y="74" width="8" height="12" rx="3" fill="#F97316" transform="rotate(180 105 96)"/><rect x="101" y="74" width="8" height="12" rx="3" fill="#F97316" transform="rotate(225 105 96)"/><rect x="101" y="74" width="8" height="12" rx="3" fill="#F97316" transform="rotate(270 105 96)"/><rect x="101" y="74" width="8" height="12" rx="3" fill="#F97316" transform="rotate(315 105 96)"/><circle cx="105" cy="96" r="15" fill="#F97316"/><circle cx="105" cy="96" r="6.0" fill="#fff"/></g><rect x="38" y="124" width="84" height="8" rx="4" fill="#E2E8F0" /><rect x="38" y="124" width="84" height="8" rx="4" fill="#059669" class="sa-load"/></svg></div>
           <h3>Lo ponemos en marcha</h3>
           <p>Nosotros nos encargamos de todo. En menos de una semana ya tienes tu negocio funcionando en automático. Sin
             que tengas que hacer nada técnico.</p>
@@ -4924,7 +4943,7 @@ html body #wa-direct.wa-hide{opacity:1!important;transform:none;pointer-events:a
         <div class="step-connector"></div>
         <div class="step-card glass-card reveal reveal-delay-3">
           <div class="step-num">04</div>
-          <div class="step-icon"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></div>
+          <div class="svc-anim step-scene" aria-hidden="true"><svg viewBox="0 0 160 160" focusable="false"><circle cx="80" cy="80" r="74" fill="#fff" stroke="#2563EB" stroke-opacity=".25" stroke-width="2"/><g class="sa-spin"><circle cx="80" cy="80" r="74" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-dasharray="70 395"/></g><path d="M34 120H128" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><rect x="42" y="94" width="14" height="24" rx="4" fill="#2563EB" class="sa-bar" style="animation-delay:0.0s"/><rect x="64" y="78" width="14" height="40" rx="4" fill="#2563EB" class="sa-bar" style="animation-delay:0.18s"/><rect x="86" y="62" width="14" height="56" rx="4" fill="#2563EB" class="sa-bar" style="animation-delay:0.36s"/><rect x="108" y="42" width="14" height="76" rx="4" fill="#F97316" class="sa-bar" style="animation-delay:0.54s"/><path pathLength="1" d="M44 82L70 66 92 52 118 28" fill="none" stroke="#059669" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="sa-draw"/></svg></div>
           <h3>Crecemos contigo</h3>
           <p>Te acompañamos, respondemos tus dudas y mejoramos lo que ya tienes. Somos tu equipo de tecnología sin tener
             que contratar a nadie más.</p>
@@ -5017,7 +5036,6 @@ html body #wa-direct.wa-hide{opacity:1!important;transform:none;pointer-events:a
   <section class="cta-final" id="contacto" aria-label="Contacto y diagnóstico gratuito">
     <div class="cta-glow" aria-hidden="true"></div>
     <div class="section-container">
-      <figure class="cta-media reveal"><img src="/media/servicios/cordoba.webp" alt="Calle de un pueblo de Córdoba a primera hora de la mañana" width="1216" height="832" loading="lazy" decoding="async"><figcaption>Imagen ilustrativa generada con IA</figcaption></figure>
       <div class="cta-content reveal">
         <span class="section-tag">EMPIEZA HOY</span>
         <h2 class="cta-title">¿Listo para que tu empresa <span class="gradient-text">trabaje sola?</span></h2>
@@ -5201,6 +5219,16 @@ html body #wa-direct.wa-hide{opacity:1!important;transform:none;pointer-events:a
   </section>
 
   <!-- FOOTER -->
+    <section class="cierre" aria-labelledby="cierre-titulo">
+    <div class="section-container">
+      <h2 id="cierre-titulo" class="section-title">Así trabaja tu negocio <span class="gradient-text">mientras tú descansas</span></h2>
+      <div class="svc-anim cierre-anim" aria-hidden="true">
+        <svg viewBox="0 0 900 160" focusable="false"><path d="M90 80H810" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/><path pathLength="1" d="M90 80H810" class="sa-pulse" stroke="#2563EB" stroke-width="6" stroke-linecap="round"/><g transform="translate(90 80)"><circle r="40" fill="#2563EB" opacity=".18" class="sa-ping" style="animation-delay:-2.0s"/><circle r="40" fill="#fff" stroke="#CBD5E1" stroke-width="2"/><g class="sa-float" style="animation-delay:-0.0s"><rect x="-20" y="-15" width="40" height="28" rx="9" fill="#2563EB" /><path d="M-10 12l-4 10 14-9z" fill="#2563EB"/></g></g><g transform="translate(330 80)"><circle r="40" fill="#F97316" opacity=".18" class="sa-ping" style="animation-delay:-1.4s"/><circle r="40" fill="#fff" stroke="#CBD5E1" stroke-width="2"/><g class="sa-float" style="animation-delay:-0.9s"><g class="sa-spin"><circle r="17" fill="none" stroke="#F97316" stroke-width="5" stroke-dasharray="28 8"/></g><circle r="6" fill="#F97316"/></g></g><g transform="translate(570 80)"><circle r="40" fill="#2563EB" opacity=".18" class="sa-ping" style="animation-delay:-0.8s"/><circle r="40" fill="#fff" stroke="#CBD5E1" stroke-width="2"/><g class="sa-float" style="animation-delay:-1.8s"><rect x="-18" y="-16" width="36" height="34" rx="7" fill="#fff" stroke="#059669" stroke-width="3"/><path d="M-8 2l6 6 11-12" fill="none" stroke="#059669" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(810 80)"><circle r="40" fill="#F97316" opacity=".18" class="sa-ping" style="animation-delay:-0.20000000000000018s"/><circle r="40" fill="#fff" stroke="#CBD5E1" stroke-width="2"/><g class="sa-float" style="animation-delay:-2.7s"><path d="M-15 10q5-4 5-16a10 10 0 0 1 20 0q0 12 5 16z" fill="#F97316"/><circle cy="16" r="4" fill="#F97316"/></g></g></svg>
+      </div>
+      <ol class="cierre-pasos"><li>Llega un mensaje</li><li>La IA responde</li><li>Agenda la cita</li><li>Te avisa</li></ol>
+      <a class="cierre-btn" href="#contacto">Reservar diagnóstico gratuito</a>
+    </div>
+  </section>
   </main>
   <footer class="footer">
     <div class="footer-container">
@@ -6575,7 +6603,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   };
 })();
 </script>
-<script>(function(){var v=document.querySelectorAll('video[data-auto]');if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){var t=e.target;if(e.isIntersecting){t.play().catch(function(){})}else{t.pause()}})},{threshold:.25});v.forEach(function(x){o.observe(x)})})();</script>
+<script>(function(){var v=[].slice.call(document.querySelectorAll('video[data-auto]'));if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData))return;function go(t){if(t.vis){t.play().catch(function(){})}}var o=new IntersectionObserver(function(es){es.forEach(function(e){var t=e.target;t.vis=e.isIntersecting;if(t.vis){go(t)}else{t.pause()}})},{threshold:.2});v.forEach(function(x){o.observe(x)});addEventListener('touchstart',function(){v.forEach(go)},{once:true,passive:true})})();</script>
 <script>(function(){var a=document.querySelectorAll('.svc-anim');if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting)})},{threshold:.15});a.forEach(function(x){o.observe(x)})})();</script>
 </body>
 </html>
