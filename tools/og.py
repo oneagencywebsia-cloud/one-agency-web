@@ -6,6 +6,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 W, H = 1200, 630
 FONT_B = next((p for p in ['C:/Windows/Fonts/segoeuib.ttf', 'C:/Windows/Fonts/arialbd.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'] if os.path.exists(p)), None)
 FONT_R = next((p for p in ['C:/Windows/Fonts/segoeui.ttf', 'C:/Windows/Fonts/arial.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'] if os.path.exists(p)), None)
+FONT_S = next((p for p in ['C:/Windows/Fonts/seguisb.ttf'] if os.path.exists(p)), FONT_B)
 site = json.load(io.open(os.path.join(ROOT, 'content/site.json'), encoding='utf-8'))
 clusters = {c['id']: c['name'] for c in site['clusters']}
 logo = Image.open(os.path.join(ROOT, 'logo.png')).convert('RGBA').resize((84, 84), Image.LANCZOS)
@@ -16,21 +17,12 @@ def font(path, size):
 
 
 def background():
-    img = Image.new('RGB', (W, H), (11, 18, 38))
-    px = img.load()
+    img = Image.new('RGB', (W, H), (12, 16, 24))
+    d = ImageDraw.Draw(img)
     for y in range(H):
-        for x in range(W):
-            t = (x / W) * 0.6 + (y / H) * 0.4
-            r = int(11 + (29 - 11) * min(1, t * 1.6))
-            g = int(18 + (78 - 18) * min(1, t * 1.6))
-            b = int(38 + (216 - 38) * min(1, t * 1.6))
-            px[x, y] = (r, g, b)
-    glow = Image.new('RGB', (W, H), (0, 0, 0))
-    d = ImageDraw.Draw(glow)
-    d.ellipse((760, -140, 1340, 440), fill=(249, 115, 22))
-    d.ellipse((-200, 380, 340, 860), fill=(139, 92, 246))
-    glow = glow.filter(ImageFilter.GaussianBlur(120))
-    return Image.blend(img, Image.composite(glow, img, glow.convert('L')), 0.55)
+        t = y / H
+        d.line((0, y, W, y), fill=(int(13 - 3 * t), int(18 - 4 * t), int(28 - 6 * t)))
+    return img
 
 
 def wrap(draw, text, fnt, maxw):
@@ -50,31 +42,32 @@ def wrap(draw, text, fnt, maxw):
 def make(title, kicker, out):
     img = background().convert('RGBA')
     d = ImageDraw.Draw(img)
-    mask = Image.new('L', (84, 84), 0)
-    ImageDraw.Draw(mask).ellipse((0, 0, 83, 83), fill=255)
-    img.paste(logo, (70, 62), mask)
-    d.text((170, 84), 'O.N.E Agency', font=font(FONT_B, 34), fill=(255, 255, 255))
-    kf = font(FONT_B, 26)
-    k = kicker.upper()
-    kw = d.textlength(k, font=kf)
-    d.rounded_rectangle((70, 196, 70 + kw + 40, 244), radius=24, fill=(255, 255, 255, 30), outline=(253, 186, 116), width=2)
-    d.text((90, 203), k, font=kf, fill=(253, 186, 116))
-    size = 68
+    M = 88
+    mask = Image.new('L', (84 * 4, 84 * 4), 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, 84 * 4 - 1, 84 * 4 - 1), fill=255)
+    small = logo.resize((60, 60), Image.LANCZOS)
+    img.paste(small, (M, 72), mask.resize((60, 60), Image.LANCZOS))
+    d.text((M + 78, 86), 'O.N.E Agency', font=font(FONT_S, 28), fill=(255, 255, 255))
+    size = 66
     while size > 38:
-        tf = font(FONT_B, size)
-        lines = wrap(d, title, tf, W - 140)
+        tf = font(FONT_S, size)
+        lines = wrap(d, title, tf, W - 2 * M - 80)
         if len(lines) <= 3:
             break
-        size -= 4
-    y = 270
+        size -= 2
+    lh = int(size * 1.2)
+    y = 340 - (len(lines) * lh) // 2
+    d.text((M, y - 52), kicker.upper(), font=font(FONT_S, 20), fill=(148, 163, 184))
     for ln in lines:
-        d.text((70, y), ln, font=tf, fill=(255, 255, 255))
-        y += int(size * 1.18)
-    d.text((70, H - 68), 'one-agency.es', font=font(FONT_R, 30), fill=(203, 213, 225))
-    d.rounded_rectangle((W - 420, H - 84, W - 70, H - 30), radius=14, fill=(255, 255, 255))
-    d.text((W - 395, H - 74), 'Diagnóstico gratuito', font=font(FONT_B, 30), fill=(15, 23, 42))
+        d.text((M, y), ln, font=tf, fill=(248, 250, 252))
+        y += lh
+    d.line((M, H - 112, W - M, H - 112), fill=(38, 46, 62), width=1)
+    ff = font(FONT_R, 24)
+    d.text((M, H - 86), 'one-agency.es', font=ff, fill=(203, 213, 225))
+    txt = 'Diagnóstico gratuito'
+    d.text((W - M - d.textlength(txt, font=ff), H - 86), txt, font=ff, fill=(148, 163, 184))
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    img.convert('RGB').save(out, 'JPEG', quality=84, optimize=True, progressive=True)
+    img.convert('RGB').save(out, 'JPEG', quality=92, optimize=True, progressive=True, subsampling=0)
 
 
 def front(path):
@@ -89,7 +82,7 @@ def front(path):
 
 
 count = 0
-make('Automatización con IA para empresas de toda España', 'O.N.E Agency', os.path.join(ROOT, 'og-image.jpg'))
+make('Automatización con IA para empresas de toda España', 'Webs · Chatbots · Automatización', os.path.join(ROOT, 'og-image.jpg'))
 count += 1
 for f in sorted(glob.glob(os.path.join(ROOT, 'content/blog/*.md'))):
     fm = front(f)
