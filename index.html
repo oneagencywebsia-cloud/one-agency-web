@@ -4185,6 +4185,39 @@ html body #wa-direct.wa-hide{opacity:1!important;transform:none;pointer-events:a
   <meta name="apple-mobile-web-app-title" content="O.N.E Agency" />
   <!-- NOTA: subir /og-image.jpg (1200×630px) al servidor para previews en redes sociales -->
 <meta property="article:modified_time" content="2026-11-26T09:00:00+01:00"><link rel="alternate" type="text/markdown" href="/index.md"><style>.split{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center;margin-bottom:56px}.split>.section-header{margin:0}.split-media{margin:0}.split-media img,.split-media video{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:20px;box-shadow:0 30px 60px -34px rgba(15,23,42,.45)}.split-media figcaption{font-size:.8rem;color:#64748B;margin-top:10px;text-align:center}@media(min-width:900px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}.split>.section-header{text-align:left}.split>.section-header .section-subtitle{margin-left:0;margin-right:0}.split-flip>.split-media{order:-1}}</style>
+<style>
+.services-grid .service-card-front{justify-content:flex-end!important;gap:6px!important;padding:10px 10px 18px!important;overflow:hidden}
+.svc-anim{flex:1 1 auto;width:100%;min-height:150px;position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,rgba(59,130,246,.13),rgba(249,115,22,.07) 55%,transparent 80%)}
+.svc-anim svg{position:absolute;inset:0;width:100%;height:100%}
+.svc-anim [class^="sa-"]{animation-play-state:paused!important;transform-box:fill-box;transform-origin:center}
+.svc-anim.on [class^="sa-"]{animation-play-state:running!important}
+.cta-media{grid-column:1/-1;width:100%;max-width:760px;margin:0 auto 8px;justify-self:center;padding:0}
+.cta-media img{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;border-radius:22px;box-shadow:0 30px 60px -34px rgba(15,23,42,.5)}
+.cta-media figcaption{font-size:.8rem;color:#64748B;margin-top:10px;text-align:center}
+.sa-dash{animation:saDash 1s linear infinite}@keyframes saDash{to{stroke-dashoffset:-14}}
+.sa-in{animation:saIn 3.6s linear infinite}@keyframes saIn{0%{transform:translateX(-50px);opacity:0}8%{opacity:1}28%{transform:translateX(96px);opacity:1}33%,100%{transform:translateX(112px);opacity:0}}
+.sa-out{opacity:0;animation:saOut 3.6s linear infinite}@keyframes saOut{0%,38%{transform:translateX(-48px);opacity:0}44%{opacity:1}70%{transform:translateX(56px);opacity:1}82%,100%{transform:translateX(90px);opacity:0}}
+.sa-spin{animation:saSpin 6s linear infinite}@keyframes saSpin{to{transform:rotate(360deg)}}
+.sa-float{animation:saFloat 4s ease-in-out infinite}@keyframes saFloat{50%{transform:translateY(-5px)}}
+.sa-twinkle{animation:saTwinkle 3s ease-in-out infinite}@keyframes saTwinkle{50%{opacity:.15;transform:scale(.6)}}
+.sa-msg1{animation:saMsg1 6s ease infinite}.sa-msg2{animation:saMsg2 6s ease infinite}.sa-msg3{animation:saMsg3 6s ease infinite}.sa-typing{animation:saTyping 6s ease infinite}
+@keyframes saMsg1{0%{opacity:0;transform:translateY(12px) scale(.9)}8%,90%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes saTyping{0%,12%{opacity:0}18%,36%{opacity:1}40%,100%{opacity:0}}
+@keyframes saMsg2{0%,38%{opacity:0;transform:translateY(12px) scale(.9)}46%,90%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes saMsg3{0%,56%{opacity:0;transform:scale(.2)}64%{opacity:1;transform:scale(1.2)}70%,90%{opacity:1;transform:none}100%{opacity:0}}
+.sa-hop{animation:saHop 1s ease-in-out infinite}@keyframes saHop{30%{transform:translateY(-4px)}}
+.sa-bar{animation:saBar 5s cubic-bezier(.2,.9,.3,1) infinite both}.services-grid .sa-bar{transform-origin:bottom!important}
+@keyframes saBar{0%{transform:scaleY(.08)}25%,85%{transform:scaleY(1)}100%{transform:scaleY(.08)}}
+.sa-draw{stroke-dasharray:1;animation:saDraw 5s ease infinite}@keyframes saDraw{0%,10%{stroke-dashoffset:1}50%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+.sa-ping{animation:saPing 2s ease-out infinite}@keyframes saPing{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.1);opacity:0}}
+.sa-sweep{animation:saSpin 3.5s linear infinite}
+.sa-pull{opacity:0;animation:saPull 4.5s ease-in infinite}@keyframes saPull{0%{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}20%{transform:translate(var(--x),var(--y)) scale(1.1);opacity:1}45%{transform:translate(var(--x),var(--y)) scale(1);opacity:1}90%{opacity:1}100%{transform:translate(0,0) scale(.5);opacity:0}}
+.sa-beat{animation:saBeat 1.8s ease-in-out infinite}@keyframes saBeat{50%{transform:scale(1.12)}}
+.sa-scan{animation:saScan 2.4s ease-in-out infinite alternate}@keyframes saScan{to{transform:translateY(100px)}}
+.sa-cell{animation:saCell 4s ease infinite both}@keyframes saCell{0%,8%{opacity:0;transform:scale(.4)}22%,85%{opacity:1;transform:none}100%{opacity:0}}
+.sa-fly{opacity:0;animation:saFly 2.4s ease-in-out infinite}@keyframes saFly{0%{transform:translateX(0);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translate(78px,-6px) scale(.6);opacity:0}}
+.sa-pulse{fill:none;stroke-dasharray:.12 1;animation:saPulse 2.5s linear infinite}@keyframes saPulse{from{stroke-dashoffset:.12}to{stroke-dashoffset:-1}}
+</style>
 </head>
 
 <body>
@@ -4413,25 +4446,7 @@ html body #wa-direct.wa-hide{opacity:1!important;transform:none;pointer-events:a
         <div class="service-card-flip reveal" tabindex="0" role="button" aria-label="Adiós a las tareas repetitivas — pulsa para ver detalles">
           <div class="service-card-inner">
             <div class="service-card-front">
-              <div class="service-visual sv-1">
-                <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
-                  <circle cx="40" cy="40" r="36" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="6 3" />
-                  <rect x="22" y="28" width="36" height="24" rx="4" fill="url(#sv1-g)" />
-                  <rect x="27" y="33" width="8" height="2" rx="1" fill="white" opacity="0.8" />
-                  <rect x="27" y="38" width="16" height="2" rx="1" fill="white" opacity="0.5" />
-                  <rect x="27" y="43" width="12" height="2" rx="1" fill="white" opacity="0.5" />
-                  <circle cx="53" cy="33" r="4" fill="#F97316" />
-                  <circle cx="53" cy="33" r="2" fill="white" />
-                  <line x1="40" y1="10" x2="40" y2="22" stroke="#3B82F6" stroke-width="1.5" />
-                  <line x1="10" y1="40" x2="22" y2="40" stroke="#3B82F6" stroke-width="1.5" />
-                  <defs>
-                    <linearGradient id="sv1-g" x1="22" y1="28" x2="58" y2="52" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#3B82F6" />
-                      <stop offset="100%" stop-color="#1d4ed8" />
-                    </linearGradient>
-                  </defs>
-                </svg>
-              </div>
+              <div class="svc-anim" aria-hidden="true"><svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid meet" focusable="false"><path d="M-10 116H310" stroke="#3B82F6" stroke-opacity=".25" stroke-width="2" stroke-dasharray="7 7" class="sa-dash"/><g class="sa-in" style="animation-delay:-0.0s"><rect x="20" y="64" width="46" height="56" rx="6" fill="#fff" stroke="#CBD5E1"/><rect x="28" y="76" width="30" height="4" rx="2" fill="#CBD5E1" /><rect x="28" y="86" width="22" height="4" rx="2" fill="#CBD5E1" /><rect x="28" y="96" width="28" height="4" rx="2" fill="#CBD5E1" /></g><g class="sa-out" style="animation-delay:-0.0s"><rect x="178" y="64" width="46" height="56" rx="6" fill="#fff" stroke="#CBD5E1"/><rect x="186" y="76" width="30" height="4" rx="2" fill="#CBD5E1" /><rect x="186" y="86" width="22" height="4" rx="2" fill="#CBD5E1" /><rect x="186" y="96" width="28" height="4" rx="2" fill="#CBD5E1" /><circle cx="220" cy="68" r="9" fill="#10B981"/><path d="M216 68l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g class="sa-in" style="animation-delay:-1.2s"><rect x="20" y="64" width="46" height="56" rx="6" fill="#fff" stroke="#CBD5E1"/><rect x="28" y="76" width="30" height="4" rx="2" fill="#CBD5E1" /><rect x="28" y="86" width="22" height="4" rx="2" fill="#CBD5E1" /><rect x="28" y="96" width="28" height="4" rx="2" fill="#CBD5E1" /></g><g class="sa-out" style="animation-delay:-1.2s"><rect x="178" y="64" width="46" height="56" rx="6" fill="#fff" stroke="#CBD5E1"/><rect x="186" y="76" width="30" height="4" rx="2" fill="#CBD5E1" /><rect x="186" y="86" width="22" height="4" rx="2" fill="#CBD5E1" /><rect x="186" y="96" width="28" height="4" rx="2" fill="#CBD5E1" /><circle cx="220" cy="68" r="9" fill="#10B981"/><path d="M216 68l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g class="sa-in" style="animation-delay:-2.4s"><rect x="20" y="64" width="46" height="56" rx="6" fill="#fff" stroke="#CBD5E1"/><rect x="28" y="76" width="30" height="4" rx="2" fill="#CBD5E1" /><rect x="28" y="86" width="22" height="4" rx="2" fill="#CBD5E1" /><rect x="28" y="96" width="28" height="4" rx="2" fill="#CBD5E1" /></g><g class="sa-out" style="animation-delay:-2.4s"><rect x="178" y="64" width="46" height="56" rx="6" fill="#fff" stroke="#CBD5E1"/><rect x="186" y="76" width="30" height="4" rx="2" fill="#CBD5E1" /><rect x="186" y="86" width="22" height="4" rx="2" fill="#CBD5E1" /><rect x="186" y="96" width="28" height="4" rx="2" fill="#CBD5E1" /><circle cx="220" cy="68" r="9" fill="#10B981"/><path d="M216 68l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="120" y="62" width="60" height="60" rx="18" fill="#fff" stroke="#3B82F6" stroke-width="1.5"/><g transform="translate(0 0)"><g class="sa-spin"><rect x="146" y="58" width="8" height="14" rx="3" fill="#3B82F6" transform="rotate(0 150 92)"/><rect x="146" y="58" width="8" height="14" rx="3" fill="#3B82F6" transform="rotate(45 150 92)"/><rect x="146" y="58" width="8" height="14" rx="3" fill="#3B82F6" transform="rotate(90 150 92)"/><rect x="146" y="58" width="8" height="14" rx="3" fill="#3B82F6" transform="rotate(135 150 92)"/><rect x="146" y="58" width="8" height="14" rx="3" fill="#3B82F6" transform="rotate(180 150 92)"/><rect x="146" y="58" width="8" height="14" rx="3" fill="#3B82F6" transform="rotate(225 150 92)"/><rect x="146" y="58" width="8" height="14" rx="3" fill="#3B82F6" transform="rotate(270 150 92)"/><rect x="146" y="58" width="8" height="14" rx="3" fill="#3B82F6" transform="rotate(315 150 92)"/><circle cx="150" cy="92" r="24" fill="#3B82F6"/><circle cx="150" cy="92" r="9" fill="#fff"/></g></g></svg></div>
               <div class="service-overlay">
                 <h3>Adiós a las tareas repetitivas</h3>
               </div>
@@ -4453,26 +4468,7 @@ html body #wa-direct.wa-hide{opacity:1!important;transform:none;pointer-events:a
         <div class="service-card-flip reveal reveal-delay-1" tabindex="0" role="button" aria-label="Atiende clientes aunque estés dormido — pulsa para ver detalles">
           <div class="service-card-inner">
             <div class="service-card-front">
-              <div class="service-visual sv-2">
-                <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
-                  <circle cx="40" cy="40" r="36" stroke="#F97316" stroke-width="1.5" stroke-dasharray="6 3" />
-                  <rect x="15" y="25" width="22" height="16" rx="8" fill="url(#sv2-g)" />
-                  <rect x="43" y="35" width="22" height="16" rx="8" fill="url(#sv2-g2)" />
-                  <circle cx="26" cy="33" r="4" fill="white" opacity="0.9" />
-                  <circle cx="54" cy="43" r="4" fill="white" opacity="0.9" />
-                  <path d="M37 33 Q40 28 43 35" stroke="#F97316" stroke-width="2" fill="none" />
-                  <defs>
-                    <linearGradient id="sv2-g" x1="15" y1="25" x2="37" y2="41" gradientUnits="userSpaceOnUse">
-                      <stop stop-color="#F97316" />
-                      <stop offset="1" stop-color="#ea580c" />
-                    </linearGradient>
-                    <linearGradient id="sv2-g2" x1="43" y1="35" x2="65" y2="51" gradientUnits="userSpaceOnUse">
-                      <stop stop-color="#3B82F6" />
-                      <stop offset="1" stop-color="#1d4ed8" />
-                    </linearGradient>
-                  </defs>
-                </svg>
-              </div>
+              <div class="svc-anim" aria-hidden="true"><svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid meet" focusable="false"><path d="M258 24a22 22 0 1 0 14 38 18 18 0 0 1-14-38z" fill="#FBBF24" class="sa-float"/><circle cx="40" cy="30" r="2.5" fill="#3B82F6" class="sa-twinkle" style="animation-delay:-0.0s"/><circle cx="92" cy="18" r="2.5" fill="#3B82F6" class="sa-twinkle" style="animation-delay:-0.7s"/><circle cx="205" cy="20" r="2.5" fill="#3B82F6" class="sa-twinkle" style="animation-delay:-1.4s"/><circle cx="228" cy="70" r="2.5" fill="#3B82F6" class="sa-twinkle" style="animation-delay:-2.0999999999999996s"/><circle cx="20" cy="78" r="2.5" fill="#3B82F6" class="sa-twinkle" style="animation-delay:-2.8s"/><g class="sa-msg1"><rect x="34" y="46" width="140" height="30" rx="15" fill="#fff" /><rect x="50" y="56" width="100" height="4" rx="2" fill="#94A3B8" /><rect x="50" y="64" width="76" height="4" rx="2" fill="#94A3B8" /></g><g class="sa-msg2"><rect x="112" y="84" width="158" height="30" rx="15" fill="#3B82F6" /><rect x="128" y="94" width="118" height="4" rx="2" fill="#DBEAFE" /><rect x="128" y="102" width="94" height="4" rx="2" fill="#DBEAFE" /></g><g class="sa-typing"><rect x="34" y="122" width="62" height="24" rx="12" fill="#fff" /><circle cx="52" cy="134" r="3.5" fill="#94A3B8" class="sa-hop" style="animation-delay:-1.0s"/><circle cx="65" cy="134" r="3.5" fill="#94A3B8" class="sa-hop" style="animation-delay:-0.8200000000000001s"/><circle cx="78" cy="134" r="3.5" fill="#94A3B8" class="sa-hop" style="animation-delay:-0.64s"/></g><g class="sa-msg3"><circle cx="252" cy="134" r="11" fill="#10B981"/><path d="M248 134l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
               <div class="service-overlay">
                 <h3>Atiende clientes aunque estés dormido</h3>
               </div>
@@ -4494,23 +4490,7 @@ html body #wa-direct.wa-hide{opacity:1!important;transform:none;pointer-events:a
         <div class="service-card-flip reveal reveal-delay-2" tabindex="0" role="button" aria-label="Sabe qué funciona en tu negocio — pulsa para ver detalles">
           <div class="service-card-inner">
             <div class="service-card-front">
-              <div class="service-visual sv-3">
-                <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
-                  <circle cx="40" cy="40" r="36" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="6 3" />
-                  <rect x="18" y="48" width="8" height="12" rx="2" fill="url(#sv3-g)" opacity="0.7" />
-                  <rect x="30" y="38" width="8" height="22" rx="2" fill="url(#sv3-g)" />
-                  <rect x="42" y="30" width="8" height="30" rx="2" fill="url(#sv3-g)" />
-                  <rect x="54" y="20" width="8" height="40" rx="2" fill="url(#sv3-g)" />
-                  <polyline points="22,45 34,35 46,27 58,17" stroke="#F97316" stroke-width="2" fill="none"
-                    stroke-linecap="round" />
-                  <defs>
-                    <linearGradient id="sv3-g" x1="0" y1="0" x2="0" y2="80" gradientUnits="userSpaceOnUse">
-                      <stop stop-color="#3B82F6" />
-                      <stop offset="1" stop-color="#1e40af" stop-opacity="0.4" />
-                    </linearGradient>
-                  </defs>
-                </svg>
-              </div>
+              <div class="svc-anim" aria-hidden="true"><svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid meet" focusable="false"><path d="M30 40H270" stroke="#94A3B8" stroke-opacity=".25"/><path d="M30 70H270" stroke="#94A3B8" stroke-opacity=".25"/><path d="M30 100H270" stroke="#94A3B8" stroke-opacity=".25"/><path d="M30 130H270" stroke="#94A3B8" stroke-opacity=".25"/><rect x="44" y="106" width="22" height="34" rx="5" fill="#3B82F6" class="sa-bar" opacity="0.45" style="animation-delay:0.0s"/><rect x="82" y="88" width="22" height="52" rx="5" fill="#3B82F6" class="sa-bar" opacity="0.56" style="animation-delay:0.12s"/><rect x="120" y="96" width="22" height="44" rx="5" fill="#3B82F6" class="sa-bar" opacity="0.67" style="animation-delay:0.24s"/><rect x="158" y="70" width="22" height="70" rx="5" fill="#3B82F6" class="sa-bar" opacity="0.78" style="animation-delay:0.36s"/><rect x="196" y="78" width="22" height="62" rx="5" fill="#3B82F6" class="sa-bar" opacity="0.89" style="animation-delay:0.48s"/><rect x="234" y="44" width="22" height="96" rx="5" fill="#F97316" class="sa-bar" opacity="1.00" style="animation-delay:0.6s"/><path pathLength="1" d="M55 96L93 80 131 86 169 58 207 66 245 30" fill="none" stroke="#F97316" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="sa-draw"/><circle cx="245" cy="30" r="6" fill="#F97316" class="sa-ping"/><circle cx="245" cy="30" r="4" fill="#F97316"/></svg></div>
               <div class="service-overlay">
                 <h3>Sabe qué funciona en tu negocio</h3>
               </div>
@@ -4532,29 +4512,7 @@ html body #wa-direct.wa-hide{opacity:1!important;transform:none;pointer-events:a
         <div class="service-card-flip reveal reveal-delay-1" tabindex="0" role="button" aria-label="Consigue clientes mientras trabajas — pulsa para ver detalles">
           <div class="service-card-inner">
             <div class="service-card-front">
-              <div class="service-visual sv-4">
-                <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
-                  <circle cx="40" cy="40" r="36" stroke="#F97316" stroke-width="1.5" stroke-dasharray="6 3" />
-                  <rect x="18" y="22" width="16" height="12" rx="3" fill="url(#sv4-g)" />
-                  <rect x="46" y="22" width="16" height="12" rx="3" fill="url(#sv4-g2)" />
-                  <rect x="32" y="46" width="16" height="12" rx="3" fill="url(#sv4-g)" />
-                  <line x1="34" y1="34" x2="34" y2="46" stroke="#F97316" stroke-width="1.5" />
-                  <line x1="46" y1="34" x2="40" y2="46" stroke="#3B82F6" stroke-width="1.5" />
-                  <circle cx="26" cy="28" r="3" fill="white" opacity="0.8" />
-                  <circle cx="54" cy="28" r="3" fill="white" opacity="0.8" />
-                  <circle cx="40" cy="52" r="3" fill="white" opacity="0.8" />
-                  <defs>
-                    <linearGradient id="sv4-g" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
-                      <stop stop-color="#F97316" />
-                      <stop offset="1" stop-color="#ea580c" />
-                    </linearGradient>
-                    <linearGradient id="sv4-g2" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
-                      <stop stop-color="#3B82F6" />
-                      <stop offset="1" stop-color="#1d4ed8" />
-                    </linearGradient>
-                  </defs>
-                </svg>
-              </div>
+              <div class="svc-anim" aria-hidden="true"><svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid meet" focusable="false"><circle cx="150" cy="88" r="28" fill="none" stroke="#3B82F6" stroke-opacity=".22"/><circle cx="150" cy="88" r="54" fill="none" stroke="#3B82F6" stroke-opacity=".22"/><circle cx="150" cy="88" r="80" fill="none" stroke="#3B82F6" stroke-opacity=".22"/><g class="sa-sweep"><circle cx="150" cy="88" r="80" fill="none"/><path d="M150 88L150 8A80 80 0 0 1 219 48Z" fill="#3B82F6" opacity=".2"/></g><g class="sa-pull" style="--x:-104px;--y:-44px;animation-delay:-0.0s"><circle cx="150" cy="88" r="12" fill="#fff" stroke="#F97316" stroke-width="1.5"/><circle cx="150" cy="84" r="3.5" fill="#F97316"/><path d="M143 95a7 6 0 0 1 14 0z" fill="#F97316"/></g><g class="sa-pull" style="--x:100px;--y:-52px;animation-delay:-0.9s"><circle cx="150" cy="88" r="12" fill="#fff" stroke="#F97316" stroke-width="1.5"/><circle cx="150" cy="84" r="3.5" fill="#F97316"/><path d="M143 95a7 6 0 0 1 14 0z" fill="#F97316"/></g><g class="sa-pull" style="--x:-92px;--y:46px;animation-delay:-1.8s"><circle cx="150" cy="88" r="12" fill="#fff" stroke="#F97316" stroke-width="1.5"/><circle cx="150" cy="84" r="3.5" fill="#F97316"/><path d="M143 95a7 6 0 0 1 14 0z" fill="#F97316"/></g><g class="sa-pull" style="--x:112px;--y:34px;animation-delay:-2.7s"><circle cx="150" cy="88" r="12" fill="#fff" stroke="#F97316" stroke-width="1.5"/><circle cx="150" cy="84" r="3.5" fill="#F97316"/><path d="M143 95a7 6 0 0 1 14 0z" fill="#F97316"/></g><g class="sa-pull" style="--x:-30px;--y:-76px;animation-delay:-3.6s"><circle cx="150" cy="88" r="12" fill="#fff" stroke="#F97316" stroke-width="1.5"/><circle cx="150" cy="84" r="3.5" fill="#F97316"/><path d="M143 95a7 6 0 0 1 14 0z" fill="#F97316"/></g><circle cx="150" cy="88" r="18" fill="#3B82F6" class="sa-beat"/><path d="M142 88l6 6 11-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
               <div class="service-overlay">
                 <h3>Consigue clientes mientras trabajas</h3>
               </div>
@@ -4576,29 +4534,7 @@ html body #wa-direct.wa-hide{opacity:1!important;transform:none;pointer-events:a
         <div class="service-card-flip reveal reveal-delay-2" tabindex="0" role="button" aria-label="Olvídate de picar datos a mano — pulsa para ver detalles">
           <div class="service-card-inner">
             <div class="service-card-front">
-              <div class="service-visual sv-5">
-                <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
-                  <circle cx="40" cy="40" r="36" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="6 3" />
-                  <rect x="22" y="18" width="24" height="30" rx="3" fill="url(#sv5-g)" opacity="0.9" />
-                  <rect x="26" y="23" width="16" height="2" rx="1" fill="white" opacity="0.8" />
-                  <rect x="26" y="28" width="12" height="2" rx="1" fill="white" opacity="0.5" />
-                  <rect x="26" y="33" width="14" height="2" rx="1" fill="white" opacity="0.5" />
-                  <rect x="26" y="38" width="10" height="2" rx="1" fill="white" opacity="0.5" />
-                  <path d="M42 38 L58 28 L58 52 L42 52 Z" fill="url(#sv5-g2)" opacity="0.8" />
-                  <circle cx="55" cy="35" r="4" fill="#F97316" />
-                  <path d="M53 35 L55 37 L58 33" stroke="white" stroke-width="1.5" stroke-linecap="round" />
-                  <defs>
-                    <linearGradient id="sv5-g" x1="22" y1="18" x2="46" y2="48" gradientUnits="userSpaceOnUse">
-                      <stop stop-color="#3B82F6" />
-                      <stop offset="1" stop-color="#1e40af" />
-                    </linearGradient>
-                    <linearGradient id="sv5-g2" x1="42" y1="28" x2="58" y2="52" gradientUnits="userSpaceOnUse">
-                      <stop stop-color="#F97316" stop-opacity="0.6" />
-                      <stop offset="1" stop-color="#ea580c" stop-opacity="0.2" />
-                    </linearGradient>
-                  </defs>
-                </svg>
-              </div>
+              <div class="svc-anim" aria-hidden="true"><svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid meet" focusable="false"><rect x="32" y="30" width="78" height="112" rx="8" fill="#fff" stroke="#CBD5E1"/><rect x="44" y="42" width="36" height="7" rx="3" fill="#3B82F6" /><rect x="44" y="60" width="54" height="4" rx="2" fill="#CBD5E1" /><rect x="44" y="72" width="44" height="4" rx="2" fill="#CBD5E1" /><rect x="44" y="84" width="34" height="4" rx="2" fill="#CBD5E1" /><rect x="44" y="96" width="54" height="4" rx="2" fill="#CBD5E1" /><rect x="44" y="108" width="44" height="4" rx="2" fill="#CBD5E1" /><rect x="44" y="120" width="34" height="4" rx="2" fill="#CBD5E1" /><g class="sa-scan"><rect x="28" y="30" width="86" height="3" rx="1.5" fill="#F97316" /><rect x="28" y="33" width="86" height="14" rx="0" fill="#F97316" opacity=".14"/></g><rect x="170" y="40" width="108" height="94" rx="8" fill="#fff" stroke="#CBD5E1"/><rect x="170" y="40" width="108" height="20" rx="8" fill="#3B82F6" /><rect x="177" y="68" width="28" height="13" rx="3" fill="#DBEAFE" class="sa-cell" style="animation-delay:0.00s"/><rect x="210" y="68" width="28" height="13" rx="3" fill="#DBEAFE" class="sa-cell" style="animation-delay:0.22s"/><rect x="243" y="68" width="28" height="13" rx="3" fill="#DBEAFE" class="sa-cell" style="animation-delay:0.44s"/><rect x="177" y="89" width="28" height="13" rx="3" fill="#DBEAFE" class="sa-cell" style="animation-delay:0.66s"/><rect x="210" y="89" width="28" height="13" rx="3" fill="#DBEAFE" class="sa-cell" style="animation-delay:0.88s"/><rect x="243" y="89" width="28" height="13" rx="3" fill="#DBEAFE" class="sa-cell" style="animation-delay:1.10s"/><rect x="177" y="110" width="28" height="13" rx="3" fill="#DBEAFE" class="sa-cell" style="animation-delay:1.32s"/><rect x="210" y="110" width="28" height="13" rx="3" fill="#DBEAFE" class="sa-cell" style="animation-delay:1.54s"/><rect x="243" y="110" width="28" height="13" rx="3" fill="#DBEAFE" class="sa-cell" style="animation-delay:1.76s"/><rect x="98" y="62" width="18" height="8" rx="4" fill="#F97316" class="sa-fly" style="animation-delay:-0.0s"/><rect x="98" y="86" width="18" height="8" rx="4" fill="#F97316" class="sa-fly" style="animation-delay:-0.8s"/><rect x="98" y="110" width="18" height="8" rx="4" fill="#F97316" class="sa-fly" style="animation-delay:-1.6s"/></svg></div>
               <div class="service-overlay">
                 <h3>Olvídate de picar datos a mano</h3>
               </div>
@@ -4620,30 +4556,7 @@ html body #wa-direct.wa-hide{opacity:1!important;transform:none;pointer-events:a
         <div class="service-card-flip reveal reveal-delay-3" tabindex="0" role="button" aria-label="Que tus herramientas hablen entre sí — pulsa para ver detalles">
           <div class="service-card-inner">
             <div class="service-card-front">
-              <div class="service-visual sv-6">
-                <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
-                  <circle cx="40" cy="40" r="36" stroke="#F97316" stroke-width="1.5" stroke-dasharray="6 3" />
-                  <circle cx="40" cy="40" r="8" fill="url(#sv6-g)" />
-                  <circle cx="20" cy="25" r="5" fill="url(#sv6-g2)" opacity="0.9" />
-                  <circle cx="60" cy="25" r="5" fill="url(#sv6-g)" opacity="0.9" />
-                  <circle cx="20" cy="55" r="5" fill="url(#sv6-g)" opacity="0.9" />
-                  <circle cx="60" cy="55" r="5" fill="url(#sv6-g2)" opacity="0.9" />
-                  <line x1="25" y1="28" x2="35" y2="36" stroke="#3B82F6" stroke-width="1.5" />
-                  <line x1="55" y1="28" x2="45" y2="36" stroke="#F97316" stroke-width="1.5" />
-                  <line x1="25" y1="52" x2="35" y2="44" stroke="#F97316" stroke-width="1.5" />
-                  <line x1="55" y1="52" x2="45" y2="44" stroke="#3B82F6" stroke-width="1.5" />
-                  <defs>
-                    <linearGradient id="sv6-g" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
-                      <stop stop-color="#F97316" />
-                      <stop offset="1" stop-color="#ea580c" />
-                    </linearGradient>
-                    <linearGradient id="sv6-g2" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
-                      <stop stop-color="#3B82F6" />
-                      <stop offset="1" stop-color="#1d4ed8" />
-                    </linearGradient>
-                  </defs>
-                </svg>
-              </div>
+              <div class="svc-anim" aria-hidden="true"><svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid meet" focusable="false"><path d="M52 38L150 88" stroke="#3B82F6" stroke-opacity=".3" stroke-width="2"/><path pathLength="1" d="M52 38L150 88" stroke="#3B82F6" stroke-width="4" stroke-linecap="round" class="sa-pulse" style="animation-delay:-0.0s"/><g class="sa-float" style="animation-delay:-0.0s"><rect x="34" y="23" width="36" height="30" rx="9" fill="#fff" stroke="#3B82F6" stroke-width="1.5"/><circle cx="52" cy="38" r="7" fill="#3B82F6"/></g><path d="M248 38L150 88" stroke="#F97316" stroke-opacity=".3" stroke-width="2"/><path pathLength="1" d="M248 38L150 88" stroke="#F97316" stroke-width="4" stroke-linecap="round" class="sa-pulse" style="animation-delay:-0.5s"/><g class="sa-float" style="animation-delay:-0.8s"><rect x="230" y="23" width="36" height="30" rx="9" fill="#fff" stroke="#F97316" stroke-width="1.5"/><circle cx="248" cy="38" r="7" fill="#F97316"/></g><path d="M40 130L150 88" stroke="#10B981" stroke-opacity=".3" stroke-width="2"/><path pathLength="1" d="M40 130L150 88" stroke="#10B981" stroke-width="4" stroke-linecap="round" class="sa-pulse" style="animation-delay:-1.0s"/><g class="sa-float" style="animation-delay:-1.6s"><rect x="22" y="115" width="36" height="30" rx="9" fill="#fff" stroke="#10B981" stroke-width="1.5"/><circle cx="40" cy="130" r="7" fill="#10B981"/></g><path d="M260 130L150 88" stroke="#8B5CF6" stroke-opacity=".3" stroke-width="2"/><path pathLength="1" d="M260 130L150 88" stroke="#8B5CF6" stroke-width="4" stroke-linecap="round" class="sa-pulse" style="animation-delay:-1.5s"/><g class="sa-float" style="animation-delay:-2.4000000000000004s"><rect x="242" y="115" width="36" height="30" rx="9" fill="#fff" stroke="#8B5CF6" stroke-width="1.5"/><circle cx="260" cy="130" r="7" fill="#8B5CF6"/></g><path d="M150 16L150 88" stroke="#0EA5E9" stroke-opacity=".3" stroke-width="2"/><path pathLength="1" d="M150 16L150 88" stroke="#0EA5E9" stroke-width="4" stroke-linecap="round" class="sa-pulse" style="animation-delay:-2.0s"/><g class="sa-float" style="animation-delay:-3.2s"><rect x="132" y="1" width="36" height="30" rx="9" fill="#fff" stroke="#0EA5E9" stroke-width="1.5"/><circle cx="150" cy="16" r="7" fill="#0EA5E9"/></g><circle cx="150" cy="88" r="26" fill="#3B82F6" class="sa-ping"/><circle cx="150" cy="88" r="24" fill="#3B82F6"/><g class="sa-spin"><circle cx="150" cy="88" r="13" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="22 8"/></g></svg></div>
               <div class="service-overlay">
                 <h3>Que tus herramientas hablen entre sí</h3>
               </div>
@@ -5104,6 +5017,7 @@ html body #wa-direct.wa-hide{opacity:1!important;transform:none;pointer-events:a
   <section class="cta-final" id="contacto" aria-label="Contacto y diagnóstico gratuito">
     <div class="cta-glow" aria-hidden="true"></div>
     <div class="section-container">
+      <figure class="cta-media reveal"><img src="/media/servicios/cordoba.webp" alt="Calle de un pueblo de Córdoba a primera hora de la mañana" width="1216" height="832" loading="lazy" decoding="async"><figcaption>Imagen ilustrativa generada con IA</figcaption></figure>
       <div class="cta-content reveal">
         <span class="section-tag">EMPIEZA HOY</span>
         <h2 class="cta-title">¿Listo para que tu empresa <span class="gradient-text">trabaje sola?</span></h2>
@@ -6662,5 +6576,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 })();
 </script>
 <script>(function(){var v=document.querySelectorAll('video[data-auto]');if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){var t=e.target;if(e.isIntersecting){t.play().catch(function(){})}else{t.pause()}})},{threshold:.25});v.forEach(function(x){o.observe(x)})})();</script>
+<script>(function(){var a=document.querySelectorAll('.svc-anim');if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting)})},{threshold:.15});a.forEach(function(x){o.observe(x)})})();</script>
 </body>
 </html>
