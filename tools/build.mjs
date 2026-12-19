@@ -793,6 +793,9 @@ if (!og) {
   console.error('\nERROR: no se pudieron generar las imágenes OG (tools/og.py). No despliegues: las páginas apuntan a og.jpg que no existen.');
   process.exit(1);
 }
+
+// fotos y videos de content/media.json (tambien en paginas manuales)
+{ const r = spawnSync(process.platform === 'win32' ? 'python' : 'python3', [path.join(ROOT, 'tools/apply_media.py')], { stdio: 'inherit' }); if (r.status !== 0) { console.error('ERROR: apply_media.py fallo'); process.exit(1); } }
 // Versiones Markdown para agentes de IA (index.md por página y llms-full.txt). Necesita: pip install beautifulsoup4 markdownify
 {
   let md = null;

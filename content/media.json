@@ -1,0 +1,9 @@
+{
+ "soluciones-para-instaladores/index.html": [{"video": "furgoneta", "alt": "Instalador cargando una bobina de cable en su furgoneta por la mañana"}],
+ "blog/automatizar-presupuestos-y-partes-de-obra/index.html": [{"img": "instalador", "alt": "Electricista preparando material en la furgoneta antes de una obra"}],
+ "blog/automatizar-una-clinica-citas-y-recordatorios/index.html": [{"img": "dentista", "alt": "Gabinete de una clínica dental antes de abrir"}],
+ "blog/automatizar-una-inmobiliaria/index.html": [{"img": "llaves", "alt": "Llaves sobre la mesa de un piso vacío"}],
+ "blog/automatizar-un-despacho-de-abogados-o-gestoria/index.html": [{"img": "despacho", "alt": "Expedientes apilados en la mesa de un despacho"}],
+ "blog/automatizar-una-empresa-de-construccion-y-obra/index.html": [{"img": "obra", "alt": "Casa en construcción con andamios entre olivos"}],
+ "blog/automatizar-una-tienda-online/index.html": [{"img": "paquetes", "alt": "Preparando paquetes en el almacén de una tienda online"}]
+}
