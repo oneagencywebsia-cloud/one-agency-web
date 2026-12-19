@@ -10,7 +10,7 @@ CSS = ('<style>.vis{margin:28px auto;max-width:900px}.vis img,.vis video{display
 def figure(m):
     alt = html.escape(m['alt'])
     if m.get('video'):
-        return (f'<figure class="vis" data-media="{m["video"]}">{CSS}<video muted playsinline controls preload="none" width="1280" height="704" '
+        return (f'<figure class="vis" data-media="{m["video"]}">{CSS}<video autoplay muted loop playsinline preload="metadata" width="1280" height="704" '
                 f'poster="/media/video/{m["video"]}.webp" aria-label="{alt}"><source src="/media/video/{m["video"]}.mp4" type="video/mp4"></video>'
                 f'<figcaption>Vídeo ilustrativo generado con IA</figcaption></figure>')
     return (f'<figure class="vis" data-media="{m["img"]}">{CSS}<img src="/media/servicios/{m["img"]}.webp" alt="{alt}" width="1216" height="832" loading="lazy" decoding="async">'
