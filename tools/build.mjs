@@ -627,10 +627,12 @@ function simplePage(p, { serviceLd = false } = {}) {
   const cluster = p.fm.cluster || 'automatizacion-ia';
   let body = bodyWithCtas(p, cluster).replace('@@FAQ@@', renderFaq(faq));
   if (p.fm.script === 'calc') body = body.replace('<p>@@CALC@@</p>', CALC_HTML);
+  const vis = p.kind === 'service' && visualsOf(p.slug);
+  if (vis) { let i = 0; body = body.replace(/<h2 /g, (m) => { i++; return i === 1 ? vis.top + '\n' + m : i === 2 ? vis.mid + '\n' + m : m; }); }
   const ld = [breadcrumbLd(crumbs)];
   if (p.kind === 'service') {
     ld.push({
-      '@context': 'https://schema.org', '@type': 'Service', name: p.fm.title, description: p.fm.description, url: SITE + url,
+      '@context': 'https://schema.org', '@type': 'Service', ...(vis ? { image: SITE + vis.top.match(/\/media\/servicios\/[\w-]+\.webp/)[0] } : {}), name: p.fm.title, description: p.fm.description, url: SITE + url,
       provider: orgRef, areaServed: p.fm.areaServed ? [{ '@type': 'AdministrativeArea', name: p.fm.areaServed }, { '@type': 'AdministrativeArea', name: 'Andalucía' }] : { '@type': 'Country', name: 'España' }, serviceType: p.fm.serviceType || p.fm.title,
     });
   }
@@ -701,7 +703,7 @@ for (const c of site.clusters) {
 }
 for (const s of services) {
   writeOut(`servicios/${s.slug}/index.html`, simplePage(s));
-  sitemap.push({ url: s.url, lastmod: s.modified, cf: 'monthly', pr: '0.9' });
+  sitemap.push({ url: s.url, lastmod: s.modified, cf: 'monthly', pr: '0.9', img: imagesOf(s.slug) });
 }
 sitemap.push({ url: '/soluciones-para-instaladores/', lastmod: TODAY, cf: 'monthly', pr: '0.9' });
 sitemap.push({ url: '/sobre-nosotros/', lastmod: TODAY, cf: 'monthly', pr: '0.8' });
@@ -732,7 +734,7 @@ writeOut('404.html', `${head({ title: 'Página no encontrada | O.N.E Agency', de
 <p><a class="btn" href="/">Ir al inicio</a> &nbsp; <a class="btn btn-ghost" href="/blog/">Ver el blog</a></p></main>${footer()}`);
 
 // sitemap
-writeOut('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((s) => `  <url>\n    <loc>${SITE}${s.url}</loc>\n    <lastmod>${s.lastmod}</lastmod>\n    <changefreq>${s.cf}</changefreq>\n    <priority>${s.pr}</priority>\n  </url>`).join('\n')}\n</urlset>\n`);
+writeOut('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${sitemap.map((s) => `  <url>\n    <loc>${SITE}${s.url}</loc>${(s.img || []).map((i) => `<image:image><image:loc>${SITE}${i}</image:loc></image:image>`).join('')}\n    <lastmod>${s.lastmod}</lastmod>\n    <changefreq>${s.cf}</changefreq>\n    <priority>${s.pr}</priority>\n  </url>`).join('\n')}\n</urlset>\n`);
 
 
 // llms.txt: índice para asistentes de IA, generado desde el contenido para que nunca quede desfasado
@@ -801,3 +803,6 @@ if (!og) {
   if (!md) console.warn('\nAVISO: no se generaron las versiones Markdown (tools/build_md.py). Instala: pip install beautifulsoup4 markdownify');
 }
 console.log('\nBuild OK');
+
+function visualsOf(slug) { return JSON.parse(fs.readFileSync(path.join(ROOT, 'content/visuals.json'), 'utf8'))[slug]; }
+function imagesOf(slug) { const v = visualsOf(slug); return v ? (v.top + v.mid).match(/\/media\/(?:servicios|flujos)\/[\w-]+\.(?:webp|svg)/g) : []; }
