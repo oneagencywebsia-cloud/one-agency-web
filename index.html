@@ -4237,6 +4237,7 @@ html body #wa-direct.wa-hide{opacity:1!important;transform:none;pointer-events:a
 .sa-load{animation:saWrite 3.2s ease-in-out infinite}.svc-anim .sa-load{transform-origin:left center}
 .step-scene .sa-bar{transform-origin:bottom!important}
 </style>
+<style>.js-loaded .reveal{transition-duration:.3s!important;transition-delay:0s!important}</style>
 </head>
 
 <body>
@@ -5590,7 +5591,7 @@ document.addEventListener('click', function(e) {
         t.classList.remove('visible');
       }
     }
-  }, { threshold: 0, rootMargin: '10% 0px 24% 0px' });
+  }, { threshold: 0, rootMargin: '60% 0px 120% 0px' });
 
   var els = document.querySelectorAll('.reveal');
   for (var r = 0; r < els.length; r++) io.observe(els[r]);
@@ -6603,7 +6604,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   };
 })();
 </script>
-<script>(function(){var v=[].slice.call(document.querySelectorAll('video[data-auto]'));if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData))return;function go(t){if(t.vis){t.play().catch(function(){})}}var pre=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;pre.unobserve(t);if(t.readyState<3){t.preload='auto';t.load();go(t)}}})},{rootMargin:'1200px 0px'});v.forEach(function(x){pre.observe(x)});var o=new IntersectionObserver(function(es){es.forEach(function(e){var t=e.target;t.vis=e.isIntersecting;if(t.vis){go(t)}else{t.pause()}})},{threshold:.2});v.forEach(function(x){o.observe(x)});addEventListener('touchstart',function(){v.forEach(go)},{once:true,passive:true})})();</script>
+<script>(function(){var v=[].slice.call(document.querySelectorAll('video[data-auto]'));if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData))return;function go(t){if(t.vis){t.play().catch(function(){})}}var q=v.slice(),slow=/2g/.test((navigator.connection||{}).effectiveType||'');function next(){var t=q.shift();if(!t)return;var done=0;function fin(){if(!done){done=1;next()}}t.addEventListener('canplaythrough',fin,{once:true});setTimeout(fin,4000);if(t.readyState<4){t.preload='auto';if(t.paused){t.load();go(t)}}else{fin()}}function all(){if(!slow){next();next()}}if(document.readyState==='complete'){all()}else{addEventListener('load',all,{once:true})}var o=new IntersectionObserver(function(es){es.forEach(function(e){var t=e.target;t.vis=e.isIntersecting;if(t.vis){go(t)}else{t.pause()}})},{threshold:.2});v.forEach(function(x){o.observe(x)});addEventListener('touchstart',function(){v.forEach(go)},{once:true,passive:true})})();</script>
 <script>(function(){var a=document.querySelectorAll('.svc-anim');if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting)})},{threshold:.15});a.forEach(function(x){o.observe(x)})})();</script>
 </body>
 </html>
