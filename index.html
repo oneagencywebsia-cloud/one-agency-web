@@ -3780,14 +3780,6 @@ input:focus, select:focus, textarea:focus{
    ============================================================ */
 
 /* barra de progreso de lectura */
-.rv-progress{
-  position: fixed; top: 0; left: 0; height: 3px; width: 100%;
-  transform: scaleX(0); transform-origin: 0 50%; will-change: transform;
-  z-index: 100050; pointer-events: none;
-  background: linear-gradient(90deg, rgba(var(--bBlue),1), rgba(var(--bOrange),1) 68%, rgba(var(--bViolet),1));
-  box-shadow: 0 0 14px rgba(var(--bBlue),.6), 0 0 30px rgba(var(--bOrange),.35);
-  transition: transform .12s linear;
-}
 
 /* titulos: palabra por palabra */
 .rv-w{ display:inline-block; vertical-align:top; }
@@ -3844,8 +3836,7 @@ input:focus, select:focus, textarea:focus{
 @media (prefers-reduced-motion: reduce){
   .rv-w-i, .rv-gt > *, .rv-l{ transform:none !important; opacity:1 !important; transition:none !important; }
   .rv-pop{ animation:none !important; }
-  .rv-progress{ display:none; }
-  .servicios::before,.resultados::before,.ia-section::before,.tools-section::before,
+    .servicios::before,.resultados::before,.ia-section::before,.tools-section::before,
   .comparison-section::before,.proceso::before,.founder-section::before,
   .cta-final::before,.faq-section::before{ transform: translateX(-50%) scaleX(1) !important; }
 }
@@ -4265,7 +4256,7 @@ html body .services-grid .service-card-back{transform:rotateY(180deg)!important;
 html body .services-grid .service-card-back .back-icon{display:none}
 html body .services-grid .service-card-back h3{font-size:1.02rem;line-height:1.3}
 html body .services-grid .service-card-back p{font-size:.86rem;line-height:1.5}
-}</style><style id="sx">main,.sx-clip{overflow-x:clip}.sx-wait{opacity:0}.manifiesto{padding:96px 20px}.mf-texto{max-width:980px;margin:0 auto;text-align:center;font-weight:800;font-size:clamp(2rem,6.2vw,4.4rem);line-height:1.16;letter-spacing:-.025em;color:#0f172a}.mf-texto span{display:inline-block}.mf-texto .mf-m{background:linear-gradient(90deg,#2563eb,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}.manifiesto.on{height:240vh;padding:0 20px}.manifiesto.on .mf-fijo{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;justify-content:center}.manifiesto.on span{opacity:.12;translate:0 14px;transition:opacity .25s,translate .25s}.manifiesto.on span.a{opacity:1;translate:0 0}#proceso{overflow:visible}#proceso .steps-grid{display:flex;flex-direction:column;align-items:center;gap:38vh;padding-bottom:6vh}#proceso .step-connector{display:none}#proceso .step-card{position:sticky;top:calc(92px + var(--i,0) * 18px);width:min(640px,100%);box-sizing:border-box;background:#fff;box-shadow:0 -8px 40px rgba(37,99,235,.14);border:1px solid #dbe4f5}#proceso .step-card:nth-child(1){--i:0}#proceso .step-card:nth-child(3){--i:1}#proceso .step-card:nth-child(5){--i:2}#proceso .step-card:nth-child(7){--i:3}@media (max-height:620px){#proceso .step-card{position:static}#proceso .steps-grid{gap:16px}}@media (prefers-reduced-motion:reduce){#proceso .step-card{position:static}#proceso .steps-grid{gap:16px}}.sx-go{animation:var(--sx) .8s cubic-bezier(.16,1,.3,1) var(--sxd,0s) both}@keyframes sx-titulo{from{opacity:0;translate:0 60px;clip-path:inset(0 0 100% 0)}60%{opacity:1}to{opacity:1;translate:0 0;clip-path:inset(-10% -5% -20% -5%)}}@keyframes sx-izq{from{opacity:0;translate:-90px 40px;rotate:-5deg;scale:.9}to{opacity:1;translate:0 0;rotate:0deg;scale:1}}@keyframes sx-der{from{opacity:0;translate:90px 40px;rotate:5deg;scale:.9}to{opacity:1;translate:0 0;rotate:0deg;scale:1}}@keyframes sx-foto{from{opacity:0;scale:.78;clip-path:inset(18% 14% round 40px)}to{opacity:1;scale:1;clip-path:inset(0 0 round 16px)}}@keyframes sx-pop{from{opacity:0;scale:.5}65%{opacity:1;scale:1.08}to{opacity:1;scale:1}}@keyframes sx-fila{from{opacity:0;translate:-44px 0}to{opacity:1;translate:0 0}}.sx-cinta{overflow:hidden;padding:26px 0;pointer-events:none;user-select:none}.sx-cinta div{display:flex;gap:28px;width:max-content;white-space:nowrap;font-weight:800;font-size:clamp(2.4rem,8vw,6rem);line-height:1.15;letter-spacing:-.02em;will-change:transform}.sx-cinta span{color:transparent;-webkit-text-stroke:1.5px rgba(37,99,235,.45)}.sx-cinta span:nth-child(odd){-webkit-text-stroke:0;background:linear-gradient(90deg,#2563eb,#f97316);-webkit-background-clip:text;background-clip:text}.sx-barra{position:fixed;left:0;top:0;width:100%;height:4px;z-index:10001;pointer-events:none;background:linear-gradient(90deg,#2563eb,#f97316);transform-origin:0 50%;transform:scaleX(0)}@media (max-width:700px){@keyframes sx-izq{from{opacity:0;translate:-60px 30px;rotate:-4deg;scale:.92}to{opacity:1;translate:0 0;rotate:0deg;scale:1}}@keyframes sx-der{from{opacity:0;translate:60px 30px;rotate:4deg;scale:.92}to{opacity:1;translate:0 0;rotate:0deg;scale:1}}}</style><style id="acc-v">.otro-card video{display:block;width:100%;height:auto;aspect-ratio:560/308;object-fit:cover;border-radius:12px;margin-bottom:12px}.acc-nota{text-align:center;font-size:.78rem;color:#64748b;margin-top:12px}</style></head>
+}</style><style id="acc-v">.otro-card video{display:block;width:100%;height:auto;aspect-ratio:560/308;object-fit:cover;border-radius:12px;margin-bottom:12px}.acc-nota{text-align:center;font-size:.78rem;color:#64748b;margin-top:12px}</style><style id="sx">main,.sx-clip{overflow-x:clip}.sx-wait{opacity:0}.manifiesto{padding:96px 20px}.mf-texto{max-width:980px;margin:0 auto;text-align:center;font-weight:800;font-size:clamp(2rem,6.2vw,4.4rem);line-height:1.16;letter-spacing:-.025em;color:#0f172a}.mf-texto span{display:inline-block}.mf-texto .mf-m{background:linear-gradient(90deg,#2563eb,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}.manifiesto.on{height:240vh;padding:0 20px}.manifiesto.on .mf-fijo{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;justify-content:center}.manifiesto.on span{opacity:.12;translate:0 14px;transition:opacity .25s,translate .25s}.manifiesto.on span.a{opacity:1;translate:0 0}#proceso{overflow:visible}#proceso .steps-grid{display:flex;flex-direction:column;align-items:center;gap:38vh;padding-bottom:6vh}#proceso .step-connector{display:none}#proceso .step-card{position:sticky;top:calc(92px + var(--i,0) * 18px);width:min(640px,100%);box-sizing:border-box;background:#fff;box-shadow:0 -8px 40px rgba(37,99,235,.14);border:1px solid #dbe4f5}#proceso .step-card:nth-child(1){--i:0}#proceso .step-card:nth-child(3){--i:1}#proceso .step-card:nth-child(5){--i:2}#proceso .step-card:nth-child(7){--i:3}@media (max-height:620px){#proceso .step-card{position:static}#proceso .steps-grid{gap:16px}}@media (prefers-reduced-motion:reduce){#proceso .step-card{position:static}#proceso .steps-grid{gap:16px}}.sx-go{animation:var(--sx) .8s cubic-bezier(.16,1,.3,1) var(--sxd,0s) both}@keyframes sx-titulo{from{opacity:0;translate:0 60px;clip-path:inset(0 0 100% 0)}60%{opacity:1}to{opacity:1;translate:0 0;clip-path:inset(-10% -5% -20% -5%)}}@keyframes sx-izq{from{opacity:0;translate:-90px 40px;rotate:-5deg;scale:.9}to{opacity:1;translate:0 0;rotate:0deg;scale:1}}@keyframes sx-der{from{opacity:0;translate:90px 40px;rotate:5deg;scale:.9}to{opacity:1;translate:0 0;rotate:0deg;scale:1}}@keyframes sx-foto{from{opacity:0;scale:.78;clip-path:inset(18% 14% round 40px)}to{opacity:1;scale:1;clip-path:inset(0 0 round 16px)}}@keyframes sx-pop{from{opacity:0;scale:.5}65%{opacity:1;scale:1.08}to{opacity:1;scale:1}}@keyframes sx-fila{from{opacity:0;translate:-44px 0}to{opacity:1;translate:0 0}}.sx-cinta{overflow:hidden;padding:26px 0;pointer-events:none;user-select:none}.sx-cinta div{display:flex;gap:28px;width:max-content;white-space:nowrap;font-weight:800;font-size:clamp(2.4rem,8vw,6rem);line-height:1.15;letter-spacing:-.02em;will-change:transform}.sx-cinta span{color:transparent;-webkit-text-stroke:1.5px rgba(37,99,235,.45)}.sx-cinta span:nth-child(odd){-webkit-text-stroke:0;background:linear-gradient(90deg,#2563eb,#f97316);-webkit-background-clip:text;background-clip:text}@media (max-width:700px){@keyframes sx-izq{from{opacity:0;translate:-60px 30px;rotate:-4deg;scale:.92}to{opacity:1;translate:0 0;rotate:0deg;scale:1}}@keyframes sx-der{from{opacity:0;translate:60px 30px;rotate:4deg;scale:.92}to{opacity:1;translate:0 0;rotate:0deg;scale:1}}}</style></head>
 
 <body>
 <a href="#hero" class="skip-to-content">Saltar al contenido principal</a>
@@ -4385,7 +4376,7 @@ html body .services-grid .service-card-back p{font-size:.86rem;line-height:1.5}
 .viaje.on .vj-paso{opacity:.38;transition:opacity .25s,background .25s,transform .25s}
 .viaje.on .vj-paso.a{opacity:1;background:#fff;border-color:#dbe4f5;box-shadow:0 10px 30px rgba(37,99,235,.12);transform:translateX(8px)}
 .viaje.on .vj-tel{display:block;position:relative;justify-self:center;width:min(340px,100%);height:min(460px,56vh);border-radius:32px;background:linear-gradient(160deg,#eef4ff,#fff 55%,#fff3e8);border:1px solid #dbe4f5;box-shadow:0 30px 70px rgba(15,23,42,.14);overflow:hidden}
-.vj-avance{position:absolute;left:0;top:0;height:5px;width:100%;background:linear-gradient(90deg,#2563eb,#f97316);transform-origin:0 50%;transform:scaleX(0)}
+
 .vj-escena{position:absolute;inset:0;padding:28px 22px;display:flex;flex-direction:column;justify-content:center;gap:12px;opacity:0;transform:translateY(28px) scale(.97);transition:opacity .35s,transform .35s}
 .vj-escena.a{opacity:1;transform:none}
 .vj-escena i,.vj-web s{display:block;height:8px;border-radius:4px;background:#dbe3ef;width:90%}
@@ -4434,7 +4425,7 @@ html body .services-grid .service-card-back p{font-size:.86rem;line-height:1.5}
           <h2 class="section-title" id="vj-titulo">Así te eligen a ti. <span class="gradient-text">Con una sola agencia</span></h2>
         </div>
         <div class="vj-cuerpo">
-          <div class="vj-tel" aria-hidden="true"><div class="vj-avance"></div><div class="vj-escena"><div class="vj-busca">🔍 <span>lo que tú vendes, cerca de mí</span></div><div class="vj-res vj-tu"><b>Tu negocio</b><i></i><i class="c"></i></div><div class="vj-res"><i></i><i class="c"></i></div><div class="vj-res"><i></i><i class="c"></i></div></div><div class="vj-escena"><div class="vj-web"><div class="vj-barra"><u></u><u></u><u></u></div><div class="vj-hero"><b>Tu negocio</b><i></i><i class="c"></i><span>Pedir presupuesto</span></div><div class="vj-cols"><s></s><s></s><s></s></div></div></div><div class="vj-escena"><div class="vj-msg">Hola, ¿tenéis hueco esta semana?</div><div class="vj-msg yo">¡Hola! Sí. ¿Qué día te viene mejor?</div><div class="vj-msg">El jueves por la tarde</div><div class="vj-msg yo">Anotado. Te confirmamos enseguida ✓</div></div><div class="vj-escena"><div class="vj-fila"><em>✓</em>Contacto guardado</div><div class="vj-fila"><em>✓</em>Aviso a tu móvil</div><div class="vj-fila"><em>✓</em>Cita en el calendario</div><div class="vj-fila"><em>✓</em>Seguimiento programado</div></div><div class="vj-escena"><div class="vj-one"><img src="/logo.png" width="120" height="120" loading="lazy" decoding="async" alt="Logo de O.N.E Agency"><span style="--a:0deg">Web</span><span style="--a:72deg">Google</span><span style="--a:144deg">Chatbot</span><span style="--a:216deg">Automatización</span><span style="--a:288deg">Apps</span></div></div></div>
+          <div class="vj-tel" aria-hidden="true"><div class="vj-escena"><div class="vj-busca">🔍 <span>lo que tú vendes, cerca de mí</span></div><div class="vj-res vj-tu"><b>Tu negocio</b><i></i><i class="c"></i></div><div class="vj-res"><i></i><i class="c"></i></div><div class="vj-res"><i></i><i class="c"></i></div></div><div class="vj-escena"><div class="vj-web"><div class="vj-barra"><u></u><u></u><u></u></div><div class="vj-hero"><b>Tu negocio</b><i></i><i class="c"></i><span>Pedir presupuesto</span></div><div class="vj-cols"><s></s><s></s><s></s></div></div></div><div class="vj-escena"><div class="vj-msg">Hola, ¿tenéis hueco esta semana?</div><div class="vj-msg yo">¡Hola! Sí. ¿Qué día te viene mejor?</div><div class="vj-msg">El jueves por la tarde</div><div class="vj-msg yo">Anotado. Te confirmamos enseguida ✓</div></div><div class="vj-escena"><div class="vj-fila"><em>✓</em>Contacto guardado</div><div class="vj-fila"><em>✓</em>Aviso a tu móvil</div><div class="vj-fila"><em>✓</em>Cita en el calendario</div><div class="vj-fila"><em>✓</em>Seguimiento programado</div></div><div class="vj-escena"><div class="vj-one"><img src="/logo.png" width="120" height="120" loading="lazy" decoding="async" alt="Logo de O.N.E Agency"><span style="--a:0deg">Web</span><span style="--a:72deg">Google</span><span style="--a:144deg">Chatbot</span><span style="--a:216deg">Automatización</span><span style="--a:288deg">Apps</span></div></div></div>
           <ol class="vj-pasos"><li class="vj-paso"><span class="vj-num">1</span><div><h3>Te encuentran</h3><p>Cuando alguien busca lo que tú haces, apareces tú: en Google, en el mapa y en los asistentes de IA.</p></div></li><li class="vj-paso"><span class="vj-num">2</span><div><h3>Entran en tu web</h3><p>Con tus colores y tu logo, perfecta en móvil, tablet y ordenador. En segundos saben que eres lo que buscan.</p></div></li><li class="vj-paso"><span class="vj-num">3</span><div><h3>Te escriben</h3><p>Reciben respuesta al momento, también cuando estás trabajando. Y si hace falta, entras tú.</p></div></li><li class="vj-paso"><span class="vj-num">4</span><div><h3>Todo queda organizado</h3><p>Ningún cliente se te escapa: queda apuntado, te llega el aviso y se le hace seguimiento solo.</p></div></li><li class="vj-paso"><span class="vj-num">5</span><div><h3>Una sola agencia</h3><p>Hablas con una sola persona y todo funciona junto. Tú te dedicas a tu negocio.</p></div></li></ol>
         </div>
         <p class="vj-nota">Recorrido de ejemplo para ilustrar cómo se conectan los servicios.</p>
@@ -4445,11 +4436,10 @@ html body .services-grid .service-card-back p{font-size:.86rem;line-height:1.5}
   var s=document.getElementById('recorrido');
   if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches||innerHeight<540)return;
   s.classList.add('on');
-  var pasos=s.querySelectorAll('.vj-paso'),esc=s.querySelectorAll('.vj-escena'),bar=s.querySelector('.vj-avance'),act=-1,espera=false;
+  var pasos=s.querySelectorAll('.vj-paso'),esc=s.querySelectorAll('.vj-escena'),act=-1,espera=false;
   function pintar(){
     espera=false;
-    var r=s.getBoundingClientRect(),total=r.height-innerHeight,p=Math.min(1,Math.max(0,-r.top/total));
-    bar.style.transform='scaleX('+p+')';
+    var r=s.getBoundingClientRect(),total=r.height-innerHeight,p=Math.min(1,Math.max(0,-r.top/total));
     var i=Math.min(esc.length-1,Math.floor(p*esc.length));
     if(i===act)return;
     act=i;
@@ -6458,24 +6448,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var docEl = document.documentElement;
 
-  /* --- barra de progreso --- */
-  var bar = document.createElement('div');
-  bar.className = 'rv-progress'; bar.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(bar);
-  var tick = false, maxScroll = 0;
-  /* el alto del documento se mide aparte (carga, resize, cambios de tamaño), NO en cada scroll:
-     leer scrollHeight en cada fotograma obliga al navegador a recalcular el layout */
-  function measure() { maxScroll = docEl.scrollHeight - docEl.clientHeight; }
-  function updBar(y) {
-    if (typeof y !== 'number') y = window.pageYOffset || docEl.scrollTop || 0;
-    bar.style.transform = 'scaleX(' + (maxScroll > 0 ? Math.min(1, y / maxScroll) : 0).toFixed(4) + ')';
-    tick = false;
-  }
-  window.__sb.add({ write: function (_, y) { updBar(y); } });
-  window.addEventListener('resize', function () { measure(); updBar(); }, { passive: true });
-  window.addEventListener('load', function () { measure(); updBar(); });
-  if ('ResizeObserver' in window) { try { new ResizeObserver(function () { measure(); }).observe(document.body); } catch (e) {} }
-  measure(); updBar();
 
   if (reduce || !('IntersectionObserver' in window)) return;
 
@@ -6825,13 +6797,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     preparar('.faq-item, .prod-card li, .comparison-col li, article li, .case-feature', 'sx-fila', true);
     preparar('.btn-primary, .btn-outline, .btn, .feature-tag, .badge', 'sx-pop', true);
 
-    // barra de avance (la portada ya trae la suya)
-    var barra = null;
-    if (!document.getElementById('recorrido')) {
-      barra = document.createElement('div');
-      barra.className = 'sx-barra';
-      document.body.appendChild(barra);
-    }
 
     // cintas de texto que se mueven con el scroll (solo portada)
     var cintas = [];
@@ -6881,10 +6846,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
           encendidas = n;
           for (var k = 0; k < palabras.length; k++) palabras[k].classList.toggle('a', k < n);
         }
-      }
-      if (barra) {
-        var total = document.documentElement.scrollHeight - h;
-        barra.style.transform = 'scaleX(' + (total > 0 ? scrollY / total : 0) + ')';
       }
     }
     addEventListener('scroll', function () {

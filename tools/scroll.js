@@ -48,13 +48,6 @@
     preparar('.faq-item, .prod-card li, .comparison-col li, article li, .case-feature', 'sx-fila', true);
     preparar('.btn-primary, .btn-outline, .btn, .feature-tag, .badge', 'sx-pop', true);
 
-    // barra de avance (la portada ya trae la suya)
-    var barra = null;
-    if (!document.getElementById('recorrido')) {
-      barra = document.createElement('div');
-      barra.className = 'sx-barra';
-      document.body.appendChild(barra);
-    }
 
     // cintas de texto que se mueven con el scroll (solo portada)
     var cintas = [];
@@ -104,10 +97,6 @@
           encendidas = n;
           for (var k = 0; k < palabras.length; k++) palabras[k].classList.toggle('a', k < n);
         }
-      }
-      if (barra) {
-        var total = document.documentElement.scrollHeight - h;
-        barra.style.transform = 'scaleX(' + (total > 0 ? scrollY / total : 0) + ')';
       }
     }
     addEventListener('scroll', function () {
