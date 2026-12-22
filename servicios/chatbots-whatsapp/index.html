@@ -159,6 +159,19 @@ th{background:#F1F5F9;color:var(--ink);font-weight:800;font-size:.82rem;letter-s
 @media(max-width:560px){.cfig-row{gap:8px}.cfig{padding:10px}.case-cover-wrap{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js-reveal .reveal-io{opacity:1!important;transform:none!important}}
 </style>
+<style id="sx">@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html::after{content:"";position:fixed;left:0;top:0;width:100%;height:3px;z-index:10001;pointer-events:none;background:linear-gradient(90deg,#2563eb,#f97316);transform-origin:0 50%;animation:sx-barra linear both;animation-timeline:scroll(root)}
+    main h2,section h2,article h2{animation:sx-titulo linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    .glass-card:not(.contact-form),.step-card,.guia-card,.service-card-flip,.faq-item,.card{animation:sx-sube linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+    main figure video,main figure img,article figure video,article figure img,.split-media video,.case-shot{animation:sx-zoom linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+  }
+}
+@keyframes sx-barra{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes sx-titulo{from{translate:0 34px;scale:.96}to{translate:0 0;scale:1}}
+@keyframes sx-sube{from{translate:0 56px;scale:.95}to{translate:0 0;scale:1}}
+@keyframes sx-zoom{from{scale:.9}to{scale:1}}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://one-agency.es/"},{"@type":"ListItem","position":2,"name":"Servicios","item":"https://one-agency.es/servicios/automatizacion-con-ia/"},{"@type":"ListItem","position":3,"name":"Chatbots y asistentes de IA para WhatsApp","item":"https://one-agency.es/servicios/chatbots-whatsapp/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","image":"https://one-agency.es/media/servicios/whatsapp.webp","name":"Chatbots y asistentes de IA para WhatsApp","description":"Asistentes de IA para WhatsApp que atienden a tus clientes 24 horas, agendan citas y derivan a tu equipo. Diagnóstico gratuito para ver si encaja.","url":"https://one-agency.es/servicios/chatbots-whatsapp/","provider":{"@id":"https://one-agency.es/#organization"},"areaServed":{"@type":"Country","name":"España"},"serviceType":"Chatbots y asistentes de inteligencia artificial"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿El asistente puede equivocarse?","acceptedAnswer":{"@type":"Answer","text":"Puede, como cualquier sistema. Por eso limitamos lo que puede afirmar, probamos con conversaciones reales y dejamos siempre una salida a una persona."}},{"@type":"Question","name":"¿Funciona con mi número actual?","acceptedAnswer":{"@type":"Answer","text":"Depende de la configuración. Lo valoramos al inicio para no perder el histórico de conversaciones ni interrumpir tu atención."}},{"@type":"Question","name":"¿Puede agendar citas en mi calendario?","acceptedAnswer":{"@type":"Answer","text":"Sí, si tu sistema de agenda permite integración. Si no, buscamos una alternativa viable."}},{"@type":"Question","name":"¿Cuánto tarda en estar listo?","acceptedAnswer":{"@type":"Answer","text":"Un primer caso de uso acotado suele plantearse en semanas. Depende de tu información y de las integraciones. Lo explicamos en cuánto tarda en implantarse una automatización ."}}]}</script>
