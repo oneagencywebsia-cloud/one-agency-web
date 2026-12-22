@@ -34,6 +34,62 @@ Informes
 
 Descubre cómo
 
+DE LA BÚSQUEDA AL CLIENTE
+
+## Así te eligen a ti. Con una sola agencia
+
+🔍 lo que tú vendes, cerca de mí
+
+**Tu negocio**
+
+**Tu negocio**Pedir presupuesto
+
+Hola, ¿tenéis hueco esta semana?
+
+¡Hola! Sí. ¿Qué día te viene mejor?
+
+El jueves por la tarde
+
+Anotado. Te confirmamos enseguida ✓
+
+*✓*Contacto guardado
+
+*✓*Aviso a tu móvil
+
+*✓*Cita en el calendario
+
+*✓*Seguimiento programado
+
+WebGoogleChatbotAutomatizaciónApps
+
+1. 1
+
+   ### Te encuentran
+
+   Buscan lo que ofreces y apareces. Posicionamiento en Google, mapas y asistentes de IA.
+2. 2
+
+   ### Entran en tu web
+
+   Rápida, clara y pensada para el móvil. Diseño web a medida.
+3. 3
+
+   ### Te escriben
+
+   Un chatbot responde al momento y te pasa la conversación cuando hace falta.
+4. 4
+
+   ### Todo queda organizado
+
+   El contacto se apunta, te avisa y se le hace seguimiento. Automatización y apps.
+5. 5
+
+   ### Una sola agencia
+
+   Web, posicionamiento, chatbots, automatización y apps, conectados entre sí.
+
+Recorrido de ejemplo para ilustrar cómo se conectan los servicios.
+
 NUESTRO SERVICIO PRINCIPAL
 
 ## Una web que se ve bien y que se encuentra
