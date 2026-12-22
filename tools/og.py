@@ -10,7 +10,6 @@ FONT = os.path.join(ROOT, 'fonts/archivo-latin-v2.woff2')
 site = json.load(io.open(os.path.join(ROOT, 'content/site.json'), encoding='utf-8'))
 clusters = {c['id']: c['name'] for c in site['clusters']}
 logo = Image.open(os.path.join(ROOT, 'logo.png')).convert('RGBA').resize((72 * 4, 72 * 4), Image.LANCZOS)
-SERVICIOS = ['Diseño web', 'Posicionamiento', 'Automatización', 'Chatbots', 'Apps']
 
 
 def font(weight, size):
@@ -90,12 +89,15 @@ def make(title, kicker, out):
                 d.text((M, y), ln, font=tf, fill=INK)
             y += lh
 
-    cf, x = font(600, 20), M
-    for s_ in SERVICIOS:
-        w = d.textlength(s_, font=cf) + 34
-        d.rounded_rectangle((x, 500, x + w, 544), radius=22, fill=(255, 255, 255), outline=(203, 213, 225), width=2)
-        d.text((x + 17, 511), s_, font=cf, fill=INK2)
-        x += w + 12
+    # producto principal destacado; el resto, en una línea discreta
+    pf = font(800, 25)
+    principal = 'Diseño web + Posicionamiento'
+    pw = int(d.textlength(principal, font=pf)) + 56
+    m = Image.new('L', (pw * 4, 64 * 4), 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, pw * 4 - 1, 64 * 4 - 1), radius=32 * 4, fill=255)
+    img.paste(gradient(pw, 64), (M, 484), m.resize((pw, 64), Image.LANCZOS))
+    d.text((M + 28, 516), principal, font=pf, fill=(255, 255, 255), anchor='lm')
+    d.text((M + pw + 26, 516), 'Automatización  ·  Chatbots  ·  Apps', font=font(600, 21), fill=INK2, anchor='lm')
     d.text((M, H - 62), 'one-agency.es  ·  Santaella, Córdoba', font=font(500, 20), fill=INK2)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     img.save(out, 'JPEG', quality=92, optimize=True, progressive=True, subsampling=0)
