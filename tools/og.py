@@ -4,29 +4,34 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 W, H = 1200, 630
-FONT_B = next((p for p in ['C:/Windows/Fonts/segoeuib.ttf', 'C:/Windows/Fonts/arialbd.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'] if os.path.exists(p)), None)
-FONT_R = next((p for p in ['C:/Windows/Fonts/segoeui.ttf', 'C:/Windows/Fonts/arial.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'] if os.path.exists(p)), None)
-FONT_S = next((p for p in ['C:/Windows/Fonts/seguisb.ttf'] if os.path.exists(p)), FONT_B)
+# Misma marca que la web: fondo claro, azul y naranja, letra Archivo y logo.
+BLUE, ORANGE, INK, INK2 = (37, 99, 235), (249, 115, 22), (15, 23, 42), (71, 85, 105)
+FONT = os.path.join(ROOT, 'fonts/archivo-latin-v2.woff2')
 site = json.load(io.open(os.path.join(ROOT, 'content/site.json'), encoding='utf-8'))
 clusters = {c['id']: c['name'] for c in site['clusters']}
-logo = Image.open(os.path.join(ROOT, 'logo.png')).convert('RGBA').resize((84, 84), Image.LANCZOS)
+logo = Image.open(os.path.join(ROOT, 'logo.png')).convert('RGBA').resize((72 * 4, 72 * 4), Image.LANCZOS)
+SERVICIOS = ['Diseño web', 'Posicionamiento', 'Automatización', 'Chatbots', 'Apps']
 
 
-def font(path, size):
-    return ImageFont.truetype(path, size) if path else ImageFont.load_default()
+def font(weight, size):
+    f = ImageFont.truetype(FONT, size)
+    f.set_variation_by_axes([weight, 112])
+    return f
 
 
-# Un único fondo para todas las páginas, generado con IA: un escritorio que reúne todos los servicios.
-def background(out):
-    photo = Image.open(os.path.join(ROOT, 'tools/og-bg/todo.jpg')).convert('RGB')
-    photo = photo.resize((W, round(photo.height * W / photo.width)), Image.LANCZOS)
-    baja = 145   # la escena baja para dejar el titular sobre la pared
-    img = Image.new('RGB', (W, H))
-    img.paste(photo.crop((0, 0, W, 100)).transpose(Image.FLIP_TOP_BOTTOM).resize((W, baja)), (0, 0))
-    img.paste(photo, (0, baja))
-    foot = Image.new('L', (1, H))
-    foot.putdata([int(175 * min(1, max(0, (j - 550) / 45))) for j in range(H)])
-    img.paste(Image.new('RGB', (W, H), (9, 12, 20)), (0, 0), foot.resize((W, H)))
+def gradient(w, h):
+    g = Image.new('RGB', (w, 1))
+    g.putdata([tuple(round(BLUE[c] + (ORANGE[c] - BLUE[c]) * i / max(1, w - 1)) for c in range(3)) for i in range(w)])
+    return g.resize((w, h))
+
+
+def background():
+    img = Image.new('RGB', (W, H), (255, 255, 255))
+    for color, box, fuerza in [(BLUE, (-260, -300, 620, 380), 75), (ORANGE, (760, -280, 1480, 340), 70), (BLUE, (700, 430, 1350, 900), 35)]:
+        m = Image.new('L', (W, H), 0)
+        ImageDraw.Draw(m).ellipse(box, fill=fuerza)
+        img.paste(Image.new('RGB', (W, H), color), (0, 0), m.filter(ImageFilter.GaussianBlur(120)))
+    img.paste(gradient(W, 10), (0, 0))
     return img
 
 
@@ -45,34 +50,55 @@ def wrap(draw, text, fnt, maxw):
 
 
 def make(title, kicker, out):
-    img = background(out).convert('RGBA')
+    img = background()
     d = ImageDraw.Draw(img)
-    M = 88
-    mask = Image.new('L', (84 * 4, 84 * 4), 0)
-    ImageDraw.Draw(mask).ellipse((0, 0, 84 * 4 - 1, 84 * 4 - 1), fill=255)
-    small = logo.resize((60, 60), Image.LANCZOS)
-    img.paste(small, (M, 44), mask.resize((60, 60), Image.LANCZOS))
-    d.text((M + 78, 58), 'O.N.E Agency', font=font(FONT_S, 28), fill=(255, 255, 255))
-    size = 52
-    while size > 32:
-        tf = font(FONT_S, size)
-        lines = wrap(d, title, tf, W - 2 * M)
-        if len(lines) <= 2:
+    M = 80
+    mask = Image.new('L', logo.size, 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, logo.width - 1, logo.height - 1), fill=255)
+    img.paste(logo.resize((72, 72), Image.LANCZOS), (M, 56), mask.resize((72, 72), Image.LANCZOS))
+    bf = font(800, 32)
+
+    def degradado(x, y, text, fnt):
+        m = Image.new('L', (W, H), 0)
+        ImageDraw.Draw(m).text((x, y), text, font=fnt, fill=255)
+        x0, _, x1, _ = m.getbbox()
+        g = Image.new('RGB', (W, H))
+        g.paste(gradient(x1 - x0, H), (x0, 0))
+        img.paste(g, (0, 0), m)
+
+    d.text((M + 92, 74), 'O.N.E ', font=bf, fill=INK)
+    degradado(M + 92 + d.textlength('O.N.E ', font=bf), 74, 'Agency', bf)
+
+    # una frase en tinta y, si hay segunda, en degradado (como el titular de la web)
+    frases = [f.strip() for f in re.split(r'(?<=[.]) ', title) if f.strip()]
+    size = 66
+    while True:
+        tf = font(800, size)
+        bloques = [wrap(d, f, tf, W - 2 * M) for f in frases]
+        total = sum(len(b) for b in bloques)
+        if total <= 3 or size <= 36:
             break
         size -= 2
-    lh = int(size * 1.2)
-    y = 160
-    d.text((M, y - 52), kicker.upper(), font=font(FONT_S, 20), fill=(203, 213, 225))
-    for ln in lines:
-        d.text((M, y), ln, font=tf, fill=(248, 250, 252))
-        y += lh
-    ff = font(FONT_R, 24)
-    d.text((M, H - 86), 'one-agency.es', font=ff, fill=(255, 255, 255))
-    txt = 'Imagen generada con IA'
-    ff = font(FONT_R, 17)
-    d.text((W - M - d.textlength(txt, font=ff), H - 80), txt, font=ff, fill=(203, 213, 225))
+    lh = int(size * 1.16)
+    y = 176 + (310 - total * lh) // 2
+    d.text((M, y - 40), kicker.upper(), font=font(700, 19), fill=BLUE)
+    for i, lineas in enumerate(bloques):
+        for ln in lineas:
+            if i:
+                degradado(M, y, ln, tf)
+            else:
+                d.text((M, y), ln, font=tf, fill=INK)
+            y += lh
+
+    cf, x = font(600, 20), M
+    for s_ in SERVICIOS:
+        w = d.textlength(s_, font=cf) + 34
+        d.rounded_rectangle((x, 500, x + w, 544), radius=22, fill=(255, 255, 255), outline=(203, 213, 225), width=2)
+        d.text((x + 17, 511), s_, font=cf, fill=INK2)
+        x += w + 12
+    d.text((M, H - 62), 'one-agency.es  ·  Santaella, Córdoba', font=font(500, 20), fill=INK2)
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    img.convert('RGB').save(out, 'JPEG', quality=92, optimize=True, progressive=True, subsampling=0)
+    img.save(out, 'JPEG', quality=92, optimize=True, progressive=True, subsampling=0)
 
 
 def front(path):
@@ -87,7 +113,7 @@ def front(path):
 
 
 count = 0
-make('Diseño web con posicionamiento en Google', 'Toda España', os.path.join(ROOT, 'og-image.jpg'))
+make('Tu negocio en marcha. Nosotros nos encargamos de lo digital', 'Toda España', os.path.join(ROOT, 'og-image.jpg'))
 count += 1
 for f in sorted(glob.glob(os.path.join(ROOT, 'content/blog/*.md'))):
     fm = front(f)

@@ -8,11 +8,11 @@ Fuente: https://one-agency.es/
 
 DISPONIBLE Aceptando nuevos proyectos
 
-# Diseño web y posicionamiento en Google
+# Tu negocio en marcha. Nosotros nos encargamos de lo digital
 
-Agencia en Santaella, Córdoba · para toda España
+Diseño web y posicionamiento en Google · Santaella, Córdoba
 
-Creamos tu **web profesional** en semanas y trabajamos tu **posicionamiento** mes a mes, para que quien busca lo que haces llegue hasta ti.
+Creamos tu **web profesional** en semanas y trabajamos tu **posicionamiento** mes a mes, para que quien busca lo que haces llegue hasta ti. También **automatizamos** tareas y creamos chatbots y apps.
 
 ¿Prefieres hablar ya? [Escríbeme por WhatsApp](https://wa.me/34684787701?text=Hola%20%C3%81ngel%2C%20he%20visto%20one-agency.es%20y%20me%20gustar%C3%ADa%20un%20diagn%C3%B3stico%20gratuito.%20Mi%20negocio%20es%3A%20&utm_source=web&utm_medium=whatsapp&utm_campaign=hero) · Ángel, fundador, te responde en persona.
 
@@ -63,6 +63,10 @@ Lo que hace que te sigan encontrando.
 - Informe claro cada mes: apariciones, visitas y contactos
 
 El posicionamiento no es de un día para otro: suele tardar meses y nadie puede garantizar un puesto en Google. Te enseñamos cada mes qué se ha hecho y qué ha cambiado.
+
+### Y si tu negocio necesita más, también lo hacemos
+
+[**Automatización de procesos**Facturas, presupuestos, informes y tareas repetidas hechas solas.*Ver más →*](https://one-agency.es/servicios/automatizacion-con-ia/)[**Chatbots de WhatsApp**Respuesta a tus clientes a cualquier hora, con paso a una persona.*Ver más →*](https://one-agency.es/servicios/chatbots-whatsapp/)[**Apps para tu equipo**Partes de trabajo desde el móvil, con la marca de tu empresa.*Ver más →*](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)[**Soluciones para instaladores**Web, presupuestos y documentación para empresas de oficios.*Ver más →*](https://one-agency.es/soluciones-para-instaladores/)
 
 CASOS DE ÉXITO
 
