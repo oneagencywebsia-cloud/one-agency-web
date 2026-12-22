@@ -10,7 +10,7 @@ DISPONIBLE Aceptando nuevos proyectos
 
 # Que te elijan a ti. Una sola agencia para todo lo digital
 
-Diseño web y posicionamiento en Google · Santaella, Córdoba
+Diseño web y posicionamiento en todo internet · Santaella, Córdoba
 
 Creamos tu **web profesional** en semanas y trabajamos tu **posicionamiento** mes a mes, para que quien busca lo que haces llegue hasta ti. También **automatizamos** tareas y creamos chatbots y apps.
 
