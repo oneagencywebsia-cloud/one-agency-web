@@ -7,17 +7,19 @@
     var obs = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         var el = e.target;
-        if (e.isIntersecting) {
-          if (!el.classList.contains('sx-wait')) return;
-          el.classList.add('sx-go');
-          el.classList.remove('sx-wait');
-        } else if (e.boundingClientRect.top > innerHeight) {
-          // al volver a quedar por debajo, se rearma para repetirse al bajar otra vez
-          el.classList.remove('sx-go');
-          el.classList.add('sx-wait');
-        }
+        if (!e.isIntersecting || !el.classList.contains('sx-wait')) return;
+        el.classList.add('sx-go');
+        el.classList.remove('sx-wait');
       });
     }, { rootMargin: '0px 0px -8% 0px' });
+    // al salir del todo de la pantalla (por arriba o por abajo) se rearma, para repetirse la próxima vez
+    var rearme = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) return;
+        e.target.classList.remove('sx-go');
+        e.target.classList.add('sx-wait');
+      });
+    }, { rootMargin: '40px 0px' });
 
     function preparar(sel, efecto, escalonado) {
       var n = 0;
@@ -35,6 +37,7 @@
         });
         n++;
         obs.observe(el);
+        rearme.observe(el);
       });
     }
     preparar('main h2, section h2, article h2', 'sx-titulo');
