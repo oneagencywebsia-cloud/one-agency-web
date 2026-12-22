@@ -2,7 +2,7 @@
 
 > Agencia de automatización con IA en Córdoba, con sede en Santaella. Automatizamos tareas, presupuestos y atención al cliente de pymes y oficios. Diagnóstico gratis.
 
-Fuente: https://one-agency.es/servicios/automatizacion-ia-cordoba/
+Fuente: https://one-agency.es/servicios\automatizacion-ia-cordoba/
 
 ---
 
@@ -10,11 +10,23 @@ Fuente: https://one-agency.es/servicios/automatizacion-ia-cordoba/
 
 Somos una agencia de Santaella y trabajamos con empresas de Córdoba y Andalucía que quieren quitarse de encima las tareas repetitivas con inteligencia artificial, sin complicarse con la tecnología.
 
+Imagen ilustrativa generada con IA
+
 ## Una agencia de automatización cerca de ti
 
 O.N.E Agency nace en Santaella (Córdoba) y trabaja con empresas de la provincia y de toda Andalucía. Conocemos el tejido real de la zona: instaladores y empresas de oficios, comercios, talleres, clínicas, despachos, empresas agroalimentarias y pequeñas industrias, donde el dueño suele ser también quien contesta mensajes, hace presupuestos y revisa facturas.
 
 Ahí es donde más se nota la automatización. Si quieres entender el enfoque general, empieza por la [guía de automatización de procesos con IA para pymes](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/).
+
+Así funciona, paso a paso
+
+Ver los pasos en texto
+
+1. **Llega una respuesta:** a tu correo.
+2. **La IA la clasifica:** según lo que dice la persona.
+3. **Interesado:** se le contesta.
+4. **Más adelante:** queda anotado.
+5. **No:** no se insiste.
 
 ## Qué automatizamos en empresas de Córdoba
 

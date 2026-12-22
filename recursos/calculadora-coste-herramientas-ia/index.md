@@ -2,7 +2,7 @@
 
 > Calcula cuánto cuestan al mes y al año las herramientas de IA de tu equipo (Claude, ChatGPT, Google Workspace y más) con precios oficiales verificados.
 
-Fuente: https://one-agency.es/recursos/calculadora-coste-herramientas-ia/
+Fuente: https://one-agency.es/recursos\calculadora-coste-herramientas-ia/
 
 ---
 

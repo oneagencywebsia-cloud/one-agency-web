@@ -87,7 +87,7 @@ def front(path):
 
 
 count = 0
-make('Webs, chatbots y automatización con IA para empresas', 'Toda España', os.path.join(ROOT, 'og-image.jpg'))
+make('Diseño web con posicionamiento en Google', 'Toda España', os.path.join(ROOT, 'og-image.jpg'))
 count += 1
 for f in sorted(glob.glob(os.path.join(ROOT, 'content/blog/*.md'))):
     fm = front(f)

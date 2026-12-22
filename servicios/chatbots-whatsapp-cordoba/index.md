@@ -2,7 +2,7 @@
 
 > Chatbots de WhatsApp con IA para empresas de Córdoba y Andalucía: atienden clientes, recogen datos y agendan citas. Diagnóstico gratuito, sede en Santaella.
 
-Fuente: https://one-agency.es/servicios/chatbots-whatsapp-cordoba/
+Fuente: https://one-agency.es/servicios\chatbots-whatsapp-cordoba/
 
 ---
 
@@ -10,11 +10,22 @@ Fuente: https://one-agency.es/servicios/chatbots-whatsapp-cordoba/
 
 Un asistente que responde por WhatsApp a tus clientes de Córdoba a cualquier hora, recoge lo que necesitas saber y avisa a tu equipo cuando hace falta una persona.
 
+Imagen ilustrativa generada con IA
+
 ## WhatsApp es donde ya te escriben tus clientes
 
 En Córdoba y en el resto de Andalucía, buena parte de los clientes de una pyme o de una empresa de oficios prefiere escribir por WhatsApp antes que llamar o rellenar un formulario. El problema es que cada mensaje sin contestar a tiempo es un cliente que se va con otro.
 
 Desde Santaella montamos asistentes de IA que atienden esos mensajes de forma automática, con tono cercano y con las respuestas de tu negocio. Para conocer el detalle del servicio, mira [chatbots y WhatsApp para empresas](https://one-agency.es/servicios/chatbots-whatsapp/).
+
+Así funciona, paso a paso
+
+Ver los pasos en texto
+
+1. **Tu cliente escribe:** por WhatsApp, a cualquier hora.
+2. **La IA responde:** con la información de tu negocio.
+3. **Agenda o recoge los datos:** cita, presupuesto o consulta.
+4. **Avisa a tu equipo:** cuando hace falta una persona.
 
 ## Qué puede hacer el asistente
 

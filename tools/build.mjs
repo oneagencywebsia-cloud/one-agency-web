@@ -348,7 +348,7 @@ const ctaUrl = (slug, sector, cluster, pos) => {
 
 function head({ title, desc, url, ogImage, jsonld = [], noindex = false, type = 'website' }) {
   const canon = SITE + url;
-  const img = SITE + (ogImage || '/og-image.jpg?v=7');
+  const img = SITE + (ogImage || '/og-image.jpg?v=8');
   return `<!DOCTYPE html>
 <html lang="es"><head>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}var po=false;try{po=localStorage.getItem('priv_ok')==='1'}catch(e){}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:po?'granted':'denied'});gtag('js',new Date());gtag('config','G-H3Y3WFCTL6');(function(){var d=0;function g(){if(d)return;d=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-H3Y3WFCTL6';document.head.appendChild(s)}
@@ -376,14 +376,14 @@ const header = () => `<a class="skip" href="#main">Saltar al contenido</a>
 <header class="hd"><div class="hd-in">
 <a class="brand" href="/" aria-label="O.N.E Agency, inicio"><img src="/logo.png" width="38" height="38" alt="Logo de O.N.E Agency" decoding="async"><span class="w">O.N.E <b>Agency</b></span></a>
 <nav class="nav" aria-label="Principal">
-<a href="/servicios/automatizacion-con-ia/">Servicios</a><a href="/casos/">Casos de éxito</a><a href="/blog/">Blog</a><a href="/recursos/calculadora-ahorro-automatizacion/">Calculadora</a>
+<a href="/servicios/webs-para-empresas/">Web y Google</a><a href="/servicios/automatizacion-con-ia/">Automatización</a><a href="/casos/">Casos de éxito</a><a href="/blog/">Blog</a><a href="/recursos/calculadora-ahorro-automatizacion/">Calculadora</a>
 <a class="btn btn-sm" data-cta="header" href="${ctaUrl('header', '', '', 'header')}">Diagnóstico gratuito</a>
 </nav></div></header>`;
 
 const footer = () => `<footer class="ft"><div class="ft-in">
-<div><a class="brand" href="/"><img src="/logo.png" width="38" height="38" alt="Logo de O.N.E Agency" loading="lazy"><span>O.N.E <b>Agency</b></span></a><p>Automatización con IA para empresas de toda España. Menos tareas repetitivas, más tiempo para lo que importa.</p></div>
+<div><a class="brand" href="/"><img src="/logo.png" width="38" height="38" alt="Logo de O.N.E Agency" loading="lazy"><span>O.N.E <b>Agency</b></span></a><p>Diseño web, posicionamiento y automatización para empresas de toda España.</p></div>
 <div><h3>Guías</h3>${site.clusters.map((c) => `<a href="/blog/${c.id}/">${esc(c.name)}</a>`).join('')}</div>
-<div><h3>Servicios</h3><a href="/servicios/automatizacion-con-ia/">Automatización con IA</a><a href="/servicios/chatbots-whatsapp/">Chatbots y WhatsApp</a><a href="/servicios/webs-para-empresas/">Webs para empresas</a><a href="/soluciones-para-instaladores/">Para instaladores</a><a href="/servicios/automatizacion-ia-cordoba/">Automatización IA en Córdoba</a><a href="/servicios/chatbots-whatsapp-cordoba/">Chatbots WhatsApp en Córdoba</a><a href="/servicios/diseno-web-cordoba/">Diseño web en Córdoba</a><a href="/recursos/calculadora-ahorro-automatizacion/">Calculadora de ahorro</a>
+<div><h3>Servicios</h3><a href="/servicios/webs-para-empresas/">Diseño web y posicionamiento</a><a href="/servicios/automatizacion-con-ia/">Automatización con IA</a><a href="/servicios/chatbots-whatsapp/">Chatbots y WhatsApp</a><a href="/soluciones-para-instaladores/">Para instaladores</a><a href="/servicios/automatizacion-ia-cordoba/">Automatización IA en Córdoba</a><a href="/servicios/chatbots-whatsapp-cordoba/">Chatbots WhatsApp en Córdoba</a><a href="/servicios/diseno-web-cordoba/">Diseño web en Córdoba</a><a href="/recursos/calculadora-ahorro-automatizacion/">Calculadora de ahorro</a>
         <a href="https://coverlyst.com/" target="_blank" rel="noopener">Coverlyst: guías de precios de IA</a></div>
 <div><h3>Empresa</h3><a href="/">Inicio</a><a href="/sobre-nosotros/">Sobre nosotros</a><a href="/casos/">Casos de éxito</a><a href="${ctaUrl('footer', '', '', 'footer')}">Diagnóstico gratuito</a><address><a href="mailto:oneagencywebsia@gmail.com">oneagencywebsia@gmail.com</a></address></div>
 </div><div class="ft-b"><span>© ${new Date().getFullYear()} O.N.E Agency. Todos los derechos reservados.</span><span><a href="/privacidad/">Política de privacidad y cookies</a> · <a href="/blog/feed.xml">RSS</a></span></div></footer>
@@ -742,9 +742,9 @@ writeOut('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="
   const link = (u, t, d) => `- [${t}](${SITE}${u})${d ? ': ' + d : ''}`;
   const lines = [
     '# O.N.E Agency', '',
-    '> Agencia de soluciones digitales de Santaella (Córdoba, España), fundada por Ángel Carrillo. Crea webs profesionales, organiza procesos y desarrolla automatizaciones con IA y chatbots de WhatsApp para pymes y empresas de oficios en Córdoba, Andalucía y toda España. Diagnóstico inicial gratuito.', '',
+    '> Agencia de soluciones digitales de Santaella (Córdoba, España), fundada por Ángel Carrillo. Su servicio principal es el diseño web con posicionamiento en Google; además desarrolla automatizaciones con IA y chatbots de WhatsApp para pymes y empresas de oficios en Córdoba, Andalucía y toda España. Diagnóstico inicial gratuito.', '',
     '## Servicios',
-    ...services.map((s) => link(s.url, s.fm.title, s.fm.lead ? s.fm.lead.split('. ')[0].replace(/\.$/, '') + '.' : '')),
+    ...[...services].sort((a, b) => (b.url.includes('webs-para-empresas') - a.url.includes('webs-para-empresas'))).map((s) => link(s.url, s.fm.title, s.fm.lead ? s.fm.lead.split('. ')[0].replace(/\.$/, '') + '.' : '')),
     link('/soluciones-para-instaladores/', 'Soluciones para instaladores', 'web, presupuestos, documentación y captación para empresas de oficios.'), '',
     '## Casos reales',
     ...cases.map((c) => link(c.url, c.fm.title, c.fm.description)), '',

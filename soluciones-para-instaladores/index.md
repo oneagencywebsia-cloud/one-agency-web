@@ -12,6 +12,10 @@ Una web que te presenta como la empresa seria que eres, presupuestos y documenta
 
 [Pedir diagnóstico gratuito](https://one-agency.es/?fuente=instaladores&utm_source=web&utm_medium=cta-hero&utm_campaign=instaladores#contacto)[Ver un caso real](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
 
+[![](/media/video/furgoneta.webp)](/media/video/furgoneta.mp4)
+
+Vídeo ilustrativo generado con IA
+
 ## Trabajas bien, pero lo digital te quita tiempo
 
 - Los presupuestos se hacen a mano, tarde y cada uno distinto.

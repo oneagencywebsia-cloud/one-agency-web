@@ -2,7 +2,7 @@
 
 > Cómo automatizar los procesos de una pyme con inteligencia artificial: qué automatizar primero, cómo empezar paso a paso y qué errores evitar.
 
-Fuente: https://one-agency.es/blog/automatizacion-ia/
+Fuente: https://one-agency.es/blog\automatizacion-ia/
 
 ---
 
@@ -25,7 +25,7 @@ Si quieres entender cómo funciona por dentro y cómo implantarla, tienes la [gu
 ## Qué se puede automatizar con IA en una empresa
 
 | Área | Ejemplos habituales | Guía |
-|---|---|---|
+| --- | --- | --- |
 | Atención al cliente | Responder preguntas frecuentes, recoger datos y derivar a una persona | [Chatbot para empresas con WhatsApp](https://one-agency.es/blog/chatbot-whatsapp-empresas/) |
 | Administración | Registrar facturas, reclamar cobros y preparar documentación | [Automatizar facturación y administración](https://one-agency.es/blog/automatizar-facturacion-y-administracion/) |
 | Presupuestos y obra | Preparar presupuestos y ordenar los partes de trabajo | [Automatizar presupuestos y partes de obra](https://one-agency.es/blog/automatizar-presupuestos-y-partes-de-obra/) |
@@ -63,18 +63,18 @@ En plazos, un proyecto acotado suele moverse en semanas. Definir el proceso, pre
 
 ## Preguntas frecuentes
 
-### ¿Qué diferencia hay entre automatización clásica y automatización con IA?
+¿Qué diferencia hay entre automatización clásica y automatización con IA?
 
 La clásica sigue reglas fijas sobre datos estructurados, como los campos de un formulario. La que incorpora IA puede además interpretar texto libre, documentos o audios. Como puede equivocarse, necesita controles y revisión.
 
-### ¿Merece la pena para una empresa pequeña?
+¿Merece la pena para una empresa pequeña?
 
 Depende del tiempo que ocupe la tarea y de lo a menudo que se repita. Lo prudente es calcular el ahorro con tus datos y empezar por un proceso acotado antes de invertir más.
 
-### ¿Hace falta cambiar los programas que ya uso?
+¿Hace falta cambiar los programas que ya uso?
 
 No siempre. Muchas automatizaciones conectan las herramientas que ya tienes. Los programas cerrados o sin posibilidad de integración pueden complicarlo, así que conviene revisarlo en el diagnóstico.
 
-### ¿La IA sustituye al equipo?
+¿La IA sustituye al equipo?
 
 El objetivo es quitar tareas repetitivas. Las decisiones, las excepciones y el trato delicado con clientes deben seguir en manos de personas.

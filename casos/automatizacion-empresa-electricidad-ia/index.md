@@ -2,7 +2,7 @@
 
 > App instalable, agente de IA en Telegram, notificaciones push reales e IA que lee facturas y calcula ganancias, para una empresa de electricidad real.
 
-Fuente: https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/
+Fuente: https://one-agency.es/casos\automatizacion-empresa-electricidad-ia/
 
 ---
 

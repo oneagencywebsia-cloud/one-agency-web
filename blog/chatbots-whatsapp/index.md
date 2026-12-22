@@ -2,7 +2,7 @@
 
 > Guías sobre chatbots y WhatsApp para empresas: cómo funciona la atención al cliente automática, cuánto cuesta, qué necesitas y cómo implantarla bien.
 
-Fuente: https://one-agency.es/blog/chatbots-whatsapp/
+Fuente: https://one-agency.es/blog\chatbots-whatsapp/
 
 ---
 

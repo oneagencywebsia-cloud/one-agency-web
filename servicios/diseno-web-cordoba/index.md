@@ -2,7 +2,7 @@
 
 > Diseño de webs rápidas para empresas de Córdoba y Andalucía, pensadas para captar clientes y conectadas con tu CRM y WhatsApp. Diagnóstico gratuito de tu web.
 
-Fuente: https://one-agency.es/servicios/diseno-web-cordoba/
+Fuente: https://one-agency.es/servicios\diseno-web-cordoba/
 
 ---
 
@@ -10,11 +10,22 @@ Fuente: https://one-agency.es/servicios/diseno-web-cordoba/
 
 Webs rápidas, claras y optimizadas para Google que llevan cada contacto directo a tus sistemas. Diseñadas desde Santaella para empresas de Córdoba y Andalucía.
 
+Imagen ilustrativa generada con IA
+
 ## Una web local que se encuentra en Google
 
 Para un negocio de Córdoba, aparecer cuando alguien busca su servicio en su zona es la diferencia entre recibir llamadas o no. Una web bien hecha cuida tres cosas: **velocidad de carga**, **mensaje claro en segundos** y **contacto fácil** (WhatsApp, teléfono, formulario).
 
 Nos encargamos de la parte técnica que casi nadie ve: etiquetas, datos estructurados, mapa del sitio, rendimiento móvil y páginas pensadas para responder las preguntas que hace tu cliente. Puedes ver el servicio general en [diseño de webs profesionales para empresas](https://one-agency.es/servicios/webs-para-empresas/).
+
+Así funciona, paso a paso
+
+Ver los pasos en texto
+
+1. **Te encuentran en Google:** web rápida y pensada para móvil.
+2. **Rellenan el formulario:** o te escriben por WhatsApp.
+3. **Queda registrado:** sin copiar nada a mano.
+4. **Recibes el aviso:** y respondes a tiempo.
 
 ## Qué incluye una web nuestra
 

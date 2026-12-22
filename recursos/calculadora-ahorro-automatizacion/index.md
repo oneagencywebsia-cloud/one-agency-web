@@ -2,7 +2,7 @@
 
 > Calcula cuántas horas y cuánto dinero al año podría ahorrar tu empresa automatizando tareas repetitivas, y en cuántos meses se amortizaría la inversión.
 
-Fuente: https://one-agency.es/recursos/calculadora-ahorro-automatizacion/
+Fuente: https://one-agency.es/recursos\calculadora-ahorro-automatizacion/
 
 ---
 

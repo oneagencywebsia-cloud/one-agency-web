@@ -1,6 +1,6 @@
-# Webs y automatización con IA para empresas | O.N.E Agency
+# Diseño web con posicionamiento en Google | O.N.E Agency
 
-> Webs profesionales, procesos ordenados y automatizaciones con IA para empresas. Agencia de Santaella (Córdoba) para toda España. Diagnóstico gratuito.
+> Diseñamos webs rápidas para empresas con SEO desde el primer día y posicionamiento mes a mes. Desde Santaella (Córdoba) para toda España. Diagnóstico gratuito.
 
 Fuente: https://one-agency.es/
 
@@ -8,24 +8,17 @@ Fuente: https://one-agency.es/
 
 DISPONIBLE Aceptando nuevos proyectos
 
-# Tu negocio en marcha. Nosotros nos encargamos de lo digital
+# Diseño web y posicionamiento en Google
 
-Soluciones digitales para empresas · Santaella, Córdoba
+Agencia en Santaella, Córdoba · para toda España
 
-Creamos **webs profesionales**, organizamos procesos y desarrollamos **automatizaciones** para que puedas dedicar más tiempo a tus clientes y menos a tareas administrativas.
+Creamos tu **web profesional** en semanas y trabajamos tu **posicionamiento** mes a mes, para que quien busca lo que haces llegue hasta ti.
 
 ¿Prefieres hablar ya? [Escríbeme por WhatsApp](https://wa.me/34684787701?text=Hola%20%C3%81ngel%2C%20he%20visto%20one-agency.es%20y%20me%20gustar%C3%ADa%20un%20diagn%C3%B3stico%20gratuito.%20Mi%20negocio%20es%3A%20&utm_source=web&utm_medium=whatsapp&utm_campaign=hero) · Ángel, fundador, te responde en persona.
 
-0%
-Menos tareas manuales\*
-
-0h
-Ahorro semanal potencial\*
-
-0x
-Más productividad en 30 días\*
-
-\*Estimaciones del sector. El resultado real depende de cada empresa.
+- ✓ Web lista en semanas
+- ✓ SEO desde el primer día
+- ✓ Informe cada mes
 
 Tu web
 
@@ -41,27 +34,41 @@ Informes
 
 Descubre cómo
 
+NUESTRO SERVICIO PRINCIPAL
+
+## Una web que se ve bien y que se encuentra
+
+Diseño web y posicionamiento van juntos: la web la tienes en semanas y después la trabajamos para que Google la enseñe a quien busca lo que ofreces.
+
+Lista en semanas
+
+### Diseño web
+
+Lo que tu cliente ve el primer día.
+
+- Diseño a medida, pensado primero para el móvil
+- Carga rápida, textos claros y contacto a un toque
+- Formulario y WhatsApp conectados para no perder contactos
+- SEO de base incluido: estructura, títulos, datos estructurados y mapa del sitio
+
+Trabajo mes a mes
+
+### Posicionamiento en Google
+
+Lo que hace que te sigan encontrando.
+
+- Tu ficha de Google completa y al día
+- Páginas y contenidos según lo que buscan tus clientes
+- Sistema para pedir reseñas a clientes reales
+- Informe claro cada mes: apariciones, visitas y contactos
+
+El posicionamiento no es de un día para otro: suele tardar meses y nadie puede garantizar un puesto en Google. Te enseñamos cada mes qué se ha hecho y qué ha cambiado.
+
 CASOS DE ÉXITO
 
 ## Esto no es una maqueta. Ya funciona cada día
 
 Proyectos reales que hemos construido para clientes reales — sin humo, con su marca.
-
-**Carrillo Electricidad**
-Santaella, Córdoba
-
-Construcción / Obra
-
-### Le quitamos el papeleo a una empresa de electricidad
-
-Instalaciones Eléctricas Carrillo apuntaba los partes de obra a mano. Le construimos un **agente de IA en Telegram** que registra cada parte con un solo mensaje, más una **app instalable** con su propia marca para el jefe, los trabajadores y los aprendices.
-
-App instalable con su marca
-Agente de IA en Telegram
-Notificaciones push reales
-IA que lee facturas y calcula la ganancia
-
-[Ver el caso completo →](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
 
 **FishZone**
 Córdoba · fishzone.es
@@ -78,6 +85,22 @@ Buscador de embalses a medida
 SEO técnico y 22 guías
 
 [Ver el caso completo →](https://one-agency.es/casos/marca-y-web-de-pesca-fishzone/)
+
+**Carrillo Electricidad**
+Santaella, Córdoba
+
+Construcción / Obra
+
+### Le quitamos el papeleo a una empresa de electricidad
+
+Instalaciones Eléctricas Carrillo apuntaba los partes de obra a mano. Le construimos un **agente de IA en Telegram** que registra cada parte con un solo mensaje, más una **app instalable** con su propia marca para el jefe, los trabajadores y los aprendices.
+
+App instalable con su marca
+Agente de IA en Telegram
+Notificaciones push reales
+IA que lee facturas y calcula la ganancia
+
+[Ver el caso completo →](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
 
 ¿TE SUENA ALGUNA DE ESTAS SITUACIONES?
 
@@ -116,12 +139,16 @@ Telegram
 Airtable
 Supabase
 
-LO QUE HACEMOS
+TAMBIÉN HACEMOS
 
-## Lo que conseguimos para tu negocio
+## Cuando tu web ya trae contactos, automatizamos el resto
 
-Sin tecnicismos. Sin complicaciones. Te explicamos exactamente qué ganas con cada
-solución — y lo notas desde el primer día.
+Automatización y chatbots para que ningún contacto se quede sin respuesta
+y tu equipo pierda menos tiempo en tareas repetidas.
+
+[![](/media/video/furgoneta.webp)](/media/video/furgoneta-m.mp4)
+
+Vídeo ilustrativo generado con IA
 
 ### Adiós a las tareas repetitivas
 
@@ -195,6 +222,10 @@ POTENCIAL DE MEJORA
 
 Estimaciones basadas en datos del sector de automatización empresarial (McKinsey, Zapier State of Business Automation 2024)
 
+[![](/media/video/panaderia.webp)](/media/video/panaderia-m.mp4)
+
+Vídeo ilustrativo generado con IA
+
 0%
 
 reducción de tareas manuales
@@ -216,6 +247,10 @@ INTELIGENCIA ARTIFICIAL
 ## Cómo la IA potencia tu negocio
 
 No es magia. Es tecnología bien aplicada. Aquí te explicamos cómo usamos inteligencia artificial e integraciones en tus automatizaciones.
+
+[![](/media/video/mensaje-de-noche.webp)](/media/video/mensaje-de-noche-m.mp4)
+
+Un mensaje a las once de la noche: un [asistente de WhatsApp](https://one-agency.es/servicios/chatbots-whatsapp/) puede contestarlo. Vídeo generado con IA.
 
 ### Procesamiento de Lenguaje
 
@@ -261,6 +296,10 @@ EL CAMBIO
 
 Esto es lo que cambia cuando automatizas tu negocio.
 
+[![](/media/video/despacho.webp)](/media/video/despacho-m.mp4)
+
+Vídeo ilustrativo generado con IA
+
 ### ANTES
 
 **Entrada de datos manual** — 3 horas/día en Excel
@@ -291,37 +330,41 @@ Esto es lo que cambia cuando automatizas tu negocio.
 
 PROCESO
 
-## De cero a automatizado en 4 pasos
+## Tu web en marcha en 4 pasos
 
 Sin complicaciones. Sin tecnicismos. Nosotros nos encargamos de todo.
+
+[![](/media/video/oficina.webp)](/media/video/oficina-m.mp4)
+
+Vídeo ilustrativo generado con IA
 
 01
 
 ### Hablamos
 
-Nos cuentas cómo funciona tu negocio. Nosotros te decimos exactamente qué podemos hacer por ti y cuánto
-tiempo y dinero ahorrarías.
+Nos cuentas qué vendes y a quién. Revisamos cómo apareces hoy en Google
+y qué buscan tus clientes.
 
 02
 
-### Te proponemos soluciones
+### Te proponemos la web
 
-Te presentamos un plan claro y sencillo. Te explicamos qué se va a hacer, cómo funciona y qué resultados
-puedes esperar. Tú decides.
+Estructura, diseño, plazo y precio por escrito, y qué haremos cada mes
+para posicionarla. Tú decides.
 
 03
 
-### Lo ponemos en marcha
+### Diseñamos y publicamos
 
-Nosotros nos encargamos de todo. En menos de una semana ya tienes tu negocio funcionando en automático. Sin
-que tengas que hacer nada técnico.
+La construimos, la pruebas en tu móvil y la publicamos en el plazo acordado.
+Sin que tengas que hacer nada técnico.
 
 04
 
-### Crecemos contigo
+### Posicionamos cada mes
 
-Te acompañamos, respondemos tus dudas y mejoramos lo que ya tienes. Somos tu equipo de tecnología sin tener
-que contratar a nadie más.
+Ficha de Google, contenidos y reseñas, con un informe claro de lo hecho
+y de lo que ha cambiado.
 
 CEO & Fundador
 
@@ -414,6 +457,10 @@ FAQ
 
 Todo lo que necesitas saber antes de empezar.
 
+Una web a medida, rápida y adaptada a móvil, con el SEO de base ya hecho. Después, trabajo mensual de posicionamiento: ficha de Google, contenidos, reseñas e informe de resultados.
+
+Suele tardar meses y depende de tu sector, tu zona y tu competencia. La web la tienes antes, en semanas. Nadie puede garantizar un puesto concreto en Google.
+
 Para nada. Nosotros nos encargamos de todo el proceso técnico. Tú solo nos dices qué quieres mejorar y nosotros lo montamos, probamos y ponemos en marcha. Cero complicaciones para ti.
 
 Depende del alcance: una automatización sencilla puede estar lista en pocos días, mientras que un proyecto completo (web, app o varios procesos conectados) lleva varias semanas. Siempre te damos un plazo cerrado por adelantado, antes de empezar.
@@ -425,3 +472,12 @@ Sí. Nuestras soluciones se adaptan a cualquier sector: tiendas online, clínica
 100% gratuito, sin compromisos. En 30 minutos te decimos exactamente qué puedes automatizar y cuánto dinero y tiempo ahorrarías. Si no te interesa lo que te proponemos, sin problema.
 
 Depende de la complejidad de lo que necesitas. Primero hacemos el diagnóstico gratuito, y ahí te damos un presupuesto claro y sin letra pequeña. Sin sorpresas.
+
+## Así trabaja tu negocio mientras tú descansas
+
+1. Llega un mensaje
+2. La IA responde
+3. Agenda la cita
+4. Te avisa
+
+[Reservar diagnóstico gratuito](#contacto)

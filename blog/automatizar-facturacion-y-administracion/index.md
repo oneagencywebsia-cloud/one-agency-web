@@ -2,7 +2,7 @@
 
 > Cómo automatizar facturas, cobros, conciliación bancaria e informes con IA: qué se puede hacer, qué controles poner y qué normativa tener en cuenta.
 
-Fuente: https://one-agency.es/blog/automatizar-facturacion-y-administracion/
+Fuente: https://one-agency.es/blog\automatizar-facturacion-y-administracion/
 
 ---
 
@@ -12,7 +12,7 @@ Fuente: https://one-agency.es/blog/automatizar-facturacion-y-administracion/
 
 Facturas de proveedores, facturas a clientes, cobros e informes: la administración es el terreno donde la automatización devuelve más horas con menos riesgo, si se hace con controles.
 
-Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/)Actualizado el 21 de septiembre de 20265 min de lectura
+Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/)Actualizado el 1 de diciembre de 20266 min de lectura
 
 La administración de una pyme suele recaer en una o dos personas, o directamente en el propietario. Y consume tiempo en tareas que se repiten cada semana: registrar facturas, pasar datos entre programas, perseguir cobros, preparar la documentación para la gestoría.
 

@@ -1,10 +1,10 @@
 ---
-title: Diseño de webs profesionales para empresas
-seoTitle: Diseño web profesional para empresas | O.N.E Agency
-description: Webs y landing pages rápidas y pensadas para captar clientes, conectadas con tu CRM y tus automatizaciones. Diagnóstico gratuito de tu presencia digital.
-lead: Una web que carga rápido, se entiende en segundos y lleva cada contacto directo a tus sistemas. Diseñamos webs para captar clientes, no solo para "estar en internet".
+title: Diseño web con posicionamiento en Google
+seoTitle: Diseño web con posicionamiento en Google | O.N.E Agency
+description: Diseño web para empresas con SEO desde el primer día y posicionamiento mensual: ficha de Google, contenidos e informe claro. Diagnóstico gratuito.
+lead: Tu web lista en semanas y trabajada mes a mes para que te encuentre quien busca lo que ofreces. Diseño y posicionamiento, en un mismo servicio.
 cluster: automatizacion-ia
-serviceType: Diseño y desarrollo web profesional
+serviceType: Diseño web y posicionamiento en buscadores
 ---
 
 ## Una web pensada para convertir
@@ -21,6 +21,20 @@ Diseñamos webs corporativas y landing pages modernas, rápidas y optimizadas pa
 - **SEO técnico y de contenidos:** estructura de encabezados, datos estructurados, mapa del sitio y páginas orientadas a lo que buscan tus clientes.
 - **Conexión con tus herramientas:** cada formulario alimenta tu CRM, avisa a tu equipo y puede activar respuestas automáticas.
 - **Analítica** con respeto a la normativa de cookies y de privacidad.
+
+## Posicionamiento mes a mes
+
+La web publicada es el principio. Para que Google la enseñe hace falta seguir trabajando:
+
+- **Ficha de Google:** categorías, servicios, fotos y datos coherentes con la web.
+- **Contenidos:** páginas y artículos según lo que buscan tus clientes.
+- **Reseñas:** un sistema sencillo para pedírselas a clientes reales, sin comprarlas ni inventarlas.
+- **Revisión técnica:** indexación, velocidad y errores en Search Console.
+- **Informe mensual:** qué se ha hecho, apariciones, visitas y contactos.
+
+## Cuánto tarda
+
+La web está lista en semanas; el posicionamiento **suele tardar meses** y depende del sector, la zona y la competencia. Nadie puede garantizar un puesto concreto en Google, y desconfía de quien lo haga. El dominio, la web y la ficha de Google son tuyos, también si dejas el servicio.
 
 ## Web y automatización, juntas
 
@@ -43,8 +57,8 @@ Para que te encuentren en buscadores, la web necesita contenido útil y bien est
 2. **Propuesta:** estructura, alcance y plazos definidos.
 3. **Diseño y desarrollo:** con revisiones en momentos clave.
 4. **Pruebas:** velocidad, móvil, formularios y conexiones.
-5. **Lanzamiento y medición.**
-6. **Mantenimiento** opcional.
+5. **Lanzamiento y alta en Google.**
+6. **Posicionamiento mensual** y medición.
 
 ## Para quién es
 
@@ -67,9 +81,13 @@ Tu información de negocio, tus servicios, imágenes o logotipos y una idea de q
 
 Sí, incluimos la estructura y el consentimiento de cookies. Los textos legales conviene que los revise tu asesor para tu caso.
 
+### ¿Puedo contratar la web sin el posicionamiento?
+
+Sí. La web ya se entrega con el SEO de base. El posicionamiento mensual es lo que la sigue haciendo crecer.
+
 ### ¿Cuánto cuesta?
 
-Depende del tamaño, las funciones y las integraciones. Tras el diagnóstico te damos un presupuesto con alcance definido.
+La web es un pago por proyecto y el posicionamiento una cuota mensual. Ambos dependen del tamaño y de la competencia; tras el diagnóstico te damos un presupuesto con alcance definido.
 
 ### ¿Podré actualizar los contenidos yo mismo?
 

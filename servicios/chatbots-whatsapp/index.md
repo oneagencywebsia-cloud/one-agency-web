@@ -2,7 +2,7 @@
 
 > Asistentes de IA para WhatsApp que atienden a tus clientes 24 horas, agendan citas y derivan a tu equipo. Diagnóstico gratuito para ver si encaja.
 
-Fuente: https://one-agency.es/servicios/chatbots-whatsapp/
+Fuente: https://one-agency.es/servicios\chatbots-whatsapp/
 
 ---
 
@@ -10,11 +10,24 @@ Fuente: https://one-agency.es/servicios/chatbots-whatsapp/
 
 Atiende a tus clientes por WhatsApp a cualquier hora, con respuestas fiables basadas en la información de tu negocio y con paso a una persona cuando hace falta.
 
+[![](/media/servicios/whatsapp.webp)](/media/video/mensaje-de-noche.mp4)
+
+Vídeo ilustrativo generado con IA
+
 ## Qué es y qué resuelve
 
 Un asistente de IA para WhatsApp responde al instante a los mensajes de tus clientes con información de tu negocio: horarios, servicios, condiciones, disponibilidad, estado de un pedido. Puede recoger los datos de un presupuesto, agendar una cita y avisar a tu equipo cuando una conversación necesita a una persona.
 
 El resultado es **menos mensajes sin responder**, menos tiempo de tu equipo dedicado a preguntas repetitivas y atención también fuera de horario. Si quieres entender cómo funciona por dentro, lee la [guía de chatbots de WhatsApp para empresas](https://one-agency.es/blog/chatbot-whatsapp-empresas/).
+
+Así funciona, paso a paso
+
+Ver los pasos en texto
+
+1. **Tu cliente escribe:** por WhatsApp, a cualquier hora.
+2. **La IA responde:** con la información de tu negocio.
+3. **Agenda o recoge los datos:** cita, presupuesto o consulta.
+4. **Avisa a tu equipo:** cuando hace falta una persona.
 
 ## Qué incluye nuestro servicio
 

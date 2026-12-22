@@ -2,7 +2,7 @@
 
 > Automatizamos las tareas repetitivas de tu empresa con IA y n8n: captación, atención, facturación e informes. Empieza con un diagnóstico gratuito.
 
-Fuente: https://one-agency.es/servicios/automatizacion-con-ia/
+Fuente: https://one-agency.es/servicios\automatizacion-con-ia/
 
 ---
 
@@ -10,11 +10,24 @@ Fuente: https://one-agency.es/servicios/automatizacion-con-ia/
 
 Conectamos las herramientas que ya usas y ponemos a trabajar a la inteligencia artificial en los procesos repetitivos, para que tu equipo dedique su tiempo a lo que de verdad aporta valor.
 
+[![](/media/servicios/oficina.webp)](/media/video/oficina.mp4)
+
+Vídeo ilustrativo generado con IA
+
 ## Qué hacemos
 
 En O.N.E Agency diseñamos e implantamos **automatizaciones a medida** para empresas de toda España. Analizamos cómo trabajas hoy, detectamos qué tareas te quitan más horas y construimos flujos que las hacen por ti, con control humano donde importa.
 
 No vendemos "IA por la IA". Usamos inteligencia artificial cuando aporta algo (leer documentos, entender mensajes, clasificar, redactar) y reglas sencillas cuando es más fiable y barato. Si quieres entender el enfoque, lee la [guía de automatización de procesos con IA para pymes](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/).
+
+Así funciona, paso a paso
+
+Ver los pasos en texto
+
+1. **Llega una solicitud:** formulario, correo o mensaje.
+2. **Se registra sola:** en tu CRM u hoja de cálculo.
+3. **Respuesta al cliente:** confirmación al momento.
+4. **Seguimiento:** recordatorios sin olvidos.
 
 ## Qué podemos automatizar
 

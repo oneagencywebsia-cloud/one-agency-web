@@ -2,7 +2,7 @@
 
 > Cómo creamos la marca, la web y 22 guías de FishZone, un proyecto de pesca de Córdoba hecho por tres aficionados: SEO técnico y buscador a medida.
 
-Fuente: https://one-agency.es/casos/marca-y-web-de-pesca-fishzone/
+Fuente: https://one-agency.es/casos\marca-y-web-de-pesca-fishzone/
 
 ---
 
