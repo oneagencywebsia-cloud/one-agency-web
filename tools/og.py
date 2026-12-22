@@ -113,7 +113,7 @@ def front(path):
 
 
 count = 0
-make('Tu negocio en marcha. Nosotros nos encargamos de lo digital', 'Toda España', os.path.join(ROOT, 'og-image.jpg'))
+make('Que te elijan a ti. Una sola agencia para todo lo digital', 'Toda España', os.path.join(ROOT, 'og-image.jpg'))
 count += 1
 for f in sorted(glob.glob(os.path.join(ROOT, 'content/blog/*.md'))):
     fm = front(f)

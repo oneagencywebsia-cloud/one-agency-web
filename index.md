@@ -8,7 +8,7 @@ Fuente: https://one-agency.es/
 
 DISPONIBLE Aceptando nuevos proyectos
 
-# Tu negocio en marcha. Nosotros nos encargamos de lo digital
+# Que te elijan a ti. Una sola agencia para todo lo digital
 
 Diseño web y posicionamiento en Google · Santaella, Córdoba
 
