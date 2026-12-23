@@ -1,4 +1,4 @@
-# Diseño web con posicionamiento en Google | O.N.E Agency
+# Diseño web para empresas con SEO mensual | O.N.E Agency
 
 > Diseño web para empresas con SEO desde el primer día y posicionamiento mensual: ficha de Google, contenidos e informe claro. Diagnóstico gratuito.
 
@@ -19,6 +19,8 @@ Vídeo ilustrativo generado con IA
 Tener web no es lo mismo que tener una web que trabaje para tu negocio. La diferencia está en tres cosas: **velocidad**, **claridad** y **conexión con tus procesos**. Una web lenta o confusa pierde visitas antes de que lean nada, y una web desconectada te obliga a copiar a mano cada contacto que llega.
 
 Diseñamos webs corporativas y landing pages modernas, rápidas y optimizadas para captar clientes, y las conectamos con el resto de tus sistemas.
+
+Si tu empresa está en Córdoba, mira cómo trabajamos el [diseño web en Córdoba](https://one-agency.es/servicios/diseno-web-cordoba/).
 
 Así funciona, paso a paso
 

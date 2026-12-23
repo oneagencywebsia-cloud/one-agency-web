@@ -20,6 +20,8 @@ En O.N.E Agency diseñamos e implantamos **automatizaciones a medida** para empr
 
 No vendemos "IA por la IA". Usamos inteligencia artificial cuando aporta algo (leer documentos, entender mensajes, clasificar, redactar) y reglas sencillas cuando es más fiable y barato. Si quieres entender el enfoque, lee la [guía de automatización de procesos con IA para pymes](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/).
 
+Si tu empresa está en Córdoba, mira cómo trabajamos la [automatización con IA en Córdoba](https://one-agency.es/servicios/automatizacion-ia-cordoba/).
+
 Así funciona, paso a paso
 
 Ver los pasos en texto

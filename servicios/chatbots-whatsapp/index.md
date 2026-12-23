@@ -20,6 +20,8 @@ Un asistente de IA para WhatsApp responde al instante a los mensajes de tus clie
 
 El resultado es **menos mensajes sin responder**, menos tiempo de tu equipo dedicado a preguntas repetitivas y atención también fuera de horario. Si quieres entender cómo funciona por dentro, lee la [guía de chatbots de WhatsApp para empresas](https://one-agency.es/blog/chatbot-whatsapp-empresas/).
 
+Si tu empresa está en Córdoba, mira cómo trabajamos los [chatbots de WhatsApp en Córdoba](https://one-agency.es/servicios/chatbots-whatsapp-cordoba/).
+
 Así funciona, paso a paso
 
 Ver los pasos en texto
