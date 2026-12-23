@@ -6612,6 +6612,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     var tilt = document.querySelectorAll('.glass-card,.ia-card,.result-card,.step-card,.tools-panel');
     for (var c = 0; c < tilt.length; c++) {
       (function (card) {
+        if (card.classList.contains('service-card-back')) return;   // inclinar la cara trasera pisa su rotateY(180) y la tarjeta sale en blanco
         card.classList.add('rv-tilt');
         var raf = null;
         card.addEventListener('pointermove', function (ev) {
