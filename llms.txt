@@ -1,6 +1,6 @@
 # O.N.E Agency
 
-> Agencia de soluciones digitales de Santaella (Córdoba, España), fundada por Ángel Carrillo. Su servicio principal es el diseño web con posicionamiento en Google; además desarrolla automatizaciones con IA y chatbots de WhatsApp para pymes y empresas de oficios en Córdoba, Andalucía y toda España. Diagnóstico inicial gratuito.
+> Agencia de soluciones digitales de Santaella (Córdoba, España), fundada por Ángel Carrillo (CEO) con Telmo Gutiérrez como cofundador. Su servicio principal es el diseño web con posicionamiento en Google; además desarrolla automatizaciones con IA y chatbots de WhatsApp para pymes y empresas de oficios en Córdoba, Andalucía y toda España. Diagnóstico inicial gratuito.
 
 ## Servicios
 - [Diseño web con posicionamiento en Google](https://one-agency.es/servicios/webs-para-empresas/): Tu web lista en semanas y trabajada mes a mes para que te encuentre quien busca lo que ofreces.

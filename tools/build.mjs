@@ -394,7 +394,7 @@ const footer = () => `<footer class="ft"><div class="ft-in">
 <script>${SCRIPT}</script></body></html>`;
 
 const orgRef = { '@id': SITE + '/#organization' };
-const orgLd = () => ({ '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE + '/#organization', name: site.name, url: SITE + '/', logo: SITE + '/logo.png', email: 'oneagencywebsia@gmail.com', telephone: '+34684787701', address: { '@type': 'PostalAddress', addressLocality: 'Santaella', addressRegion: 'Córdoba', postalCode: '14546', addressCountry: 'ES' }, founder: { '@type': 'Person', name: site.author.name, url: site.author.url }, sameAs: site.author.sameAs.filter((u) => u.includes('linkedin') || u.includes('instagram')) });
+const orgLd = () => ({ '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE + '/#organization', name: site.name, url: SITE + '/', logo: SITE + '/logo.png', email: 'oneagencywebsia@gmail.com', telephone: '+34684787701', address: { '@type': 'PostalAddress', addressLocality: 'Santaella', addressRegion: 'Córdoba', postalCode: '14546', addressCountry: 'ES' }, founder: [{ '@type': 'Person', name: site.author.name, url: site.author.url }, { '@type': 'Person', name: 'Telmo Gutiérrez', jobTitle: 'Cofundador' }], sameAs: site.author.sameAs.filter((u) => u.includes('linkedin') || u.includes('instagram')) });
 const personLd = () => ({ '@type': 'Person', '@id': SITE + '/sobre-nosotros/#angel', name: site.author.name, url: site.author.url, jobTitle: site.author.role, sameAs: site.author.sameAs, worksFor: orgRef });
 const breadcrumbLd = (items) => ({
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -744,7 +744,7 @@ writeOut('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="
   const link = (u, t, d) => `- [${t}](${SITE}${u})${d ? ': ' + d : ''}`;
   const lines = [
     '# O.N.E Agency', '',
-    '> Agencia de soluciones digitales de Santaella (Córdoba, España), fundada por Ángel Carrillo. Su servicio principal es el diseño web con posicionamiento en Google; además desarrolla automatizaciones con IA y chatbots de WhatsApp para pymes y empresas de oficios en Córdoba, Andalucía y toda España. Diagnóstico inicial gratuito.', '',
+    '> Agencia de soluciones digitales de Santaella (Córdoba, España), fundada por Ángel Carrillo (CEO) con Telmo Gutiérrez como cofundador. Su servicio principal es el diseño web con posicionamiento en Google; además desarrolla automatizaciones con IA y chatbots de WhatsApp para pymes y empresas de oficios en Córdoba, Andalucía y toda España. Diagnóstico inicial gratuito.', '',
     '## Servicios',
     ...[...services].sort((a, b) => (b.url.includes('webs-para-empresas') - a.url.includes('webs-para-empresas'))).map((s) => link(s.url, s.fm.title, s.fm.lead ? s.fm.lead.split('. ')[0].replace(/\.$/, '') + '.' : '')),
     link('/soluciones-para-instaladores/', 'Soluciones para instaladores', 'web, presupuestos, documentación y captación para empresas de oficios.'), '',

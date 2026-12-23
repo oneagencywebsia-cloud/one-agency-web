@@ -432,8 +432,14 @@ y de lo que ha cambiado.
 
 CEO & Fundador
 
+Ángel Carrillo
+
 [in](https://www.linkedin.com/in/angelcarrillo-ia/)
 [ig](https://www.instagram.com/one.agency.es)
+
+Cofundador
+
+Telmo Gutiérrez
 
 QUIÉN HAY DETRÁS
 

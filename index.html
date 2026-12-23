@@ -93,14 +93,24 @@
       "url": "https://one-agency.es/logo.png"
     },
     "foundingDate": "2025",
-    "founder": {
-      "@type": "Person",
-      "name": "Ángel Carrillo",
-      "sameAs": [
-        "https://www.linkedin.com/in/angelcarrillo-ia/",
-        "https://www.instagram.com/one.agency.es"
-      ]
-    },
+    "founder": [
+      {
+        "@type": "Person",
+        "name": "Ángel Carrillo",
+        "jobTitle": "CEO y fundador",
+        "image": "https://one-agency.es/media/equipo/angel-carrillo.webp",
+        "sameAs": [
+          "https://www.linkedin.com/in/angelcarrillo-ia/",
+          "https://www.instagram.com/one.agency.es"
+        ]
+      },
+      {
+        "@type": "Person",
+        "name": "Telmo Gutiérrez",
+        "jobTitle": "Cofundador",
+        "image": "https://one-agency.es/media/equipo/telmo-gutierrez.webp"
+      }
+    ],
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Santaella",
@@ -1117,6 +1127,20 @@ ul {
   position: relative;
   filter: drop-shadow(0 0 30px rgba(59, 130, 246, 0.4)) drop-shadow(0 0 60px rgba(249, 115, 22, 0.2));
   animation: float 6s ease-in-out infinite;
+}
+
+.founder-avatar img {
+  display: block;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fff;
+}
+
+.founder-nombre {
+  margin: -8px 0 0;
+  font-weight: 800;
 }
 
 .founder-badge {
@@ -5122,34 +5146,19 @@ html body main section:not(.hero):not(.viaje):not(.manifiesto){padding-top:68px;
       <div class="founder-wrapper reveal">
         <div class="founder-avatar-wrap">
           <div class="founder-avatar">
-            <!-- FOTO REAL: sustituye este bloque por <img src="tu-foto.jpg" alt="Ángel Carrillo" width="110" height="110" style="border-radius:50%;object-fit:cover;" /> -->
-            <svg width="110" height="110" viewBox="0 0 110 110" fill="none" aria-label="Ángel Carrillo, CEO de O.N.E Agency" role="img">
-              <defs>
-                <linearGradient id="founder-ring" x1="0" y1="0" x2="110" y2="110" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#3B82F6" />
-                  <stop offset="100%" stop-color="#F97316" />
-                </linearGradient>
-                <linearGradient id="founder-fill-bg" x1="0" y1="0" x2="110" y2="110" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#1d4ed8" />
-                  <stop offset="100%" stop-color="#ea580c" />
-                </linearGradient>
-                <clipPath id="founder-clip">
-                  <circle cx="55" cy="55" r="44" />
-                </clipPath>
-              </defs>
-              <!-- Outer dashed ring -->
-              <circle cx="55" cy="55" r="54" stroke="url(#founder-ring)" stroke-width="2" stroke-dasharray="8 4" />
-              <!-- Background circle -->
-              <circle cx="55" cy="55" r="44" fill="url(#founder-fill-bg)" />
-              <!-- Initials "AC" -->
-              <text x="55" y="63" text-anchor="middle" font-family="'Archivo', system-ui, sans-serif" font-size="30" font-weight="800" fill="rgba(255,255,255,0.95)" letter-spacing="-1">ÁC</text>
-            </svg>
+            <img src="/media/equipo/angel-carrillo.webp" alt="Ángel Carrillo, CEO y fundador de O.N.E Agency" width="150" height="150" loading="lazy" decoding="async">
             <div class="founder-badge">CEO &amp; Fundador</div>
           </div>
+          <p class="founder-nombre">Ángel Carrillo</p>
           <div class="founder-socials">
             <a href="https://www.linkedin.com/in/angelcarrillo-ia/" target="_blank" rel="noopener noreferrer" class="social-link social-link-in" aria-label="LinkedIn">in</a>
             <a href="https://www.instagram.com/one.agency.es" target="_blank" rel="noopener noreferrer" class="social-link social-link-ig" aria-label="Instagram">ig</a>
           </div>
+          <div class="founder-avatar">
+            <img src="/media/equipo/telmo-gutierrez.webp" alt="Telmo Gutiérrez, cofundador de O.N.E Agency" width="150" height="150" loading="lazy" decoding="async">
+            <div class="founder-badge">Cofundador</div>
+          </div>
+          <p class="founder-nombre">Telmo Gutiérrez</p>
         </div>
         <div class="founder-content glass-card">
           <span class="section-tag">QUIÉN HAY DETRÁS</span>
