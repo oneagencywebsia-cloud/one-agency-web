@@ -22,6 +22,8 @@ El resultado es **menos mensajes sin responder**, menos tiempo de tu equipo dedi
 
 Si tu empresa está en Córdoba, mira cómo trabajamos los [chatbots de WhatsApp en Córdoba](https://one-agency.es/servicios/chatbots-whatsapp-cordoba/).
 
+Antes de decidir, puedes leer la guía de [chatbot para empresas](https://one-agency.es/blog/chatbot-whatsapp-empresas/).
+
 Así funciona, paso a paso
 
 Ver los pasos en texto

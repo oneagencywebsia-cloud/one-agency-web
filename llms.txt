@@ -23,7 +23,7 @@
 - [10 errores al automatizar una empresa (y cómo evitarlos)](https://one-agency.es/blog/errores-al-automatizar-una-empresa/): Los errores más frecuentes al automatizar procesos con IA en una pyme: desde elegir mal el primer proceso hasta olvidar el mantenimiento. Y cómo evitarlos.
 
 ### Chatbots y WhatsApp
-- [Chatbot de WhatsApp para empresas: guía completa](https://one-agency.es/blog/chatbot-whatsapp-empresas/): Qué es un chatbot de WhatsApp con IA, qué puede y no puede hacer, cómo funciona por dentro, qué exige la ley y cómo implantarlo paso a paso en tu empresa.
+- [Chatbot para empresas con WhatsApp: guía completa](https://one-agency.es/blog/chatbot-whatsapp-empresas/): Chatbot para empresas y pymes en WhatsApp: qué hace, tipos, de qué depende el precio, qué exige la ley y cómo ponerlo en marcha paso a paso.
 
 ### Herramientas: n8n, Make y Zapier
 - [n8n en español: qué es y cómo usarlo en tu empresa](https://one-agency.es/blog/n8n-que-es-y-como-usarlo-en-tu-empresa/): Qué es n8n, cómo funciona, qué puedes automatizar con él, cómo se compara con Make y Zapier y cuándo conviene alojarlo tú mismo. Guía para empresas.

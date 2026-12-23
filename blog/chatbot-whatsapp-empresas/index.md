@@ -1,6 +1,6 @@
-# Chatbot para empresas con WhatsApp e IA: guía completa
+# Chatbot para empresas en WhatsApp: precio y cómo montarlo
 
-> Qué es un chatbot de WhatsApp con IA, qué puede y no puede hacer, cómo funciona por dentro, qué exige la ley y cómo implantarlo paso a paso en tu empresa.
+> Chatbot para empresas y pymes en WhatsApp: qué hace, tipos, de qué depende el precio, qué exige la ley y cómo ponerlo en marcha paso a paso.
 
 Fuente: https://one-agency.es/blog\chatbot-whatsapp-empresas/
 
@@ -8,11 +8,13 @@ Fuente: https://one-agency.es/blog\chatbot-whatsapp-empresas/
 
 [Chatbots y WhatsApp](https://one-agency.es/blog/chatbots-whatsapp/)
 
-# Chatbot de WhatsApp para empresas: guía completa
+# Chatbot para empresas con WhatsApp: guía completa
 
 Cómo funciona un asistente de IA en WhatsApp, qué necesitas para ponerlo en marcha, qué exige la normativa y cómo evitar que dé mala imagen a tu marca.
 
-Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/)Actualizado el 1 de diciembre de 20268 min de lectura
+Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/)Actualizado el 23 de diciembre de 202610 min de lectura
+
+Un **chatbot para empresas** es un asistente automático que contesta a tus clientes por WhatsApp o en la web a cualquier hora, con la información de tu negocio, y pasa la conversación a una persona cuando hace falta. Sirve para preguntas frecuentes, citas, pedidos y solicitudes de presupuesto.
 
 En España WhatsApp es el canal donde tus clientes ya están. Preguntan horarios, piden cita, consultan el estado de un pedido o solicitan presupuesto. El problema es que un mensaje sin respuesta durante horas suele ser un cliente perdido, y atender el móvil fuera de horario no es sostenible.
 
@@ -21,6 +23,18 @@ Un **chatbot de WhatsApp con inteligencia artificial** responde al instante, a c
 **En 30 segundos**
 
 Para automatizar WhatsApp en serio necesitas la API oficial de WhatsApp Business (no basta la app normal), un sistema que gestione la conversación, una base de conocimiento con la información real de tu negocio y una regla clara de cuándo pasa a una persona. Con eso se pueden resolver solas muchas consultas repetitivas.
+
+## Chatbot para empresas: tipos y cuál elegir
+
+Un **chatbot para empresas** es un programa que atiende conversaciones con clientes de forma automática por WhatsApp, web u otros canales. Según cómo esté construido, cambia lo que puede hacer y lo que cuesta mantenerlo:
+
+| Tipo | Cómo responde | Mejor para | Límite principal |
+| --- | --- | --- | --- |
+| Bot de menú | Opciones cerradas con botones | Procesos muy simples y repetitivos | Se pierde si el cliente escribe fuera del guion |
+| Asistente con IA | Lenguaje natural basado en la información de tu negocio | Dudas abiertas y atención general | Hay que limitar lo que puede afirmar y revisar conversaciones |
+| Híbrido | Flujos guiados para lo crítico e IA para entender la intención | La mayoría de pymes y empresas de oficios | Requiere diseñar bien el traspaso a una persona |
+
+Para una pyme, lo habitual es empezar por un caso de uso acotado (citas, solicitudes de presupuesto o preguntas frecuentes) y ampliar después con datos reales. Si estás en Andalucía, mira cómo lo planteamos en [chatbots de WhatsApp con IA en Córdoba](https://one-agency.es/servicios/chatbots-whatsapp-cordoba/) o consulta el [servicio de chatbots y WhatsApp](https://one-agency.es/servicios/chatbots-whatsapp/).
 
 ## Qué es un chatbot de WhatsApp con IA
 
@@ -88,6 +102,10 @@ Un chatbot no es solo tecnología; es diseño de atención al cliente.
 - **Ofrece siempre una salida a una persona.** "Escribe 'persona' y te atiende alguien del equipo" reduce la frustración.
 - **Ten un plan para lo inesperado.** Audios, imágenes, idiomas distintos, mensajes fuera de tema.
 
+**Calcula tu ahorro en 1 minuto**
+
+Con nuestra [calculadora de ahorro por automatización](https://one-agency.es/recursos/calculadora-ahorro-automatizacion/) puedes estimar cuántas horas y cuánto dinero al año te devolvería automatizar tus tareas repetitivas.
+
 ## Aspectos legales que no debes ignorar
 
 Esto no es asesoramiento jurídico, pero estos puntos aparecen siempre:
@@ -99,23 +117,7 @@ Esto no es asesoramiento jurídico, pero estos puntos aparecen siempre:
 
 Hablamos más de esto en [ChatGPT y agentes de IA para empresas](https://one-agency.es/blog/chatgpt-y-agentes-de-ia-para-empresas/).
 
-**Calcula tu ahorro en 1 minuto**
-
-Con nuestra [calculadora de ahorro por automatización](https://one-agency.es/recursos/calculadora-ahorro-automatizacion/) puedes estimar cuántas horas y cuánto dinero al año te devolvería automatizar tus tareas repetitivas.
-
-## Chatbot para empresas: tipos y cuál elegir
-
-Un **chatbot para empresas** es un programa que atiende conversaciones con clientes de forma automática por WhatsApp, web u otros canales. Según cómo esté construido, cambia lo que puede hacer y lo que cuesta mantenerlo:
-
-| Tipo | Cómo responde | Mejor para | Límite principal |
-| --- | --- | --- | --- |
-| Bot de menú | Opciones cerradas con botones | Procesos muy simples y repetitivos | Se pierde si el cliente escribe fuera del guion |
-| Asistente con IA | Lenguaje natural basado en la información de tu negocio | Dudas abiertas y atención general | Hay que limitar lo que puede afirmar y revisar conversaciones |
-| Híbrido | Flujos guiados para lo crítico e IA para entender la intención | La mayoría de pymes y empresas de oficios | Requiere diseñar bien el traspaso a una persona |
-
-Para una pyme, lo habitual es empezar por un caso de uso acotado (citas, solicitudes de presupuesto o preguntas frecuentes) y ampliar después con datos reales. Si estás en Andalucía, mira cómo lo planteamos en [chatbots de WhatsApp con IA en Córdoba](https://one-agency.es/servicios/chatbots-whatsapp-cordoba/) o consulta el [servicio de chatbots y WhatsApp](https://one-agency.es/servicios/chatbots-whatsapp/).
-
-## Cuánto cuesta
+## Cuánto cuesta un chatbot para empresas
 
 El coste se compone de varias partes: la implantación (diseño, base de conocimiento, integraciones), el coste recurrente de mensajes de WhatsApp y de uso del modelo de IA, y el mantenimiento. Tienes el desglose en [cuánto cuesta un chatbot de WhatsApp para empresas](https://one-agency.es/blog/cuanto-cuesta-un-chatbot-de-whatsapp-para-empresas/) y una visión más amplia en [cuánto cuesta automatizar una empresa](https://one-agency.es/blog/cuanto-cuesta-automatizar-una-empresa/).
 
@@ -166,6 +168,22 @@ Si se respetan las políticas de WhatsApp (consentimiento, plantillas aprobadas,
 ¿Puede atender en varios idiomas?
 
 Sí. Los modelos actuales manejan bien varios idiomas, pero conviene revisar la calidad en cada uno con tu vocabulario específico.
+
+¿Quién puede montarme un asistente que conteste a mis clientes por WhatsApp?
+
+Una agencia o un profesional que trabaje con la API oficial de WhatsApp Business. En O.N.E Agency lo montamos a medida: preparamos la información de tu negocio, conectamos tu agenda o tu CRM y dejamos el paso a una persona. Trabajamos desde Santaella (Córdoba) para empresas de toda España.
+
+¿Cuál es el mejor chatbot de WhatsApp para empresas?
+
+No hay uno mejor para todos. Si solo necesitas respuestas de bienvenida y ausencia, basta la app WhatsApp Business. Si quieres que entienda mensajes libres, agende citas o consulte tus sistemas, necesitas un asistente con IA conectado por la API.
+
+¿Cómo contrato un chatbot para mi empresa?
+
+Empieza por reunir las preguntas que más te repiten y decidir qué acción quieres que haga el bot. Con eso se puede definir el alcance, los costes recurrentes y el plazo. Antes de firmar, repasa qué debe incluir un presupuesto .
+
+¿Qué conviene más, un chatbot de WhatsApp o un agente de voz?
+
+Depende de por dónde te contacten. Si tus clientes escriben, empieza por WhatsApp: queda todo registrado y es más fácil de supervisar. El agente de voz tiene sentido cuando se pierden muchas llamadas, y añade complejidad.
 
 **Ángel Carrillo** · Fundador de O.N.E Agency
 

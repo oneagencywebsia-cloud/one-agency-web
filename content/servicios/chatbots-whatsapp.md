@@ -15,6 +15,8 @@ El resultado es **menos mensajes sin responder**, menos tiempo de tu equipo dedi
 
 Si tu empresa está en Córdoba, mira cómo trabajamos los [chatbots de WhatsApp en Córdoba](/servicios/chatbots-whatsapp-cordoba/).
 
+Antes de decidir, puedes leer la guía de [chatbot para empresas](/blog/chatbot-whatsapp-empresas/).
+
 ## Qué incluye nuestro servicio
 
 - **Diseño de la conversación:** tono de marca, casos que resuelve y casos que deriva.

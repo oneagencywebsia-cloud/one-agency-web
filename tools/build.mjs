@@ -574,7 +574,7 @@ function clusterPage(c) {
   return `${head({ title: c.seoTitle || `${c.name}: guías y artículos | O.N.E Agency`, desc: c.seoDesc || c.desc, url, jsonld: ld })}<body>${header()}
 ${crumbsHtml([['Inicio', '/'], ['Blog', '/blog/'], [c.name, url]])}
 <main class="hub" id="main"><span class="kick">${esc(c.name)}</span><h1>${esc(c.name)}</h1><p class="lead" style="max-width:760px">${esc(c.desc)}</p>${c.intro ? `<p style="max-width:760px">${esc(c.intro)}</p>` : ''}
-<div class="grid">${list.map(cardHtml).join('')}</div>${body ? `\n<div style="max-width:820px">${body}</div>` : ''}
+${body ? `<div style="max-width:820px">${body}</div>\n<h2>Todas las guías de ${esc(c.name)}</h2>` : ''}<div class="grid">${list.map(cardHtml).join('')}</div>
 ${relatedCases.length ? `<h2>Casos de éxito de este tema</h2><p class="sub">Empresas reales a las que ya se lo hemos construido.</p><div class="grid">${relatedCases.map(caseCardHtml).join('')}</div>` : ''}
 ${ctaBox(c.id, 'cluster-' + c.id, '', 'cluster')}
 </main>${footer()}`;

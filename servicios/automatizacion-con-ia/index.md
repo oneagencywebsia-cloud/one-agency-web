@@ -22,6 +22,8 @@ No vendemos "IA por la IA". Usamos inteligencia artificial cuando aporta algo (l
 
 Si tu empresa está en Córdoba, mira cómo trabajamos la [automatización con IA en Córdoba](https://one-agency.es/servicios/automatizacion-ia-cordoba/).
 
+Si estás empezando, aquí explicamos qué es la [automatización con IA](https://one-agency.es/blog/automatizacion-ia/) con ejemplos.
+
 Así funciona, paso a paso
 
 Ver los pasos en texto

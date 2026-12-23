@@ -1,6 +1,6 @@
-# Automatización con IA para pymes: guías y ejemplos
+# Automatización con IA para empresas: qué es y ejemplos
 
-> Cómo automatizar los procesos de una pyme con inteligencia artificial: qué automatizar primero, cómo empezar paso a paso y qué errores evitar.
+> Qué es la automatización de procesos con IA, ejemplos reales por área y sector, por dónde empezar y de qué dependen el coste y el plazo.
 
 Fuente: https://one-agency.es/blog\automatizacion-ia/
 
@@ -14,13 +14,21 @@ Cómo automatizar procesos de una pyme con inteligencia artificial: qué automat
 
 Automatizar con IA no es instalar una herramienta mágica: es decidir qué tareas repetitivas te quitan tiempo, ordenarlas y conectarlas. Aquí reunimos las guías para empezar con criterio, elegir qué automatizar primero y evitar los errores habituales en una pyme.
 
-[Guía completaAutomatización de procesos con IA para pymes: guía completaQué es la automatización de procesos con IA, qué tareas de una pyme puedes automatizar, cómo implantarla paso a paso y qué errores evitar.9 min de lectura](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/)[Automatización con IA10 errores al automatizar una empresa (y cómo evitarlos)Los errores más frecuentes al automatizar procesos con IA en una pyme: desde elegir mal el primer proceso hasta olvidar el mantenimiento. Y cómo evitarlos.3 min de lectura](https://one-agency.es/blog/errores-al-automatizar-una-empresa/)
-
 ## Qué es la automatización con IA
 
 La automatización con IA consiste en que un sistema haga por ti una tarea repetitiva, incluso cuando la información llega desordenada: un correo, un PDF o un mensaje de WhatsApp. Las reglas fijas resuelven los pasos previsibles y la inteligencia artificial interpreta el contenido. Las personas revisan las excepciones y toman las decisiones.
 
 Si quieres entender cómo funciona por dentro y cómo implantarla, tienes la [guía de automatización de procesos con IA para pymes](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/).
+
+## Automatización de procesos con IA: un ejemplo
+
+Automatizar un proceso es encadenar sus pasos para que avance solo. Así quedaría el de una solicitud de presupuesto:
+
+1. Llega un mensaje por WhatsApp o desde la web.
+2. La IA entiende qué pide el cliente y pregunta lo que falta.
+3. El sistema lo registra en tu CRM o en tu hoja de trabajo.
+4. Prepara un borrador de presupuesto y avisa a una persona para que lo revise.
+5. Si el cliente no contesta, le recuerda la propuesta.
 
 ## Qué se puede automatizar con IA en una empresa
 
@@ -78,3 +86,19 @@ No siempre. Muchas automatizaciones conectan las herramientas que ya tienes. Los
 ¿La IA sustituye al equipo?
 
 El objetivo es quitar tareas repetitivas. Las decisiones, las excepciones y el trato delicado con clientes deben seguir en manos de personas.
+
+¿Qué es la automatización de procesos con IA?
+
+Es encadenar las tareas de un proceso de tu empresa para que se ejecuten solas, usando inteligencia artificial en los pasos que exigen entender texto, documentos o mensajes. Una persona supervisa las excepciones.
+
+¿Cómo puedo automatizar procesos en mi empresa con inteligencia artificial?
+
+Apunta las tareas repetitivas de una semana, elige una frecuente y fácil de corregir, define sus pasos, haz un piloto con casos reales y mide el tiempo que ahorra antes de ampliar.
+
+¿Quién puede automatizar los procesos de mi pyme?
+
+Una agencia de automatización o un profesional que conozca tus herramientas. O.N.E Agency lo hace desde Santaella (Córdoba) para pymes de toda España, empezando por un diagnóstico gratuito.
+
+## Todas las guías de Automatización con IA
+
+[Guía completaAutomatización de procesos con IA para pymes: guía completaQué es la automatización de procesos con IA, qué tareas de una pyme puedes automatizar, cómo implantarla paso a paso y qué errores evitar.9 min de lectura](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/)[Automatización con IA10 errores al automatizar una empresa (y cómo evitarlos)Los errores más frecuentes al automatizar procesos con IA en una pyme: desde elegir mal el primer proceso hasta olvidar el mantenimiento. Y cómo evitarlos.3 min de lectura](https://one-agency.es/blog/errores-al-automatizar-una-empresa/)

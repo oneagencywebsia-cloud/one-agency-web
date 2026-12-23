@@ -15,6 +15,8 @@ No vendemos "IA por la IA". Usamos inteligencia artificial cuando aporta algo (l
 
 Si tu empresa está en Córdoba, mira cómo trabajamos la [automatización con IA en Córdoba](/servicios/automatizacion-ia-cordoba/).
 
+Si estás empezando, aquí explicamos qué es la [automatización con IA](/blog/automatizacion-ia/) con ejemplos.
+
 ## Qué podemos automatizar
 
 - **Captación de clientes:** cada contacto (web, WhatsApp, redes) va al CRM con respuesta inmediata y aviso a tu equipo.

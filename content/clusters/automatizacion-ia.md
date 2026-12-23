@@ -4,6 +4,16 @@ La automatización con IA consiste en que un sistema haga por ti una tarea repet
 
 Si quieres entender cómo funciona por dentro y cómo implantarla, tienes la [guía de automatización de procesos con IA para pymes](/blog/automatizacion-de-procesos-con-ia-pymes/).
 
+## Automatización de procesos con IA: un ejemplo
+
+Automatizar un proceso es encadenar sus pasos para que avance solo. Así quedaría el de una solicitud de presupuesto:
+
+1. Llega un mensaje por WhatsApp o desde la web.
+2. La IA entiende qué pide el cliente y pregunta lo que falta.
+3. El sistema lo registra en tu CRM o en tu hoja de trabajo.
+4. Prepara un borrador de presupuesto y avisa a una persona para que lo revise.
+5. Si el cliente no contesta, le recuerda la propuesta.
+
 ## Qué se puede automatizar con IA en una empresa
 
 | Área | Ejemplos habituales | Guía |
@@ -60,3 +70,15 @@ No siempre. Muchas automatizaciones conectan las herramientas que ya tienes. Los
 ### ¿La IA sustituye al equipo?
 
 El objetivo es quitar tareas repetitivas. Las decisiones, las excepciones y el trato delicado con clientes deben seguir en manos de personas.
+
+### ¿Qué es la automatización de procesos con IA?
+
+Es encadenar las tareas de un proceso de tu empresa para que se ejecuten solas, usando inteligencia artificial en los pasos que exigen entender texto, documentos o mensajes. Una persona supervisa las excepciones.
+
+### ¿Cómo puedo automatizar procesos en mi empresa con inteligencia artificial?
+
+Apunta las tareas repetitivas de una semana, elige una frecuente y fácil de corregir, define sus pasos, haz un piloto con casos reales y mide el tiempo que ahorra antes de ampliar.
+
+### ¿Quién puede automatizar los procesos de mi pyme?
+
+Una agencia de automatización o un profesional que conozca tus herramientas. O.N.E Agency lo hace desde Santaella (Córdoba) para pymes de toda España, empezando por un diagnóstico gratuito.
