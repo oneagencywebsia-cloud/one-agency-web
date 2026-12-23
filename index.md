@@ -435,7 +435,7 @@ CEO & Fundador
 Ángel Carrillo
 
 [in](https://www.linkedin.com/in/angelcarrillo-ia/)
-[ig](https://www.instagram.com/one.agency.es)
+[ig](https://www.instagram.com/an.carrilloo)
 
 Cofundador
 

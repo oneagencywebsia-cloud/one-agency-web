@@ -394,7 +394,7 @@ const footer = () => `<footer class="ft"><div class="ft-in">
 <script>${SCRIPT}</script></body></html>`;
 
 const orgRef = { '@id': SITE + '/#organization' };
-const orgLd = () => ({ '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE + '/#organization', name: site.name, url: SITE + '/', logo: SITE + '/logo.png', email: 'oneagencywebsia@gmail.com', telephone: '+34684787701', address: { '@type': 'PostalAddress', addressLocality: 'Santaella', addressRegion: 'Córdoba', postalCode: '14546', addressCountry: 'ES' }, founder: [{ '@type': 'Person', name: site.author.name, url: site.author.url }, { '@type': 'Person', name: 'Telmo Gutiérrez', jobTitle: 'Cofundador' }], sameAs: site.author.sameAs.filter((u) => u.includes('linkedin') || u.includes('instagram')) });
+const orgLd = () => ({ '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE + '/#organization', name: site.name, url: SITE + '/', logo: SITE + '/logo.png', email: 'oneagencywebsia@gmail.com', telephone: '+34684787701', address: { '@type': 'PostalAddress', addressLocality: 'Santaella', addressRegion: 'Córdoba', postalCode: '14546', addressCountry: 'ES' }, founder: [{ '@type': 'Person', name: site.author.name, url: site.author.url }, { '@type': 'Person', name: 'Telmo Gutiérrez', jobTitle: 'Cofundador' }], sameAs: [...site.author.sameAs.filter((u) => u.includes('linkedin')), 'https://www.instagram.com/one.agency.es'] });
 const personLd = () => ({ '@type': 'Person', '@id': SITE + '/sobre-nosotros/#angel', name: site.author.name, url: site.author.url, jobTitle: site.author.role, sameAs: site.author.sameAs, worksFor: orgRef });
 const breadcrumbLd = (items) => ({
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
