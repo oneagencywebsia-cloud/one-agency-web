@@ -63,7 +63,7 @@
       cintas.push({ caja: c, tira: c.firstChild, dir: i % 2 ? 1 : -1 });
     });
 
-    var fotos = [].slice.call(document.querySelectorAll('.split-media video, article figure video, article figure img, .case-shot'));
+    var fotos = [].slice.call(document.querySelectorAll('.split-media video, article figure video, article figure img'));
     var mf = document.getElementById('manifiesto'), palabras = [], encendidas = -1;
     if (mf && innerHeight >= 500) {
       mf.classList.add('on');

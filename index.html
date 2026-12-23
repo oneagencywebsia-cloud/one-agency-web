@@ -4483,7 +4483,7 @@ html body main section:not(.hero):not(.viaje):not(.manifiesto){padding-top:68px;
   var pasos=s.querySelectorAll('.vj-paso'),esc=s.querySelectorAll('.vj-escena'),act=-1,espera=false;
   function pintar(){
     espera=false;
-    var r=s.getBoundingClientRect(),total=r.height-innerHeight,p=Math.min(1,Math.max(0,-r.top/total));
+    var r=s.getBoundingClientRect(),total=r.height-innerHeight,p=Math.min(1,Math.max(0,-r.top/total));
     var i=Math.min(esc.length-1,Math.floor(p*esc.length));
     if(i===act)return;
     act=i;
@@ -6845,7 +6845,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       cintas.push({ caja: c, tira: c.firstChild, dir: i % 2 ? 1 : -1 });
     });
 
-    var fotos = [].slice.call(document.querySelectorAll('.split-media video, article figure video, article figure img, .case-shot'));
+    var fotos = [].slice.call(document.querySelectorAll('.split-media video, article figure video, article figure img'));
     var mf = document.getElementById('manifiesto'), palabras = [], encendidas = -1;
     if (mf && innerHeight >= 500) {
       mf.classList.add('on');
