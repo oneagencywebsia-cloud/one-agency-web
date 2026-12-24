@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>CRM · O.N.E Agency</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400 800;font-stretch:100% 125%;font-display:swap;src:url(/fonts/archivo-latin-v2.woff2) format('woff2')}
+:root{--blue:#2563EB;--orange:#F97316;--violet:#8B5CF6;--green:#16A34A;--red:#DC2626;--text:#0F172A;--text3:#475569;--line:rgba(15,23,42,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:'Archivo',system-ui,sans-serif;color:var(--text);min-height:100vh;background:
+ radial-gradient(60vw 50vh at 8% 0%,rgba(59,130,246,.20),transparent 70%),
+ radial-gradient(55vw 50vh at 100% 4%,rgba(249,115,22,.18),transparent 70%),
+ radial-gradient(70vw 60vh at 55% 100%,rgba(139,92,246,.14),transparent 70%),#fff;background-attachment:fixed}
+button,input,textarea{font:inherit;color:inherit}
+button,a.btn{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:12px;min-height:44px;padding:0 16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--text)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,.card:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.primary{background:linear-gradient(135deg,#1D4ED8,#3B82F6);color:#fff!important;border:0;box-shadow:0 14px 30px -14px rgba(37,99,235,.8)}
+input,textarea{width:100%;border:1px solid rgba(15,23,42,.16);border-radius:12px;padding:11px 14px;background:#fff;font-size:16px}
+.logo{border-radius:50%;display:block}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;font-stretch:112%}
+.marca span{background:linear-gradient(90deg,var(--blue),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* entrada */
+#entrada{min-height:100vh;display:grid;place-items:center;padding:24px}
+#entrada form{width:min(360px,100%);background:#fff;border-radius:24px;padding:32px 26px;box-shadow:0 40px 80px -30px rgba(37,99,235,.45),0 16px 36px -18px rgba(249,115,22,.3);display:grid;gap:14px;justify-items:center;text-align:center}
+#entrada p{color:var(--text3);font-size:.9rem}
+#entrada .primary{width:100%}
+.error{color:var(--red);font-weight:600;font-size:.88rem;min-height:1.2em}
+
+header{display:flex;align-items:center;gap:10px;padding:14px clamp(14px,3vw,32px);flex-wrap:wrap}
+header .marca{margin-right:auto}
+header input{width:min(260px,100%)}
+main{padding:0 clamp(14px,3vw,32px) 90px}
+.cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.cifra{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 18px 40px -24px rgba(37,99,235,.45)}
+.cifra b{display:block;font-size:clamp(1.8rem,5vw,2.6rem);font-stretch:118%;line-height:1}
+.cifra small{color:var(--text3);font-weight:600}
+.cifra:nth-child(1) b{color:var(--blue)}.cifra:nth-child(2) b{color:var(--orange)}.cifra:nth-child(3) b{color:var(--green)}
+
+.pestanas{display:none}
+.tablero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+.columna{background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:20px;padding:10px;min-height:220px}
+.columna.destino{border-color:var(--blue);background:rgba(59,130,246,.10)}
+.columna h2{display:flex;align-items:center;gap:8px;font-size:.98rem;padding:4px 6px 10px;font-stretch:112%}
+.columna h2 i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.columna h2 em{margin-left:auto;font-style:normal;color:var(--text3);font-weight:600}
+.vacio{color:var(--text3);font-size:.85rem;text-align:center;padding:22px 8px}
+.card{background:#fff;border-radius:16px;padding:12px;margin-bottom:10px;border:1px solid var(--line);box-shadow:0 14px 28px -20px rgba(15,23,42,.5);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 22px 36px -22px rgba(37,99,235,.6)}
+.quien{display:flex;gap:10px;align-items:center}
+.inicial{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(140deg,#3B82F6,#1D4ED8)}
+.card:nth-child(even) .inicial{background:linear-gradient(140deg,#FB923C,#EA580C)}
+.quien div{min-width:0}
+.quien b,.quien small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.quien small{color:var(--text3);font-size:.82rem}
+.dias{display:inline-block;margin-top:10px;font-size:.76rem;font-weight:700;border-radius:99px;padding:4px 10px;background:rgba(22,163,74,.12);color:#15803D}
+.dias.medio{background:rgba(249,115,22,.14);color:#C2410C}
+.dias.tarde{background:rgba(220,38,38,.12);color:#B91C1C}
+.acciones{display:flex;gap:6px;margin-top:10px}
+.acciones a.btn{flex:1;min-height:40px;padding:0 6px;font-size:.82rem}
+.acciones a.wa{background:rgba(37,211,102,.14);border-color:rgba(37,211,102,.4);color:#067A46}
+.pie{margin-top:18px;text-align:center}
+.pie button{background:none;border:0;color:var(--text3);font-weight:600;text-decoration:underline}
+
+dialog{border:0;border-radius:24px;padding:22px;width:min(480px,calc(100vw - 20px));max-height:92vh;margin:auto;box-shadow:0 50px 100px -30px rgba(15,23,42,.55);color:var(--text)}
+dialog::backdrop{background:rgba(15,23,42,.42)}
+dialog h3{font-size:1.35rem;font-stretch:112%}
+.cab{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px}
+.datos{display:grid;gap:4px;color:var(--text3);font-size:.9rem;margin-bottom:14px;overflow-wrap:anywhere}
+.datos a{color:var(--blue)}
+.pasos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 14px}
+.pasos button[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
+dialog label input,dialog label textarea{font-weight:400}
+dialog label{display:grid;gap:6px;font-weight:700;font-size:.88rem;margin-bottom:10px}
+.fila{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.fila>*{flex:1}
+#aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--text);color:#fff;border-radius:99px;padding:12px 20px;font-weight:600;font-size:.9rem;z-index:9;max-width:92vw;text-align:center}
+
+@media(max-width:860px){
+ header input{order:5;width:100%}
+ .pestanas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+ .pestanas button{flex-direction:column;gap:0;padding:6px 2px;font-size:.74rem;min-height:52px}
+ .pestanas button[aria-selected="true"]{background:var(--c);border-color:var(--c);color:#fff}
+ .tablero{grid-template-columns:1fr}
+ .columna{display:none}.columna.activa{display:block}
+ .columna h2{display:none}
+ .cifra{padding:12px 10px}.cifra small{font-size:.72rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<section id="entrada" hidden>
+  <form id="f-entrada">
+    <img class="logo" src="/logo.png" width="96" height="96" alt="O.N.E Agency">
+    <div class="marca">O.N.E <span>CRM</span></div>
+    <p>Escribe tu clave de acceso.</p>
+    <input id="clave" type="password" autocomplete="current-password" aria-label="Clave de acceso" required>
+    <button class="primary">Entrar</button>
+    <div class="error" id="e-entrada" role="alert"></div>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <div class="marca"><img class="logo" src="/logo.png" width="40" height="40" alt="">O.N.E <span>CRM</span></div>
+    <input id="buscar" type="search" placeholder="Buscar nombre o negocio" aria-label="Buscar">
+    <button id="b-recargar" aria-label="Actualizar" title="Actualizar">↻</button>
+    <button class="primary" id="b-nuevo">+ Contacto</button>
+  </header>
+  <main>
+    <div class="cifras" id="cifras"></div>
+    <div class="pestanas" id="pestanas" role="tablist"></div>
+    <div class="tablero" id="tablero"></div>
+    <div class="pie">
+      <button id="b-descartados"></button>
+      <button id="b-salir">Cerrar sesión</button>
+    </div>
+  </main>
+</div>
+
+<dialog id="ficha"></dialog>
+<div id="aviso" role="status" hidden></div>
+
+<script>
+'use strict';
+const API = 'https://angel-n8nprobar.p08ks6.easypanel.host/webhook/one-agency-crm';
+const ETAPAS = [['nuevo','Nuevos','#2563EB'],['hablando','Hablando','#8B5CF6'],['propuesta','Propuesta','#EA580C'],['cliente','Clientes','#16A34A']];
+const $ = id => document.getElementById(id);
+let contactos = [], activa = 'nuevo', verDescartados = false, temporizador;
+let clave = localStorage.getItem('crm-clave') || '';
+
+function h(tag, props, ...hijos) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'class') el.className = v;
+    else el.setAttribute(k, v);
+  }
+  el.append(...hijos.filter(x => x !== null && x !== undefined && x !== false));
+  return el;
+}
+
+async function api(datos) {
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CRM-Clave': clave }, body: JSON.stringify(datos) });
+  if (r.status === 401 || r.status === 403) { salir(); throw new Error('La clave no es correcta'); }
+  if (!r.ok) throw new Error('El servidor no responde');
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error);
+  return j;
+}
+
+function aviso(texto) {
+  const a = $('aviso');
+  a.textContent = texto; a.hidden = false;
+  clearTimeout(temporizador);
+  temporizador = setTimeout(() => a.hidden = true, 3200);
+}
+
+async function cargar() {
+  contactos = (await api({ accion: 'listar' })).contactos;
+  $('entrada').hidden = true; $('app').hidden = false;
+  pintar();
+}
+
+function salir() {
+  clave = ''; localStorage.removeItem('crm-clave');
+  contactos = [];
+  $('ficha').close(); $('app').hidden = true; $('entrada').hidden = false;
+}
+
+function diasDesde(texto) {
+  const [d, m, a] = String(texto || '').split('/').map(Number);
+  if (!a) return null;
+  const hoy = new Date();
+  return Math.max(0, Math.round((Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) - Date.UTC(a, m - 1, d)) / 864e5));
+}
+const atrasado = c => ['nuevo','hablando','propuesta'].includes(c.etapa) && diasDesde(c.ultimo) >= 3;
+const numeroDe = c => {
+  let n = c.telefono.replace(/[^\d+]/g, '').replace(/^\+|^00/, '');
+  if (n.length === 9) n = '34' + n;
+  return n.length >= 9 ? n : '';
+};
+
+function accionesDe(c) {
+  const n = numeroDe(c), parar = e => e.stopPropagation();
+  return h('div', { class: 'acciones' },
+    n && h('a', { class: 'btn wa', href: 'https://wa.me/' + n, target: '_blank', rel: 'noopener noreferrer', onclick: parar }, 'WhatsApp'),
+    n && h('a', { class: 'btn', href: 'tel:+' + n, onclick: parar }, 'Llamar'),
+    c.email && h('a', { class: 'btn', href: 'mailto:' + encodeURIComponent(c.email).replace('%40', '@'), onclick: parar }, 'Email'));
+}
+
+function tarjeta(c) {
+  const d = diasDesde(c.ultimo);
+  const texto = d === null ? '' : d === 0 ? 'Hablado hoy' : d === 1 ? 'Hace 1 día' : 'Hace ' + d + ' días';
+  return h('article', { class: 'card', tabindex: '0', draggable: 'true',
+      onclick: () => abrir(c),
+      onkeydown: e => { if (e.key === 'Enter' && e.target === e.currentTarget) abrir(c); },
+      ondragstart: e => e.dataTransfer.setData('text/plain', c.clave) },
+    h('div', { class: 'quien' },
+      h('span', { class: 'inicial', 'aria-hidden': 'true' }, c.nombre.charAt(0).toUpperCase()),
+      h('div', {}, h('b', {}, c.nombre), h('small', {}, c.empresa || c.sector || c.email || c.telefono))),
+    texto && c.etapa !== 'cliente' && c.etapa !== 'descartado' && h('span', { class: 'dias' + (d >= 7 ? ' tarde' : d >= 3 ? ' medio' : '') }, texto),
+    accionesDe(c));
+}
+
+function pintar() {
+  const q = $('buscar').value.trim().toLowerCase();
+  const vistos = contactos.filter(c => !q || (c.nombre + ' ' + c.empresa + ' ' + c.email + ' ' + c.telefono).toLowerCase().includes(q));
+  const cuantos = e => contactos.filter(c => c.etapa === e).length;
+  $('cifras').replaceChildren(...[[cuantos('nuevo'), 'por contestar'], [contactos.filter(atrasado).length, 'esperando 3 días o más'], [cuantos('cliente'), 'clientes']]
+    .map(([n, t]) => h('div', { class: 'cifra' }, h('b', {}, String(n)), h('small', {}, t))));
+
+  const columnas = verDescartados ? [['descartado','Descartados','#64748B']] : ETAPAS;
+  if (verDescartados) activa = 'descartado'; else if (activa === 'descartado') activa = 'nuevo';
+  $('pestanas').hidden = verDescartados;
+  $('pestanas').replaceChildren(...ETAPAS.map(([id, nombre, color]) => h('button', { role: 'tab', 'aria-selected': String(id === activa), style: '--c:' + color,
+    onclick: () => { activa = id; pintar(); } }, h('b', {}, String(vistos.filter(c => c.etapa === id).length)), nombre)));
+  $('tablero').replaceChildren(...columnas.map(([id, nombre, color]) => {
+    const suyos = vistos.filter(c => c.etapa === id).sort((a, b) => (diasDesde(b.ultimo) || 0) - (diasDesde(a.ultimo) || 0));
+    return h('section', { class: 'columna' + (id === activa ? ' activa' : ''), style: '--c:' + color,
+        ondragover: e => { e.preventDefault(); e.currentTarget.classList.add('destino'); },
+        ondragleave: e => e.currentTarget.classList.remove('destino'),
+        ondrop: e => { e.preventDefault(); e.currentTarget.classList.remove('destino');
+          const c = contactos.find(x => x.clave === e.dataTransfer.getData('text/plain'));
+          if (c && c.etapa !== id) mover(c, id); } },
+      h('h2', {}, h('i'), nombre, h('em', {}, String(suyos.length))),
+      ...(suyos.length ? suyos.map(tarjeta) : [h('p', { class: 'vacio' }, q ? 'Nada con esa búsqueda' : 'Nadie aquí todavía')]));
+  }));
+  $('b-descartados').textContent = verDescartados ? 'Volver al tablero' : 'Descartados (' + cuantos('descartado') + ')';
+}
+
+// guarda al momento en pantalla; si el servidor falla, se vuelve a leer la hoja
+async function guardar(c, datos, mensaje) {
+  try { await api({ ...datos, fila: c.fila, clave: c.clave }); aviso(mensaje); }
+  catch (e) { aviso(e.message); if (clave) await cargar().catch(() => {}); }
+}
+const hoyTexto = () => new Date().toLocaleDateString('es-ES');
+function mover(c, etapa) {
+  c.etapa = etapa; c.ultimo = hoyTexto(); pintar();
+  return guardar(c, { accion: 'mover', etapa }, 'Movido a ' + (ETAPAS.find(x => x[0] === etapa)?.[1] || 'Descartados'));
+}
+
+function abrir(c) {
+  const d = $('ficha');
+  const nota = h('textarea', { rows: '4', maxlength: '1500', placeholder: 'Qué quiere, qué le has dicho, cuándo volver a hablar' });
+  nota.value = c.nota;
+  const web = /^https?:\/\//i.test(c.web) && h('a', { href: c.web, target: '_blank', rel: 'noopener noreferrer' }, c.web);
+  d.replaceChildren(
+    h('div', { class: 'cab' }, h('div', {}, h('h3', {}, c.nombre), h('div', { class: 'datos' }, c.empresa)),
+      h('button', { onclick: () => d.close() }, 'Cerrar')),
+    h('div', { class: 'datos' },
+      c.sector && h('span', {}, c.sector), c.telefono && h('span', {}, c.telefono), c.email && h('span', {}, c.email), web,
+      c.fecha && h('span', {}, 'Llegó el ' + c.fecha), c.estado && h('span', {}, 'Ahora: ' + c.estado), c.aviso && h('span', {}, c.aviso)),
+    accionesDe(c),
+    h('div', { class: 'pasos', style: 'margin-top:16px' }, ...ETAPAS.map(([id, nombre, color]) =>
+      h('button', { style: '--c:' + color, 'aria-pressed': String(c.etapa === id), onclick: () => { d.close(); mover(c, id); } }, nombre))),
+    h('label', {}, 'Nota', nota),
+    h('button', { class: 'primary', style: 'width:100%', onclick: () => { c.nota = nota.value.trim(); d.close(); guardar(c, { accion: 'nota', nota: c.nota }, 'Nota guardada'); } }, 'Guardar nota'),
+    h('div', { class: 'fila' },
+      h('button', { onclick: () => { c.ultimo = hoyTexto(); d.close(); pintar(); guardar(c, { accion: 'contactado' }, 'Apuntado: hablado hoy'); } }, 'Ya he hablado hoy'),
+      c.etapa !== 'descartado' && h('button', { onclick: () => { d.close(); mover(c, 'descartado'); } }, 'Descartar')));
+  d.showModal();
+}
+
+function nuevo() {
+  const d = $('ficha');
+  const campo = (titulo, nombre, extra) => h('label', {}, titulo, h('input', { name: nombre, ...extra }));
+  const error = h('div', { class: 'error', role: 'alert' });
+  const enviar = h('button', { class: 'primary', style: 'width:100%' }, 'Añadir contacto');
+  d.replaceChildren(
+    h('div', { class: 'cab' }, h('h3', {}, 'Nuevo contacto'), h('button', { onclick: () => d.close() }, 'Cerrar')),
+    h('form', { onsubmit: async e => {
+        e.preventDefault();
+        enviar.disabled = true; error.textContent = '';
+        try {
+          await api({ accion: 'nuevo', ...Object.fromEntries(new FormData(e.target)) });
+          d.close(); activa = 'nuevo'; verDescartados = false;
+          await cargar(); aviso('Contacto añadido');
+        } catch (err) { error.textContent = err.message; enviar.disabled = false; }
+      } },
+      campo('Nombre', 'nombre', { required: '', maxlength: '120' }),
+      campo('Negocio', 'empresa', { maxlength: '160' }),
+      campo('Teléfono', 'telefono', { type: 'tel', maxlength: '40' }),
+      campo('Email', 'email', { type: 'email', maxlength: '254' }),
+      campo('Qué quiere', 'nota', { maxlength: '1500' }),
+      error, enviar));
+  d.showModal();
+}
+
+$('f-entrada').addEventListener('submit', async e => {
+  e.preventDefault();
+  clave = $('clave').value.trim(); $('e-entrada').textContent = '';
+  try { await cargar(); localStorage.setItem('crm-clave', clave); $('clave').value = ''; }
+  catch (err) { $('e-entrada').textContent = err.message; }
+});
+$('b-recargar').addEventListener('click', () => cargar().then(() => aviso('Actualizado'), e => aviso(e.message)));
+$('b-nuevo').addEventListener('click', nuevo);
+$('b-salir').addEventListener('click', salir);
+$('b-descartados').addEventListener('click', () => { verDescartados = !verDescartados; pintar(); });
+$('buscar').addEventListener('input', pintar);
+if (clave) cargar().catch(e => { $('entrada').hidden = false; $('e-entrada').textContent = e.message; });
+else $('entrada').hidden = false;
+</script>
+</body>
+</html>
