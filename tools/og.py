@@ -117,6 +117,9 @@ def front(path):
 count = 0
 make('Que te elijan a ti. Una sola agencia para todo lo digital', 'Toda España', os.path.join(ROOT, 'og-image.jpg'))
 count += 1
+for slug, titulo, etiqueta in [('como-trabajamos', 'Nuestro proceso de diseño web, en 4 pasos', 'Cómo trabajamos'), ('preguntas-frecuentes', 'Preguntas frecuentes sobre diseño web, SEO e IA', 'Dudas resueltas'), ('contacto', 'Reserva tu diagnóstico web gratuito', 'Contacto')]:
+    make(titulo, etiqueta, os.path.join(ROOT, slug, 'og.jpg'))
+    count += 1
 for f in sorted(glob.glob(os.path.join(ROOT, 'content/blog/*.md'))):
     fm = front(f)
     slug = fm.get('slug') or os.path.basename(f)[:-3]

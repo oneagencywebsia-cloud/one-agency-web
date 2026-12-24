@@ -1,6 +1,6 @@
-# Diseño web con posicionamiento en Google | O.N.E Agency
+# Agencia de diseño web, SEO e IA para empresas | O.N.E Agency
 
-> Diseñamos webs rápidas para empresas con SEO desde el primer día y posicionamiento mes a mes. Desde Santaella (Córdoba) para toda España. Diagnóstico gratuito.
+> Agencia de diseño web, SEO y automatización con IA para empresas. De Santaella (Córdoba) a toda España. Conócenos y pide un diagnóstico gratuito.
 
 Fuente: https://one-agency.es/
 
@@ -26,7 +26,7 @@ Descubre cómo
 
 ## ¿Te pasa algo de esto?
 
-- [Te buscan en Google y sale tu competenciaPosicionamiento mes a mes **→**](#web-posicionamiento)
+- [Te buscan en Google y sale tu competenciaPosicionamiento mes a mes **→**](https://one-agency.es/servicios/posicionamiento-web/)
 - [No tienes web, o la que tienes no te trae llamadasWeb profesional en semanas **→**](https://one-agency.es/servicios/webs-para-empresas/)
 - [Te escriben fuera de horario y se van a otroChatbot de WhatsApp **→**](https://one-agency.es/servicios/chatbots-whatsapp/)
 - [Se te van las horas copiando datos a manoAutomatización de tareas **→**](https://one-agency.es/servicios/automatizacion-con-ia/)
@@ -101,100 +101,19 @@ IA que lee facturas y calcula la ganancia
 
 [Ver el caso completo →](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
 
-[También automatizamos tu negocioChatbot de WhatsApp, tareas repetitivas e informes](https://one-agency.es/automatizacion/)
+[Ver todos los casos de éxito →](https://one-agency.es/casos/)
 
-PROCESO
+## Agencia de diseño web, SEO y automatización. Conócenos por dentro
 
-## Tu web en marcha en 4 pasos
+[**Somos Ángel y Telmo**
+Aquí no hay comerciales ni centralita: hablas con quien hace tu proyecto. Descubre por qué montamos la agencia.
+**Conocer al equipo**](https://one-agency.es/sobre-nosotros/)
 
-Sin complicaciones. Sin tecnicismos. Nosotros nos encargamos de todo.
-
-[![](/media/video/oficina.webp)](/media/video/oficina-m.mp4)
-
-Vídeo ilustrativo generado con IA
-
-01
-
-### Hablamos
-
-Nos cuentas qué vendes y a quién. Revisamos cómo apareces hoy en Google
-y qué buscan tus clientes.
-
-02
-
-### Te proponemos la web
-
-Estructura, diseño, plazo y precio claros, y qué haremos cada mes
-para posicionarla. Tú decides.
-
-03
-
-### Diseñamos y publicamos
-
-La construimos, la pruebas en tu móvil y la publicamos en el plazo acordado.
-Sin que tengas que hacer nada técnico.
-
-04
-
-### Posicionamos cada mes
-
-Ficha de Google, contenidos y reseñas, con un informe claro de lo hecho
-y de lo que ha cambiado.
-
-CEO & Fundador
-
-Ángel Carrillo
-
-[in](https://www.linkedin.com/in/angelcarrillo-ia/)
-[ig](https://www.instagram.com/an.carrilloo)
-
-Cofundador
-
-Telmo Gutiérrez
-
-QUIÉN HAY DETRÁS
-
-## Hola, soy Ángel
-
-Fundador de O.N.E Agency
-
-Llevo meses construyendo O.N.E Agency para dejar de perder tiempo en tareas que no necesitan de un humano
-para hacerse. Vi de primera mano cómo los dueños de negocios se ahogaban en trabajo del día a día y no
-tenían tiempo para lo que realmente hace crecer a una empresa.
-
-Así nació **O.N.E Agency**: para que tú puedas centrarte en tu negocio mientras la tecnología
-trabaja por ti. Sin complicaciones, sin jerga técnica, sin necesidad de saber de informática.
-
-**Resultados reales**
-No vendemos humo. Solo lo hacemos si puede funcionar.
-
-**Trato cercano**
-Hablamos contigo como personas, no como técnicos.
-
-**Rápido y sin dramas**
-Plazos claros desde el principio y sin que tengas que hacer nada técnico.
-
-FAQ
-
-## Preguntas frecuentes
-
-Todo lo que necesitas saber antes de empezar.
-
-Una web a medida, rápida y adaptada a móvil, con el SEO de base ya hecho. Después, trabajo mensual de posicionamiento: ficha de Google, contenidos, reseñas e informe de resultados.
-
-Suele tardar meses y depende de tu sector, tu zona y tu competencia. La web la tienes antes, en semanas. Nadie puede garantizar un puesto concreto en Google.
-
-Para nada. Nosotros nos encargamos de todo el proceso técnico. Tú solo nos dices qué quieres mejorar y nosotros lo montamos, probamos y ponemos en marcha. Cero complicaciones para ti.
-
-Depende del alcance: una automatización sencilla puede estar lista en pocos días, mientras que un proyecto completo (web, app o varios procesos conectados) lleva varias semanas. Siempre te damos un plazo cerrado por adelantado, antes de empezar.
-
-Incluimos soporte post-implementación y monitorización. Si algo falla, lo detectamos y lo solucionamos antes de que te afecte. Somos tu equipo de tecnología de confianza.
-
-Sí. Nuestras soluciones se adaptan a cualquier sector: tiendas online, clínicas, despachos de abogados, agencias de marketing, empresas de logística y muchos más. Si tienes procesos repetitivos, podemos automatizarlos.
-
-100% gratuito, sin compromisos. En 30 minutos te decimos exactamente qué puedes automatizar y cuánto dinero y tiempo ahorrarías. Si no te interesa lo que te proponemos, sin problema.
-
-Depende de la complejidad de lo que necesitas. Primero hacemos el diagnóstico gratuito, y ahí te damos un presupuesto claro y sin letra pequeña. Sin sorpresas.
+- [**Diseño web**¿Tu web te trae clientes o solo está ahí?](https://one-agency.es/servicios/webs-para-empresas/)
+- [**Posicionamiento en Google**Por qué sale tu competencia antes que tú](https://one-agency.es/servicios/posicionamiento-web/)
+- [**Automatización e IA**Lo que tu negocio puede hacer solo mientras tú atiendes](https://one-agency.es/automatizacion/)
+- [**Cómo trabajamos**De la primera llamada a la web publicada, en 4 pasos](https://one-agency.es/como-trabajamos/)
+- [**Preguntas frecuentes**Plazos, precios y de quién es la web, sin rodeos](https://one-agency.es/preguntas-frecuentes/)
 
 Guías
 

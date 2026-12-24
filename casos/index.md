@@ -8,7 +8,7 @@ Fuente: https://one-agency.es/casos/
 
 Casos de éxito
 
-# Proyectos reales, resultados medibles
+# Casos de éxito en diseño web, marca e IA
 
 Nada de maquetas ni demos: son proyectos que ya funcionan, desde sistemas de automatización con IA hasta marcas y webs completas. Qué necesitaban, qué construimos y qué resultado tienen hoy.
 

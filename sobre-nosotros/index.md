@@ -1,4 +1,4 @@
-# Sobre Ángel Carrillo y O.N.E Agency | Santaella, Córdoba
+# Sobre nosotros: Ángel Carrillo y O.N.E Agency, Córdoba
 
 > Ángel Carrillo es el fundador de O.N.E Agency, en Santaella (Córdoba). Creamos webs, ordenamos procesos y desarrollamos automatizaciones con IA para empresas.
 
@@ -6,7 +6,7 @@ Fuente: https://one-agency.es/sobre-nosotros/
 
 ---
 
-# Sobre Ángel Carrillo y O.N.E Agency
+# Sobre nosotros: Ángel Carrillo, Telmo Gutiérrez y O.N.E Agency
 
 O.N.E Agency es una agencia de soluciones digitales de Santaella (Córdoba). La dirige su CEO y fundador, Ángel Carrillo, junto al cofundador Telmo Gutiérrez. Crea webs profesionales, ordena procesos y desarrolla automatizaciones con IA para pymes y empresas de oficios.
 

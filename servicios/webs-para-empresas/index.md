@@ -1,4 +1,4 @@
-# Diseño web para empresas con SEO mensual | O.N.E Agency
+# Diseño web para empresas, a medida y con SEO | O.N.E Agency
 
 > Diseño web para empresas con SEO desde el primer día y posicionamiento mensual: ficha de Google, contenidos e informe claro. Diagnóstico gratuito.
 
@@ -6,7 +6,7 @@ Fuente: https://one-agency.es/servicios\webs-para-empresas/
 
 ---
 
-# Diseño web con posicionamiento en Google
+# Diseño web para empresas que quieren clientes, no solo una web
 
 Tu web lista en semanas y trabajada mes a mes para que te encuentre quien busca lo que ofreces. Diseño y posicionamiento, en un mismo servicio.
 
@@ -43,6 +43,8 @@ Ver los pasos en texto
 ## Posicionamiento mes a mes
 
 La web publicada es el principio. Para que Google la enseñe hace falta seguir trabajando:
+
+Aquí tienes el servicio de [posicionamiento web en Google](https://one-agency.es/servicios/posicionamiento-web/) explicado a fondo. En resumen:
 
 - **Ficha de Google:** categorías, servicios, fotos y datos coherentes con la web.
 - **Contenidos:** páginas y artículos según lo que buscan tus clientes.

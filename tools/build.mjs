@@ -191,7 +191,14 @@ img{max-width:100%;height:auto}
 .btn:hover{transform:translateY(-2px);box-shadow:0 20px 40px -14px rgba(59,130,246,.85)}
 .btn-sm{padding:9px 16px;font-size:.88rem}
 .btn-ghost{background:#fff;color:var(--ink)!important;border:1px solid var(--line);box-shadow:none}
-@media(max-width:780px){.nav a:not(.btn){display:none}.nav{gap:10px}.hd-in{gap:12px}.brand span.w{display:none}}
+@media(min-width:1181px){.hd .hd-in{max-width:1300px;gap:16px}.hd .nav{gap:clamp(11px,1.2vw,18px)}.hd .nav a{white-space:nowrap;font-size:.86rem}.hd .brand{white-space:nowrap}}
+@media(max-width:1180px){.nav a:not(.btn){display:none}.nav{gap:10px}.hd-in{gap:12px}}
+@media(max-width:400px){.brand span.w{display:none}}
+.mm{display:none}.mm summary{list-style:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;cursor:pointer}.mm summary::-webkit-details-marker{display:none}
+.mm i{width:20px;height:2px;background:var(--ink);box-shadow:0 -6px var(--ink),0 6px var(--ink)}.mm[open] i{box-shadow:none}
+.mm nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 24px 40px -24px rgba(15,23,42,.4);padding:6px 20px 16px;max-height:calc(100vh - 70px);overflow:auto}
+.mm nav a{display:block;padding:13px 2px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700}
+@media(max-width:1180px){.mm{display:block}}
 .crumbs{max-width:1180px;margin:0 auto;padding:22px 20px 0;font-size:.82rem;color:var(--soft)}
 .crumbs a{color:var(--soft);text-decoration:none}.crumbs a:hover{color:var(--blue-d)}.crumbs i{margin:0 7px;font-style:normal;opacity:.6}
 .wrap{max-width:1180px;margin:0 auto;padding:18px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:48px;align-items:start}
@@ -343,7 +350,7 @@ const ctaUrl = (slug, sector, cluster, pos) => {
   q.set('utm_source', 'blog');
   q.set('utm_medium', 'cta-' + pos);
   if (cluster) q.set('utm_campaign', cluster);
-  return '/?' + q.toString().replace(/&/g, '&amp;') + '#contacto';
+  return '/contacto/?' + q.toString().replace(/&/g, '&amp;') + '#contacto';
 };
 
 function head({ title, desc, url, ogImage, jsonld = [], noindex = false, type = 'website' }) {
@@ -378,16 +385,16 @@ const header = () => `<a class="skip" href="#main">Saltar al contenido</a>
 <header class="hd"><div class="hd-in">
 <a class="brand" href="/" aria-label="O.N.E Agency, inicio"><img src="/logo.png" width="38" height="38" alt="Logo de O.N.E Agency" decoding="async"><span class="w">O.N.E <b>Agency</b></span></a>
 <nav class="nav" aria-label="Principal">
-<a href="/servicios/webs-para-empresas/">Web y Google</a><a href="/servicios/automatizacion-con-ia/">Automatización</a><a href="/casos/">Casos de éxito</a><a href="/blog/">Blog</a><a href="/recursos/calculadora-ahorro-automatizacion/">Calculadora</a>
+<a href="/servicios/webs-para-empresas/">Diseño web</a><a href="/servicios/posicionamiento-web/">Posicionamiento</a><a href="/automatizacion/">Automatización</a><a href="/casos/">Casos de éxito</a><a href="/como-trabajamos/">Cómo trabajamos</a><a href="/sobre-nosotros/">Nosotros</a><a href="/preguntas-frecuentes/">FAQ</a><a href="/blog/">Blog</a><a href="/contacto/">Contacto</a>
 <a class="btn btn-sm" data-cta="header" href="${ctaUrl('header', '', '', 'header')}">Diagnóstico gratuito</a>
-</nav></div></header>`;
+</nav><details class="mm"><summary aria-label="Menú"><i></i></summary><nav aria-label="Menú"><a href="/servicios/webs-para-empresas/">Diseño web</a><a href="/servicios/posicionamiento-web/">Posicionamiento</a><a href="/automatizacion/">Automatización</a><a href="/casos/">Casos de éxito</a><a href="/como-trabajamos/">Cómo trabajamos</a><a href="/sobre-nosotros/">Nosotros</a><a href="/preguntas-frecuentes/">Preguntas frecuentes</a><a href="/blog/">Blog</a><a href="/contacto/">Contacto</a></nav></details></div></header>`;
 
 const footer = () => `<footer class="ft"><div class="ft-in">
 <div><a class="brand" href="/"><img src="/logo.png" width="38" height="38" alt="Logo de O.N.E Agency" loading="lazy"><span>O.N.E <b>Agency</b></span></a><p>Diseño web, posicionamiento y automatización para empresas de toda España.</p></div>
 <div><h3>Guías</h3>${site.clusters.map((c) => `<a href="/blog/${c.id}/">${esc(c.name)}</a>`).join('')}</div>
-<div><h3>Servicios</h3><a href="/servicios/webs-para-empresas/">Diseño web y posicionamiento</a><a href="/servicios/automatizacion-con-ia/">Automatización con IA</a><a href="/servicios/chatbots-whatsapp/">Chatbots y WhatsApp</a><a href="/soluciones-para-instaladores/">Para instaladores</a><a href="/servicios/automatizacion-ia-cordoba/">Automatización IA en Córdoba</a><a href="/servicios/chatbots-whatsapp-cordoba/">Chatbots WhatsApp en Córdoba</a><a href="/servicios/diseno-web-cordoba/">Diseño web en Córdoba</a><a href="/recursos/calculadora-ahorro-automatizacion/">Calculadora de ahorro</a>
+<div><h3>Servicios</h3><a href="/servicios/webs-para-empresas/">Diseño web para empresas</a><a href="/servicios/posicionamiento-web/">Posicionamiento web</a><a href="/servicios/automatizacion-con-ia/">Automatización con IA</a><a href="/servicios/chatbots-whatsapp/">Chatbots y WhatsApp</a><a href="/soluciones-para-instaladores/">Para instaladores</a><a href="/servicios/automatizacion-ia-cordoba/">Automatización IA en Córdoba</a><a href="/servicios/chatbots-whatsapp-cordoba/">Chatbots WhatsApp en Córdoba</a><a href="/servicios/diseno-web-cordoba/">Diseño web en Córdoba</a><a href="/recursos/calculadora-ahorro-automatizacion/">Calculadora de ahorro</a>
         <a href="https://coverlyst.com/" target="_blank" rel="noopener">Coverlyst: guías de precios de IA</a></div>
-<div><h3>Empresa</h3><a href="/">Inicio</a><a href="/sobre-nosotros/">Sobre nosotros</a><a href="/casos/">Casos de éxito</a><a href="${ctaUrl('footer', '', '', 'footer')}">Diagnóstico gratuito</a><address><a href="mailto:oneagencywebsia@gmail.com">oneagencywebsia@gmail.com</a></address></div>
+<div><h3>Empresa</h3><a href="/">Inicio</a><a href="/sobre-nosotros/">Nosotros</a><a href="/como-trabajamos/">Cómo trabajamos</a><a href="/casos/">Casos de éxito</a><a href="/preguntas-frecuentes/">Preguntas frecuentes</a><a href="/contacto/">Contacto</a><a href="${ctaUrl('footer', '', '', 'footer')}">Diagnóstico gratuito</a><address><a href="mailto:oneagencywebsia@gmail.com">oneagencywebsia@gmail.com</a></address></div>
 </div><div class="ft-b"><span>© ${new Date().getFullYear()} O.N.E Agency. Todos los derechos reservados.</span><span><a href="/privacidad/">Política de privacidad y cookies</a> · <a href="/blog/feed.xml">RSS</a></span></div></footer>
 <div id="ck" role="dialog" aria-label="Aviso de cookies"><b>Cookies</b><br>Usamos cookies para mejorar la web, solo si las aceptas. <a href="/privacidad/">Política de privacidad y cookies</a>
 <div class="r"><button class="ok" id="ck-ok" type="button">Aceptar</button><button class="no" id="ck-no" type="button">Rechazar</button></div></div>
@@ -403,7 +410,7 @@ const breadcrumbLd = (items) => ({
 const crumbsHtml = (items) => `<nav class="crumbs" aria-label="Migas de pan">${items.map((it, i) => (i === items.length - 1 ? `<span>${esc(it[0])}</span>` : `<a href="${it[1]}">${esc(it[0])}</a><i>›</i>`)).join('')}</nav>`;
 
 function ctaBox(cluster, slug, sector, pos, variant = 'full') {
-  const c = clusterById[cluster] || site.clusters[0];
+  const c = cluster === 'web-seo' ? { cta: site.ctaWeb } : clusterById[cluster] || site.clusters[0];
   const u = ctaUrl(slug, sector, cluster, pos);
   if (variant === 'mini') {
     return `<div class="cta mini"><span class="k">Diagnóstico gratuito</span><h3>${esc(c.cta.title)}</h3><p>${esc(c.cta.text)}</p><div class="row"><a class="btn" data-cta="${pos}" href="${u}">Reservar diagnóstico gratuito</a></div></div>`;
@@ -499,7 +506,7 @@ ${crumbsHtml(crumbItems)}
 <div class="meta"><span class="av" aria-hidden="true">AC</span><span>Por <a href="${site.author.url}" rel="author">${esc(site.author.name)}</a></span><span>Actualizado el ${fmtDate(a.modified)}</span><span>${mins} min de lectura</span></div>
 ${body}
 ${ctaBox(a.fm.cluster, a.slug, a.fm.sector, 'final')}
-<div class="author"><span class="av" aria-hidden="true">AC</span><div><b>${esc(site.author.name)}</b> · ${esc(site.author.role)}<p>${esc(site.author.bio)}</p><p><a href="/sobre-nosotros/">Sobre el autor</a> · <a href="/casos/">Casos reales</a> · <a href="/#contacto">Contacto</a></p></div></div>
+<div class="author"><span class="av" aria-hidden="true">AC</span><div><b>${esc(site.author.name)}</b> · ${esc(site.author.role)}<p>${esc(site.author.bio)}</p><p><a href="/sobre-nosotros/">Sobre el autor</a> · <a href="/casos/">Casos reales</a> · <a href="/contacto/">Contacto</a></p></div></div>
 ${moreHtml}
 </article><aside class="side">${toc}${sideCta}</aside></div>
 <div class="sticky" id="sticky"><a class="btn" data-cta="sticky" href="${ctaUrl(a.slug, a.fm.sector, a.fm.cluster, 'sticky')}">⚡ Reservar diagnóstico gratuito</a></div>
@@ -519,7 +526,7 @@ function casesHubPage() {
   ];
   return `${head({ title: 'Casos de éxito: IA, webs y marcas reales | O.N.E Agency', desc: 'Casos reales de O.N.E Agency: automatización con IA, diseño web y creación de marca para negocios y proyectos de Córdoba y toda España, con resultados medibles.', url, jsonld: ld })}<body>${header()}
 ${crumbsHtml([['Inicio', '/'], ['Casos de éxito', url]])}
-<main class="hub" id="main"><span class="kick">Casos de éxito</span><h1>Proyectos reales, resultados medibles</h1>
+<main class="hub" id="main"><span class="kick">Casos de éxito</span><h1>Casos de éxito en diseño web, marca e IA</h1>
 <p class="lead" style="max-width:760px">Nada de maquetas ni demos: son proyectos que ya funcionan, desde sistemas de automatización con IA hasta marcas y webs completas. Qué necesitaban, qué construimos y qué resultado tienen hoy.</p>
 <div class="grid">${cases.map(caseCardHtml).join('')}</div>
 ${ctaBox('sectores', 'casos-hub', '', 'hub')}
@@ -709,6 +716,9 @@ for (const s of services) {
 }
 sitemap.push({ url: '/soluciones-para-instaladores/', lastmod: TODAY, cf: 'monthly', pr: '0.9' });
 sitemap.push({ url: '/automatizacion/', lastmod: TODAY, cf: 'monthly', pr: '0.9' });
+sitemap.push({ url: '/como-trabajamos/', lastmod: TODAY, cf: 'monthly', pr: '0.8' });
+sitemap.push({ url: '/preguntas-frecuentes/', lastmod: TODAY, cf: 'monthly', pr: '0.8' });
+sitemap.push({ url: '/contacto/', lastmod: TODAY, cf: 'monthly', pr: '0.8' });
 sitemap.push({ url: '/sobre-nosotros/', lastmod: TODAY, cf: 'monthly', pr: '0.8' });
 sitemap.push({ url: '/recursos/calculadora-coste-herramientas-ia/', lastmod: TODAY, cf: 'monthly', pr: '0.8' });
 for (const r of resources) {
@@ -736,6 +746,19 @@ writeOut('404.html', `${head({ title: 'Página no encontrada | O.N.E Agency', de
 <main class="hub" id="main" style="text-align:center;padding-top:70px"><span class="kick">Error 404</span><h1>Esta página no existe</h1><p class="lead">Puede que el enlace haya cambiado. Prueba con estas guías o vuelve al inicio.</p>
 <p><a class="btn" href="/">Ir al inicio</a> &nbsp; <a class="btn btn-ghost" href="/blog/">Ver el blog</a></p></main>${footer()}`);
 
+// páginas a mano con la cabecera clara: mismo menú, pie y estilos del menú que las generadas
+for (const f of ['sobre-nosotros', 'soluciones-para-instaladores', 'recursos/calculadora-coste-herramientas-ia']) {
+  const p = path.join(ROOT, f, 'index.html');
+  let t = fs.readFileSync(p, 'utf8');
+  const menuCss = CSS.slice(CSS.indexOf('@media(min-width:1181px){.hd .hd-in'), CSS.indexOf('.crumbs{'));
+  t = t.replace(/<header class="hd">[\s\S]*?<\/header>/, () => header().slice(header().indexOf('<header')))
+    .replace(/<footer class="ft">[\s\S]*?<\/footer>/, () => footer().slice(0, footer().indexOf('</footer>') + 9))
+    .replace(/\n?<style id="menu-css">[\s\S]*?<\/style>/, '')
+    .replace('@media(max-width:780px){.nav a:not(.btn){display:none}.nav{gap:10px}.hd-in{gap:12px}.brand span.w{display:none}}', '')
+    .replace('</head>', () => `<style id="menu-css">${menuCss}</style></head>`);
+  fs.writeFileSync(p, t);
+}
+
 // sitemap
 writeOut('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${sitemap.map((s) => `  <url>\n    <loc>${SITE}${s.url}</loc>${(s.img || []).map((i) => `<image:image><image:loc>${SITE}${i}</image:loc></image:image>`).join('')}\n    <lastmod>${s.lastmod}</lastmod>\n    <changefreq>${s.cf}</changefreq>\n    <priority>${s.pr}</priority>\n  </url>`).join('\n')}\n</urlset>\n`);
 
@@ -749,6 +772,11 @@ writeOut('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="
     '## Servicios',
     ...[...services].sort((a, b) => (b.url.includes('webs-para-empresas') - a.url.includes('webs-para-empresas'))).map((s) => link(s.url, s.fm.title, s.fm.lead ? s.fm.lead.split('. ')[0].replace(/\.$/, '') + '.' : '')),
     link('/soluciones-para-instaladores/', 'Soluciones para instaladores', 'web, presupuestos, documentación y captación para empresas de oficios.'), '',
+    '## La agencia',
+    link('/sobre-nosotros/', 'Nosotros', 'quiénes son Ángel Carrillo y Telmo Gutiérrez.'),
+    link('/como-trabajamos/', 'Cómo trabajamos', 'proceso de diseño web en 4 pasos y qué recibe el cliente en cada uno.'),
+    link('/preguntas-frecuentes/', 'Preguntas frecuentes', 'plazos, precios, propiedad de la web y soporte.'),
+    link('/contacto/', 'Contacto', 'formulario y reserva del diagnóstico gratuito.'), '',
     '## Casos reales',
     ...cases.map((c) => link(c.url, c.fm.title, c.fm.description)), '',
     '## Guías (blog)',

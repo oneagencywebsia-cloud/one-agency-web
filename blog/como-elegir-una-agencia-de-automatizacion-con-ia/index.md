@@ -111,7 +111,7 @@ Un esquema de los flujos, accesos, instrucciones de uso, lista de credenciales y
 
 Desarrollador full-stack especializado en automatización con IA. Diseña e implementa flujos con n8n, OpenAI y WhatsApp para que las empresas dejen de perder horas en tareas repetitivas.
 
-[Sobre el autor](https://one-agency.es/sobre-nosotros/) · [Casos reales](https://one-agency.es/casos/) · [Contacto](https://one-agency.es/#contacto)
+[Sobre el autor](https://one-agency.es/sobre-nosotros/) · [Casos reales](https://one-agency.es/casos/) · [Contacto](https://one-agency.es/contacto/)
 
 ## Sigue leyendo
 

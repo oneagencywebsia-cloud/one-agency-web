@@ -3,7 +3,7 @@ title: Diseño web para empresas en Córdoba
 seoTitle: Diseño web para empresas en Córdoba | O.N.E Agency
 description: Diseño de webs rápidas para empresas de Córdoba y Andalucía, pensadas para captar clientes y conectadas con tu CRM y WhatsApp. Diagnóstico gratuito de tu web.
 lead: Webs rápidas, claras y optimizadas para Google que llevan cada contacto directo a tus sistemas. Diseñadas desde Santaella para empresas de Córdoba y Andalucía.
-cluster: automatizacion-ia
+cluster: web-seo
 serviceType: Diseño y desarrollo web profesional en Córdoba
 areaServed: Córdoba
 ---

@@ -1,6 +1,6 @@
-# Automatización con IA y chatbots para empresas | O.N.E Agency
+# Automatizar tareas repetitivas con IA y chatbots | O.N.E Agency
 
-> Chatbots de WhatsApp, automatización de tareas repetitivas e informes con IA para pymes. Mira qué automatizamos y reserva un diagnóstico gratuito.
+> Automatizar tareas repetitivas de tu empresa: chatbots de WhatsApp, avisos, presupuestos e informes con IA. Mira qué se puede quitar de encima tu equipo.
 
 Fuente: https://one-agency.es/automatizacion/
 
@@ -8,11 +8,11 @@ Fuente: https://one-agency.es/automatizacion/
 
 [Inicio](https://one-agency.es/) / Automatización
 
-# Automatización con IA para que no se te escape ningún contacto
+# Automatizar tareas repetitivas para que no se te escape ningún contacto
 
 Chatbots, tareas repetitivas e informes. Primero que te encuentren; después, que todo se atienda solo.
 
-[Reservar diagnóstico gratuito](https://one-agency.es/#contacto)
+[Reservar diagnóstico gratuito](https://one-agency.es/contacto/)
 
 TAMBIÉN HACEMOS
 
