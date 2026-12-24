@@ -675,13 +675,6 @@ ul {
 }
 
 
-
-
-
-
-
-
-
 /* --- HERO --------------------------------------------- */
 .hero {
   min-height: 100vh;
@@ -2827,7 +2820,6 @@ ul {
 }
 
 
-
 /* --- FORM ERROR REDESIGN ------------------------------ */
 .form-error-msg {
   margin-top: 14px;
@@ -3341,7 +3333,6 @@ ul {
   text-align: center;
 }
 .ia-bottom-banner p { font-size: 0.9rem; color: rgba(15, 23, 42, 0.8); margin: 0; }
-
 
 
 /* --- HERRAMIENTAS / STACK (wall + panel) ------------ */
@@ -4377,103 +4368,8 @@ html body main section:not(.hero):not(.viaje):not(.manifiesto){padding-top:68px;
   </section>
 
   <!-- MANIFIESTO -->
-  <section class="manifiesto" id="manifiesto" aria-label="Por qué importa que te encuentren">
-    <div class="mf-fijo"><p class="mf-texto"><span>Ahora</span> <span>mismo</span> <span>alguien</span> <span>está</span> <span>buscando</span> <span>lo</span> <span>que</span> <span>tú</span> <span>vendes.</span> <span>Si</span> <span>no</span> <span>te</span> <span>encuentra,</span> <span>elegirá</span> <span>a</span> <span>otro.</span> <span class="mf-m">Haz</span> <span class="mf-m">que</span> <span class="mf-m">te</span> <span class="mf-m">elija</span> <span class="mf-m">a</span> <span class="mf-m">ti.</span></p></div>
-  </section>
 
   <!-- RECORRIDO CON SCROLL -->
-  <section class="viaje" id="recorrido" aria-labelledby="vj-titulo">
-    <style>
-.viaje{position:relative;padding:72px 0}
-.vj-cab{text-align:center;margin-bottom:28px}
-.vj-cuerpo{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.vj-pasos{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.vj-paso{display:flex;gap:14px;padding:8px 14px;border-radius:16px;border:1px solid transparent}
-.vj-paso h3{font-size:1.15rem;margin:0 0 2px}
-.vj-paso p{margin:0;color:var(--text3);font-size:.95rem}
-.vj-num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#2563eb,#f97316)}
-.vj-tel{display:none}
-.viaje.on{height:420vh;padding:0}
-.viaje.on .vj-fijo{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:64px;box-sizing:border-box;overflow:hidden}
-.viaje.on .vj-cab{margin-bottom:22px}
-.viaje.on .vj-paso{opacity:.38;transition:opacity .25s,background .25s,transform .25s}
-.viaje.on .vj-paso.a{opacity:1;background:#fff;border-color:#dbe4f5;box-shadow:0 10px 30px rgba(37,99,235,.12);transform:translateX(8px)}
-.viaje.on .vj-tel{display:block;position:relative;justify-self:center;width:min(340px,100%);height:min(460px,56vh);border-radius:32px;background:linear-gradient(160deg,#eef4ff,#fff 55%,#fff3e8);border:1px solid #dbe4f5;box-shadow:0 30px 70px rgba(15,23,42,.14);overflow:hidden}
-
-.vj-escena{position:absolute;inset:0;padding:28px 22px;display:flex;flex-direction:column;justify-content:center;gap:12px;opacity:0;transform:translateY(28px) scale(.97);transition:opacity .35s,transform .35s}
-.vj-escena.a{opacity:1;transform:none}
-.vj-escena i,.vj-web s{display:block;height:8px;border-radius:4px;background:#dbe3ef;width:90%}
-.vj-escena i.c{width:55%}
-.vj-busca{background:#fff;border:1px solid #cbd5e1;border-radius:999px;padding:12px 16px;font-size:.9rem;color:#475569}
-.vj-res{background:#fff;border-radius:14px;padding:14px;display:grid;gap:8px;border:1px solid #e2e8f0}
-.vj-escena.a .vj-tu{border:2px solid #2563eb;animation:vj-sube .7s .25s both}
-@keyframes vj-sube{from{transform:translateY(150px)}to{transform:none}}
-.vj-web{background:#fff;border-radius:18px;border:1px solid #e2e8f0;overflow:hidden}
-.vj-barra{display:flex;gap:5px;padding:10px;background:#f1f5f9}
-.vj-barra u{width:8px;height:8px;border-radius:50%;background:#cbd5e1}
-.vj-hero{padding:22px 18px;display:grid;gap:10px}
-.vj-hero b{font-size:1.5rem}
-.vj-hero span{justify-self:start;background:linear-gradient(90deg,#2563eb,#f97316);color:#fff;font-weight:700;font-size:.85rem;padding:10px 16px;border-radius:999px}
-.vj-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 18px 18px}
-.vj-web s{height:64px;width:100%;border-radius:10px;background:#eef2f9}
-.vj-msg{align-self:flex-start;max-width:82%;background:#fff;border:1px solid #e2e8f0;border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:.92rem}
-.vj-msg.yo{align-self:flex-end;background:#2563eb;border-color:#2563eb;color:#fff;border-radius:16px 16px 4px 16px}
-.vj-escena.a>.vj-msg,.vj-escena.a>.vj-fila{animation:vj-entra .4s both}
-.vj-escena.a>:nth-child(2){animation-delay:.2s}.vj-escena.a>:nth-child(3){animation-delay:.4s}.vj-escena.a>:nth-child(4){animation-delay:.6s}
-@keyframes vj-entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.vj-fila{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px;font-weight:600;font-size:.95rem}
-.vj-fila em{font-style:normal;width:26px;height:26px;border-radius:50%;background:#dcfce7;color:#059669;display:grid;place-items:center}
-.vj-one{position:relative;width:100%;height:100%}
-.vj-one img,.vj-one span{position:absolute;left:50%;top:50%}
-.vj-one img{margin:-60px 0 0 -60px;border-radius:50%;box-shadow:0 0 0 12px rgba(37,99,235,.08),0 0 0 26px rgba(249,115,22,.06)}
-.vj-one span{background:#fff;border:1px solid #dbe4f5;border-radius:999px;padding:7px 12px;font-weight:700;font-size:.82rem;white-space:nowrap;box-shadow:0 8px 20px rgba(15,23,42,.1);transform:translate(-50%,-50%) rotate(var(--a)) translateY(-240px) rotate(calc(-1*var(--a)));opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
-.vj-escena.a .vj-one span{opacity:1;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-118px) rotate(calc(-1*var(--a)))}
-.vj-nota{text-align:center;font-size:.75rem;color:var(--text4);margin:14px 0 0}
-@media(max-width:820px){
-.vj-cuerpo{grid-template-columns:1fr;gap:18px}
-.viaje.on .vj-cab .section-title{font-size:1.45rem;margin:0}
-.viaje.on .vj-cab .section-tag{display:none}
-.viaje.on .vj-cab{margin-bottom:14px}
-.viaje.on .vj-fijo{justify-content:flex-start;padding-top:88px}
-.viaje.on .vj-tel{height:min(330px,42svh);width:min(320px,100%)}
-.viaje.on .vj-paso{display:none}
-.viaje.on .vj-paso.a{display:flex;transform:none;min-height:96px}
-.viaje.on .vj-nota{display:none}
-}
-</style>
-    <div class="vj-fijo">
-      <div class="section-container">
-        <div class="vj-cab">
-          <span class="section-tag">DE LA BÚSQUEDA AL CLIENTE</span>
-          <h2 class="section-title" id="vj-titulo">Así te eligen a ti. <span class="gradient-text">Con una sola agencia</span></h2>
-        </div>
-        <div class="vj-cuerpo">
-          <div class="vj-tel" aria-hidden="true"><div class="vj-escena"><div class="vj-busca">🔍 <span>lo que tú vendes, cerca de mí</span></div><div class="vj-res vj-tu"><b>Tu negocio</b><i></i><i class="c"></i></div><div class="vj-res"><i></i><i class="c"></i></div><div class="vj-res"><i></i><i class="c"></i></div></div><div class="vj-escena"><div class="vj-web"><div class="vj-barra"><u></u><u></u><u></u></div><div class="vj-hero"><b>Tu negocio</b><i></i><i class="c"></i><span>Pedir presupuesto</span></div><div class="vj-cols"><s></s><s></s><s></s></div></div></div><div class="vj-escena"><div class="vj-msg">Hola, ¿tenéis hueco esta semana?</div><div class="vj-msg yo">¡Hola! Sí. ¿Qué día te viene mejor?</div><div class="vj-msg">El jueves por la tarde</div><div class="vj-msg yo">Anotado. Te confirmamos enseguida ✓</div></div><div class="vj-escena"><div class="vj-fila"><em>✓</em>Contacto guardado</div><div class="vj-fila"><em>✓</em>Aviso a tu móvil</div><div class="vj-fila"><em>✓</em>Cita en el calendario</div><div class="vj-fila"><em>✓</em>Seguimiento programado</div></div><div class="vj-escena"><div class="vj-one"><img src="/logo.png" width="120" height="120" loading="lazy" decoding="async" alt="Logo de O.N.E Agency"><span style="--a:0deg">Web</span><span style="--a:72deg">Google</span><span style="--a:144deg">Chatbot</span><span style="--a:216deg">Automatización</span><span style="--a:288deg">Apps</span></div></div></div>
-          <ol class="vj-pasos"><li class="vj-paso"><span class="vj-num">1</span><div><h3>Te encuentran</h3><p>Cuando alguien busca lo que tú haces, apareces tú: en Google, en el mapa y en los asistentes de IA.</p></div></li><li class="vj-paso"><span class="vj-num">2</span><div><h3>Entran en tu web</h3><p>Con tus colores y tu logo, perfecta en móvil, tablet y ordenador. En segundos saben que eres lo que buscan.</p></div></li><li class="vj-paso"><span class="vj-num">3</span><div><h3>Te escriben</h3><p>Reciben respuesta al momento, también cuando estás trabajando. Y si hace falta, entras tú.</p></div></li><li class="vj-paso"><span class="vj-num">4</span><div><h3>Todo queda organizado</h3><p>Ningún cliente se te escapa: queda apuntado, te llega el aviso y se le hace seguimiento solo.</p></div></li><li class="vj-paso"><span class="vj-num">5</span><div><h3>Una sola agencia</h3><p>Hablas con una sola persona y todo funciona junto. Tú te dedicas a tu negocio.</p></div></li></ol>
-        </div>
-        <p class="vj-nota">Recorrido de ejemplo para ilustrar cómo se conectan los servicios.</p>
-      </div>
-    </div>
-    <script>
-(function(){
-  var s=document.getElementById('recorrido');
-  if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches||innerHeight<540)return;
-  s.classList.add('on');
-  var pasos=s.querySelectorAll('.vj-paso'),esc=s.querySelectorAll('.vj-escena'),act=-1,espera=false;
-  function pintar(){
-    espera=false;
-    var r=s.getBoundingClientRect(),total=r.height-innerHeight,p=Math.min(1,Math.max(0,-r.top/total));
-    var i=Math.min(esc.length-1,Math.floor(p*esc.length));
-    if(i===act)return;
-    act=i;
-    for(var k=0;k<esc.length;k++){esc[k].classList.toggle('a',k===i);pasos[k].classList.toggle('a',k===i);}
-  }
-  addEventListener('scroll',function(){if(!espera){espera=true;requestAnimationFrame(pintar);}},{passive:true});
-  addEventListener('resize',pintar);
-  pintar();
-})();
-</script>
-  </section>
 
   <!-- PRODUCTO PRINCIPAL -->
   <section class="producto" id="web-posicionamiento" aria-labelledby="producto-titulo">
@@ -4583,35 +4479,6 @@ html body main section:not(.hero):not(.viaje):not(.manifiesto){padding-top:68px;
   </section>
 
   <!-- MARQUEE STRIP -->
-  <div class="marquee-strip" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Automatización</span>
-      <span>Inteligencia artificial</span>
-      <span>Google Sheets</span>
-      <span>WhatsApp API</span>
-      <span>Shopify</span>
-      <span>Gmail</span>
-      <span>OpenAI</span>
-      <span>Notion</span>
-      <span>WooCommerce</span>
-      <span>Telegram</span>
-      <span>Airtable</span>
-      <span>Supabase</span>
-      <!-- duplicate for seamless loop -->
-      <span>Automatización</span>
-      <span>Inteligencia artificial</span>
-      <span>Google Sheets</span>
-      <span>WhatsApp API</span>
-      <span>Shopify</span>
-      <span>Gmail</span>
-      <span>OpenAI</span>
-      <span>Notion</span>
-      <span>WooCommerce</span>
-      <span>Telegram</span>
-      <span>Airtable</span>
-      <span>Supabase</span>
-    </div>
-  </div>
 
   <!-- SERVICIOS -->
   <section class="servicios" id="servicios" aria-label="Servicios de automatización">
@@ -4764,6 +4631,29 @@ html body main section:not(.hero):not(.viaje):not(.manifiesto){padding-top:68px;
   </section>
 
   <!-- RESULTADOS -->
+
+  <!-- CÓMO USAMOS IA -->
+
+  <!-- HERRAMIENTAS / STACK -->
+
+  <!-- ANTES VS DESPUÉS -->
+
+  <!-- PROCESO -->
+
+
+  <!-- CEO FOUNDER CARD -->
+
+
+  <!-- CASOS DE ÉXITO -->
+  <!-- CTA FINAL -->
+
+  <!-- GUÍAS / BLOG -->
+
+  <!-- FAQ -->
+
+  <!-- FOOTER -->
+  <details class="mas-auto" id="mas-automatizacion">
+    <summary><span>Ver más sobre automatización</span><small>Resultados, inteligencia artificial, herramientas y antes y después</small></summary>
   <section class="resultados" id="resultados" aria-label="Resultados">
     <div class="section-container">
       <div class="split split-flip">
@@ -4810,8 +4700,6 @@ html body main section:not(.hero):not(.viaje):not(.manifiesto){padding-top:68px;
       </div>
     </div>
   </section>
-
-  <!-- CÓMO USAMOS IA -->
   <section class="ia-section" id="ia" aria-label="Cómo usamos Inteligencia Artificial">
     <div class="section-container">
       <div class="split">
@@ -4845,8 +4733,6 @@ html body main section:not(.hero):not(.viaje):not(.manifiesto){padding-top:68px;
       </div>
     </div>
   </section>
-
-  <!-- HERRAMIENTAS / STACK -->
   <section class="tools-section" id="herramientas" aria-label="Herramientas que usamos para automatizar tu negocio">
     <div class="section-container">
       <div class="section-header reveal">
@@ -5004,8 +4890,6 @@ html body main section:not(.hero):not(.viaje):not(.manifiesto){padding-top:68px;
       </div>
     </div>
   </section>
-
-  <!-- ANTES VS DESPUÉS -->
   <section class="comparison-section" id="comparacion" aria-label="Comparación antes y después de automatizar">
     <div class="section-container">
       <div class="split split-flip">
@@ -5069,8 +4953,8 @@ html body main section:not(.hero):not(.viaje):not(.manifiesto){padding-top:68px;
       </div>
     </div>
   </section>
+  </details>
 
-  <!-- PROCESO -->
   <section class="proceso" id="proceso" aria-label="Proceso de trabajo">
     <div class="section-container">
       <div class="split">
@@ -5117,72 +5001,6 @@ html body main section:not(.hero):not(.viaje):not(.manifiesto){padding-top:68px;
     </div>
   </section>
 
-
-
-  <!-- CEO FOUNDER CARD -->
-  <section class="founder-section" id="nosotros" aria-label="Sobre nosotros">
-    <div class="section-container">
-      <div class="founder-wrapper reveal">
-        <div class="founder-avatar-wrap">
-          <div class="founder-avatar">
-            <img src="/media/equipo/angel-carrillo.webp" alt="Ángel Carrillo, CEO y fundador de O.N.E Agency" width="150" height="150" loading="lazy" decoding="async">
-            <div class="founder-badge">CEO &amp; Fundador</div>
-          </div>
-          <p class="founder-nombre">Ángel Carrillo</p>
-          <div class="founder-socials">
-            <a href="https://www.linkedin.com/in/angelcarrillo-ia/" target="_blank" rel="noopener noreferrer" class="social-link social-link-in" aria-label="LinkedIn">in</a>
-            <a href="https://www.instagram.com/an.carrilloo" target="_blank" rel="noopener noreferrer" class="social-link social-link-ig" aria-label="Instagram de Ángel Carrillo">ig</a>
-          </div>
-          <div class="founder-avatar">
-            <img src="/media/equipo/telmo-gutierrez.webp" alt="Telmo Gutiérrez, cofundador de O.N.E Agency" width="150" height="150" loading="lazy" decoding="async">
-            <div class="founder-badge">Cofundador</div>
-          </div>
-          <p class="founder-nombre">Telmo Gutiérrez</p>
-        </div>
-        <div class="founder-content glass-card">
-          <span class="section-tag">QUIÉN HAY DETRÁS</span>
-          <h2 class="founder-name">Hola, soy <span class="gradient-text">Ángel</span></h2>
-          <p class="founder-role">Fundador de O.N.E Agency</p>
-          <p class="founder-bio">
-            Llevo meses construyendo O.N.E Agency para dejar de perder tiempo en tareas que no necesitan de un humano
-            para hacerse. Vi de primera mano cómo los dueños de negocios se ahogaban en trabajo del día a día y no
-            tenían tiempo para lo que realmente hace crecer a una empresa.
-          </p>
-          <p class="founder-bio">
-            Así nació <strong>O.N.E Agency</strong>: para que tú puedas centrarte en tu negocio mientras la tecnología
-            trabaja por ti. Sin complicaciones, sin jerga técnica, sin necesidad de saber de informática.
-          </p>
-          <div class="founder-values">
-            <div class="founder-value">
-              <span class="fv-icon"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
-              <div>
-                <strong>Resultados reales</strong>
-                <small>No vendemos humo. Solo lo hacemos si puede funcionar.</small>
-              </div>
-            </div>
-            <div class="founder-value">
-              <span class="fv-icon"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-              <div>
-                <strong>Trato cercano</strong>
-                <small>Hablamos contigo como personas, no como técnicos.</small>
-              </div>
-            </div>
-            <div class="founder-value">
-              <span class="fv-icon"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
-              <div>
-                <strong>Rápido y sin dramas</strong>
-                <small>Plazos claros desde el principio y sin que tengas que hacer nada técnico.</small>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- CASOS DE ÉXITO -->
-  <!-- CTA FINAL -->
   <section class="cta-final" id="contacto" aria-label="Contacto y diagnóstico gratuito">
     <div class="cta-glow" aria-hidden="true"></div>
     <div class="section-container">
@@ -5280,28 +5098,66 @@ html body main section:not(.hero):not(.viaje):not(.manifiesto){padding-top:68px;
     </div>
   </section>
 
-  <!-- GUÍAS / BLOG -->
-  <section class="guias-section" id="guias" aria-label="Guías de automatización con IA">
+  <section class="founder-section" id="nosotros" aria-label="Sobre nosotros">
     <div class="section-container">
-      <div class="section-header reveal">
-        <span class="section-tag">Guías</span>
-        <h2 class="section-title">Aprende a <span class="gradient-text">automatizar</span> tu negocio</h2>
-        <p class="section-subtitle">Guías prácticas, sin humo, para decidir con datos qué automatizar y cuánto te compensa.</p>
+      <div class="founder-wrapper reveal">
+        <div class="founder-avatar-wrap">
+          <div class="founder-avatar">
+            <img src="/media/equipo/angel-carrillo.webp" alt="Ángel Carrillo, CEO y fundador de O.N.E Agency" width="150" height="150" loading="lazy" decoding="async">
+            <div class="founder-badge">CEO &amp; Fundador</div>
+          </div>
+          <p class="founder-nombre">Ángel Carrillo</p>
+          <div class="founder-socials">
+            <a href="https://www.linkedin.com/in/angelcarrillo-ia/" target="_blank" rel="noopener noreferrer" class="social-link social-link-in" aria-label="LinkedIn">in</a>
+            <a href="https://www.instagram.com/an.carrilloo" target="_blank" rel="noopener noreferrer" class="social-link social-link-ig" aria-label="Instagram de Ángel Carrillo">ig</a>
+          </div>
+          <div class="founder-avatar">
+            <img src="/media/equipo/telmo-gutierrez.webp" alt="Telmo Gutiérrez, cofundador de O.N.E Agency" width="150" height="150" loading="lazy" decoding="async">
+            <div class="founder-badge">Cofundador</div>
+          </div>
+          <p class="founder-nombre">Telmo Gutiérrez</p>
+        </div>
+        <div class="founder-content glass-card">
+          <span class="section-tag">QUIÉN HAY DETRÁS</span>
+          <h2 class="founder-name">Hola, soy <span class="gradient-text">Ángel</span></h2>
+          <p class="founder-role">Fundador de O.N.E Agency</p>
+          <p class="founder-bio">
+            Llevo meses construyendo O.N.E Agency para dejar de perder tiempo en tareas que no necesitan de un humano
+            para hacerse. Vi de primera mano cómo los dueños de negocios se ahogaban en trabajo del día a día y no
+            tenían tiempo para lo que realmente hace crecer a una empresa.
+          </p>
+          <p class="founder-bio">
+            Así nació <strong>O.N.E Agency</strong>: para que tú puedas centrarte en tu negocio mientras la tecnología
+            trabaja por ti. Sin complicaciones, sin jerga técnica, sin necesidad de saber de informática.
+          </p>
+          <div class="founder-values">
+            <div class="founder-value">
+              <span class="fv-icon"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+              <div>
+                <strong>Resultados reales</strong>
+                <small>No vendemos humo. Solo lo hacemos si puede funcionar.</small>
+              </div>
+            </div>
+            <div class="founder-value">
+              <span class="fv-icon"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+              <div>
+                <strong>Trato cercano</strong>
+                <small>Hablamos contigo como personas, no como técnicos.</small>
+              </div>
+            </div>
+            <div class="founder-value">
+              <span class="fv-icon"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+              <div>
+                <strong>Rápido y sin dramas</strong>
+                <small>Plazos claros desde el principio y sin que tengas que hacer nada técnico.</small>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="guias-grid">
-        <a class="guia-card reveal" href="/blog/automatizacion-de-procesos-con-ia-pymes/"><span class="guia-tag">Guía completa</span><h3>Automatización de procesos con IA para pymes</h3><p>Qué automatizar, cómo empezar y qué errores evitar.</p><span class="guia-more">Leer guía →</span></a>
-        <a class="guia-card reveal" href="/blog/chatbot-whatsapp-empresas/"><span class="guia-tag">Guía completa</span><h3>Chatbot de WhatsApp para empresas</h3><p>Cómo funciona, qué exige la ley y cómo hacerlo bien.</p><span class="guia-more">Leer guía →</span></a>
-        <a class="guia-card reveal" href="/blog/cuanto-cuesta-automatizar-una-empresa/"><span class="guia-tag">Costes</span><h3>Cuánto cuesta automatizar una empresa</h3><p>De qué se compone el coste y cómo saber si compensa.</p><span class="guia-more">Leer guía →</span></a>
-        <a class="guia-card reveal" href="/blog/n8n-que-es-y-como-usarlo-en-tu-empresa/"><span class="guia-tag">Herramientas</span><h3>n8n en español: qué es y cómo usarlo</h3><p>Comparativa con Make y Zapier y cuándo elegir cada una.</p><span class="guia-more">Leer guía →</span></a>
-        <a class="guia-card reveal" href="/blog/automatizacion-con-ia-por-sectores/"><span class="guia-tag">Sectores</span><h3>Automatización con IA por sectores</h3><p>Obra, comercio, clínicas, despachos, logística y más.</p><span class="guia-more">Leer guía →</span></a>
-        <a class="guia-card reveal" href="/recursos/calculadora-ahorro-automatizacion/"><span class="guia-tag">Calculadora</span><h3>Calcula tu ahorro por automatizar</h3><p>Estima horas y dinero al año con tus propias cifras.</p><span class="guia-more">Probar la calculadora →</span></a>
-        <a class="guia-card reveal" href="/casos/automatizacion-empresa-electricidad-ia/"><span class="guia-tag">Caso real</span><h3>Un electricista que ya no rellena partes a mano</h3><p>Cómo construimos un agente de IA en Telegram para Instalaciones Carrillo.</p><span class="guia-more">Ver el caso →</span></a>
-      </div>
-      <p class="guias-all reveal"><a href="/blog/">Ver todas las guías del blog →</a></p>
     </div>
   </section>
 
-  <!-- FAQ -->
   <section class="faq-section" id="faq" aria-label="Preguntas frecuentes">
     <div class="section-container">
       <div class="section-header reveal">
@@ -5386,17 +5242,26 @@ html body main section:not(.hero):not(.viaje):not(.manifiesto){padding-top:68px;
     </div>
   </section>
 
-  <!-- FOOTER -->
-    <section class="cierre" aria-labelledby="cierre-titulo">
+  <section class="guias-section" id="guias" aria-label="Guías de automatización con IA">
     <div class="section-container">
-      <h2 id="cierre-titulo" class="section-title">Así trabaja tu negocio <span class="gradient-text">mientras tú descansas</span></h2>
-      <div class="svc-anim cierre-anim" aria-hidden="true">
-        <svg viewBox="0 0 900 160" focusable="false"><path d="M90 80H810" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/><path pathLength="1" d="M90 80H810" class="sa-pulse" stroke="#2563EB" stroke-width="6" stroke-linecap="round"/><g transform="translate(90 80)"><circle r="40" fill="#2563EB" opacity=".18" class="sa-ping" style="animation-delay:-2.0s"/><circle r="40" fill="#fff" stroke="#CBD5E1" stroke-width="2"/><g class="sa-float" style="animation-delay:-0.0s"><rect x="-20" y="-15" width="40" height="28" rx="9" fill="#2563EB" /><path d="M-10 12l-4 10 14-9z" fill="#2563EB"/></g></g><g transform="translate(330 80)"><circle r="40" fill="#F97316" opacity=".18" class="sa-ping" style="animation-delay:-1.4s"/><circle r="40" fill="#fff" stroke="#CBD5E1" stroke-width="2"/><g class="sa-float" style="animation-delay:-0.9s"><g class="sa-spin"><circle r="17" fill="none" stroke="#F97316" stroke-width="5" stroke-dasharray="28 8"/></g><circle r="6" fill="#F97316"/></g></g><g transform="translate(570 80)"><circle r="40" fill="#2563EB" opacity=".18" class="sa-ping" style="animation-delay:-0.8s"/><circle r="40" fill="#fff" stroke="#CBD5E1" stroke-width="2"/><g class="sa-float" style="animation-delay:-1.8s"><rect x="-18" y="-16" width="36" height="34" rx="7" fill="#fff" stroke="#059669" stroke-width="3"/><path d="M-8 2l6 6 11-12" fill="none" stroke="#059669" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(810 80)"><circle r="40" fill="#F97316" opacity=".18" class="sa-ping" style="animation-delay:-0.20000000000000018s"/><circle r="40" fill="#fff" stroke="#CBD5E1" stroke-width="2"/><g class="sa-float" style="animation-delay:-2.7s"><path d="M-15 10q5-4 5-16a10 10 0 0 1 20 0q0 12 5 16z" fill="#F97316"/><circle cy="16" r="4" fill="#F97316"/></g></g></svg>
+      <div class="section-header reveal">
+        <span class="section-tag">Guías</span>
+        <h2 class="section-title">Aprende a <span class="gradient-text">automatizar</span> tu negocio</h2>
+        <p class="section-subtitle">Guías prácticas, sin humo, para decidir con datos qué automatizar y cuánto te compensa.</p>
       </div>
-      <ol class="cierre-pasos"><li>Llega un mensaje</li><li>La IA responde</li><li>Agenda la cita</li><li>Te avisa</li></ol>
-      <a class="cierre-btn" href="#contacto">Reservar diagnóstico gratuito</a>
+      <div class="guias-grid">
+        <a class="guia-card reveal" href="/blog/automatizacion-de-procesos-con-ia-pymes/"><span class="guia-tag">Guía completa</span><h3>Automatización de procesos con IA para pymes</h3><p>Qué automatizar, cómo empezar y qué errores evitar.</p><span class="guia-more">Leer guía →</span></a>
+        <a class="guia-card reveal" href="/blog/chatbot-whatsapp-empresas/"><span class="guia-tag">Guía completa</span><h3>Chatbot de WhatsApp para empresas</h3><p>Cómo funciona, qué exige la ley y cómo hacerlo bien.</p><span class="guia-more">Leer guía →</span></a>
+        <a class="guia-card reveal" href="/blog/cuanto-cuesta-automatizar-una-empresa/"><span class="guia-tag">Costes</span><h3>Cuánto cuesta automatizar una empresa</h3><p>De qué se compone el coste y cómo saber si compensa.</p><span class="guia-more">Leer guía →</span></a>
+        <a class="guia-card reveal" href="/blog/n8n-que-es-y-como-usarlo-en-tu-empresa/"><span class="guia-tag">Herramientas</span><h3>n8n en español: qué es y cómo usarlo</h3><p>Comparativa con Make y Zapier y cuándo elegir cada una.</p><span class="guia-more">Leer guía →</span></a>
+        <a class="guia-card reveal" href="/blog/automatizacion-con-ia-por-sectores/"><span class="guia-tag">Sectores</span><h3>Automatización con IA por sectores</h3><p>Obra, comercio, clínicas, despachos, logística y más.</p><span class="guia-more">Leer guía →</span></a>
+        <a class="guia-card reveal" href="/recursos/calculadora-ahorro-automatizacion/"><span class="guia-tag">Calculadora</span><h3>Calcula tu ahorro por automatizar</h3><p>Estima horas y dinero al año con tus propias cifras.</p><span class="guia-more">Probar la calculadora →</span></a>
+        <a class="guia-card reveal" href="/casos/automatizacion-empresa-electricidad-ia/"><span class="guia-tag">Caso real</span><h3>Un electricista que ya no rellena partes a mano</h3><p>Cómo construimos un agente de IA en Telegram para Instalaciones Carrillo.</p><span class="guia-more">Ver el caso →</span></a>
+      </div>
+      <p class="guias-all reveal"><a href="/blog/">Ver todas las guías del blog →</a></p>
     </div>
   </section>
+
   </main>
   <footer class="footer">
     <div class="footer-container">
@@ -6115,7 +5980,6 @@ if (window.innerWidth > 900) {
     })(btns[i]);
   }
 })();
-
 
 
 </script>
@@ -6880,5 +6744,33 @@ document.addEventListener('pointerover',alMenu,{passive:true});document.addEvent
 /* el blog es otra página: se enseña su animación y después se abre */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="/blog/"]');if(!a||!a.closest('nav,#mnav')||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var o=document.createElement('div');o.id='nt';o.appendChild(window.__ntVideo('blog'));var c=document.createElement('div');c.className='nt-card';c.innerHTML='<div class="nt-t">Blog</div>';o.appendChild(c);var s=document.createElement('small');s.className='nt-ia';s.textContent='Vídeo generado con IA';o.appendChild(s);document.body.appendChild(o);void o.offsetWidth;o.classList.add('in','show','solo');setTimeout(function(){location.href='/blog/';},1300);},true);
 addEventListener('pageshow',function(e){if(e.persisted){var o=document.getElementById('nt');if(o)o.remove();}});
-})();</script></body>
+})();</script>
+<style>
+/* portada corta: bloque plegado y filas deslizables en movil */
+.mas-auto{display:block}
+.mas-auto>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;width:min(560px,calc(100% - 32px));margin:8px auto 36px;padding:18px 22px;text-align:center;background:#fff;border:1px solid rgba(37,99,235,.22);border-radius:20px;box-shadow:0 18px 36px -24px rgba(37,99,235,.6)}
+.mas-auto>summary::-webkit-details-marker{display:none}
+.mas-auto>summary span{font-weight:800;color:#1D4ED8;font-size:1.05rem}
+.mas-auto>summary span::after{content:" +"}
+.mas-auto[open]>summary span::after{content:" −"}
+.mas-auto>summary small{color:#475569;font-size:.85rem;line-height:1.35}
+.mas-auto>summary:focus-visible{outline:3px solid #2563EB;outline-offset:3px}
+@media(max-width:620px){
+  html body main section:not(.hero){padding-top:48px!important;padding-bottom:48px!important}
+  html body .services-grid{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:82%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:4px 2px 18px}
+  html body .services-grid>*{scroll-snap-align:center;opacity:1!important;transform:none;min-width:0}
+  html body .footer-container{display:grid!important;grid-template-columns:1fr 1fr!important;gap:18px 14px!important;text-align:left}
+  html body .footer-container>.footer-brand{grid-column:1/-1}
+}
+</style>
+<script>
+/* si se navega a un apartado que esta plegado, se abre */
+(function(){
+  function abre(h){var t=h&&h.length>1&&document.getElementById(h.slice(1));var d=t&&t.closest('details');if(d&&!d.open){d.open=true;requestAnimationFrame(function(){t.scrollIntoView()})}}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)abre(a.getAttribute('href'))},true);
+  addEventListener('hashchange',function(){abre(location.hash)});
+  abre(location.hash);
+})();
+</script>
+</body>
 </html>

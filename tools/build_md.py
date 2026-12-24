@@ -39,7 +39,7 @@ def extract(html):
     return title, desc, text
 
 def main():
-    pages = sorted(glob.glob('**/index.html', recursive=True))
+    pages = sorted(p for p in glob.glob('**/index.html', recursive=True) if not p.replace('\\', '/').startswith('crm/'))  # el CRM es privado
     out = {}
     for p in pages:
         if p.startswith(('node_modules/', 'tools/')): continue

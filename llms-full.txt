@@ -21,77 +21,9 @@ Creamos tu **web profesional** en semanas y trabajamos tu **posicionamiento** me
 - ✓ SEO y AEO mes a mes
 - ✓ Informe cada mes
 
-Tu web
-
-WhatsApp
-
-Citas
-
-Facturas
-
-Agente IA
-
-Informes
+[![](/media/video/hero-v4.webp)](/media/video/hero-v4-m.mp4)
 
 Descubre cómo
-
-Ahora mismo alguien está buscando lo que tú vendes. Si no te encuentra, elegirá a otro. Haz que te elija a ti.
-
-DE LA BÚSQUEDA AL CLIENTE
-
-## Así te eligen a ti. Con una sola agencia
-
-🔍 lo que tú vendes, cerca de mí
-
-**Tu negocio**
-
-**Tu negocio**Pedir presupuesto
-
-Hola, ¿tenéis hueco esta semana?
-
-¡Hola! Sí. ¿Qué día te viene mejor?
-
-El jueves por la tarde
-
-Anotado. Te confirmamos enseguida ✓
-
-*✓*Contacto guardado
-
-*✓*Aviso a tu móvil
-
-*✓*Cita en el calendario
-
-*✓*Seguimiento programado
-
-WebGoogleChatbotAutomatizaciónApps
-
-1. 1
-
-   ### Te encuentran
-
-   Cuando alguien busca lo que tú haces, apareces tú: en Google, en el mapa y en los asistentes de IA.
-2. 2
-
-   ### Entran en tu web
-
-   Con tus colores y tu logo, perfecta en móvil, tablet y ordenador. En segundos saben que eres lo que buscan.
-3. 3
-
-   ### Te escriben
-
-   Reciben respuesta al momento, también cuando estás trabajando. Y si hace falta, entras tú.
-4. 4
-
-   ### Todo queda organizado
-
-   Ningún cliente se te escapa: queda apuntado, te llega el aviso y se le hace seguimiento solo.
-5. 5
-
-   ### Una sola agencia
-
-   Hablas con una sola persona y todo funciona junto. Tú te dedicas a tu negocio.
-
-Recorrido de ejemplo para ilustrar cómo se conectan los servicios.
 
 NUESTRO SERVICIO PRINCIPAL
 
@@ -178,32 +110,6 @@ IA que lee facturas y calcula la ganancia
 
 Si has dicho sí a alguna de estas, **tenemos la solución.**
 
-Automatización
-Inteligencia artificial
-Google Sheets
-WhatsApp API
-Shopify
-Gmail
-OpenAI
-Notion
-WooCommerce
-Telegram
-Airtable
-Supabase
-
-Automatización
-Inteligencia artificial
-Google Sheets
-WhatsApp API
-Shopify
-Gmail
-OpenAI
-Notion
-WooCommerce
-Telegram
-Airtable
-Supabase
-
 TAMBIÉN HACEMOS
 
 ## Cuando tu web ya trae contactos, automatizamos el resto
@@ -280,6 +186,8 @@ juntos de forma coordinada y automática — sin que tengas que mover un dedo.
 Todo conectado
 Sin duplicados
 Ahorro de tiempo
+
+Ver más sobre automatizaciónResultados, inteligencia artificial, herramientas y antes y después
 
 POTENCIAL DE MEJORA
 
@@ -464,6 +372,28 @@ Hablamos contigo como personas, no como técnicos.
 **Rápido y sin dramas**
 Plazos claros desde el principio y sin que tengas que hacer nada técnico.
 
+FAQ
+
+## Preguntas frecuentes
+
+Todo lo que necesitas saber antes de empezar.
+
+Una web a medida, rápida y adaptada a móvil, con el SEO de base ya hecho. Después, trabajo mensual de posicionamiento: ficha de Google, contenidos, reseñas e informe de resultados.
+
+Suele tardar meses y depende de tu sector, tu zona y tu competencia. La web la tienes antes, en semanas. Nadie puede garantizar un puesto concreto en Google.
+
+Para nada. Nosotros nos encargamos de todo el proceso técnico. Tú solo nos dices qué quieres mejorar y nosotros lo montamos, probamos y ponemos en marcha. Cero complicaciones para ti.
+
+Depende del alcance: una automatización sencilla puede estar lista en pocos días, mientras que un proyecto completo (web, app o varios procesos conectados) lleva varias semanas. Siempre te damos un plazo cerrado por adelantado, antes de empezar.
+
+Incluimos soporte post-implementación y monitorización. Si algo falla, lo detectamos y lo solucionamos antes de que te afecte. Somos tu equipo de tecnología de confianza.
+
+Sí. Nuestras soluciones se adaptan a cualquier sector: tiendas online, clínicas, despachos de abogados, agencias de marketing, empresas de logística y muchos más. Si tienes procesos repetitivos, podemos automatizarlos.
+
+100% gratuito, sin compromisos. En 30 minutos te decimos exactamente qué puedes automatizar y cuánto dinero y tiempo ahorrarías. Si no te interesa lo que te proponemos, sin problema.
+
+Depende de la complejidad de lo que necesitas. Primero hacemos el diagnóstico gratuito, y ahí te damos un presupuesto claro y sin letra pequeña. Sin sorpresas.
+
 Guías
 
 ## Aprende a automatizar tu negocio
@@ -521,37 +451,6 @@ Cómo construimos un agente de IA en Telegram para Instalaciones Carrillo.
 Ver el caso →](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
 
 [Ver todas las guías del blog →](https://one-agency.es/blog/)
-
-FAQ
-
-## Preguntas frecuentes
-
-Todo lo que necesitas saber antes de empezar.
-
-Una web a medida, rápida y adaptada a móvil, con el SEO de base ya hecho. Después, trabajo mensual de posicionamiento: ficha de Google, contenidos, reseñas e informe de resultados.
-
-Suele tardar meses y depende de tu sector, tu zona y tu competencia. La web la tienes antes, en semanas. Nadie puede garantizar un puesto concreto en Google.
-
-Para nada. Nosotros nos encargamos de todo el proceso técnico. Tú solo nos dices qué quieres mejorar y nosotros lo montamos, probamos y ponemos en marcha. Cero complicaciones para ti.
-
-Depende del alcance: una automatización sencilla puede estar lista en pocos días, mientras que un proyecto completo (web, app o varios procesos conectados) lleva varias semanas. Siempre te damos un plazo cerrado por adelantado, antes de empezar.
-
-Incluimos soporte post-implementación y monitorización. Si algo falla, lo detectamos y lo solucionamos antes de que te afecte. Somos tu equipo de tecnología de confianza.
-
-Sí. Nuestras soluciones se adaptan a cualquier sector: tiendas online, clínicas, despachos de abogados, agencias de marketing, empresas de logística y muchos más. Si tienes procesos repetitivos, podemos automatizarlos.
-
-100% gratuito, sin compromisos. En 30 minutos te decimos exactamente qué puedes automatizar y cuánto dinero y tiempo ahorrarías. Si no te interesa lo que te proponemos, sin problema.
-
-Depende de la complejidad de lo que necesitas. Primero hacemos el diagnóstico gratuito, y ahí te damos un presupuesto claro y sin letra pequeña. Sin sorpresas.
-
-## Así trabaja tu negocio mientras tú descansas
-
-1. Llega un mensaje
-2. La IA responde
-3. Agenda la cita
-4. Te avisa
-
-[Reservar diagnóstico gratuito](#contacto)
 
 
 ---
