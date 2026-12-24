@@ -430,11 +430,9 @@ const esImagen = v => /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(v || '')
 
 // reduce la foto hasta que quepa en una celda de la hoja
 async function reducir(archivo) {
-  const url = URL.createObjectURL(archivo);
-  try {
-    const img = new Image();
-    img.src = url;
-    await img.decode();
+  const img = new Image();
+  img.src = await new Promise((ok, mal) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = mal; r.readAsDataURL(archivo); });
+  await img.decode();
     for (const lado of [800, 640, 520, 420, 320, 240]) {
       const escala = Math.min(1, lado / Math.max(img.naturalWidth, img.naturalHeight));
       const lienzo = document.createElement('canvas');
@@ -448,8 +446,7 @@ async function reducir(archivo) {
         if (datos.length <= 45000) return datos;
       }
     }
-    throw new Error('No he podido reducir esa imagen');
-  } finally { URL.revokeObjectURL(url); }
+  throw new Error('No he podido reducir esa imagen');
 }
 const hoyTexto = () => new Date().toLocaleDateString('es-ES');
 function mover(c, etapa) {
@@ -493,18 +490,23 @@ function abrir(c) {
 
   const archivo = h('input', { type: 'file', accept: 'image/*', 'aria-label': 'Imagen del negocio' });
   const foto = h('label', { class: 'foto' });
-  const quitar = h('button', { class: 'quitar', onclick: () => { imagen = ''; pintarFoto(); } }, 'Quitar imagen');
+  const quitar = h('button', { class: 'quitar', onclick: () => { ponerImagen(''); } }, 'Quitar imagen');
   function pintarFoto() {
     const hay = esImagen(imagen);
     foto.classList.toggle('llena', hay);
     foto.replaceChildren(hay ? h('img', { src: imagen, alt: 'Imagen de ' + (c.empresa || c.nombre) }) : h('span', {}, 'Toca para poner una imagen'), archivo);
     quitar.hidden = !hay;
   }
+  function ponerImagen(nueva) {
+    imagen = c.imagen = nueva;
+    pintarFoto(); pintar();
+    guardar(c, { accion: 'ficha', resumen: c.resumen || '', nota: c.nota, imagen: nueva }, nueva ? 'Imagen guardada' : 'Imagen quitada');
+  }
   archivo.addEventListener('change', async () => {
     const f = archivo.files[0];
     archivo.value = '';
     if (!f) return;
-    try { imagen = await reducir(f); pintarFoto(); }
+    try { ponerImagen(await reducir(f)); }
     catch (e) { aviso('No he podido abrir esa imagen'); }
   });
   pintarFoto();
@@ -528,7 +530,6 @@ function abrir(c) {
   // guarda lo escrito (también al cambiar de columna, para no perderlo)
   function guardarCambios() {
     const cambios = { resumen: resumen.value.trim(), nota: nota.value.trim() };
-    if (imagen !== (c.imagen || '')) cambios.imagen = imagen;
     if (oferta) {
       const a = aNumero(implementacion.value), b = aNumero(mensual.value);
       if (a === null || b === null) { aviso('En los precios escribe solo números'); return false; }
