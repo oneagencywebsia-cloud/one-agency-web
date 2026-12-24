@@ -6,8 +6,12 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#ffffff">
 <title>CRM · O.N.E Agency</title>
-<link rel="icon" href="/favicon.ico">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/crm/icon-192.png">
+<link rel="apple-touch-icon" href="/crm/apple-touch-icon.png">
+<link rel="manifest" href="/crm/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="O.N.E CRM">
 <style>
 @font-face{font-family:'Archivo';font-style:normal;font-weight:400 800;font-stretch:100% 125%;font-display:swap;src:url(/fonts/archivo-latin-v2.woff2) format('woff2')}
 :root{--blue:#2563EB;--orange:#F97316;--violet:#8B5CF6;--green:#16A34A;--red:#DC2626;--text:#0F172A;--text3:#475569;--line:rgba(15,23,42,.09)}
@@ -187,12 +191,14 @@ textarea.resumen{font-size:1.05rem;font-weight:600;line-height:1.45}
 .volver{background:none;border:0;color:var(--text3);text-decoration:underline}
 header #b-yo{padding:0;width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none}
 #b-yo img{width:100%;height:100%;object-fit:cover}
+/* icono cuadrado: el círculo recortaba el logo */
+img.logo{border-radius:22%}
 </style>
 </head>
 <body>
 <section id="entrada" hidden>
   <form id="f-entrada">
-    <img class="logo" src="/logo.png" width="96" height="96" alt="O.N.E Agency">
+    <img class="logo" src="/crm/icon-192.png" width="96" height="96" alt="O.N.E Agency">
     <div class="marca">O.N.E <span>CRM</span></div>
     <div id="quien">
       <p>¿Quién eres?</p>
@@ -216,7 +222,7 @@ header #b-yo{padding:0;width:44px;height:44px;border-radius:50%;overflow:hidden;
 
 <div id="app" hidden>
   <header>
-    <div class="marca"><img class="logo" src="/logo.png" width="40" height="40" alt="">O.N.E <span>CRM</span></div>
+    <div class="marca"><img class="logo" src="/crm/icon-192.png" width="40" height="40" alt="">O.N.E <span>CRM</span></div>
     <input id="buscar" type="search" placeholder="Buscar nombre o negocio" aria-label="Buscar">
     <button id="b-yo" type="button" title="Cambiar de persona"><img alt="" width="44" height="44"></button>
     <button id="b-recargar" aria-label="Actualizar" title="Actualizar">↻</button>
@@ -629,6 +635,8 @@ $('b-recargar').addEventListener('click', () => cargar().then(() => aviso('Actua
 $('b-nuevo').addEventListener('click', nuevo);
 $('buscar').addEventListener('input', pintar);
 elegirPerfil();
+// para poder instalarlo como app
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/crm/sw.js', { scope: '/crm/' }).catch(() => {});
 </script>
 </body>
 </html>
