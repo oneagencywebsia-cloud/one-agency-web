@@ -218,6 +218,9 @@ dialog .cab>div{min-width:0}
 .ci .ci-quien{display:block;background:none;border:0;box-shadow:none;padding:0;min-height:0;justify-self:start;max-width:100%;text-align:left;font:inherit;font-weight:700;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ci-acc{display:flex;gap:14px;justify-self:end}
 .ci a{font-size:.84rem;font-weight:700;color:var(--orange);text-decoration:none;padding:8px 0}
+.citas h3{font-size:.86rem;margin:12px 0 2px}
+.ci-cambio{margin:0;padding:7px 0;border-top:1px solid var(--line);font-size:.84rem}
+.ci-cambio small{display:block;color:var(--text3);font-size:.74rem}
 .ci-nota{margin:6px 0 0;font-size:.84rem;color:var(--text3)}
 .ci-avisos{margin-top:8px;width:100%}
 @media(max-width:420px){.ci{grid-template-columns:minmax(0,1fr)}.ci-acc{justify-self:start}}
@@ -702,8 +705,8 @@ async function activarAvisos() {
 }
 async function verCitas() {
   const caja = $('citas'), quien = yo;
-  let citas = null;
-  try { citas = (await apiCitas({ accion: 'listar' })).citas; } catch (e) {}
+  let citas = null, cambios = [];
+  try { const j = await apiCitas({ accion: 'listar' }); citas = j.citas; cambios = j.cambios || []; } catch (e) {}
   if (quien !== yo) return;
   const sub = await suscripcion().catch(() => null);
   // este móvil pasa a ser de quien acaba de entrar
@@ -720,8 +723,12 @@ async function verCitas() {
           x.nombre + (x.empresa ? ' · ' + x.empresa : '')),
         h('span', { class: 'ci-acc' }, ...(x.meet ? [h('a', { href: x.meet, target: '_blank', rel: 'noopener' }, 'Entrar al Meet')] : []),
           h('a', { href: 'tel:' + x.telefono.replace(/[^+\d]/g, '') }, 'Llamar'))));
-  caja.replaceChildren(h('h2', {}, 'Tus citas'), ...filas, pie);
+  // lo que los clientes han cambiado o cancelado desde la web (últimos 14 días)
+  const movidas = cambios.length ? [h('h3', {}, 'Cambios recientes'), ...cambios.map(x => h('p', { class: 'ci-cambio' }, h('small', {}, x.cuando), x.texto))] : [];
+  caja.replaceChildren(h('h2', {}, 'Tus citas'), ...filas, ...movidas, pie);
 }
+// al volver al CRM (o al tocar el aviso) las citas se ponen al día
+document.addEventListener('visibilitychange', () => { if (!document.hidden && yo) verCitas(); });
 
 elegirPerfil();
 // para poder instalarlo como app

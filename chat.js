@@ -1,0 +1,342 @@
+/* Asistente de one-agency.es: preguntas frecuentes, preguntas libres (IA) y gestión de la cita */
+(function () {
+  if (window.__chat || /^\/crm/.test(location.pathname)) return;
+  window.__chat = 1;
+
+  var API = 'https://angel-n8nprobar.p08ks6.easypanel.host/webhook/';
+  var WA = 'https://wa.me/34684787701?text=' + encodeURIComponent('Hola, vengo de one-agency.es y quiero hablar con vosotros.') + '&utm_source=web&utm_medium=whatsapp&utm_campaign=chat';
+  var HOLA = 'Hola. Soy el asistente de O.N.E Agency, una inteligencia artificial. Pregúntame lo que quieras sobre webs, Google o automatización.';
+  var SIN_RED = 'No se ha podido conectar. Inténtalo otra vez o escríbenos por WhatsApp.';
+  var FAQ = [
+    ['¿Qué incluye el diseño web?', 'Una web a medida, rápida y adaptada a móvil, con el SEO de base ya hecho. Después, trabajo mensual de posicionamiento: ficha de Google, contenidos, reseñas e informe de resultados.'],
+    ['¿Cuánto tarda en notarse en Google?', 'Suele tardar meses y depende de tu sector, tu zona y tu competencia. La web la tienes antes, en semanas. Nadie puede garantizar un puesto concreto en Google.'],
+    ['¿Cuánto cuesta?', 'Depende de lo que necesites. Primero hacemos el diagnóstico gratuito y ahí te damos un presupuesto claro y sin letra pequeña.'],
+    ['¿Cómo es el diagnóstico gratuito?', 'Una videollamada de 30 minutos por Google Meet, sin compromiso. Revisamos tu web, cómo apareces en Google y qué tareas te quitan tiempo, y te decimos por dónde empezar. Se reserva en one-agency.es/contacto/'],
+    ['¿De quién son la web y el dominio?', 'Tuyos. El dominio, la web y la ficha de Google son de tu empresa, también si un día dejas de trabajar con nosotros.'],
+    ['¿Trabajáis fuera de Córdoba?', 'Sí. Estamos en Santaella (Córdoba) y trabajamos a distancia con empresas de toda España.']
+  ];
+
+  var CSS = '#oa-fab,#oa-panel,#oa-panel *{box-sizing:border-box}'
+    + '#oa-fab{position:fixed;left:1.5rem;bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));z-index:10002;width:56px;height:56px;min-height:56px;padding:0;border:0;border-radius:50%;background:linear-gradient(135deg,#2563EB,#F97316);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px -12px rgba(37,99,235,.65);transition:transform .2s ease,bottom .3s ease}'
+    + '#oa-fab:hover{transform:translateY(-2px)}'
+    + '#oa-fab:focus-visible,#oa-panel :focus-visible{outline:3px solid #93C5FD;outline-offset:2px}'
+    + 'body.banner-visible #oa-fab{bottom:calc(var(--banner-h,100px) + 1rem + env(safe-area-inset-bottom,0px))}'
+    + '#oa-panel{position:fixed;left:1.5rem;bottom:1.5rem;z-index:100050;width:384px;height:min(700px,calc(100vh - 3rem));display:flex;flex-direction:column;overflow:hidden;background:#fff;color:#0F172A;border:1px solid rgba(15,23,42,.1);border-radius:22px;box-shadow:0 34px 80px -30px rgba(15,23,42,.45);font:400 15px/1.5 Archivo,system-ui,sans-serif;text-align:left;animation:oa-sube .2s ease}'
+    + '#oa-panel[hidden]{display:none}'
+    + '@keyframes oa-sube{from{opacity:0;transform:translateY(14px)}}'
+    + '#oa-panel .oa-top{display:flex;align-items:center;gap:8px;padding:14px 14px 12px 18px;border-bottom:1px solid rgba(15,23,42,.08)}'
+    + '#oa-panel .oa-tit{flex:1;min-width:0;line-height:1.25}#oa-panel .oa-tit b{display:block;font-size:1rem}#oa-panel .oa-tit span{font-size:.78rem;color:#64748B}'
+    + '#oa-panel button{font:inherit;color:inherit;cursor:pointer;margin:0;text-transform:none;letter-spacing:normal}'
+    + '#oa-panel .oa-mia{min-height:38px;padding:6px 14px;border:1px solid rgba(37,99,235,.35);border-radius:12px;background:#fff;color:#1D4ED8;font-weight:700;font-size:.84rem}'
+    + '#oa-panel .oa-x{width:38px;height:38px;min-height:38px;padding:0;border:0;border-radius:12px;background:#F1F5F9;font-size:1.35rem;line-height:1}'
+    + '#oa-panel .oa-cuerpo{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:16px}'
+    + '#oa-panel .oa-m{max-width:86%;margin:0 0 10px;padding:10px 13px;border-radius:16px;background:#F1F5F9;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom-left-radius:5px}'
+    + '#oa-panel .oa-m.yo{margin-left:auto;background:#1D4ED8;color:#fff;border-bottom-left-radius:16px;border-bottom-right-radius:5px}'
+    + '#oa-panel .oa-m a{color:#1D4ED8;font-weight:700}'
+    + '#oa-panel .oa-escribe{color:#64748B}#oa-panel .oa-escribe::after{content:"...";display:inline-block;overflow:hidden;vertical-align:bottom;animation:oa-pts 1.1s steps(4) infinite;width:1.2em}'
+    + '@keyframes oa-pts{from{width:0}}'
+    + '#oa-panel .oa-lista{margin:6px 0 4px;border-top:1px solid rgba(15,23,42,.08)}'
+    + '#oa-panel .oa-op{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:8px 2px;border:0;border-bottom:1px solid rgba(15,23,42,.08);border-radius:0;background:none;text-align:left;text-decoration:none;color:#0F172A;font-size:.9rem;font-weight:600}'
+    + '#oa-panel .oa-op::after{content:"";flex:none;width:7px;height:7px;border-top:2px solid #94A3B8;border-right:2px solid #94A3B8;transform:rotate(45deg)}'
+    + '#oa-panel .oa-pie{padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(15,23,42,.08)}'
+    + '#oa-panel .oa-form{display:flex;gap:8px;margin:0}'
+    + '#oa-panel input{width:100%;min-width:0;margin:0;padding:11px 13px;border:1px solid rgba(15,23,42,.18);border-radius:13px;background:#fff;color:#0F172A;font:inherit;font-size:16px;line-height:1.3}'
+    + '#oa-panel .oa-ir{flex:none;width:46px;height:46px;min-height:46px;padding:0;border:0;border-radius:13px;background:#1D4ED8;color:#fff;display:flex;align-items:center;justify-content:center}'
+    + '#oa-panel .oa-ir:disabled,#oa-panel .oa-ok:disabled{opacity:.45;cursor:default}'
+    + '#oa-panel .oa-nota{margin:7px 2px 0;font-size:.7rem;line-height:1.35;color:#64748B}#oa-panel .oa-nota a{color:#475569}'
+    + '#oa-panel h3{margin:0 0 6px;padding:0;font-size:1.1rem;line-height:1.3;color:#0F172A;text-align:left}'
+    + '#oa-panel p.oa-p{margin:0 0 12px;color:#334155}'
+    + '#oa-panel label{display:block;margin:0 0 6px;font-weight:700;font-size:.86rem}'
+    + '#oa-panel .oa-ok{display:block;width:100%;min-height:48px;margin-top:12px;padding:11px 14px;border:0;border-radius:14px;background:#1D4ED8;color:#fff;font-weight:700;text-align:center;text-decoration:none}'
+    + '#oa-panel .oa-sec{display:block;width:100%;min-height:46px;margin-top:10px;padding:10px 14px;border:1px solid rgba(15,23,42,.18);border-radius:14px;background:#fff;font-weight:700;text-align:center;text-decoration:none;color:#0F172A}'
+    + '#oa-panel .oa-rojo{color:#B91C1C;border-color:rgba(185,28,28,.35)}'
+    + '#oa-panel .oa-cita{margin:0 0 4px;padding:14px;border:1px solid rgba(37,99,235,.25);border-radius:16px;background:#F8FAFF}#oa-panel .oa-cita b{display:block;font-size:1.05rem}'
+    + '#oa-panel .oa-aviso{margin:0 0 12px;padding:9px 12px;border-radius:12px;background:#FFF7ED;color:#9A3412;font-size:.88rem}#oa-panel .oa-aviso.oa-bien{background:#ECFDF5;color:#065F46}'
+    + '#oa-panel .oa-quien{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}'
+    + '#oa-panel .oa-quien button,#oa-panel .oa-dia button{min-height:44px;padding:8px 12px;border:1px solid rgba(15,23,42,.16);border-radius:12px;background:#fff;font-weight:700}'
+    + '#oa-panel .oa-dia{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}#oa-panel .oa-dia b{width:100%;font-size:.84rem;color:#475569}#oa-panel .oa-dia b::first-letter{text-transform:uppercase}'
+    + '#oa-panel button[aria-pressed="true"]{border-color:#1D4ED8;background:#1D4ED8;color:#fff}'
+    + '@media(max-width:600px){#oa-fab{left:.75rem;bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));width:50px;height:50px;min-height:50px}'
+    + '#oa-panel{left:0;right:0;bottom:auto;top:0;width:100%;height:100vh;height:100dvh;border:0;border-radius:0}}'
+    + '@media(min-width:601px){#oa-panel .oa-op{min-height:39px;padding:6px 2px}}'
+    + '@media(prefers-reduced-motion:reduce){#oa-panel,#oa-panel .oa-escribe::after{animation:none}#oa-fab{transition:none}}';
+
+  var ICONO = '<svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.6 8.3 9 9 0 0 1-3.6-.8L3 21l1.9-5.200a8.100 8.100 0 0 1-.9-3.8A8.4 8.4 0 0 1 12.400 3.2 8.4 8.4 0 0 1 21 11.500z"/><path d="M8.5 11.700h.01M12.400 11.700h.01M16.300 11.700h.01" stroke-width="2.600"/></svg>';
+  var FLECHA = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+  var movil = window.matchMedia ? window.matchMedia('(max-width:600px)') : { matches: false };
+  var panel, cuerpo, pie, campo, enviar, btMia, fab;
+  var charla = [], vista = 'chat', ocupado = false, cita = { email: '', token: '' };
+  try { charla = JSON.parse(sessionStorage.getItem('oa-chat') || '[]').slice(-20); } catch (e) {}
+  function guarda() { try { sessionStorage.setItem('oa-chat', JSON.stringify(charla.slice(-20))); } catch (e) {} }
+  function mide(n, extra) { try { if (window.gtag) window.gtag('event', n, extra || {}); } catch (e) {} }
+
+  function el(tag, props) {
+    var n = document.createElement(tag), i, k;
+    for (k in (props || {})) {
+      if (k === 'texto') n.textContent = props[k];
+      else if (k === 'html') n.innerHTML = props[k];
+      else if (k === 'click') n.addEventListener('click', props[k]);
+      else n.setAttribute(k, props[k]);
+    }
+    for (i = 2; i < arguments.length; i++) if (arguments[i]) n.appendChild(arguments[i]);
+    return n;
+  }
+  function boton(texto, clase, al) { return el('button', { type: 'button', 'class': clase, texto: texto, click: al }); }
+  function enlace(texto, clase, href, fuera) {
+    var a = el('a', { 'class': clase, href: href, texto: texto });
+    if (fuera) { a.target = '_blank'; a.rel = 'noopener'; }
+    return a;
+  }
+  // el texto se pinta como texto; solo se convierte en enlace nuestra propia página de contacto
+  function burbuja(t, mio) {
+    var b = el('div', { 'class': 'oa-m' + (mio ? ' yo' : '') });
+    String(t).split(/(one-agency\.es\/contacto\/?)/g).forEach(function (trozo, i) {
+      b.appendChild(i % 2 && !mio ? enlace(trozo, '', '/contacto/') : document.createTextNode(trozo));
+    });
+    return b;
+  }
+  function abajo() { cuerpo.scrollTop = cuerpo.scrollHeight; }
+
+  function pide(ruta, datos) {
+    var corta = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function () { if (corta) corta.abort(); }, 25000);
+    return fetch(API + ruta, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos), signal: corta ? corta.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { clearTimeout(t); return j; }, function (e) { clearTimeout(t); throw e; });
+  }
+
+  /* ── conversación ── */
+  function lista() {
+    var caja = el('div', { 'class': 'oa-lista' });
+    FAQ.forEach(function (p) {
+      caja.appendChild(boton(p[0], 'oa-op', function () { anota('u', p[0]); anota('a', p[1]); masPreguntas(); }));
+    });
+    caja.appendChild(boton('Ver, cambiar o cancelar mi cita', 'oa-op', function () { verCita(); }));
+    caja.appendChild(enlace('Reservar el diagnóstico gratuito', 'oa-op', '/contacto/'));
+    caja.appendChild(enlace('Hablar por WhatsApp', 'oa-op', WA, true));
+    return caja;
+  }
+  function masPreguntas() {
+    var b = boton('Ver las preguntas frecuentes', 'oa-op', function () { b.remove(); cuerpo.appendChild(lista()); abajo(); });
+    cuerpo.appendChild(b);
+    abajo();
+  }
+  function limpiaListas() {
+    [].forEach.call(cuerpo.querySelectorAll('.oa-lista, .oa-cuerpo > .oa-op'), function (n) { n.remove(); });
+  }
+  function anota(quien, texto) {
+    limpiaListas();
+    charla.push({ r: quien, t: texto });
+    guarda();
+    cuerpo.appendChild(burbuja(texto, quien === 'u'));
+    abajo();
+  }
+  function verChat() {
+    vista = 'chat';
+    pie.hidden = false; btMia.textContent = 'Mi cita';
+    cuerpo.textContent = '';
+    cuerpo.appendChild(burbuja(HOLA));
+    charla.forEach(function (m) { cuerpo.appendChild(burbuja(m.t, m.r === 'u')); });
+    if (charla.length) { masPreguntas(); } else { cuerpo.appendChild(lista()); cuerpo.scrollTop = 0; }
+  }
+  function pregunta() {
+    var t = campo.value.trim();
+    if (!t || ocupado) return;
+    ocupado = true; enviar.disabled = true; campo.value = '';
+    anota('u', t);
+    var esperando = el('div', { 'class': 'oa-m oa-escribe', texto: 'Escribiendo' });
+    cuerpo.appendChild(esperando); abajo();
+    var fin = function (texto) {
+      ocupado = false; enviar.disabled = false;
+      esperando.remove();
+      if (vista === 'chat') anota('a', texto); else { charla.push({ r: 'a', t: texto }); guarda(); }
+    };
+    pide('one-agency-chat', { mensajes: charla.slice(-8) })
+      .then(function (j) { fin(j.texto || SIN_RED); }, function () { fin(SIN_RED); });
+    mide('chat_pregunta');
+  }
+
+  /* ── mi cita ── */
+  function pantalla() {
+    vista = 'cita';
+    pie.hidden = true; btMia.textContent = 'Volver';
+    cuerpo.textContent = '';
+    cuerpo.scrollTop = 0;
+    for (var i = 0; i < arguments.length; i++) if (arguments[i]) cuerpo.appendChild(arguments[i]);
+  }
+  function h3(t) { return el('h3', { texto: t }); }
+  function p(t) { return el('p', { 'class': 'oa-p', texto: t }); }
+  function avisoDe(t) { return t ? el('div', { 'class': 'oa-aviso', role: 'alert', texto: t }) : null; }
+  function gestiona(accion, datos, bt, al) {
+    var antes = bt.textContent;
+    bt.disabled = true; bt.textContent = 'Un momento...';
+    var cuerpoPeticion = { accion: accion, email: cita.email, token: cita.token }, k;
+    for (k in datos) cuerpoPeticion[k] = datos[k];
+    pide('one-agency-mi-cita', cuerpoPeticion).then(function (j) {
+      bt.disabled = false; bt.textContent = antes;
+      if (vista !== 'cita') {
+        // ha vuelto a la conversación mientras esperaba: se guarda el resultado sin cambiarle de pantalla
+        if (j.ok && j.token) cita.token = j.token;
+        if (j.ok && j.cita) cita.ultima = j.cita;
+        if (j.ok && accion === 'cancelar') { cita.token = ''; cita.ultima = null; }
+        return;
+      }
+      if (!j.ok && j.motivo === 'sesion') { cita.token = ''; return verCita('Han pasado más de 30 minutos. Pide un código nuevo.'); }
+      al(j);
+    }).catch(function () {
+      bt.disabled = false; bt.textContent = antes;
+      var viejo = cuerpo.querySelector('.oa-aviso'); if (viejo) viejo.remove();
+      cuerpo.insertBefore(avisoDe(SIN_RED), cuerpo.firstChild);
+      cuerpo.scrollTop = 0;
+    });
+  }
+  function formulario(etiqueta, entrada, textoBoton, al) {
+    var bt = el('button', { type: 'submit', 'class': 'oa-ok', texto: textoBoton });
+    var f = el('form', { novalidate: '' }, el('label', { 'for': entrada.id, texto: etiqueta }), entrada, bt);
+    f.addEventListener('submit', function (e) { e.preventDefault(); if (!bt.disabled) al(bt); });
+    return f;
+  }
+  function verCita(aviso) {
+    if (cita.ultima && cita.token && !aviso) return tarjeta(cita.ultima);
+    var entrada = el('input', { id: 'oa-correo', type: 'email', autocomplete: 'email', inputmode: 'email', placeholder: 'tucorreo@empresa.com' });
+    entrada.value = cita.email;
+    pantalla(avisoDe(aviso), h3('Tu cita'), p('Escribe el correo con el que reservaste. Te mandamos un código para que solo tú puedas verla o cambiarla.'),
+      formulario('Correo', entrada, 'Enviarme el código', function (bt) {
+        var v = entrada.value.trim().toLowerCase();
+        if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(v)) { entrada.focus(); return; }
+        cita.email = v; cita.token = ''; cita.ultima = null;
+        gestiona('codigo', {}, bt, function () { verCodigo(); });
+      }));
+    if (!movil.matches) entrada.focus();
+  }
+  function verCodigo(aviso) {
+    var entrada = el('input', { id: 'oa-codigo', type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: '6', placeholder: '000000' });
+    pantalla(avisoDe(aviso), h3('Mira tu correo'), p('Si hay una cita con ' + cita.email + ', te acaba de llegar un código de 6 cifras. Mira también en spam.'),
+      formulario('Código', entrada, 'Ver mi cita', function (bt) {
+        var v = entrada.value.replace(/\D/g, '');
+        if (v.length !== 6) { entrada.focus(); return; }
+        gestiona('entrar', { codigo: v }, bt, function (j) {
+          if (!j.ok) return verCodigo('Ese código no es correcto o ha caducado.');
+          cita.token = j.token; tarjeta(j.cita);
+        });
+      }),
+      boton('Pedir otro código', 'oa-sec', function () { verCita(); }));
+    if (!movil.matches) entrada.focus();
+  }
+  function tarjeta(c, aviso, bien) {
+    cita.ultima = c;
+    var datos = el('div', { 'class': 'oa-cita' }, el('b', { texto: c.cuando.charAt(0).toUpperCase() + c.cuando.slice(1) }), el('span', { texto: 'Con ' + c.con + ', por Google Meet. Dura 30 minutos.' }));
+    var nota = avisoDe(aviso);
+    if (nota && bien) nota.className += ' oa-bien';
+    pantalla(nota, h3('Tu diagnóstico'), datos,
+      c.meet ? enlace('Entrar en la reunión', 'oa-ok', c.meet, true) : null,
+      c.puedeCambiar ? boton('Cambiar de hora', 'oa-sec', function () { horas(c, c.quien); })
+        : p('Ya la has cambiado varias veces. Si necesitas otro cambio, escríbenos por WhatsApp.'),
+      boton('Cancelar la cita', 'oa-sec oa-rojo', function () { cancelar(c); }));
+  }
+  function horas(c, quien, aviso) {
+    var elegida = null;
+    var quienes = el('div', { 'class': 'oa-quien' });
+    [['angel', 'Con Ángel'], ['telmo', 'Con Telmo']].forEach(function (q) {
+      var b = boton(q[1], '', function () { if (q[0] !== quien) horas(c, q[0]); });
+      b.setAttribute('aria-pressed', q[0] === quien);
+      quienes.appendChild(b);
+    });
+    var dias = el('div', {}, p('Buscando huecos...'));
+    var ok = boton('Confirmar el cambio', 'oa-ok', function () {
+      gestiona('cambiar', { quien: quien, slot: elegida }, ok, function (j) {
+        if (j.ok) { mide('cita_cambiada'); return tarjeta(j.cita, 'Cambiada. Te hemos enviado la nueva hora al correo.', true); }
+        horas(c, quien, j.motivo === 'limite' ? 'Ya has hecho el máximo de cambios. Escríbenos por WhatsApp.' : 'Esa hora ya no está libre. Elige otra.');
+      });
+    });
+    ok.disabled = true;
+    pantalla(avisoDe(aviso), h3('Elige la nueva hora'), quienes, dias, ok, boton('No cambiar nada', 'oa-sec', function () { tarjeta(c); }));
+    gestiona('huecos', { quien: quien }, el('button'), function (j) {
+      dias.textContent = '';
+      if (!j.ok || !j.dias || !j.dias.length) { dias.appendChild(p('No hay huecos libres ahora. Prueba con la otra persona o escríbenos por WhatsApp.')); return; }
+      j.dias.forEach(function (d) {
+        var fila = el('div', { 'class': 'oa-dia' }, el('b', { texto: d.etiqueta }));
+        d.horas.forEach(function (h) {
+          var b = boton(h.h, '', function () {
+            elegida = h.v; ok.disabled = false;
+            [].forEach.call(dias.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b); });
+          });
+          b.setAttribute('aria-pressed', 'false');
+          fila.appendChild(b);
+        });
+        dias.appendChild(fila);
+      });
+    });
+  }
+  function cancelar(c) {
+    var si = boton('Sí, cancelar', 'oa-sec oa-rojo', function () {
+      gestiona('cancelar', {}, si, function (j) {
+        if (!j.ok) return tarjeta(c, 'No se ha podido cancelar. Inténtalo otra vez.');
+        cita.token = ''; cita.ultima = null;
+        mide('cita_cancelada');
+        pantalla(h3('Cita cancelada'), p('Te lo hemos confirmado por correo. Cuando quieras, puedes reservar otro día.'), enlace('Reservar otro día', 'oa-ok', '/contacto/'));
+      });
+    });
+    pantalla(h3('¿Cancelar la cita?'), p('Se anula la del ' + c.cuando + ' con ' + c.con + '.'), si, boton('No, volver', 'oa-ok', function () { tarjeta(c); }));
+  }
+
+  /* ── ventana ── */
+  function ajusta() {
+    // en el móvil la ventana sigue al hueco que deja libre el teclado
+    var v = window.visualViewport;
+    if (!panel || panel.hidden) return;
+    if (v && movil.matches) { panel.style.height = v.height + 'px'; panel.style.top = v.offsetTop + 'px'; }
+    else { panel.style.height = ''; panel.style.top = ''; }
+  }
+  function crea() {
+    btMia = boton('Mi cita', 'oa-mia', function () { if (vista === 'chat') verCita(); else verChat(); });
+    var x = boton('×', 'oa-x', cierra); x.setAttribute('aria-label', 'Cerrar el asistente');
+    var top = el('div', { 'class': 'oa-top' }, el('div', { 'class': 'oa-tit' }, el('b', { texto: 'O.N.E Agency' }), el('span', { texto: 'Asistente con IA' })), btMia, x);
+    cuerpo = el('div', { 'class': 'oa-cuerpo', 'aria-live': 'polite' });
+    campo = el('input', { type: 'text', maxlength: '500', placeholder: 'Escribe tu pregunta', 'aria-label': 'Escribe tu pregunta', enterkeyhint: 'send', autocomplete: 'off' });
+    enviar = el('button', { type: 'submit', 'class': 'oa-ir', 'aria-label': 'Enviar', html: FLECHA });
+    var form = el('form', { 'class': 'oa-form' }, campo, enviar);
+    form.addEventListener('submit', function (e) { e.preventDefault(); pregunta(); });
+    var nota = el('p', { 'class': 'oa-nota', texto: 'Responde una IA y puede equivocarse. No escribas datos sensibles. ' }, enlace('Privacidad', '', '/privacidad/'));
+    pie = el('div', { 'class': 'oa-pie' }, form, nota);
+    panel = el('div', { id: 'oa-panel', role: 'dialog', 'aria-label': 'Asistente de O.N.E Agency' }, top, cuerpo, pie);
+    panel.hidden = true;
+    document.body.appendChild(panel);
+    panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') cierra(); });
+    if (window.visualViewport) { visualViewport.addEventListener('resize', ajusta); visualViewport.addEventListener('scroll', ajusta); }
+    verChat();
+  }
+  function abre(enCita) {
+    if (!panel) crea();
+    var estaba = !panel.hidden;
+    panel.hidden = false; fab.hidden = true; fab.style.display = 'none';
+    if (movil.matches) document.documentElement.style.overflow = 'hidden';
+    if (enCita) verCita(); else if (!movil.matches && vista === 'chat') campo.focus();
+    ajusta();
+    if (!estaba) mide('chat_abierto');
+  }
+  function cierra() {
+    if (!panel) return;
+    panel.hidden = true; fab.hidden = false; fab.style.display = '';
+    document.documentElement.style.overflow = '';
+    if (location.hash === '#mi-cita') history.replaceState(null, '', location.pathname + location.search);
+    if (!movil.matches) fab.focus();
+  }
+
+  function arranca() {
+    document.head.appendChild(el('style', { id: 'oa-css', texto: CSS }));
+    fab = el('button', { id: 'oa-fab', type: 'button', 'aria-label': 'Abrir el asistente: preguntas y tu cita', title: 'Pregúntanos', html: ICONO, click: function () { abre(false); } });
+    document.body.appendChild(fab);
+    // los enlaces de los correos (#mi-cita) abren directamente la gestión de la cita
+    addEventListener('hashchange', function () { if (location.hash === '#mi-cita') abre(true); });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      if (a.hash === '#mi-cita' && a.pathname === location.pathname) { e.preventDefault(); abre(true); }
+      else if (panel && !panel.hidden && panel.contains(a) && movil.matches && !a.target) cierra();
+    });
+    if (location.hash === '#mi-cita') abre(true);
+  }
+  if (document.body) arranca(); else document.addEventListener('DOMContentLoaded', arranca);
+})();

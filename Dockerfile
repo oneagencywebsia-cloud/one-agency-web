@@ -7,6 +7,7 @@ COPY security-headers.conf /etc/nginx/security-headers.conf
 # Copy website files
 COPY index.html /usr/share/nginx/html/index.html
 COPY robots.txt /usr/share/nginx/html/robots.txt
+COPY chat.js /usr/share/nginx/html/chat.js
 COPY sitemap.xml /usr/share/nginx/html/sitemap.xml
 COPY llms.txt llms-full.txt index.md /usr/share/nginx/html/
 COPY de504f6a6ae46f2e8ea864067cf2fb91.txt /usr/share/nginx/html/de504f6a6ae46f2e8ea864067cf2fb91.txt

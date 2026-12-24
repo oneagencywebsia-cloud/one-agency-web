@@ -27,7 +27,7 @@ const writeOut = (rel, content) => {
   fs.mkdirSync(path.dirname(f), { recursive: true });
   // ctaUrl marca utm_source=blog: fuera del blog el contacto viene de la web, no de una guía
   // las guías no pasan por header(): la animación de los accesos se les pone aquí, para que también salga al irse desde ellas
-  fs.writeFileSync(f, rel.startsWith('blog/') ? (rel.endsWith('.html') ? ponEntrada(content) : content) : content.replaceAll('utm_source=blog', 'utm_source=web'), 'utf8');
+  fs.writeFileSync(f, ((c) => rel.endsWith('.html') ? ponChat(c) : c)(rel.startsWith('blog/') ? (rel.endsWith('.html') ? ponEntrada(content) : content) : content.replaceAll('utm_source=blog', 'utm_source=web')), 'utf8');
 };
 
 // ───────────────────────── markdown (subconjunto propio) ─────────────────────────
@@ -439,6 +439,8 @@ ${temas}
 const accesosJs = `<script id="ntv">${fs.readFileSync(path.join(ROOT, 'tools/accesos.js'), 'utf8')}</script>`;
 // va al principio del body: si se llega desde el menú, tapa la página desde el primer pintado y se funde
 const ENTRADA = `<style id="nt-css">${fs.readFileSync(path.join(ROOT, 'tools/accesos.css'), 'utf8')}</style><script id="nt-in">${fs.readFileSync(path.join(ROOT, 'tools/entrada.js'), 'utf8')}</script>${accesosJs}<style id="fl-css">.en-pausa,.en-pausa::before,.en-pausa::after{animation-play-state:paused!important}</style><script id="fluido">${fs.readFileSync(path.join(ROOT, 'tools/fluido.js'), 'utf8')}</script>`;
+/* asistente (sustituye al botón de WhatsApp): el mismo archivo en todas las páginas */
+const ponChat = (t) => t.replace(/<script src="\/chat\.js" defer><\/script>/g, '').replace(/<\/body>/, () => '<script src="/chat.js" defer></script></body>');
 const ponEntrada = (t) => t.replace(/<style id="nt-css">[\s\S]*?<\/style>(?:<script id="nt-in">[\s\S]*?<\/script>)?|<script id="ntv">[\s\S]*?<\/script>|<style id="fl-css">[\s\S]*?<\/style>|<script id="fluido">[\s\S]*?<\/script>/g, '').replace('<body>', () => `<body>${ENTRADA}`);
 // las guías solo salen en el pie del blog; en las páginas de la agencia hay un único enlace
 const footer = (blog = false) => `<footer class="ft"><div class="ft-in${blog ? '' : ' sin-guias'}">
@@ -893,14 +895,14 @@ for (const f of ['sobre-nosotros', 'soluciones-para-instaladores', 'recursos/cal
     .replace('@media(max-width:780px){.nav a:not(.btn){display:none}.nav{gap:10px}.hd-in{gap:12px}.brand span.w{display:none}}', '')
     .replace(/\n?<style id="lp-css">[\s\S]*?<\/style>/, '')
     .replace('</head>', () => `<style id="menu-css">${menuCss}${CAB_CSS}</style>${t.includes('class="lp"') ? `<style id="lp-css">${LP_CSS}</style>` : ''}</head>`);
-  fs.writeFileSync(p, ponEntrada(t).replaceAll('utm_source=blog', 'utm_source=web'));
+  fs.writeFileSync(p, ponChat(ponEntrada(t)).replaceAll('utm_source=blog', 'utm_source=web'));
 }
 
 // efectos de scroll: la misma versión en todas las páginas hechas a mano
 for (const f of ['.', 'automatizacion', 'contacto', 'como-trabajamos', 'preguntas-frecuentes', 'sobre-nosotros', 'soluciones-para-instaladores']) {
   const p = path.join(ROOT, f, 'index.html');
   const js = fs.readFileSync(path.join(ROOT, 'tools/scroll.js'), 'utf8');
-  fs.writeFileSync(p, ponEntrada(fs.readFileSync(p, 'utf8').replace(/<script id="sxjs">[\s\S]*?<\/script>/, () => `<script id="sxjs">${js}</script>`)));
+  fs.writeFileSync(p, ponChat(ponEntrada(fs.readFileSync(p, 'utf8').replace(/<script id="sxjs">[\s\S]*?<\/script>/, () => `<script id="sxjs">${js}</script>`))));
 }
 
 // sitemap
