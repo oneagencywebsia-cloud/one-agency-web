@@ -4638,6 +4638,29 @@ addEventListener('hashchange',suelta);
 
 
 
+  <style>
+  .ona-home{padding:56px 0 8px}
+  .ona-caja{display:grid;grid-template-columns:auto minmax(0,600px);justify-content:center;align-items:center;gap:clamp(24px,5vw,64px);padding:clamp(26px,4.5vw,52px);border-radius:32px;background:radial-gradient(60% 120% at 0 50%,rgba(37,99,235,.15),transparent 70%),radial-gradient(50% 100% at 100% 100%,rgba(249,115,22,.14),transparent 70%),#fff;box-shadow:inset 0 0 0 1px rgba(37,99,235,.16),0 30px 70px -40px rgba(11,31,82,.45)}
+  .ona-cara{width:170px;height:170px;border-radius:50%;box-shadow:0 24px 44px -16px rgba(11,31,82,.55)}
+  .ona-cara .oa-orbe{--o:170px}
+  .ona-home h2{font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.15;letter-spacing:-.02em;color:#0F172A;margin:0 0 14px;text-align:left;text-wrap:balance}
+  .ona-home p{margin:0 0 22px;max-width:54ch;color:#475569;font-size:1.05rem;line-height:1.65}
+  .ona-boton{min-height:52px;padding:14px 30px;border:0;border-radius:14px;background:linear-gradient(135deg,#2563EB,#1E40AF);color:#fff;font:700 1rem Archivo,system-ui,sans-serif;cursor:pointer;box-shadow:0 14px 30px -14px rgba(37,99,235,.75)}
+  @media(max-width:760px){.ona-home{padding:36px 0 0}.ona-caja{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:18px}.ona-cara{width:112px;height:112px}.ona-cara .oa-orbe{--o:112px}.ona-home h2{text-align:center}.ona-boton{width:100%}}
+  </style>
+  <section class="ona-home" id="ona" aria-labelledby="ona-t">
+    <div class="section-container">
+      <div class="ona-caja">
+        <div class="ona-cara" data-ona-cara aria-hidden="true"></div>
+        <div>
+          <h2 id="ona-t">Conoce a <span class="gradient-text">ONA</span>, nuestra agente especial</h2>
+          <p>Es la inteligencia artificial de O.N.E Agency. Resuelve tus dudas a cualquier hora y te deja cambiar o cancelar tu cita sin llamar a nadie. Así es un asistente como el que podemos montar en tu negocio.</p>
+          <button type="button" class="ona-boton" data-ona>Habla con ONA</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="mapa" id="conocenos" aria-labelledby="mapa-t">
     <div class="section-container">
       <h2 id="mapa-t">Agencia de diseño web, SEO y automatización. <span class="gradient-text">Conócenos por dentro</span></h2>
@@ -6316,9 +6339,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       .then(function(r){return r.json()}).then(function(j){
         if(j.ok){
           caja.textContent='';caja.appendChild(el('h4','Cita reservada'));
-          caja.appendChild(el('p',j.texto.charAt(0).toUpperCase()+j.texto.slice(1)+' con '+j.con+', por Google Meet. '+(j.meet?'El enlace está en tu correo y te lo recordaremos antes. Para cambiarla o cancelarla, abre el chat y pulsa «Mi cita».':'Te enviaremos el enlace antes de la cita.')));
+          caja.appendChild(el('p',j.texto.charAt(0).toUpperCase()+j.texto.slice(1)+' con '+j.con+', por Google Meet. '+(j.meet?'El enlace está en tu correo y te lo recordaremos antes. Para cambiarla o cancelarla, abre a ONA y pulsa «Mi cita».':'Te enviaremos el enlace antes de la cita.')));
           try{if(typeof gtag==='function')gtag('event','cita_reservada',{con:quien})}catch(x){}
-        }else if(j.motivo==='ya'){caja.textContent='';caja.appendChild(el('p','Ya tienes una cita reservada. Puedes verla o cambiarla en el chat, pulsando «Mi cita».'))}
+        }else if(j.motivo==='ya'){caja.textContent='';caja.appendChild(el('p','Ya tienes una cita reservada. Puedes verla o cambiarla con ONA, pulsando «Mi cita».'))}
         else if(j.motivo==='lleno'){pinta('Ahora mismo no podemos reservar desde la web. Escríbenos por WhatsApp.')}
         else{slot=null;carga()}
       }).catch(function(){pinta('No se ha podido reservar. Inténtalo otra vez o escríbenos por WhatsApp.')});

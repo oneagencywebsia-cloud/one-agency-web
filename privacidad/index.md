@@ -57,9 +57,9 @@ No utilizamos cookies publicitarias ni de personalización de anuncios.
 
 Los cálculos de la calculadora de ahorro se realizan en tu navegador. Los datos que introduces no se envían a nuestros servidores.
 
-## 10. Asistente de la web y citas
+## 10. ONA, la agente de la web, y las citas
 
-El asistente de la web responde con inteligencia artificial. Lo que le escribes se envía a nuestro sistema de automatización y a OpenAI, que genera la respuesta y puede tratar esos datos fuera del Espacio Económico Europeo. No guardamos las conversaciones en nuestros servidores: quedan en tu navegador hasta que cierras la pestaña. Para evitar abusos, anotamos durante 24 horas una marca derivada de tu conexión. No escribas en él datos sensibles.
+ONA, la agente de la web, es una inteligencia artificial. Lo que le escribes se envía a nuestro sistema de automatización y a OpenAI, que genera la respuesta y puede tratar esos datos fuera del Espacio Económico Europeo. No guardamos las conversaciones en nuestros servidores: quedan en tu navegador hasta que cierras la pestaña. Para evitar abusos, anotamos durante 24 horas una marca derivada de tu conexión. No escribas en él datos sensibles.
 
 Para ver, cambiar o cancelar una cita te pedimos el correo con el que reservaste y un código de un solo uso que enviamos a ese correo. Los datos de la reserva se usan para organizar la reunión y enviarte los recordatorios.
 

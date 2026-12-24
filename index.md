@@ -103,6 +103,10 @@ IA que lee facturas y calcula la ganancia
 
 [Ver todos los casos de éxito →](https://one-agency.es/casos/)
 
+## Conoce a ONA, nuestra agente especial
+
+Es la inteligencia artificial de O.N.E Agency. Resuelve tus dudas a cualquier hora y te deja cambiar o cancelar tu cita sin llamar a nadie. Así es un asistente como el que podemos montar en tu negocio.
+
 ## Agencia de diseño web, SEO y automatización. Conócenos por dentro
 
 [**Somos Ángel y Telmo**

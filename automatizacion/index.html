@@ -6323,9 +6323,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       .then(function(r){return r.json()}).then(function(j){
         if(j.ok){
           caja.textContent='';caja.appendChild(el('h4','Cita reservada'));
-          caja.appendChild(el('p',j.texto.charAt(0).toUpperCase()+j.texto.slice(1)+' con '+j.con+', por Google Meet. '+(j.meet?'El enlace está en tu correo y te lo recordaremos antes. Para cambiarla o cancelarla, abre el chat y pulsa «Mi cita».':'Te enviaremos el enlace antes de la cita.')));
+          caja.appendChild(el('p',j.texto.charAt(0).toUpperCase()+j.texto.slice(1)+' con '+j.con+', por Google Meet. '+(j.meet?'El enlace está en tu correo y te lo recordaremos antes. Para cambiarla o cancelarla, abre a ONA y pulsa «Mi cita».':'Te enviaremos el enlace antes de la cita.')));
           try{if(typeof gtag==='function')gtag('event','cita_reservada',{con:quien})}catch(x){}
-        }else if(j.motivo==='ya'){caja.textContent='';caja.appendChild(el('p','Ya tienes una cita reservada. Puedes verla o cambiarla en el chat, pulsando «Mi cita».'))}
+        }else if(j.motivo==='ya'){caja.textContent='';caja.appendChild(el('p','Ya tienes una cita reservada. Puedes verla o cambiarla con ONA, pulsando «Mi cita».'))}
         else if(j.motivo==='lleno'){pinta('Ahora mismo no podemos reservar desde la web. Escríbenos por WhatsApp.')}
         else{slot=null;carga()}
       }).catch(function(){pinta('No se ha podido reservar. Inténtalo otra vez o escríbenos por WhatsApp.')});

@@ -19,6 +19,7 @@
 - [Cómo trabajamos](https://one-agency.es/como-trabajamos/): proceso de diseño web en 4 pasos y qué recibe el cliente en cada uno.
 - [Preguntas frecuentes](https://one-agency.es/preguntas-frecuentes/): plazos, precios, propiedad de la web y soporte.
 - [Contacto](https://one-agency.es/contacto/): formulario y reserva del diagnóstico gratuito.
+- [ONA, agente de IA](https://one-agency.es/#ona): la inteligencia artificial de O.N.E Agency en la web: responde dudas y deja cambiar o cancelar la cita.
 
 ## Casos reales
 - [Le construimos una app instalable con IA a una empresa de electricidad](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/): App instalable, agente de IA en Telegram, notificaciones push reales e IA que lee facturas y calcula ganancias, para una empresa de electricidad real.
