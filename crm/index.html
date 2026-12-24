@@ -97,6 +97,52 @@ dialog label{display:grid;gap:6px;font-weight:700;font-size:.88rem;margin-bottom
  .cifra{padding:12px 10px}.cifra small{font-size:.72rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ── estética iOS: cristal solo en barra y controles, muelles suaves ── */
+:root{--muelle:cubic-bezier(.22,1.2,.36,1);--suave:cubic-bezier(.32,.72,0,1)}
+button,a.btn{transition:transform .35s var(--muelle),background-color .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
+button:active,a.btn:active{transform:scale(.95);transition-duration:.08s}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.66);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);margin-bottom:16px}
+header button,header input{border-radius:99px}
+input,textarea{transition:border-color .25s,box-shadow .25s}
+input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.14)}
+.cifra,.columna{border-radius:22px}
+.card{border-radius:18px;transition:transform .45s var(--muelle),box-shadow .3s}
+.card:active{transform:scale(.98)}
+.columna{transition:background-color .25s,border-color .25s}
+.entra .cifra,.entra .card{animation:sube .55s var(--muelle) both;animation-delay:calc(var(--n,0)*45ms)}
+@keyframes sube{from{opacity:0;transform:translateY(16px) scale(.97)}}
+#entrada form{animation:sube .6s var(--muelle) both;border-radius:28px}
+.acciones a.btn{border-radius:99px}
+
+dialog{border-radius:28px}
+dialog[open]{animation:aparece .45s var(--muelle)}
+dialog[open]::backdrop{animation:vela .3s ease}
+dialog.cerrando{animation:aparece .2s ease reverse forwards}
+dialog.cerrando::backdrop{animation:vela .2s ease reverse forwards}
+@keyframes aparece{from{opacity:0;transform:translateY(24px) scale(.94)}}
+@keyframes vela{from{opacity:0}}
+.pasos{gap:4px;background:rgba(118,118,128,.12);padding:4px;border-radius:16px}
+.pasos button{border:0;background:transparent;border-radius:12px}
+.pasos button[aria-pressed="true"]{box-shadow:0 6px 14px -8px rgba(15,23,42,.5)}
+#aviso:not([hidden]){animation:sube .45s var(--muelle)}
+
+@media(max-width:860px){
+ header .largo{display:none}
+ #b-nuevo,#b-recargar{width:44px;padding:0;font-size:1.25rem}
+ /* control segmentado con indicador que se desliza */
+ .pestanas{position:relative;gap:0;padding:4px;background:rgba(118,118,128,.12);border-radius:18px}
+ .pestanas::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:14px;background:#fff;box-shadow:0 4px 14px -6px rgba(15,23,42,.35);transform:translateX(calc(var(--i,0)*100%));transition:transform .45s var(--muelle)}
+ .pestanas button{position:relative;border:0;background:transparent}
+ .pestanas button[aria-selected="true"]{background:transparent;color:var(--c)}
+ /* la ficha sube desde abajo, como una hoja de iPhone */
+ dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:28px 28px 0 0;max-height:90vh;padding:12px 18px calc(22px + env(safe-area-inset-bottom))}
+ dialog::before{content:"";display:block;width:38px;height:5px;border-radius:9px;background:rgba(60,60,67,.25);margin:0 auto 14px}
+ dialog[open]{animation:hoja .5s var(--suave)}
+ dialog.cerrando{animation:hoja .25s ease reverse forwards}
+}
+@keyframes hoja{from{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -121,7 +167,7 @@ dialog label{display:grid;gap:6px;font-weight:700;font-size:.88rem;margin-bottom
     <div class="marca"><img class="logo" src="/logo.png" width="40" height="40" alt="">O.N.E <span>CRM</span></div>
     <input id="buscar" type="search" placeholder="Buscar nombre o negocio" aria-label="Buscar">
     <button id="b-recargar" aria-label="Actualizar" title="Actualizar">↻</button>
-    <button class="primary" id="b-nuevo">+ Contacto</button>
+    <button class="primary" id="b-nuevo" aria-label="Nuevo contacto">+<span class="largo">Contacto</span></button>
   </header>
   <main>
     <div class="cifras" id="cifras"></div>
@@ -174,8 +220,9 @@ function aviso(texto) {
 
 async function cargar() {
   contactos = (await api({ accion: 'listar' })).contactos;
+  const primera = $('app').hidden;
   $('entrada').hidden = true; $('app').hidden = false;
-  pintar();
+  primera ? pintarAnimado() : pintar();
 }
 
 function salir() {
@@ -205,10 +252,10 @@ function accionesDe(c) {
     c.email && h('a', { class: 'btn', href: 'mailto:' + encodeURIComponent(c.email).replace('%40', '@'), onclick: parar }, 'Email'));
 }
 
-function tarjeta(c) {
+function tarjeta(c, n) {
   const d = diasDesde(c.ultimo);
   const texto = d === null ? '' : d === 0 ? 'Hablado hoy' : d === 1 ? 'Hace 1 día' : 'Hace ' + d + ' días';
-  return h('article', { class: 'card', tabindex: '0', draggable: 'true',
+  return h('article', { class: 'card', style: 'view-transition-name:c' + c.fila + ';--n:' + Math.min(n, 8), tabindex: '0', draggable: 'true',
       onclick: () => abrir(c),
       onkeydown: e => { if (e.key === 'Enter' && e.target === e.currentTarget) abrir(c); },
       ondragstart: e => e.dataTransfer.setData('text/plain', c.clave) },
@@ -219,18 +266,33 @@ function tarjeta(c) {
     accionesDe(c));
 }
 
+const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+function pintarAnimado() {
+  const t = document.querySelector('main');
+  t.classList.add('entra'); pintar();
+  clearTimeout(t.fin); t.fin = setTimeout(() => t.classList.remove('entra'), 1100);
+}
+// la tarjeta viaja de una columna a otra donde el navegador lo permite
+const pintarSuave = () => document.startViewTransition && !quieto.matches ? document.startViewTransition(pintar) : pintar();
+function cerrar(d) {
+  if (quieto.matches) return d.close();
+  d.classList.add('cerrando');
+  setTimeout(() => { d.classList.remove('cerrando'); d.close(); }, 190);
+}
+
 function pintar() {
   const q = $('buscar').value.trim().toLowerCase();
   const vistos = contactos.filter(c => !q || (c.nombre + ' ' + c.empresa + ' ' + c.email + ' ' + c.telefono).toLowerCase().includes(q));
   const cuantos = e => contactos.filter(c => c.etapa === e).length;
   $('cifras').replaceChildren(...[[cuantos('nuevo'), 'por contestar'], [contactos.filter(atrasado).length, 'esperando 3 días o más'], [cuantos('cliente'), 'clientes']]
-    .map(([n, t]) => h('div', { class: 'cifra' }, h('b', {}, String(n)), h('small', {}, t))));
+    .map(([n, t], i) => h('div', { class: 'cifra', style: '--n:' + i }, h('b', {}, String(n)), h('small', {}, t))));
 
   const columnas = verDescartados ? [['descartado','Descartados','#64748B']] : ETAPAS;
   if (verDescartados) activa = 'descartado'; else if (activa === 'descartado') activa = 'nuevo';
   $('pestanas').hidden = verDescartados;
   $('pestanas').replaceChildren(...ETAPAS.map(([id, nombre, color]) => h('button', { role: 'tab', 'aria-selected': String(id === activa), style: '--c:' + color,
-    onclick: () => { activa = id; pintar(); } }, h('b', {}, String(vistos.filter(c => c.etapa === id).length)), nombre)));
+    onclick: () => { activa = id; pintarAnimado(); } }, h('b', {}, String(vistos.filter(c => c.etapa === id).length)), nombre)));
+  $('pestanas').style.setProperty('--i', Math.max(0, ETAPAS.findIndex(e => e[0] === activa)));
   $('tablero').replaceChildren(...columnas.map(([id, nombre, color]) => {
     const suyos = vistos.filter(c => c.etapa === id).sort((a, b) => (diasDesde(b.ultimo) || 0) - (diasDesde(a.ultimo) || 0));
     return h('section', { class: 'columna' + (id === activa ? ' activa' : ''), style: '--c:' + color,
@@ -252,7 +314,7 @@ async function guardar(c, datos, mensaje) {
 }
 const hoyTexto = () => new Date().toLocaleDateString('es-ES');
 function mover(c, etapa) {
-  c.etapa = etapa; c.ultimo = hoyTexto(); pintar();
+  c.etapa = etapa; c.ultimo = hoyTexto(); pintarSuave();
   return guardar(c, { accion: 'mover', etapa }, 'Movido a ' + (ETAPAS.find(x => x[0] === etapa)?.[1] || 'Descartados'));
 }
 
@@ -263,18 +325,18 @@ function abrir(c) {
   const web = /^https?:\/\//i.test(c.web) && h('a', { href: c.web, target: '_blank', rel: 'noopener noreferrer' }, c.web);
   d.replaceChildren(
     h('div', { class: 'cab' }, h('div', {}, h('h3', {}, c.nombre), h('div', { class: 'datos' }, c.empresa)),
-      h('button', { onclick: () => d.close() }, 'Cerrar')),
+      h('button', { onclick: () => cerrar(d) }, 'Cerrar')),
     h('div', { class: 'datos' },
       c.sector && h('span', {}, c.sector), c.telefono && h('span', {}, c.telefono), c.email && h('span', {}, c.email), web,
       c.fecha && h('span', {}, 'Llegó el ' + c.fecha), c.estado && h('span', {}, 'Ahora: ' + c.estado), c.aviso && h('span', {}, c.aviso)),
     accionesDe(c),
     h('div', { class: 'pasos', style: 'margin-top:16px' }, ...ETAPAS.map(([id, nombre, color]) =>
-      h('button', { style: '--c:' + color, 'aria-pressed': String(c.etapa === id), onclick: () => { d.close(); mover(c, id); } }, nombre))),
+      h('button', { style: '--c:' + color, 'aria-pressed': String(c.etapa === id), onclick: () => { cerrar(d); mover(c, id); } }, nombre))),
     h('label', {}, 'Nota', nota),
-    h('button', { class: 'primary', style: 'width:100%', onclick: () => { c.nota = nota.value.trim(); d.close(); guardar(c, { accion: 'nota', nota: c.nota }, 'Nota guardada'); } }, 'Guardar nota'),
+    h('button', { class: 'primary', style: 'width:100%', onclick: () => { c.nota = nota.value.trim(); cerrar(d); guardar(c, { accion: 'nota', nota: c.nota }, 'Nota guardada'); } }, 'Guardar nota'),
     h('div', { class: 'fila' },
-      h('button', { onclick: () => { c.ultimo = hoyTexto(); d.close(); pintar(); guardar(c, { accion: 'contactado' }, 'Apuntado: hablado hoy'); } }, 'Ya he hablado hoy'),
-      c.etapa !== 'descartado' && h('button', { onclick: () => { d.close(); mover(c, 'descartado'); } }, 'Descartar')));
+      h('button', { onclick: () => { c.ultimo = hoyTexto(); cerrar(d); pintar(); guardar(c, { accion: 'contactado' }, 'Apuntado: hablado hoy'); } }, 'Ya he hablado hoy'),
+      c.etapa !== 'descartado' && h('button', { onclick: () => { cerrar(d); mover(c, 'descartado'); } }, 'Descartar')));
   d.showModal();
 }
 
@@ -284,13 +346,13 @@ function nuevo() {
   const error = h('div', { class: 'error', role: 'alert' });
   const enviar = h('button', { class: 'primary', style: 'width:100%' }, 'Añadir contacto');
   d.replaceChildren(
-    h('div', { class: 'cab' }, h('h3', {}, 'Nuevo contacto'), h('button', { onclick: () => d.close() }, 'Cerrar')),
+    h('div', { class: 'cab' }, h('h3', {}, 'Nuevo contacto'), h('button', { onclick: () => cerrar(d) }, 'Cerrar')),
     h('form', { onsubmit: async e => {
         e.preventDefault();
         enviar.disabled = true; error.textContent = '';
         try {
           await api({ accion: 'nuevo', ...Object.fromEntries(new FormData(e.target)) });
-          d.close(); activa = 'nuevo'; verDescartados = false;
+          cerrar(d); activa = 'nuevo'; verDescartados = false;
           await cargar(); aviso('Contacto añadido');
         } catch (err) { error.textContent = err.message; enviar.disabled = false; }
       } },
@@ -318,7 +380,7 @@ $('ojo').addEventListener('click', () => verClave($('clave').type === 'password'
 $('b-recargar').addEventListener('click', () => cargar().then(() => aviso('Actualizado'), e => aviso(e.message)));
 $('b-nuevo').addEventListener('click', nuevo);
 $('b-salir').addEventListener('click', salir);
-$('b-descartados').addEventListener('click', () => { verDescartados = !verDescartados; pintar(); });
+$('b-descartados').addEventListener('click', () => { verDescartados = !verDescartados; pintarAnimado(); });
 $('buscar').addEventListener('input', pintar);
 if (clave) cargar().catch(e => { $('entrada').hidden = false; $('e-entrada').textContent = e.message; });
 else $('entrada').hidden = false;
