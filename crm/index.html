@@ -78,8 +78,6 @@ dialog h3{font-size:1.35rem;font-stretch:112%}
 .cab{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px}
 .datos{display:grid;gap:4px;color:var(--text3);font-size:.9rem;margin-bottom:14px;overflow-wrap:anywhere}
 .datos a{color:var(--blue)}
-.pasos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 14px}
-.pasos button[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
 dialog label input,dialog label textarea{font-weight:400}
 dialog label{display:grid;gap:6px;font-weight:700;font-size:.88rem;margin-bottom:10px}
 .fila{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -122,9 +120,6 @@ dialog.cerrando{animation:aparece .2s ease reverse forwards}
 dialog.cerrando::backdrop{animation:vela .2s ease reverse forwards}
 @keyframes aparece{from{opacity:0;transform:translateY(24px) scale(.94)}}
 @keyframes vela{from{opacity:0}}
-.pasos{gap:4px;background:rgba(118,118,128,.12);padding:4px;border-radius:16px}
-.pasos button{border:0;background:transparent;border-radius:12px}
-.pasos button[aria-pressed="true"]{box-shadow:0 6px 14px -8px rgba(15,23,42,.5)}
 #aviso:not([hidden]){animation:sube .45s var(--muelle)}
 
 @media(max-width:860px){
@@ -161,6 +156,17 @@ textarea.resumen{font-size:1.05rem;font-weight:600;line-height:1.45}
 .precios input{font-size:1.25rem;font-weight:800}
 .total{font-weight:700;color:#9A3412;font-size:.92rem}
 .precio{display:block;margin-top:8px;font-weight:800;font-size:.9rem;color:#9A3412}
+
+/* arrastrar tarjetas */
+.card{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.card.hueco{opacity:.3}
+.card.volando{position:fixed;z-index:20;margin:0;pointer-events:none;transform:scale(1.04) rotate(1.5deg);box-shadow:0 34px 60px -20px rgba(15,23,42,.45);transition:none;animation:none}
+@media(max-width:860px){.card.volando{transform:scale(.55) rotate(1.5deg);opacity:.95}}
+#muelle{position:fixed;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:19;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px;border-radius:24px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 20px 50px -18px rgba(15,23,42,.45)}
+#muelle div{min-height:64px;border-radius:17px;display:grid;place-items:center;font-weight:800;font-size:.78rem;color:var(--c);border:2px dashed var(--c);transition:transform .25s var(--muelle)}
+#muelle div.destino{background:var(--c);color:#fff;border-style:solid;transform:translateY(-8px) scale(1.06)}
+.pista{display:none;text-align:center;color:var(--text3);font-size:.8rem;margin:-4px 0 10px}
+@media(max-width:860px){.pista{display:block}}
 </style>
 </head>
 <body>
@@ -190,10 +196,12 @@ textarea.resumen{font-size:1.05rem;font-weight:600;line-height:1.45}
   <main>
     <div class="cifras" id="cifras"></div>
     <div class="pestanas" id="pestanas" role="tablist"></div>
+    <p class="pista">Mantén pulsada una tarjeta para moverla</p>
     <div class="tablero" id="tablero"></div>
   </main>
 </div>
 
+<div id="muelle" hidden></div>
 <dialog id="ficha"></dialog>
 <div id="aviso" role="status" hidden></div>
 
@@ -269,10 +277,12 @@ function accionesDe(c) {
 function tarjeta(c, n) {
   const d = diasDesde(c.ultimo);
   const texto = d === null ? '' : d === 0 ? 'Hablado hoy' : d === 1 ? 'Hace 1 día' : 'Hace ' + d + ' días';
-  return h('article', { class: 'card', style: 'view-transition-name:c' + c.fila + ';--n:' + Math.min(n, 8), tabindex: '0', draggable: 'true',
-      onclick: () => abrir(c),
+  return h('article', { class: 'card', style: 'view-transition-name:c' + c.fila + ';--n:' + Math.min(n, 8), tabindex: '0',
+      onclick: () => { if (!recienArrastrado) abrir(c); },
+      onpointerdown: e => cogerTarjeta(e, c),
+      oncontextmenu: e => e.preventDefault(),
       onkeydown: e => { if (e.key === 'Enter' && e.target === e.currentTarget) abrir(c); },
-      ondragstart: e => e.dataTransfer.setData('text/plain', c.clave) },
+      ondragstart: e => e.preventDefault() },
     h('div', { class: 'quien' },
       h('span', { class: 'inicial', 'aria-hidden': 'true' }, esImagen(c.imagen) ? h('img', { src: c.imagen, alt: '' }) : c.nombre.charAt(0).toUpperCase()),
       h('div', {}, h('b', {}, c.nombre), h('small', {}, c.empresa || c.sector || c.email || c.telefono))),
@@ -280,6 +290,60 @@ function tarjeta(c, n) {
     conOferta(c) && precioDe(c) && h('span', { class: 'precio' }, precioDe(c)),
     accionesDe(c));
 }
+
+// arrastrar: con ratón al mover; con el dedo, manteniendo pulsada la tarjeta
+let arrastre = null, recienArrastrado = false;
+function cogerTarjeta(e, c) {
+  if (arrastre || e.button || e.target.closest('a,button')) return;
+  const tarjetaEl = e.currentTarget, dedo = e.pointerType !== 'mouse';
+  arrastre = { c, el: tarjetaEl, x: e.clientX, y: e.clientY, id: e.pointerId, dedo, copia: null, destino: null };
+  if (dedo) arrastre.espera = setTimeout(() => levantar(arrastre.x, arrastre.y), 280);
+}
+function levantar(x, y) {
+  const a = arrastre, r = a.el.getBoundingClientRect();
+  a.dx = x - r.left; a.dy = y - r.top;
+  a.copia = a.el.cloneNode(true);
+  a.copia.classList.add('volando');
+  a.copia.style.cssText = 'width:' + r.width + 'px;transform-origin:' + a.dx + 'px ' + a.dy + 'px';
+  document.body.append(a.copia);
+  a.el.classList.add('hueco');
+  $('muelle').hidden = !matchMedia('(max-width:860px)').matches;
+  navigator.vibrate?.(12);
+  colocar(x, y);
+}
+function colocar(x, y) {
+  const a = arrastre;
+  a.copia.style.left = (x - a.dx) + 'px'; a.copia.style.top = (y - a.dy) + 'px';
+  const destino = document.elementFromPoint(x, y)?.closest('[data-etapa]') || null;
+  if (destino !== a.destino) { a.destino?.classList.remove('destino'); destino?.classList.add('destino'); a.destino = destino; }
+}
+function soltar(cancelado) {
+  const a = arrastre;
+  if (!a) return;
+  arrastre = null;
+  clearTimeout(a.espera);
+  if (!a.copia) return;
+  const etapa = !cancelado && a.destino?.dataset.etapa;
+  a.copia.remove(); a.el.classList.remove('hueco'); a.destino?.classList.remove('destino'); $('muelle').hidden = true;
+  recienArrastrado = true; setTimeout(() => recienArrastrado = false, 60);
+  if (etapa && etapa !== a.c.etapa) {
+    mover(a.c, etapa);
+    if (etapa === 'propuesta') abrir(a.c);   // para rellenar los precios
+  }
+}
+document.addEventListener('pointermove', e => {
+  const a = arrastre;
+  if (!a || e.pointerId !== a.id) return;
+  if (a.copia) return colocar(e.clientX, e.clientY);
+  const lejos = Math.hypot(e.clientX - a.x, e.clientY - a.y) > 8;
+  if (!lejos) return;
+  if (a.dedo) soltar(true);              // estaba haciendo scroll
+  else levantar(e.clientX, e.clientY);
+});
+document.addEventListener('pointerup', e => { if (arrastre?.id === e.pointerId) soltar(false); });
+document.addEventListener('pointercancel', e => { if (arrastre?.id === e.pointerId) soltar(true); });
+// mientras se arrastra con el dedo, la página no se desplaza
+document.addEventListener('touchmove', e => { if (arrastre?.copia) e.preventDefault(); }, { passive: false });
 
 const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 function pintarAnimado() {
@@ -307,12 +371,7 @@ function pintar() {
   $('pestanas').style.setProperty('--i', Math.max(0, ETAPAS.findIndex(e => e[0] === activa)));
   $('tablero').replaceChildren(...ETAPAS.map(([id, nombre, color]) => {
     const suyos = vistos.filter(c => c.etapa === id).sort((a, b) => (diasDesde(b.ultimo) || 0) - (diasDesde(a.ultimo) || 0));
-    return h('section', { class: 'columna' + (id === activa ? ' activa' : ''), style: '--c:' + color,
-        ondragover: e => { e.preventDefault(); e.currentTarget.classList.add('destino'); },
-        ondragleave: e => e.currentTarget.classList.remove('destino'),
-        ondrop: e => { e.preventDefault(); e.currentTarget.classList.remove('destino');
-          const c = contactos.find(x => x.clave === e.dataTransfer.getData('text/plain'));
-          if (c && c.etapa !== id) mover(c, id); } },
+    return h('section', { class: 'columna' + (id === activa ? ' activa' : ''), 'data-etapa': id, style: '--c:' + color },
       h('h2', {}, h('i'), nombre, h('em', {}, String(suyos.length))),
       ...(suyos.length ? suyos.map(tarjeta) : [h('p', { class: 'vacio' }, q ? 'Nada con esa búsqueda' : 'Nadie aquí todavía')]));
   }));
@@ -446,18 +505,11 @@ function abrir(c) {
       h('button', { onclick: () => cerrar(d) }, 'Cerrar')),
     foto, quitar,
     h('label', {}, 'De qué va la empresa', resumen),
-    oferta,
+    oferta || '',
     h('div', { class: 'datos' },
       c.sector && h('span', {}, c.sector), c.telefono && h('span', {}, c.telefono), c.email && h('span', {}, c.email), web,
       c.fecha && h('span', {}, 'Llegó el ' + c.fecha), c.estado && h('span', {}, 'Ahora: ' + c.estado), c.aviso && h('span', {}, c.aviso)),
     accionesDe(c),
-    h('div', { class: 'pasos', style: 'margin-top:16px' }, ...ETAPAS.map(([id, nombre, color]) =>
-      h('button', { style: '--c:' + color, 'aria-pressed': String(c.etapa === id), onclick: () => {
-        if (id === c.etapa || !guardarCambios()) return;
-        mover(c, id);
-        // al pasar a propuesta la ficha se queda abierta para rellenar los precios
-        if (id === 'propuesta') abrir(c); else cerrar(d);
-      } }, nombre))),
     h('label', {}, 'Nota', nota),
     h('button', { class: 'primary', style: 'width:100%', onclick: () => { if (guardarCambios()) cerrar(d); } }, 'Guardar'),
     h('div', { class: 'fila' },
@@ -492,6 +544,7 @@ function nuevo() {
   d.showModal();
 }
 
+$('muelle').append(...ETAPAS.map(([id, nombre, color]) => h('div', { 'data-etapa': id, style: '--c:' + color }, nombre)));
 $('f-entrada').addEventListener('submit', async e => {
   e.preventDefault();
   clave = $('clave').value.trim(); $('e-entrada').textContent = '';
