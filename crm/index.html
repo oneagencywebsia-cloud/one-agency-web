@@ -191,6 +191,11 @@ textarea.resumen{font-size:1.05rem;font-weight:600;line-height:1.45}
 .volver{background:none;border:0;color:var(--text3);text-decoration:underline}
 header #b-yo{padding:0;width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none}
 #b-yo img{width:100%;height:100%;object-fit:cover}
+
+/* prefijo y número */
+.telefono{display:grid;grid-template-columns:118px minmax(0,1fr);gap:6px 8px;margin-bottom:12px}
+.telefono span{grid-column:1/-1;font-weight:700;font-size:.85rem}
+.telefono select{font:inherit;font-size:16px;color:inherit;width:100%;border:1px solid rgba(15,23,42,.16);border-radius:12px;padding:11px 8px;background:#fff}
 </style>
 </head>
 <body>
@@ -565,6 +570,17 @@ function abrir(c) {
   d.scrollTop = 0;
 }
 
+const PREFIJOS = [['+34','España'],['+351','Portugal'],['+33','Francia'],['+39','Italia'],['+49','Alemania'],['+44','Reino Unido'],['+376','Andorra'],['+212','Marruecos'],['+1','EE. UU. / Canadá'],['+52','México'],['+54','Argentina'],['+57','Colombia'],['+56','Chile'],['+51','Perú']];
+// si escriben el número con su propio + o 00, manda lo escrito
+function juntarTelefono(prefijo, numero) {
+  const n = String(numero || '').trim();
+  return !n ? '' : /^(\+|00)/.test(n) ? n : prefijo + ' ' + n;
+}
+function campoTelefono() {
+  return h('div', { class: 'telefono' }, h('span', {}, 'Teléfono'),
+    h('select', { name: 'prefijo', 'aria-label': 'Prefijo del país' }, ...PREFIJOS.map(([codigo, pais]) => h('option', { value: codigo }, codigo + ' ' + pais))),
+    h('input', { name: 'numero', type: 'tel', inputmode: 'tel', autocomplete: 'off', maxlength: '32', placeholder: '600 000 000', 'aria-label': 'Número de teléfono' }));
+}
 function nuevo() {
   const d = $('ficha');
   const campo = (titulo, nombre, extra) => h('label', {}, titulo, h('input', { name: nombre, ...extra }));
@@ -576,14 +592,15 @@ function nuevo() {
         e.preventDefault();
         enviar.disabled = true; error.textContent = '';
         try {
-          await api({ accion: 'nuevo', ...Object.fromEntries(new FormData(e.target)) });
+          const { prefijo, numero, ...datos } = Object.fromEntries(new FormData(e.target));
+          await api({ accion: 'nuevo', ...datos, telefono: juntarTelefono(prefijo, numero) });
           cerrar(d); activa = 'nuevo';
           await cargar(); aviso('Contacto añadido');
         } catch (err) { error.textContent = err.message; enviar.disabled = false; }
       } },
       campo('Nombre', 'nombre', { required: '', maxlength: '120' }),
       campo('Negocio', 'empresa', { maxlength: '160' }),
-      campo('Teléfono', 'telefono', { type: 'tel', maxlength: '40' }),
+      campoTelefono(),
       campo('Email', 'email', { type: 'email', maxlength: '254' }),
       campo('Qué quiere', 'nota', { maxlength: '1500' }),
       error, enviar));
