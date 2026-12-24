@@ -31,6 +31,8 @@ Descubre cómo
 
 [Cuéntanos tu caso](#contacto)El diagnóstico es gratuito.
 
+Ahora mismo alguien está buscando lo que tú vendes. Si no te encuentra, elegirá a otro. Haz que te elija a ti.
+
 NUESTRO SERVICIO PRINCIPAL
 
 ## Diseño web que se ve bien y que se encuentra
