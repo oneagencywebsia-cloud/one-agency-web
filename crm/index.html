@@ -143,6 +143,17 @@ dialog.cerrando::backdrop{animation:vela .2s ease reverse forwards}
 }
 @keyframes hoja{from{transform:translateY(100%)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
+
+/* imagen y resumen del negocio */
+.foto{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;cursor:pointer;border:2px dashed rgba(37,99,235,.35);background:linear-gradient(135deg,rgba(37,99,235,.08),rgba(139,92,246,.08) 55%,rgba(249,115,22,.10));margin-bottom:8px}
+.foto.llena{border:0}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foto span{position:absolute;inset:0;display:grid;place-items:center;color:var(--blue);font-weight:700;text-align:center;padding:12px}
+.foto input{position:absolute;opacity:0;width:1px;height:1px}
+.foto:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.quitar{background:none;border:0;min-height:32px;color:var(--text3);font-weight:600;text-decoration:underline;margin-bottom:6px}
+textarea.resumen{font-size:1.05rem;font-weight:600;line-height:1.45}
+.inicial img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 </style>
 </head>
 <body>
@@ -173,9 +184,6 @@ dialog.cerrando::backdrop{animation:vela .2s ease reverse forwards}
     <div class="cifras" id="cifras"></div>
     <div class="pestanas" id="pestanas" role="tablist"></div>
     <div class="tablero" id="tablero"></div>
-    <div class="pie">
-      <button id="b-salir">Cerrar sesión</button>
-    </div>
   </main>
 </div>
 
@@ -259,7 +267,7 @@ function tarjeta(c, n) {
       onkeydown: e => { if (e.key === 'Enter' && e.target === e.currentTarget) abrir(c); },
       ondragstart: e => e.dataTransfer.setData('text/plain', c.clave) },
     h('div', { class: 'quien' },
-      h('span', { class: 'inicial', 'aria-hidden': 'true' }, c.nombre.charAt(0).toUpperCase()),
+      h('span', { class: 'inicial', 'aria-hidden': 'true' }, esImagen(c.imagen) ? h('img', { src: c.imagen, alt: '' }) : c.nombre.charAt(0).toUpperCase()),
       h('div', {}, h('b', {}, c.nombre), h('small', {}, c.empresa || c.sector || c.email || c.telefono))),
     texto && c.etapa !== 'cliente' && h('span', { class: 'dias' + (d >= 7 ? ' tarde' : d >= 3 ? ' medio' : '') }, texto),
     accionesDe(c));
@@ -302,10 +310,40 @@ function pintar() {
   }));
 }
 
-// guarda al momento en pantalla; si el servidor falla, se vuelve a leer la hoja
-async function guardar(c, datos, mensaje) {
-  try { await api({ ...datos, fila: c.fila, clave: c.clave }); aviso(mensaje); }
-  catch (e) { aviso(e.message); if (clave) await cargar().catch(() => {}); }
+// guarda al momento en pantalla; si el servidor falla, se vuelve a leer la hoja.
+// Van en fila: dos a la vez podrían pisarse en la hoja.
+let cola = Promise.resolve();
+function guardar(c, datos, mensaje) {
+  cola = cola.then(async () => {
+    try { await api({ ...datos, fila: c.fila, clave: c.clave }); aviso(mensaje); }
+    catch (e) { aviso(e.message); if (clave) await cargar().catch(() => {}); }
+  });
+  return cola;
+}
+const esImagen = v => /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(v || '');
+
+// reduce la foto hasta que quepa en una celda de la hoja
+async function reducir(archivo) {
+  const url = URL.createObjectURL(archivo);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    for (const lado of [800, 640, 520, 420, 320, 240]) {
+      const escala = Math.min(1, lado / Math.max(img.naturalWidth, img.naturalHeight));
+      const lienzo = document.createElement('canvas');
+      lienzo.width = Math.max(1, Math.round(img.naturalWidth * escala));
+      lienzo.height = Math.max(1, Math.round(img.naturalHeight * escala));
+      const g = lienzo.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, lienzo.width, lienzo.height);
+      g.drawImage(img, 0, 0, lienzo.width, lienzo.height);
+      for (const calidad of [.8, .65, .5]) {
+        const datos = lienzo.toDataURL('image/jpeg', calidad);
+        if (datos.length <= 45000) return datos;
+      }
+    }
+    throw new Error('No he podido reducir esa imagen');
+  } finally { URL.revokeObjectURL(url); }
 }
 const hoyTexto = () => new Date().toLocaleDateString('es-ES');
 function mover(c, etapa) {
@@ -326,24 +364,60 @@ function botonDescartar(c, d) {
 
 function abrir(c) {
   const d = $('ficha');
-  const nota = h('textarea', { rows: '4', maxlength: '1500', placeholder: 'Qué quiere, qué le has dicho, cuándo volver a hablar' });
+  let imagen = c.imagen || '';
+  const resumen = h('textarea', { class: 'resumen', rows: '3', maxlength: '220', placeholder: 'En una o dos frases: qué hace y para quién' });
+  resumen.value = c.resumen || '';
+  const nota = h('textarea', { rows: '3', maxlength: '1500', placeholder: 'Qué quiere, qué le has dicho, cuándo volver a hablar' });
   nota.value = c.nota;
+
+  const archivo = h('input', { type: 'file', accept: 'image/*', 'aria-label': 'Imagen del negocio' });
+  const foto = h('label', { class: 'foto' });
+  const quitar = h('button', { class: 'quitar', onclick: () => { imagen = ''; pintarFoto(); } }, 'Quitar imagen');
+  function pintarFoto() {
+    const hay = esImagen(imagen);
+    foto.classList.toggle('llena', hay);
+    foto.replaceChildren(hay ? h('img', { src: imagen, alt: 'Imagen de ' + (c.empresa || c.nombre) }) : h('span', {}, 'Toca para poner una imagen'), archivo);
+    quitar.hidden = !hay;
+  }
+  archivo.addEventListener('change', async () => {
+    const f = archivo.files[0];
+    archivo.value = '';
+    if (!f) return;
+    try { imagen = await reducir(f); pintarFoto(); }
+    catch (e) { aviso('No he podido abrir esa imagen'); }
+  });
+  pintarFoto();
+
+  // guarda lo escrito (también al cambiar de columna, para no perderlo)
+  function guardarCambios() {
+    const cambios = { resumen: resumen.value.trim(), nota: nota.value.trim() };
+    if (imagen !== (c.imagen || '')) cambios.imagen = imagen;
+    if (cambios.resumen === (c.resumen || '') && cambios.nota === c.nota && cambios.imagen === undefined) return false;
+    Object.assign(c, cambios);
+    pintar();
+    guardar(c, { accion: 'ficha', ...cambios }, 'Guardado');
+    return true;
+  }
+
   const web = /^https?:\/\//i.test(c.web) && h('a', { href: c.web, target: '_blank', rel: 'noopener noreferrer' }, c.web);
   d.replaceChildren(
     h('div', { class: 'cab' }, h('div', {}, h('h3', {}, c.nombre), h('div', { class: 'datos' }, c.empresa)),
       h('button', { onclick: () => cerrar(d) }, 'Cerrar')),
+    foto, quitar,
+    h('label', {}, 'De qué va la empresa', resumen),
     h('div', { class: 'datos' },
       c.sector && h('span', {}, c.sector), c.telefono && h('span', {}, c.telefono), c.email && h('span', {}, c.email), web,
       c.fecha && h('span', {}, 'Llegó el ' + c.fecha), c.estado && h('span', {}, 'Ahora: ' + c.estado), c.aviso && h('span', {}, c.aviso)),
     accionesDe(c),
     h('div', { class: 'pasos', style: 'margin-top:16px' }, ...ETAPAS.map(([id, nombre, color]) =>
-      h('button', { style: '--c:' + color, 'aria-pressed': String(c.etapa === id), onclick: () => { cerrar(d); mover(c, id); } }, nombre))),
+      h('button', { style: '--c:' + color, 'aria-pressed': String(c.etapa === id), onclick: () => { guardarCambios(); cerrar(d); if (id !== c.etapa) mover(c, id); } }, nombre))),
     h('label', {}, 'Nota', nota),
-    h('button', { class: 'primary', style: 'width:100%', onclick: () => { c.nota = nota.value.trim(); cerrar(d); guardar(c, { accion: 'nota', nota: c.nota }, 'Nota guardada'); } }, 'Guardar nota'),
+    h('button', { class: 'primary', style: 'width:100%', onclick: () => { guardarCambios(); cerrar(d); } }, 'Guardar'),
     h('div', { class: 'fila' },
-      h('button', { onclick: () => { c.ultimo = hoyTexto(); cerrar(d); pintar(); guardar(c, { accion: 'contactado' }, 'Apuntado: hablado hoy'); } }, 'Ya he hablado hoy'),
+      h('button', { onclick: () => { guardarCambios(); c.ultimo = hoyTexto(); cerrar(d); pintar(); guardar(c, { accion: 'contactado' }, 'Apuntado: hablado hoy'); } }, 'Ya he hablado hoy'),
       botonDescartar(c, d)));
   d.showModal();
+  d.scrollTop = 0;
 }
 
 function nuevo() {
@@ -385,7 +459,6 @@ function verClave(ver) {
 $('ojo').addEventListener('click', () => verClave($('clave').type === 'password'));
 $('b-recargar').addEventListener('click', () => cargar().then(() => aviso('Actualizado'), e => aviso(e.message)));
 $('b-nuevo').addEventListener('click', nuevo);
-$('b-salir').addEventListener('click', salir);
 $('buscar').addEventListener('input', pintar);
 if (clave) cargar().catch(e => { $('entrada').hidden = false; $('e-entrada').textContent = e.message; });
 else $('entrada').hidden = false;
