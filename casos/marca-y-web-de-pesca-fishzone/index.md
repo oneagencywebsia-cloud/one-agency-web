@@ -118,6 +118,7 @@ Depende del alcance: no es lo mismo una web de presentación que una guía con 2
 
 ## Sigue leyendo
 
+- [Posicionamiento web en Google](https://one-agency.es/servicios/posicionamiento-web/)
 - [Diseño de webs profesionales para empresas](https://one-agency.es/servicios/webs-para-empresas/)
 - [Cómo elegir una agencia de automatización con IA](https://one-agency.es/blog/como-elegir-una-agencia-de-automatizacion-con-ia/)
 - [Otro caso: automatización para una empresa de electricidad](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)

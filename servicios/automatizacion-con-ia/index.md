@@ -14,7 +14,7 @@ Conectamos las herramientas que ya usas y ponemos a trabajar a la inteligencia a
 
 Vídeo ilustrativo generado con IA
 
-## Qué hacemos
+## En qué consiste la automatización con IA
 
 En O.N.E Agency diseñamos e implantamos **automatizaciones a medida** para empresas de toda España. Analizamos cómo trabajas hoy, detectamos qué tareas te quitan más horas y construimos flujos que las hacen por ti, con control humano donde importa.
 
@@ -33,7 +33,7 @@ Ver los pasos en texto
 3. **Respuesta al cliente:** confirmación al momento.
 4. **Seguimiento:** recordatorios sin olvidos.
 
-## Qué podemos automatizar
+## Qué tareas de tu empresa se pueden automatizar
 
 - **Captación de clientes:** cada contacto (web, WhatsApp, redes) va al CRM con respuesta inmediata y aviso a tu equipo.
 - **Atención al cliente:** asistentes que responden dudas frecuentes y derivan a una persona cuando hace falta.
@@ -44,7 +44,7 @@ Ver los pasos en texto
 
 Cada sector tiene sus tareas típicas. Míralas en la [guía de automatización por sectores](https://one-agency.es/blog/automatizacion-con-ia-por-sectores/).
 
-## Cómo trabajamos
+## Cómo automatizamos tu empresa, paso a paso
 
 1. **Diagnóstico gratuito (30 minutos).** Entendemos tu proceso, estimamos el tiempo que se te va y te decimos qué tiene sentido automatizar primero y con qué retorno.
 2. **Propuesta con alcance definido.** Tras el diagnóstico acordamos qué se construye, qué incluye y qué no, con costes puntuales y recurrentes explicados por separado.
@@ -56,7 +56,7 @@ Cada sector tiene sus tareas típicas. Míralas en la [guía de automatización 
 
 Trabajamos con plataformas de automatización como n8n, con modelos de IA de proveedores como OpenAI y Google, con la API de WhatsApp Business, Telegram, bases de datos como Supabase y las herramientas de Google, entre otras. Elegimos según tu caso, no al revés. Te explicamos las diferencias en [n8n: qué es y cómo usarlo](https://one-agency.es/blog/n8n-que-es-y-como-usarlo-en-tu-empresa/).
 
-## Para quién es
+## Para qué empresas es
 
 Pymes, autónomos y empresas de servicios, comercio, construcción, salud, logística, agencias o despachos que:
 
@@ -65,9 +65,11 @@ Pymes, autónomos y empresas de servicios, comercio, construcción, salud, logí
 - Tienen información dispersa entre varias herramientas.
 - Quieren crecer sin aumentar la plantilla al mismo ritmo.
 
-## Qué resultados puedes esperar
+## Qué puedes esperar y qué no
 
 Depende de tu punto de partida, y por eso no prometemos cifras genéricas. Lo que sí hacemos es **medir contigo**: cuánto tiempo se te va hoy, cuánto se libera y cuál es el retorno. Puedes hacerte una idea con la [calculadora de ahorro](https://one-agency.es/recursos/calculadora-ahorro-automatizacion/) y con la guía de [cuánto cuesta automatizar una empresa](https://one-agency.es/blog/cuanto-cuesta-automatizar-una-empresa/).
+
+No todo se debe automatizar. Dejamos en manos de una persona las decisiones delicadas, el trato con un cliente enfadado y cualquier tarea que ocurra tan poco que no compense. Te lo contamos nosotros mismos: aquí ves [quiénes somos](https://one-agency.es/sobre-nosotros/).
 
 ## Preguntas frecuentes
 
@@ -94,6 +96,8 @@ Sí. Los sistemas necesitan cuidados cuando cambian las herramientas, y lo plant
 ## Sigue leyendo
 
 - [Cuánto cuesta automatizar una empresa con IA](https://one-agency.es/blog/cuanto-cuesta-automatizar-una-empresa/)
+- [Apps a medida para empresas](https://one-agency.es/servicios/apps-para-empresas/)
+- [Todos los servicios](https://one-agency.es/servicios/)
 - [Qué procesos automatizar primero](https://one-agency.es/blog/que-procesos-automatizar-primero/)
 - [Cómo calcular el ROI de una automatización](https://one-agency.es/blog/roi-de-la-automatizacion-como-calcularlo/)
 - [Caso real: agente de IA para una empresa de electricidad](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)

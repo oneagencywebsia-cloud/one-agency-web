@@ -87,4 +87,5 @@ Depende del alcance. Un agente de Telegram que registre un solo tipo de parte pu
 - [Cómo automatizar presupuestos y partes de obra](https://one-agency.es/blog/automatizar-presupuestos-y-partes-de-obra/)
 - [Automatizar una empresa de construcción y obra](https://one-agency.es/blog/automatizar-una-empresa-de-construccion-y-obra/)
 - [Soluciones digitales para instaladores](https://one-agency.es/soluciones-para-instaladores/)
+- [Apps a medida para empresas](https://one-agency.es/servicios/apps-para-empresas/)
 - [Servicio de automatización con IA](https://one-agency.es/servicios/automatizacion-con-ia/)

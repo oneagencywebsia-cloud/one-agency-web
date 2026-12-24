@@ -14,7 +14,7 @@ Tu web lista en semanas y trabajada mes a mes para que te encuentre quien busca 
 
 Vídeo ilustrativo generado con IA
 
-## Una web pensada para convertir
+## Qué es una web profesional que trae clientes
 
 Tener web no es lo mismo que tener una web que trabaje para tu negocio. La diferencia está en tres cosas: **velocidad**, **claridad** y **conexión con tus procesos**. Una web lenta o confusa pierde visitas antes de que lean nada, y una web desconectada te obliga a copiar a mano cada contacto que llega.
 
@@ -31,7 +31,7 @@ Ver los pasos en texto
 3. **Queda registrado:** sin copiar nada a mano.
 4. **Recibes el aviso:** y respondes a tiempo.
 
-## Qué incluye
+## Qué incluye el diseño web para tu empresa
 
 - **Diseño a medida** con la identidad de tu marca, adaptado a móvil desde el principio.
 - **Estructura pensada para conversión:** mensajes claros, llamadas a la acción visibles y formularios sencillos.
@@ -52,7 +52,7 @@ Aquí tienes el servicio de [posicionamiento web en Google](https://one-agency.e
 - **Revisión técnica:** indexación, velocidad y errores en Search Console.
 - **Informe mensual:** qué se ha hecho, apariciones, visitas y contactos.
 
-## Cuánto tarda
+## Cuánto tarda y qué no podemos prometerte
 
 La web está lista en semanas; el posicionamiento **suele tardar meses** y depende del sector, la zona y la competencia. Nadie puede garantizar un puesto concreto en Google, y desconfía de quien lo haga. El dominio, la web y la ficha de Google son tuyos, también si dejas el servicio.
 
@@ -71,7 +71,7 @@ Puedes ver el enfoque general en el [servicio de automatización con IA](https:/
 
 Para que te encuentren en buscadores, la web necesita contenido útil y bien estructurado. Ayudamos a planificar qué páginas y artículos crear según lo que buscan tus clientes, y a organizarlos para que se refuercen entre sí. Puedes ver cómo lo hacemos en nuestro propio [blog de automatización con IA](https://one-agency.es/blog/) y, con un ejemplo real de marca, web y SEO desde cero, en el caso de [FishZone, la guía de pesca de Córdoba y Andalucía](https://one-agency.es/casos/marca-y-web-de-pesca-fishzone/).
 
-## Cómo trabajamos
+## Cómo hacemos tu web, paso a paso
 
 1. **Diagnóstico gratuito:** revisamos tu presencia digital actual, lo que quieres conseguir y cómo llegan hoy tus clientes.
 2. **Propuesta:** estructura, alcance y plazos definidos.
@@ -80,7 +80,9 @@ Para que te encuentren en buscadores, la web necesita contenido útil y bien est
 5. **Lanzamiento y alta en Google.**
 6. **Posicionamiento mensual** y medición.
 
-## Para quién es
+Tienes cada paso explicado en [nuestro proceso de diseño web](https://one-agency.es/como-trabajamos/), y aquí [quiénes hacemos tu web](https://one-agency.es/sobre-nosotros/).
+
+## Para qué empresas es
 
 - Empresas sin web o con una web anticuada.
 - Negocios que reciben pocas consultas de su web actual.
@@ -118,4 +120,4 @@ Se puede plantear de forma que puedas editar textos y contenidos básicos, o bie
 - [Caso real: marca y web de FishZone](https://one-agency.es/casos/marca-y-web-de-pesca-fishzone/)
 - [Cómo elegir una agencia de automatización con IA](https://one-agency.es/blog/como-elegir-una-agencia-de-automatizacion-con-ia/)
 - [Web y digitalización para instaladores](https://one-agency.es/soluciones-para-instaladores/)
-- [Cuánto cuesta automatizar una empresa](https://one-agency.es/blog/cuanto-cuesta-automatizar-una-empresa/)
+- [Todos los servicios](https://one-agency.es/servicios/)

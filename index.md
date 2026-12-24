@@ -8,9 +8,7 @@ Fuente: https://one-agency.es/
 
 DISPONIBLE Aceptando nuevos proyectos
 
-# Que te elijan a ti. Una sola agencia para todo lo digital
-
-Diseño web y posicionamiento en todo internet · Santaella, Córdoba
+# Que te elijan a ti. Una sola agencia para todo lo digital Diseño web y posicionamiento en todo internet · Santaella, Córdoba
 
 Creamos tu **web profesional** en semanas y trabajamos tu **posicionamiento** mes a mes, para que quien busca lo que haces llegue hasta ti. También **automatizamos** tareas y creamos chatbots y apps.
 
@@ -35,7 +33,7 @@ Descubre cómo
 
 NUESTRO SERVICIO PRINCIPAL
 
-## Una web que se ve bien y que se encuentra
+## Diseño web que se ve bien y que se encuentra
 
 Diseño web y posicionamiento van juntos: la web la tienes en semanas y después la trabajamos para que Google la enseñe a quien busca lo que ofreces.
 

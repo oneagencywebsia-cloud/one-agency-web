@@ -217,6 +217,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://one-agency.es/servicios/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://one-agency.es/servicios/apps-para-empresas/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://one-agency.es/servicios/automatizacion-con-ia/</loc><image:image><image:loc>https://one-agency.es/media/servicios/oficina.webp</image:loc></image:image><image:image><image:loc>https://one-agency.es/media/flujos/automatizacion.svg</image:loc></image:image>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>

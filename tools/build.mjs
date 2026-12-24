@@ -385,14 +385,14 @@ const header = () => `<a class="skip" href="#main">Saltar al contenido</a>
 <header class="hd"><div class="hd-in">
 <a class="brand" href="/" aria-label="O.N.E Agency, inicio"><img src="/logo.png" width="38" height="38" alt="Logo de O.N.E Agency" decoding="async"><span class="w">O.N.E <b>Agency</b></span></a>
 <nav class="nav" aria-label="Principal">
-<a href="/servicios/webs-para-empresas/">Diseño web</a><a href="/servicios/posicionamiento-web/">Posicionamiento</a><a href="/automatizacion/">Automatización</a><a href="/casos/">Casos de éxito</a><a href="/como-trabajamos/">Cómo trabajamos</a><a href="/sobre-nosotros/">Nosotros</a><a href="/preguntas-frecuentes/">FAQ</a><a href="/blog/">Blog</a><a href="/contacto/">Contacto</a>
+<a href="/servicios/">Servicios</a><a href="/servicios/webs-para-empresas/">Diseño web</a><a href="/servicios/posicionamiento-web/">Posicionamiento</a><a href="/automatizacion/">Automatización</a><a href="/casos/">Casos de éxito</a><a href="/como-trabajamos/">Cómo trabajamos</a><a href="/sobre-nosotros/">Nosotros</a><a href="/blog/">Blog</a><a href="/contacto/">Contacto</a>
 <a class="btn btn-sm" data-cta="header" href="${ctaUrl('header', '', '', 'header')}">Diagnóstico gratuito</a>
-</nav><details class="mm"><summary aria-label="Menú"><i></i></summary><nav aria-label="Menú"><a href="/servicios/webs-para-empresas/">Diseño web</a><a href="/servicios/posicionamiento-web/">Posicionamiento</a><a href="/automatizacion/">Automatización</a><a href="/casos/">Casos de éxito</a><a href="/como-trabajamos/">Cómo trabajamos</a><a href="/sobre-nosotros/">Nosotros</a><a href="/preguntas-frecuentes/">Preguntas frecuentes</a><a href="/blog/">Blog</a><a href="/contacto/">Contacto</a></nav></details></div></header>`;
+</nav><details class="mm"><summary aria-label="Menú"><i></i></summary><nav aria-label="Menú"><a href="/servicios/">Todos los servicios</a><a href="/servicios/webs-para-empresas/">Diseño web</a><a href="/servicios/posicionamiento-web/">Posicionamiento</a><a href="/automatizacion/">Automatización</a><a href="/casos/">Casos de éxito</a><a href="/como-trabajamos/">Cómo trabajamos</a><a href="/sobre-nosotros/">Nosotros</a><a href="/preguntas-frecuentes/">Preguntas frecuentes</a><a href="/blog/">Blog</a><a href="/contacto/">Contacto</a></nav></details></div></header>`;
 
 const footer = () => `<footer class="ft"><div class="ft-in">
 <div><a class="brand" href="/"><img src="/logo.png" width="38" height="38" alt="Logo de O.N.E Agency" loading="lazy"><span>O.N.E <b>Agency</b></span></a><p>Diseño web, posicionamiento y automatización para empresas de toda España.</p></div>
 <div><h3>Guías</h3>${site.clusters.map((c) => `<a href="/blog/${c.id}/">${esc(c.name)}</a>`).join('')}</div>
-<div><h3>Servicios</h3><a href="/servicios/webs-para-empresas/">Diseño web para empresas</a><a href="/servicios/posicionamiento-web/">Posicionamiento web</a><a href="/servicios/automatizacion-con-ia/">Automatización con IA</a><a href="/servicios/chatbots-whatsapp/">Chatbots y WhatsApp</a><a href="/soluciones-para-instaladores/">Para instaladores</a><a href="/servicios/automatizacion-ia-cordoba/">Automatización IA en Córdoba</a><a href="/servicios/chatbots-whatsapp-cordoba/">Chatbots WhatsApp en Córdoba</a><a href="/servicios/diseno-web-cordoba/">Diseño web en Córdoba</a><a href="/recursos/calculadora-ahorro-automatizacion/">Calculadora de ahorro</a>
+<div><h3>Servicios</h3><a href="/servicios/">Todos los servicios</a><a href="/servicios/webs-para-empresas/">Diseño web para empresas</a><a href="/servicios/posicionamiento-web/">Posicionamiento web</a><a href="/servicios/automatizacion-con-ia/">Automatización con IA</a><a href="/servicios/chatbots-whatsapp/">Chatbots y WhatsApp</a><a href="/servicios/apps-para-empresas/">Apps para empresas</a><a href="/soluciones-para-instaladores/">Para instaladores</a><a href="/servicios/automatizacion-ia-cordoba/">Automatización IA en Córdoba</a><a href="/servicios/chatbots-whatsapp-cordoba/">Chatbots WhatsApp en Córdoba</a><a href="/servicios/diseno-web-cordoba/">Diseño web en Córdoba</a><a href="/recursos/calculadora-ahorro-automatizacion/">Calculadora de ahorro</a><a href="/recursos/calculadora-coste-herramientas-ia/">Calculadora de costes de IA</a>
         <a href="https://coverlyst.com/" target="_blank" rel="noopener">Coverlyst: guías de precios de IA</a></div>
 <div><h3>Empresa</h3><a href="/">Inicio</a><a href="/sobre-nosotros/">Nosotros</a><a href="/como-trabajamos/">Cómo trabajamos</a><a href="/casos/">Casos de éxito</a><a href="/preguntas-frecuentes/">Preguntas frecuentes</a><a href="/contacto/">Contacto</a><a href="${ctaUrl('footer', '', '', 'footer')}">Diagnóstico gratuito</a><address><a href="mailto:oneagencywebsia@gmail.com">oneagencywebsia@gmail.com</a></address></div>
 </div><div class="ft-b"><span>© ${new Date().getFullYear()} O.N.E Agency. Todos los derechos reservados.</span><span><a href="/privacidad/">Política de privacidad y cookies</a> · <a href="/blog/feed.xml">RSS</a></span></div></footer>
@@ -410,7 +410,7 @@ const breadcrumbLd = (items) => ({
 const crumbsHtml = (items) => `<nav class="crumbs" aria-label="Migas de pan">${items.map((it, i) => (i === items.length - 1 ? `<span>${esc(it[0])}</span>` : `<a href="${it[1]}">${esc(it[0])}</a><i>›</i>`)).join('')}</nav>`;
 
 function ctaBox(cluster, slug, sector, pos, variant = 'full') {
-  const c = cluster === 'web-seo' ? { cta: site.ctaWeb } : clusterById[cluster] || site.clusters[0];
+  const c = cluster === 'web-seo' ? { cta: site.ctaWeb } : cluster === 'apps' ? { cta: site.ctaApps } : clusterById[cluster] || site.clusters[0];
   const u = ctaUrl(slug, sector, cluster, pos);
   if (variant === 'mini') {
     return `<div class="cta mini"><span class="k">Diagnóstico gratuito</span><h3>${esc(c.cta.title)}</h3><p>${esc(c.cta.text)}</p><div class="row"><a class="btn" data-cta="${pos}" href="${u}">Reservar diagnóstico gratuito</a></div></div>`;
@@ -529,6 +529,9 @@ ${crumbsHtml([['Inicio', '/'], ['Casos de éxito', url]])}
 <main class="hub" id="main"><span class="kick">Casos de éxito</span><h1>Casos de éxito en diseño web, marca e IA</h1>
 <p class="lead" style="max-width:760px">Nada de maquetas ni demos: son proyectos que ya funcionan, desde sistemas de automatización con IA hasta marcas y webs completas. Qué necesitaban, qué construimos y qué resultado tienen hoy.</p>
 <div class="grid">${cases.map(caseCardHtml).join('')}</div>
+<h2>Qué encontrarás en cada caso</h2><p style="max-width:760px">El punto de partida, lo que construimos y por qué lo hicimos así. También lo que no hicimos. Los dos proyectos son de Córdoba, pero resuelven problemas que tiene cualquier empresa.</p>
+<h2>Caso de diseño web y posicionamiento</h2><p style="max-width:760px">FishZone empezó sin nombre ni web. Trabajamos la marca, la web y los contenidos a la vez, para que Google entendiera desde el principio de qué trata. Si buscas algo parecido, mira el <a href="/servicios/webs-para-empresas/">diseño web para empresas</a> y el <a href="/servicios/posicionamiento-web/">posicionamiento web en Google</a>.</p>
+<h2>Caso de app a medida y automatización con IA</h2><p style="max-width:760px">Instalaciones Eléctricas Carrillo apuntaba los partes a mano. Ahora el equipo los registra desde el móvil y el jefe recibe un resumen cada tarde. Es la unión de dos servicios: <a href="/servicios/apps-para-empresas/">apps a medida</a> y <a href="/servicios/automatizacion-con-ia/">automatización con IA</a>.</p>
 ${ctaBox('sectores', 'casos-hub', '', 'hub')}
 </main>${footer()}`;
 }
@@ -625,12 +628,53 @@ ${ctaBox(cluster, p.slug, p.fm.sector, 'final')}
 ${footer()}`;
 }
 
+// Página general de servicios: presenta la oferta y lleva a cada servicio
+function servicesHubPage() {
+  const url = '/servicios/';
+  const grupos = [
+    ['Para que te encuentren', 'Si el problema es que no te llegan clientes nuevos.', [
+      ['/servicios/webs-para-empresas/', 'Diseño web para empresas', 'Una web a medida, rápida y lista en semanas, con el SEO de base ya hecho.'],
+      ['/servicios/posicionamiento-web/', 'Posicionamiento web en Google', 'Trabajo mes a mes para que salgas cuando buscan lo que ofreces.']]],
+    ['Para que nada se quede sin atender', 'Si los clientes ya llegan, pero no das abasto.', [
+      ['/servicios/chatbots-whatsapp/', 'Chatbots de WhatsApp', 'Responden a cualquier hora, recogen los datos y avisan a una persona.'],
+      ['/servicios/automatizacion-con-ia/', 'Automatización con IA', 'Facturas, presupuestos, avisos e informes que dejan de hacerse a mano.'],
+      ['/servicios/apps-para-empresas/', 'Apps a medida para empresas', 'Partes, clientes y avisos en el móvil de tu equipo, con tu marca.']]],
+    ['Servicios por zona y sector', 'La misma forma de trabajar, contada para tu caso.', [
+      ['/servicios/diseno-web-cordoba/', 'Diseño web en Córdoba', 'Para negocios que quieren clientes de su zona.'],
+      ['/servicios/automatizacion-ia-cordoba/', 'Automatización con IA en Córdoba', 'Para pymes de la provincia, desde Santaella.'],
+      ['/servicios/chatbots-whatsapp-cordoba/', 'Chatbots de WhatsApp en Córdoba', 'Para comercios, clínicas y oficios de la provincia.'],
+      ['/soluciones-para-instaladores/', 'Soluciones para instaladores', 'Web, presupuestos y partes para empresas de oficios.']]],
+  ];
+  const faq = [
+    { q: '¿Por qué servicio debería empezar?', a: 'Si no te encuentran, por la web y el posicionamiento. Si te escriben más de lo que puedes atender, por un chatbot o una automatización. En el diagnóstico gratuito lo vemos con tu caso.' },
+    { q: '¿Puedo contratar un solo servicio?', a: 'Sí. Cada servicio funciona por separado. Si más adelante necesitas otro, lo conectamos con lo que ya tienes.' },
+    { q: '¿Cuánto cuestan vuestros servicios?', a: 'Depende del alcance. La web, las apps y las automatizaciones son un precio cerrado por proyecto; el posicionamiento es una cuota mensual. Lo sabes antes de empezar.' },
+  ];
+  const lista = grupos.flatMap((g) => g[2]);
+  lista.forEach((x) => internalLinks.push({ from: url, to: x[0] }));
+  const desc = 'Servicios digitales para empresas: diseño web, posicionamiento en Google, chatbots de WhatsApp, automatización con IA y apps. Elige según lo que necesitas.';
+  const ld = [
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Servicios digitales para empresas', description: desc, url: SITE + url, inLanguage: 'es-ES', mainEntity: { '@type': 'ItemList', itemListElement: lista.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x[1], url: SITE + x[0] })) } },
+    breadcrumbLd([['Inicio', '/'], ['Servicios', url]]),
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ];
+  return `${head({ title: 'Servicios digitales para empresas | O.N.E Agency', desc, url, ogImage: url + 'og.jpg', jsonld: ld })}<body>${header()}
+${crumbsHtml([['Inicio', '/'], ['Servicios', url]])}
+<main class="hub" id="main"><style>.sv{display:grid;grid-template-columns:minmax(220px,.7fr) 1.6fr;gap:8px 48px;padding:34px 0;border-top:1px solid var(--line)}.hub .sv h2{margin:0 0 6px}.sv ul{list-style:none;margin:0;padding:0}.sv li+li{border-top:1px solid var(--line)}.sv li a{display:block;padding:16px 0;text-decoration:none;color:var(--mut)}.sv li:first-child a{padding-top:4px}.sv li b{display:block;color:var(--ink);font-size:1.15rem}.sv li a:hover b{color:var(--blue-d);text-decoration:underline;text-underline-offset:4px}@media(max-width:760px){.sv{grid-template-columns:1fr;padding:26px 0}.sv li:first-child a{padding-top:12px}}</style>
+<h1>Servicios digitales para empresas</h1>
+<p class="lead" style="max-width:720px">No necesitas saber cómo se llama lo que te hace falta. Busca tu problema y entra: cada servicio tiene su página, con lo que incluye, lo que tarda y lo que no podemos prometerte.</p>
+${grupos.map(([t, d, l]) => `<section class="sv"><div><h2>${t}</h2><p class="sub">${d}</p></div><ul>${l.map(([u, n, x]) => `<li><a href="${u}"><b>${n}</b>${x}</a></li>`).join('')}</ul></section>`).join('\n')}
+<section class="sv"><div><h2>Cómo encajan entre sí</h2></div><div><p style="margin-top:0">La web hace que te conozcan, el posicionamiento hace que te encuentren y la automatización hace que ningún contacto se enfríe. No tienes que contratarlo todo: empezamos por lo que más te frena y seguimos solo si funciona.</p><p>Puedes ver <a href="/casos/">proyectos reales</a>, <a href="/como-trabajamos/">cómo trabajamos</a> y <a href="/sobre-nosotros/">quiénes somos</a>.</p></div></section>
+<h2>Preguntas frecuentes sobre los servicios</h2>${renderFaq(faq)}
+${ctaBox('web-seo', 'servicios-hub', '', 'hub')}
+</main>${footer()}`;
+}
+
 function simplePage(p, { serviceLd = false } = {}) {
   const url = p.url;
-  const crumbs = p.kind === 'service' ? [['Inicio', '/'], ['Servicios', '/servicios/automatizacion-con-ia/'], [p.fm.title, url]]
+  const crumbs = p.kind === 'service' ? [['Inicio', '/'], ['Servicios', '/servicios/'], [p.fm.title, url]]
     : p.kind === 'resource' ? [['Inicio', '/'], ['Recursos', url], [p.fm.title, url]]
     : [['Inicio', '/'], [p.fm.title, url]];
-  if (p.kind === 'service') crumbs[1] = ['Servicios', '/servicios/automatizacion-con-ia/'];
   if (p.kind === 'resource') crumbs.splice(1, 1);
   const faq = extractFaq(p.blocks);
   const cluster = p.fm.cluster || 'automatizacion-ia';
@@ -710,6 +754,8 @@ for (const c of site.clusters) {
   writeOut(`blog/${c.id}/index.html`, clusterPage(c));
   sitemap.push({ url: `/blog/${c.id}/`, lastmod: TODAY, cf: 'weekly', pr: '0.8' });
 }
+writeOut('servicios/index.html', servicesHubPage());
+sitemap.push({ url: '/servicios/', lastmod: TODAY, cf: 'monthly', pr: '0.9' });
 for (const s of services) {
   writeOut(`servicios/${s.slug}/index.html`, simplePage(s));
   sitemap.push({ url: s.url, lastmod: s.modified, cf: 'monthly', pr: '0.9', img: imagesOf(s.slug) });
@@ -770,6 +816,7 @@ writeOut('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="
     '# O.N.E Agency', '',
     '> Agencia de soluciones digitales de Santaella (Córdoba, España), fundada por Ángel Carrillo (CEO) con Telmo Gutiérrez como cofundador. Su servicio principal es el diseño web con posicionamiento en Google; además desarrolla automatizaciones con IA y chatbots de WhatsApp para pymes y empresas de oficios en Córdoba, Andalucía y toda España. Diagnóstico inicial gratuito.', '',
     '## Servicios',
+    link('/servicios/', 'Todos los servicios', 'página general con cada servicio y cuándo conviene.'),
     ...[...services].sort((a, b) => (b.url.includes('webs-para-empresas') - a.url.includes('webs-para-empresas'))).map((s) => link(s.url, s.fm.title, s.fm.lead ? s.fm.lead.split('. ')[0].replace(/\.$/, '') + '.' : '')),
     link('/soluciones-para-instaladores/', 'Soluciones para instaladores', 'web, presupuestos, documentación y captación para empresas de oficios.'), '',
     '## La agencia',

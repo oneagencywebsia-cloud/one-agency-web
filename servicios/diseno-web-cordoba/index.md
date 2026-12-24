@@ -12,11 +12,11 @@ Webs rápidas, claras y optimizadas para Google que llevan cada contacto directo
 
 Imagen ilustrativa generada con IA
 
-## Una web local que se encuentra en Google
+## Diseño web en Córdoba que se encuentra en Google
 
 Para un negocio de Córdoba, aparecer cuando alguien busca su servicio en su zona es la diferencia entre recibir llamadas o no. Una web bien hecha cuida tres cosas: **velocidad de carga**, **mensaje claro en segundos** y **contacto fácil** (WhatsApp, teléfono, formulario).
 
-Nos encargamos de la parte técnica que casi nadie ve: etiquetas, datos estructurados, mapa del sitio, rendimiento móvil y páginas pensadas para responder las preguntas que hace tu cliente. Puedes ver el servicio general en [diseño de webs profesionales para empresas](https://one-agency.es/servicios/webs-para-empresas/).
+Nos encargamos de la parte técnica que casi nadie ve: etiquetas, datos estructurados, mapa del sitio, rendimiento móvil y páginas pensadas para responder las preguntas que hace tu cliente. Si ya tienes web y el problema es que no sale, mira el [posicionamiento web en Google](https://one-agency.es/servicios/posicionamiento-web/). Puedes ver el servicio general en [diseño de webs profesionales para empresas](https://one-agency.es/servicios/webs-para-empresas/).
 
 Así funciona, paso a paso
 
@@ -39,7 +39,7 @@ Ver los pasos en texto
 
 Para FishZone, un proyecto de pesca de Córdoba, creamos la marca, la web y la estrategia de posicionamiento. Puedes verlo en el [caso de FishZone](https://one-agency.es/casos/marca-y-web-de-pesca-fishzone/).
 
-## Si trabajas en una empresa de oficios
+## Webs para empresas de oficios de Córdoba
 
 Las empresas de instalaciones, reformas y mantenimiento tienen necesidades propias: presupuestos, documentación y captación local. Lo tienes en [soluciones para instaladores](https://one-agency.es/soluciones-para-instaladores/).
 

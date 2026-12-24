@@ -47,7 +47,7 @@ Usamos 46 semanas para descontar vacaciones y festivos. La amortización se calc
 ## Cómo interpretar el resultado
 
 - **Es una estimación, no una promesa.** Depende de que tus datos sean realistas y de cuánto del proceso sea realmente automatizable.
-- **No incluye los costes recurrentes.** Herramientas, uso de IA, canales como WhatsApp y mantenimiento restan del ahorro. Te explicamos cómo estimarlos en [cuánto cuesta automatizar una empresa](https://one-agency.es/blog/cuanto-cuesta-automatizar-una-empresa/).
+- **No incluye los costes recurrentes.** Herramientas, uso de IA, canales como WhatsApp y mantenimiento restan del ahorro. Si ya pagas varias herramientas, súmalas con la [calculadora de costes de IA](https://one-agency.es/recursos/calculadora-coste-herramientas-ia/). Te explicamos cómo estimarlos en [cuánto cuesta automatizar una empresa](https://one-agency.es/blog/cuanto-cuesta-automatizar-una-empresa/).
 - **No incluye beneficios que no son horas:** errores evitados, respuestas más rápidas o capacidad de crecer sin contratar. Los tratamos en [cómo calcular el ROI de la automatización](https://one-agency.es/blog/roi-de-la-automatizacion-como-calcularlo/).
 - **El tiempo liberado solo vale si se usa.** Si nadie lo convierte en trabajo de valor, el ahorro es teórico.
 

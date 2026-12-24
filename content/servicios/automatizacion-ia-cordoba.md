@@ -1,7 +1,7 @@
 ---
 title: Automatización con IA en Córdoba
 seoTitle: Automatización con IA en Córdoba | O.N.E Agency (Santaella)
-description: Agencia de automatización con IA en Córdoba, con sede en Santaella. Automatizamos tareas, presupuestos y atención al cliente de pymes y oficios. Diagnóstico gratis.
+description: Agencia de automatización con IA en Córdoba, con sede en Santaella. Automatizamos tareas, presupuestos y atención al cliente de pymes y oficios. Diagnóstico gratuito.
 lead: Somos una agencia de Santaella y trabajamos con empresas de Córdoba y Andalucía que quieren quitarse de encima las tareas repetitivas con inteligencia artificial, sin complicarse con la tecnología.
 cluster: automatizacion-ia
 serviceType: Automatización de procesos con inteligencia artificial en Córdoba
@@ -26,7 +26,7 @@ Ahí es donde más se nota la automatización. Si quieres entender el enfoque ge
 
 Hemos construido una app y un agente de IA en Telegram para una empresa de instalaciones eléctricas, que gestiona sus partes de obra sin papeles ni llamadas. Puedes verlo en el [caso de Instalaciones Eléctricas Carrillo](/casos/automatizacion-empresa-electricidad-ia/).
 
-## Cómo trabajamos
+## Cómo trabajamos con empresas de Córdoba
 
 1. **Diagnóstico gratuito de 30 minutos**, por videollamada o en persona si estás por la zona.
 2. **Propuesta con alcance cerrado:** qué se hace, qué incluye y qué no, con costes puntuales y recurrentes por separado.

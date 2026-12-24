@@ -6,11 +6,11 @@ Fuente: https://one-agency.es/soluciones-para-instaladores/
 
 ---
 
-# Soluciones digitales para instaladores y empresas de oficios
+# Web y digitalización para instaladores y empresas de oficios
 
 Una web que te presenta como la empresa seria que eres, presupuestos y documentación sin perseguir papeles, y un canal claro para que te lleguen clientes nuevos.
 
-[Pedir diagnóstico gratuito](https://one-agency.es/?fuente=instaladores&utm_source=web&utm_medium=cta-hero&utm_campaign=instaladores#contacto)[Ver un caso real](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
+[Pedir diagnóstico gratuito](https://one-agency.es/contacto/?fuente=instaladores&utm_source=web&utm_medium=cta-hero&utm_campaign=instaladores#contacto)[Ver un caso real](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
 
 [![](/media/video/furgoneta.webp)](/media/video/furgoneta.mp4)
 
@@ -23,7 +23,7 @@ Vídeo ilustrativo generado con IA
 - Una web antigua (o ninguna) que no transmite la calidad de tu trabajo.
 - Los clientes nuevos llegan solo por el boca a boca.
 
-## Qué hacemos por tu empresa
+## Qué hacemos por tu empresa de instalaciones
 
 ### Imagen profesional
 

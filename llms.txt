@@ -3,11 +3,13 @@
 > Agencia de soluciones digitales de Santaella (Córdoba, España), fundada por Ángel Carrillo (CEO) con Telmo Gutiérrez como cofundador. Su servicio principal es el diseño web con posicionamiento en Google; además desarrolla automatizaciones con IA y chatbots de WhatsApp para pymes y empresas de oficios en Córdoba, Andalucía y toda España. Diagnóstico inicial gratuito.
 
 ## Servicios
+- [Todos los servicios](https://one-agency.es/servicios/): página general con cada servicio y cuándo conviene.
 - [Diseño web para empresas que quieren clientes, no solo una web](https://one-agency.es/servicios/webs-para-empresas/): Tu web lista en semanas y trabajada mes a mes para que te encuentre quien busca lo que ofreces.
+- [Apps a medida para empresas](https://one-agency.es/servicios/apps-para-empresas/): Una app con tu marca para que tu equipo apunte el trabajo donde ocurre, y tú lo veas sin perseguir a nadie.
 - [Automatización con IA para empresas](https://one-agency.es/servicios/automatizacion-con-ia/): Conectamos las herramientas que ya usas y ponemos a trabajar a la inteligencia artificial en los procesos repetitivos, para que tu equipo dedique su tiempo a lo que de verdad aporta valor.
 - [Automatización con IA en Córdoba](https://one-agency.es/servicios/automatizacion-ia-cordoba/): Somos una agencia de Santaella y trabajamos con empresas de Córdoba y Andalucía que quieren quitarse de encima las tareas repetitivas con inteligencia artificial, sin complicarse con la tecnología.
 - [Chatbots de WhatsApp con IA en Córdoba](https://one-agency.es/servicios/chatbots-whatsapp-cordoba/): Un asistente que responde por WhatsApp a tus clientes de Córdoba a cualquier hora, recoge lo que necesitas saber y avisa a tu equipo cuando hace falta una persona.
-- [Chatbots y asistentes de IA para WhatsApp](https://one-agency.es/servicios/chatbots-whatsapp/): Atiende a tus clientes por WhatsApp a cualquier hora, con respuestas fiables basadas en la información de tu negocio y con paso a una persona cuando hace falta.
+- [Chatbots de WhatsApp con IA para empresas](https://one-agency.es/servicios/chatbots-whatsapp/): Atiende a tus clientes por WhatsApp a cualquier hora, con respuestas fiables basadas en la información de tu negocio y con paso a una persona cuando hace falta.
 - [Diseño web para empresas en Córdoba](https://one-agency.es/servicios/diseno-web-cordoba/): Webs rápidas, claras y optimizadas para Google que llevan cada contacto directo a tus sistemas.
 - [Posicionamiento web en Google para empresas](https://one-agency.es/servicios/posicionamiento-web/): Si tu cliente busca lo que haces y sale otro, lo pierdes sin enterarte.
 - [Soluciones para instaladores](https://one-agency.es/soluciones-para-instaladores/): web, presupuestos, documentación y captación para empresas de oficios.

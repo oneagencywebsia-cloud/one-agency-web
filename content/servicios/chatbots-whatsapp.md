@@ -1,5 +1,5 @@
 ---
-title: Chatbots y asistentes de IA para WhatsApp
+title: Chatbots de WhatsApp con IA para empresas
 seoTitle: Chatbot de WhatsApp con IA para empresas | O.N.E Agency
 description: Asistentes de IA para WhatsApp que atienden a tus clientes 24 horas, agendan citas y derivan a tu equipo. Diagnóstico gratuito para ver si encaja.
 lead: Atiende a tus clientes por WhatsApp a cualquier hora, con respuestas fiables basadas en la información de tu negocio y con paso a una persona cuando hace falta.
@@ -7,7 +7,7 @@ cluster: chatbots-whatsapp
 serviceType: Chatbots y asistentes de inteligencia artificial
 ---
 
-## Qué es y qué resuelve
+## Qué es un chatbot de WhatsApp con IA y qué resuelve
 
 Un asistente de IA para WhatsApp responde al instante a los mensajes de tus clientes con información de tu negocio: horarios, servicios, condiciones, disponibilidad, estado de un pedido. Puede recoger los datos de un presupuesto, agendar una cita y avisar a tu equipo cuando una conversación necesita a una persona.
 
@@ -17,7 +17,7 @@ Si tu empresa está en Córdoba, mira cómo trabajamos los [chatbots de WhatsApp
 
 Antes de decidir, puedes leer la guía de [chatbot para empresas](/blog/chatbot-whatsapp-empresas/).
 
-## Qué incluye nuestro servicio
+## Qué incluye el chatbot que montamos
 
 - **Diseño de la conversación:** tono de marca, casos que resuelve y casos que deriva.
 - **Base de conocimiento:** preparamos contigo la información que el asistente puede afirmar, para que no invente.
@@ -27,14 +27,14 @@ Antes de decidir, puedes leer la guía de [chatbot para empresas](/blog/chatbot-
 - **Pruebas y piloto supervisado** antes del lanzamiento completo.
 - **Mantenimiento:** ajustes de respuestas cuando cambian tus servicios o precios.
 
-## Casos de uso habituales
+## Para qué negocios funciona mejor
 
 - Clínicas y servicios con cita: reservas y recordatorios. Ver [automatizar una clínica](/blog/automatizar-una-clinica-citas-y-recordatorios/).
 - Comercios y tiendas online: consultas, pedidos y seguimiento. Ver [automatizar un comercio](/blog/automatizar-un-comercio-pedidos-stock-y-clientes/) y [una tienda online](/blog/automatizar-una-tienda-online/).
 - Empresas de obra y reformas: solicitud de presupuestos. Ver [construcción y obra](/blog/automatizar-una-empresa-de-construccion-y-obra/).
 - Inmobiliarias y academias: filtrado de interesados e información de cursos.
 
-## Cómo lo hacemos bien
+## Qué límites tiene y cómo los cuidamos
 
 Un asistente mal diseñado da mala imagen. Por eso cuidamos:
 
@@ -49,7 +49,7 @@ Un asistente mal diseñado da mala imagen. Por eso cuidamos:
 - La información que quieres que el asistente conozca.
 - Una persona de tu equipo que revise las conversaciones al principio.
 
-## Costes
+## Cuánto cuesta un chatbot de WhatsApp
 
 Se componen de la implantación, los mensajes de WhatsApp según las tarifas de Meta, el uso de IA y el mantenimiento. Los explicamos en [cuánto cuesta un chatbot de WhatsApp para empresas](/blog/cuanto-cuesta-un-chatbot-de-whatsapp-para-empresas/). Tras el diagnóstico te damos un presupuesto con alcance definido.
 
@@ -75,5 +75,5 @@ Un primer caso de uso acotado suele plantearse en semanas. Depende de tu informa
 
 - [Cuánto cuesta un chatbot de WhatsApp para empresas](/blog/cuanto-cuesta-un-chatbot-de-whatsapp-para-empresas/)
 - [Chatbot de WhatsApp para empresas: guía completa](/blog/chatbot-whatsapp-empresas/)
-- [Cuánto tarda en implantarse una automatización](/blog/cuanto-tarda-en-implantarse-una-automatizacion/)
+- [Todos los servicios](/servicios/)
 - [Caso real: agente de IA en Telegram para una empresa de electricidad](/casos/automatizacion-empresa-electricidad-ia/)

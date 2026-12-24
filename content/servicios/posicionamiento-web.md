@@ -57,6 +57,10 @@ Por eso lo unimos al [diseño web para empresas](/servicios/webs-para-empresas/)
 
 FishZone es una guía de pesca de Córdoba que empezó sin marca ni web. Le hicimos las dos cosas, con contenidos pensados para lo que buscan los pescadores. En el [caso completo de FishZone](/casos/marca-y-web-de-pesca-fishzone/) puedes ver qué construimos y cómo aparece hoy en Google.
 
+## Quién hace tu posicionamiento
+
+Lo llevamos nosotros, Ángel y Telmo, sin intermediarios. Aplicamos en tu web lo mismo que hacemos en esta. Conoce [al equipo](/sobre-nosotros/) o mira [nuestros casos](/casos/).
+
 ## Preguntas frecuentes
 
 ### ¿Podéis posicionar una web que ya tengo?
@@ -84,3 +88,4 @@ Es una cuota mensual que depende de tu competencia y de la cantidad de trabajo. 
 - [Cómo trabajamos, paso a paso](/como-trabajamos/)
 - [Diseño web para empresas](/servicios/webs-para-empresas/)
 - [Preguntas frecuentes](/preguntas-frecuentes/)
+- [Todos los servicios](/servicios/)

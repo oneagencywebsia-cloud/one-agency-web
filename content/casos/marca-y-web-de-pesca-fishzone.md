@@ -126,13 +126,14 @@ Está diseñada primero para móvil: se adapta a cualquier pantalla, usa version
 Estructura de guías enlazadas entre sí, metadatos propios en cada guía, datos estructurados (schema) para resultados enriquecidos, sitemap, etiquetas para compartir en redes, medición con Analytics y páginas legales. Todo se integra en el código, no se añade después.
 
 ### ¿Podéis hacer algo parecido para mi proyecto o mi negocio?
-Sí, sea de pesca o de cualquier otro sector. Empezamos con el [diagnóstico gratuito](/#contacto): nos cuentas qué quieres conseguir y te decimos qué construiríamos y por dónde empezar.
+Sí, sea de pesca o de cualquier otro sector. Empezamos con el [diagnóstico gratuito](/contacto/): nos cuentas qué quieres conseguir y te decimos qué construiríamos y por dónde empezar.
 
 ### ¿Cuánto cuesta una web así?
 Depende del alcance: no es lo mismo una web de presentación que una guía con 22 páginas, herramientas interactivas y SEO técnico. En el diagnóstico gratuito te explicamos qué necesitas y el presupuesto se acuerda después, según el proyecto.
 
 ## Sigue leyendo
 
+- [Posicionamiento web en Google](/servicios/posicionamiento-web/)
 - [Diseño de webs profesionales para empresas](/servicios/webs-para-empresas/)
 - [Cómo elegir una agencia de automatización con IA](/blog/como-elegir-una-agencia-de-automatizacion-con-ia/)
 - [Otro caso: automatización para una empresa de electricidad](/casos/automatizacion-empresa-electricidad-ia/)
