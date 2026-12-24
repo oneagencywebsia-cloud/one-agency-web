@@ -174,7 +174,6 @@ dialog.cerrando::backdrop{animation:vela .2s ease reverse forwards}
     <div class="pestanas" id="pestanas" role="tablist"></div>
     <div class="tablero" id="tablero"></div>
     <div class="pie">
-      <button id="b-descartados"></button>
       <button id="b-salir">Cerrar sesión</button>
     </div>
   </main>
@@ -188,7 +187,7 @@ dialog.cerrando::backdrop{animation:vela .2s ease reverse forwards}
 const API = 'https://angel-n8nprobar.p08ks6.easypanel.host/webhook/one-agency-crm';
 const ETAPAS = [['nuevo','Nuevos','#2563EB'],['hablando','Hablando','#8B5CF6'],['propuesta','Propuesta','#EA580C'],['cliente','Clientes','#16A34A']];
 const $ = id => document.getElementById(id);
-let contactos = [], activa = 'nuevo', verDescartados = false, temporizador;
+let contactos = [], activa = 'nuevo', temporizador;
 let clave = localStorage.getItem('crm-clave') || '';
 
 function h(tag, props, ...hijos) {
@@ -262,7 +261,7 @@ function tarjeta(c, n) {
     h('div', { class: 'quien' },
       h('span', { class: 'inicial', 'aria-hidden': 'true' }, c.nombre.charAt(0).toUpperCase()),
       h('div', {}, h('b', {}, c.nombre), h('small', {}, c.empresa || c.sector || c.email || c.telefono))),
-    texto && c.etapa !== 'cliente' && c.etapa !== 'descartado' && h('span', { class: 'dias' + (d >= 7 ? ' tarde' : d >= 3 ? ' medio' : '') }, texto),
+    texto && c.etapa !== 'cliente' && h('span', { class: 'dias' + (d >= 7 ? ' tarde' : d >= 3 ? ' medio' : '') }, texto),
     accionesDe(c));
 }
 
@@ -287,13 +286,10 @@ function pintar() {
   $('cifras').replaceChildren(...[[cuantos('nuevo'), 'por contestar'], [contactos.filter(atrasado).length, 'esperando 3 días o más'], [cuantos('cliente'), 'clientes']]
     .map(([n, t], i) => h('div', { class: 'cifra', style: '--n:' + i }, h('b', {}, String(n)), h('small', {}, t))));
 
-  const columnas = verDescartados ? [['descartado','Descartados','#64748B']] : ETAPAS;
-  if (verDescartados) activa = 'descartado'; else if (activa === 'descartado') activa = 'nuevo';
-  $('pestanas').hidden = verDescartados;
   $('pestanas').replaceChildren(...ETAPAS.map(([id, nombre, color]) => h('button', { role: 'tab', 'aria-selected': String(id === activa), style: '--c:' + color,
     onclick: () => { activa = id; pintarAnimado(); } }, h('b', {}, String(vistos.filter(c => c.etapa === id).length)), nombre)));
   $('pestanas').style.setProperty('--i', Math.max(0, ETAPAS.findIndex(e => e[0] === activa)));
-  $('tablero').replaceChildren(...columnas.map(([id, nombre, color]) => {
+  $('tablero').replaceChildren(...ETAPAS.map(([id, nombre, color]) => {
     const suyos = vistos.filter(c => c.etapa === id).sort((a, b) => (diasDesde(b.ultimo) || 0) - (diasDesde(a.ultimo) || 0));
     return h('section', { class: 'columna' + (id === activa ? ' activa' : ''), style: '--c:' + color,
         ondragover: e => { e.preventDefault(); e.currentTarget.classList.add('destino'); },
@@ -304,7 +300,6 @@ function pintar() {
       h('h2', {}, h('i'), nombre, h('em', {}, String(suyos.length))),
       ...(suyos.length ? suyos.map(tarjeta) : [h('p', { class: 'vacio' }, q ? 'Nada con esa búsqueda' : 'Nadie aquí todavía')]));
   }));
-  $('b-descartados').textContent = verDescartados ? 'Volver al tablero' : 'Descartados (' + cuantos('descartado') + ')';
 }
 
 // guarda al momento en pantalla; si el servidor falla, se vuelve a leer la hoja
@@ -314,8 +309,19 @@ async function guardar(c, datos, mensaje) {
 }
 const hoyTexto = () => new Date().toLocaleDateString('es-ES');
 function mover(c, etapa) {
-  c.etapa = etapa; c.ultimo = hoyTexto(); pintarSuave();
-  return guardar(c, { accion: 'mover', etapa }, 'Movido a ' + (ETAPAS.find(x => x[0] === etapa)?.[1] || 'Descartados'));
+  c.etapa = etapa; c.ultimo = hoyTexto();
+  if (etapa === 'descartado') contactos = contactos.filter(x => x !== c);
+  pintarSuave();
+  return guardar(c, { accion: 'mover', etapa }, ETAPAS.find(x => x[0] === etapa) ? 'Movido a ' + ETAPAS.find(x => x[0] === etapa)[1] : 'Descartado: no volverá a salir');
+}
+
+// dos toques para descartar, porque desde aquí no se puede deshacer
+function botonDescartar(c, d) {
+  const b = h('button', { onclick: () => {
+    if (b.dataset.seguro) { cerrar(d); mover(c, 'descartado'); return; }
+    b.dataset.seguro = '1'; b.textContent = 'Sí, quitar para siempre'; b.style.cssText = 'background:#DC2626;border-color:#DC2626;color:#fff';
+  } }, 'Descartar');
+  return b;
 }
 
 function abrir(c) {
@@ -336,7 +342,7 @@ function abrir(c) {
     h('button', { class: 'primary', style: 'width:100%', onclick: () => { c.nota = nota.value.trim(); cerrar(d); guardar(c, { accion: 'nota', nota: c.nota }, 'Nota guardada'); } }, 'Guardar nota'),
     h('div', { class: 'fila' },
       h('button', { onclick: () => { c.ultimo = hoyTexto(); cerrar(d); pintar(); guardar(c, { accion: 'contactado' }, 'Apuntado: hablado hoy'); } }, 'Ya he hablado hoy'),
-      c.etapa !== 'descartado' && h('button', { onclick: () => { cerrar(d); mover(c, 'descartado'); } }, 'Descartar')));
+      botonDescartar(c, d)));
   d.showModal();
 }
 
@@ -352,7 +358,7 @@ function nuevo() {
         enviar.disabled = true; error.textContent = '';
         try {
           await api({ accion: 'nuevo', ...Object.fromEntries(new FormData(e.target)) });
-          cerrar(d); activa = 'nuevo'; verDescartados = false;
+          cerrar(d); activa = 'nuevo';
           await cargar(); aviso('Contacto añadido');
         } catch (err) { error.textContent = err.message; enviar.disabled = false; }
       } },
@@ -380,7 +386,6 @@ $('ojo').addEventListener('click', () => verClave($('clave').type === 'password'
 $('b-recargar').addEventListener('click', () => cargar().then(() => aviso('Actualizado'), e => aviso(e.message)));
 $('b-nuevo').addEventListener('click', nuevo);
 $('b-salir').addEventListener('click', salir);
-$('b-descartados').addEventListener('click', () => { verDescartados = !verDescartados; pintarAnimado(); });
 $('buscar').addEventListener('input', pintar);
 if (clave) cargar().catch(e => { $('entrada').hidden = false; $('e-entrada').textContent = e.message; });
 else $('entrada').hidden = false;
