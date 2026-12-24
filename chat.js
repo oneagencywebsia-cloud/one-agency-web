@@ -54,7 +54,8 @@
     + '#oa-fab .oa-rot b{display:block;font-size:1.05rem;font-weight:800;font-stretch:125%;letter-spacing:.08em}#oa-fab .oa-rot small{display:block;font-size:.72rem;color:#475569}'
     /* el rótulo sale al pasar el ratón; fijo solo en pantallas anchas, donde no tapa nada */
     + '@media(hover:hover) and (min-width:1024px){#oa-fab:hover,#oa-fab:focus-visible{padding-right:22px;background:#fff;box-shadow:inset 0 0 0 1px rgba(37,99,235,.18),0 14px 30px -14px rgba(11,31,82,.5)}#oa-fab:hover .oa-rot,#oa-fab:focus-visible .oa-rot{display:block}}'
-    + '@media(min-width:1600px){#oa-fab{padding-right:22px;background:#fff;box-shadow:inset 0 0 0 1px rgba(37,99,235,.18),0 14px 30px -14px rgba(11,31,82,.5)}#oa-fab .oa-rot{display:block}}'
+    + '@media(min-width:2200px){#oa-fab{padding-right:22px;background:#fff;box-shadow:inset 0 0 0 1px rgba(37,99,235,.18),0 14px 30px -14px rgba(11,31,82,.5)}#oa-fab .oa-rot{display:block}}'
+    + '@media(min-width:601px) and (max-width:2199px){#oa-fab{left:calc(.75rem - 5px)}#oa-fab .oa-orbe{--o:46px}}'
     + '#oa-fab:focus-visible,#oa-saludo button:focus-visible,#oa-panel :focus-visible{outline:3px solid #93C5FD;outline-offset:2px}'
     + 'body.banner-visible #oa-fab{bottom:calc(var(--banner-h,100px) + 1rem + env(safe-area-inset-bottom,0px))}'
     /* el saludo */
@@ -591,6 +592,17 @@
     fab = el('button', { id: 'oa-fab', type: 'button', 'aria-label': 'Habla con ' + NOMBRE + ', la agente de IA: preguntas, reservar y tu cita', click: function () { abre(false); } },
       orbe(), el('span', { 'class': 'oa-rot', 'aria-hidden': 'true' }, el('b', { texto: NOMBRE }), el('small', { texto: 'Nuestra agente de IA' })));
     document.body.appendChild(fab);
+    // en las páginas interiores el aviso de cookies es otro (#ck): el botón se sube para no tapar «Aceptar»
+    var ck = document.getElementById('ck');
+    if (ck) {
+      var apartar = function () {
+        var visible = getComputedStyle(ck).display !== 'none';
+        document.body.classList.toggle('banner-visible', visible);
+        if (visible) document.body.style.setProperty('--banner-h', ck.offsetHeight + 'px');
+      };
+      new MutationObserver(apartar).observe(ck, { attributes: true, attributeFilter: ['style', 'class'] });
+      apartar();
+    }
     [].forEach.call(document.querySelectorAll('[data-ona-cara]'), function (hueco) { hueco.appendChild(orbe()); });
     // los enlaces de los correos (#mi-cita) abren la gestión de la cita; #ona abre la conversación
     function porDireccion() { if (location.hash === '#mi-cita') abre(true); else if (location.hash === '#ona') abre(false); }

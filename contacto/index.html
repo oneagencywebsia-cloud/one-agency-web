@@ -4125,7 +4125,72 @@ html body main section.pg-cab.pg-cab{padding-top:128px!important}@media(max-widt
 @media(min-width:1181px){
   html body .navbar .nav-links .nav-g2{margin-left:clamp(8px,1.1vw,18px)}
 }
-</style></head>
+</style><style id="ancho">
+/* un solo borde izquierdo y toda la anchura útil; html body para ganar a los estilos que van dentro del cuerpo */
+html body .section-container,html body .hero-container,html body .footer-container,html body .footer-bottom,html body .navbar .nav-container{max-width:1760px;padding-left:clamp(16px,4.4vw,72px);padding-right:clamp(16px,4.4vw,72px)}
+@media(min-width:1600px){html{font-size:17.6px}}
+html body .section-header{text-align:left}
+html body .section-header .section-subtitle{margin-left:0;margin-right:0}
+html body .social-proof .dolor-h{text-align:left}
+html body .social-proof .dolores{max-width:none}
+html body .dolor-cta{flex-direction:row;flex-wrap:wrap;gap:14px 20px}
+html body .prod-note{margin-left:0;margin-right:0;max-width:72ch;text-align:left}
+html body .prod-ctas{justify-content:flex-start}
+html body .manifiesto .mf-texto{width:100%;max-width:1632px;margin:0 auto;text-align:left;font-size:clamp(2.2rem,5.6vw,5.6rem)}
+html body .casos-home .result-card,html body .casos-home .case-wrapper,html body .form-title,html body .form-disclaimer{text-align:left}
+@media(min-width:1000px){
+html body .section-header{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:clamp(40px,6vw,120px);align-items:end;margin-bottom:48px}
+html body .section-header>.section-tag{grid-column:1/-1;justify-self:start}
+html body .section-header>.section-title,html body .section-header>.section-subtitle{margin-bottom:0}
+html body .ona-home .ona-caja{grid-template-columns:auto minmax(0,1fr);justify-content:stretch}
+html body .ona-home .ona-caja>div:last-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,4vw,72px);align-items:center}
+html body .ona-home .ona-caja>div:last-child>h2{grid-row:1/span 2;margin:0}
+html body .ona-home .ona-caja>div:last-child>button{justify-self:start}
+}
+@media(max-width:980px){
+html body .hero-container{text-align:left}
+html body .hero-subtitle{margin-left:0;margin-right:0}
+html body .hero-ctas,html body .hero-stats,html body .hero-label{justify-content:flex-start}
+html body .cta-final .cta-content{text-align:left}
+html body .cta-badges{justify-content:flex-start}
+}
+@media(min-width:1000px){html body .hero-visual>.hm{margin-left:auto;margin-right:0}}
+@media(max-width:760px){html body .ona-home .ona-caja{justify-items:start;text-align:left}html body .ona-home h2,html body .ona-home p{text-align:left;margin-left:0;margin-right:0}}
+@media(max-width:600px){html body .manifiesto .mf-texto{font-size:clamp(2.2rem,11vw,3.6rem)}}
+/* páginas de texto (cómo trabajamos, preguntas, contacto) */
+html body .pg-cab,html body .pg{max-width:1760px;padding-left:clamp(16px,4.4vw,72px);padding-right:clamp(16px,4.4vw,72px)}
+html body .pg-cab{text-align:left}
+html body .pg-cab p{margin-left:0}
+html body .pg{display:flow-root}
+html body .split>.section-header{display:block;margin:0}
+html body .split>.section-header .section-subtitle{margin-top:14px}
+/* automatización: cabecera y herramientas */
+html body .au-cab{max-width:1760px;padding-left:clamp(16px,4.4vw,72px);padding-right:clamp(16px,4.4vw,72px);text-align:left}
+html body .au-cab p{margin-left:0;margin-right:0}
+html body .tools-intro,html body .tools-hint,html body .tools-extra,html body .tools-cta{text-align:left;margin-left:0;margin-right:0}
+@media(min-width:1000px){
+html body .au-cab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:clamp(40px,6vw,120px);align-items:center}
+html body .au-cab .au-miga{grid-column:1/-1}
+html body .au-cab h1{grid-column:1;grid-row:2/span 2;margin:0}
+html body .au-cab>:not(h1):not(.au-miga){grid-column:2;justify-self:start}
+}
+@media(min-width:1000px){
+html body .pg-cab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:clamp(40px,6vw,120px);align-items:end}
+html body .pg-cab .pg-miga{grid-column:1/-1}
+html body .pg-cab h1{margin-bottom:0}
+html body .pg>h2{float:left;clear:left;width:32%;margin:0 0 24px}
+html body .pg>:not(h2){margin-left:38%}
+html body .pg .faq-grid{max-width:none;margin-top:0;margin-right:0}
+html body .proceso .steps-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px!important;max-width:none}
+html body .proceso .step-connector{display:none!important}
+html body .proceso .step-card:nth-of-type(even){grid-template-columns:160px minmax(0,1fr);grid-template-areas:"a n" "a t" "a p"}
+}
+@media(max-width:640px){
+html body .proceso .step-card,html body .proceso .step-card:nth-of-type(even){text-align:left!important;justify-items:start}
+html body .proceso .step-num{justify-self:start}
+}
+</style>
+</head>
 
 <body><style id="nt-css">#nt{position:fixed;inset:0;z-index:100020;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;--tapa:#151d38;background:var(--tapa);
 transform:translateY(calc(100% + 10vh));border-radius:0;will-change:transform}

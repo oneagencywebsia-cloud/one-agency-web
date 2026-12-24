@@ -62,6 +62,27 @@ export const LP_CSS = `
 @media(max-width:900px){.lp-hero{padding:18px 0 52px}.lp-hero>.lp-in,.lp-s>.lp-in,.lp-caso>.lp-in{grid-template-columns:minmax(0,1fr);gap:26px}.lp-hero.solo>.lp-in,.lp-hero.solo .crumbs{text-align:left}.lp-hero.solo .lp-b{justify-content:flex-start}.lp-h{position:static}.lp-s{padding:52px 0}.lp-caso:nth-of-type(odd) .v{order:0}.lp .vis.flujo img{margin:0 auto}.lp .vis.flujo figcaption{text-align:center}}
 @media(max-width:900px){.lp-cards.tres{gap:16px}.lp-cards.tres .f{height:180px}.lp-cards.tres .x{padding:18px 18px 20px}}
 @media(max-width:640px){.lp-in{padding:0 20px}.lp-fin{padding:44px 0}.lp-s:nth-of-type(odd)+.lp-fin{padding-top:8px}.lp-fin .cta{padding:24px 20px}.lp-fin .cta .btn{width:100%;text-align:center;justify-content:center;padding-left:12px;padding-right:12px}.lp-b .btn{width:100%}.lp-c ul.fichas,.lp-c ul.ligas,.lp-cards,.lp-cards.tres{grid-template-columns:minmax(0,1fr)}.lp-cards.tres .f{height:200px}.lp-c ul.fichas>li{padding:18px 20px}.lp-card .f{height:200px}.lp-faq .lp-h{text-align:left}.lp-duo{gap:14px}.lp-duo figcaption{padding:12px 14px 14px;font-size:.92rem}}
+/* un solo borde izquierdo y toda la anchura útil, como en la portada */
+.lp-in,html body .hd.hd-ag .hd-in,html body .ft .ft-in{max-width:1760px;padding-left:clamp(16px,4.4vw,72px);padding-right:clamp(16px,4.4vw,72px)}
+@media(min-width:1600px){html{font-size:17.6px}}
+html body .lp-hero.solo>.lp-in{grid-template-columns:minmax(0,1fr);justify-content:start;text-align:left}
+html body .lp-hero.solo .crumbs{text-align:left}
+html body .lp-hero.solo .lp-b{justify-content:flex-start}
+html body .lp-hero.solo .lp-t>*{margin-left:0;margin-right:0}
+html body .lp-faq>.lp-in{max-width:1760px}
+html body .lp-faq .lp-h{text-align:left}
+@media(min-width:1000px){
+html body .lp-hero.solo .lp-t{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:clamp(40px,6vw,120px);align-content:center;align-items:center}
+html body .lp-hero.solo .lp-t>h1{grid-column:1;grid-row:1/span 3;margin-top:0;margin-bottom:0}
+html body .lp-hero.solo .lp-t>:not(h1){grid-column:2}
+html body .lp-faq>.lp-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 60px;align-items:start}
+html body .lp-faq .lp-h{margin:0}
+html body .ft .ft-in.sin-guias{grid-template-columns:1.4fr repeat(2,minmax(0,1fr))}
+html body .lp-fin .cta{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(32px,6vw,120px);align-items:end}
+html body .lp-fin .cta>*{grid-column:1}
+html body .lp-fin .cta>.row{grid-column:2;grid-row:1/span 3}
+html body .lp-fin .cta p{margin-bottom:0}
+}
 `;
 
 // Cada lista se dibuja según lo que contiene: fichas (título y explicación), enlaces o puntos.

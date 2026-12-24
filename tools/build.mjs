@@ -898,6 +898,16 @@ for (const f of ['sobre-nosotros', 'soluciones-para-instaladores', 'recursos/cal
   fs.writeFileSync(p, ponChat(ponEntrada(t)).replaceAll('utm_source=blog', 'utm_source=web'));
 }
 
+// anchura y alineación: el bloque de la portada es el único original y aquí se copia
+{
+  const ancho = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').match(/<style id="ancho">[\s\S]*?<\/style>/)[0];
+  for (const f of ['automatizacion', 'contacto', 'como-trabajamos', 'preguntas-frecuentes']) {
+    const p = path.join(ROOT, f, 'index.html');
+    const t = fs.readFileSync(p, 'utf8').replace(/<style id="ancho">[\s\S]*?<\/style>\r?\n?/, '');
+    fs.writeFileSync(p, t.replace('</head>', () => ancho + '\n</head>'));
+  }
+}
+
 // efectos de scroll: la misma versión en todas las páginas hechas a mano
 for (const f of ['.', 'automatizacion', 'contacto', 'como-trabajamos', 'preguntas-frecuentes', 'sobre-nosotros', 'soluciones-para-instaladores']) {
   const p = path.join(ROOT, f, 'index.html');
