@@ -6,7 +6,7 @@
   var NOMBRE = 'ONA';
   var API = 'https://angel-n8nprobar.p08ks6.easypanel.host/webhook/';
   var WA = 'https://wa.me/34684787701?text=' + encodeURIComponent('Hola, vengo de one-agency.es y quiero hablar con vosotros.') + '&utm_source=web&utm_medium=whatsapp&utm_campaign=chat';
-  var HOLA = 'Hola, soy ' + NOMBRE + ', la inteligencia artificial de O.N.E Agency. Resuelvo tus dudas y, si quieres, te reservo aquí mismo el diagnóstico gratuito. Para empezar, ¿a qué se dedica tu negocio?';
+  var HOLA = 'Hola, soy ' + NOMBRE + ', la inteligencia artificial de O.N.E Agency. Pregúntame lo que quieras sobre tu web, Google o automatización. ¿A qué se dedica tu negocio?';
   var RESERVAR = 'Reservar mi diagnóstico gratuito';
   var SECTORES = ['E-commerce', 'Marketing / Publicidad', 'Legal / Consultoría', 'Logística', 'Salud', 'Educación', 'Finanzas', 'Construcción / Obra', 'Comercio', 'Otro'];
   var QUIEN = { angel: 'Ángel', telmo: 'Telmo' };
@@ -98,7 +98,6 @@
     + '#oa-panel .oa-dia{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}#oa-panel .oa-dia b{width:100%;font-size:.84rem;color:#475569}#oa-panel .oa-dia b::first-letter{text-transform:uppercase}'
     + '#oa-panel button[aria-pressed="true"]{border-color:#1D4ED8;background:#1D4ED8;color:#fff}'
     /* la reserva dentro de la conversación */
-    + '#oa-panel .oa-op.oa-destaca{color:#1D4ED8;font-weight:800}'
     + '#oa-panel .oa-cta{width:auto;margin:0 0 10px;padding:10px 18px}'
     + '#oa-panel .oa-elige{margin:0 0 4px}#oa-panel .oa-elige .oa-dia{flex-wrap:nowrap;margin-bottom:8px}#oa-panel .oa-elige .oa-dia b{flex:none;width:90px}#oa-panel .oa-elige .oa-dia button{min-width:74px}'
     + '#oa-panel .oa-opc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 6px}#oa-panel .oa-opc button{min-height:42px;padding:7px 10px;border:1px solid rgba(37,99,235,.22);border-radius:12px;background:#fff;font-weight:600;font-size:.86rem;line-height:1.25}#oa-panel .oa-opc.oa-una{grid-template-columns:1fr}'
@@ -165,9 +164,9 @@
   function lista() {
     var caja = el('div', { 'class': 'oa-lista' });
     FAQ.forEach(function (p) {
-      caja.appendChild(boton(p[0], 'oa-op', function () { anota('u', p[0]); anota('a', p[1]); if (res) return pintaPaso(); proponReserva(); masPreguntas(); }));
+      caja.appendChild(boton(p[0], 'oa-op', function () { anota('u', p[0]); anota('a', p[1]); if (res) return pintaPaso(); if (/cuesta|diagnóstico/.test(p[0])) proponReserva(); masPreguntas(); }));
     });
-    caja.insertBefore(boton(RESERVAR, 'oa-op oa-destaca', function () { empezar(); }), caja.firstChild);
+    caja.appendChild(boton(RESERVAR, 'oa-op oa-reservar', function () { empezar(); }));
     caja.appendChild(boton('Ver, cambiar o cancelar mi cita', 'oa-op', function () { verCita(); }));
     caja.appendChild(enlace('Hablar por WhatsApp', 'oa-op', WA, true));
     return caja;
@@ -216,7 +215,7 @@
       campo.value = '';
       limpiaListas();
       cuerpo.appendChild(burbuja(t, true));
-      cuerpo.appendChild(burbuja('Tus datos no tienen que pasar por la IA: los apunto directamente en la reserva. ¿Elegimos hora?'));
+      cuerpo.appendChild(burbuja('Tus datos personales no se los paso a la IA. Si quieres que hablemos, se apuntan directamente al reservar.'));
       if (res) { res.datos.email = res.datos.email || sueltos.email; res.datos.telefono = res.datos.telefono || sueltos.telefono; return pintaPaso(); }
       return proponReserva();
     }
@@ -235,7 +234,7 @@
       if (res) pintaPaso(); else if (ofrecer) proponReserva();
       else if (texto.indexOf('«Mi cita»') > -1) { cuerpo.appendChild(boton('Abrir mi cita', 'oa-ok oa-cta', function () { verCita(); })); abajo(); }
     };
-    pide('one-agency-chat', { v: 2, mensajes: charla.slice(-8) })
+    pide('one-agency-chat', { v: 2, mensajes: charla.slice(-12) })
       .then(function (j) { fin(j.texto || SIN_RED, j.reservar); }, function () { fin(SIN_RED); });
     mide('chat_pregunta');
   }
@@ -271,7 +270,7 @@
     fija();
     ajustaCampo();
     cuerpo.appendChild(burbuja('Sin problema. Cuando quieras lo retomamos, y mientras pregúntame lo que necesites.'));
-    proponReserva();
+    abajo();
   }
   function ajustaCampo() {
     var c = res && CAMPOS[res.paso];
