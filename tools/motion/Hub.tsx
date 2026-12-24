@@ -1,5 +1,5 @@
 // Animacion del hero de one-agency.es (Remotion 4). Render: npx remotion render Hub.tsx Hub master.mp4
-// Necesita public/archivo.woff2 (fonts/archivo-latin-v2.woff2) y public/logo.png (logo cuadrado 1010px sin lema).
+// Necesita public/archivo.woff2 (fonts/archivo-latin-v2.woff2) y public/logo.png (logo original 1024px recortado 7px).
 import React from 'react';
 import {AbsoluteFill, Composition, Easing, Img, continueRender, delayRender, interpolate, registerRoot, spring, staticFile, useCurrentFrame} from 'remotion';
 
@@ -219,12 +219,11 @@ const Home: React.FC<{f: number}> = ({f}) => {
     <AbsoluteFill style={{transform: `translateX(${x * 1080}px)`}}>
       {[0, 1, 2].map((i) => {
         const p = ((f / 60 + i / 3) % 1);
-        return <div key={i} style={{position: 'absolute', left: 540 - 225, top: 480 - 225, width: 450, height: 450, borderRadius: '50%', border: `4px solid ${i === 1 ? C.orange : C.cyan}`, transform: `scale(${1 + p * 0.85})`, opacity: (1 - p) * 0.55}} />;
+        return <div key={i} style={{position: 'absolute', left: 540 - 300, top: 480 - 300, width: 600, height: 600, borderRadius: '50%', border: `4px solid ${i === 1 ? C.orange : C.cyan}`, transform: `scale(${1 + p * 0.5})`, opacity: (1 - p) * 0.55}} />;
       })}
-      <div style={{position: 'absolute', left: 540 - 250, top: 480 - 250, width: 500, height: 500, transform: `scale(${(0.55 + 0.45 * s) * beat})`}}>
+      <div style={{position: 'absolute', left: 540 - 300, top: 480 - 300, width: 600, height: 600, transform: `scale(${(0.55 + 0.45 * s) * beat})`}}>
         <div style={{position: 'absolute', inset: -10, borderRadius: '50%', background: `conic-gradient(from ${(f / DUR) * 1440}deg, ${C.cyan}, ${C.violet}, ${C.amber}, ${C.blue}, ${C.cyan})`, boxShadow: '0 34px 80px -20px rgba(37,99,235,.55)'}} />
         <Img src={staticFile('logo.png')} style={{position: 'absolute', width: '100%', height: '100%', borderRadius: '50%'}} />
-        <div style={{position: 'absolute', left: 0, right: 0, top: 368, textAlign: 'center', color: '#fff', fontSize: 29, fontWeight: 600, lineHeight: 1.22}}>Optimización &amp; New Era<br />IA &amp; Automatización</div>
       </div>
       {SERVICES.map((sv, i) => {
         const a = (-90 + i * 72) * (Math.PI / 180) + t;
