@@ -397,7 +397,7 @@ ${jsonld.concat(JSON.stringify(jsonld).includes('"Organization"') ? [] : [orgLd(
 </head>`;
 }
 
-const header = () => `<a class="skip" href="#main">Saltar al contenido</a>
+const header = () => `${ENTRADA}<a class="skip" href="#main">Saltar al contenido</a>
 <header class="hd"><div class="hd-in">
 <a class="brand" href="/" aria-label="O.N.E Agency, inicio"><img src="/logo.png" width="38" height="38" alt="Logo de O.N.E Agency" decoding="async"><span class="w">O.N.E <b>Agency</b></span></a>
 <nav class="nav" aria-label="Principal">
@@ -418,6 +418,11 @@ ${temas}<a class="n-blog" href="/servicios/">Servicios de la agencia</a>
 </nav><details class="mm"><summary aria-label="Menú"><i></i></summary><nav aria-label="Menú del blog"><a href="/blog/">Todas las guías</a>${temas}<a class="n-blog" href="/">Ir a la web de la agencia</a><a href="/servicios/">Servicios</a><a href="/casos/">Casos de éxito</a><a href="/contacto/">Contacto</a></nav></details></div></header>`;
 };
 
+// animación al pulsar un acceso del menú: misma versión en todas las páginas de la agencia
+const accesosJs = `<script id="ntv">${fs.readFileSync(path.join(ROOT, 'tools/accesos.js'), 'utf8')}</script>`;
+// va al principio del body: si se llega desde el menú, tapa la página desde el primer pintado y se funde
+const ENTRADA = `<style id="nt-css">${fs.readFileSync(path.join(ROOT, 'tools/accesos.css'), 'utf8')}</style><script id="nt-in">${fs.readFileSync(path.join(ROOT, 'tools/entrada.js'), 'utf8')}</script>`;
+const ponEntrada = (t) => t.replace(/<style id="nt-css">[\s\S]*?<\/style>(?:<script id="nt-in">[\s\S]*?<\/script>)?/g, '').replace('<body>', () => `<body>${ENTRADA}`);
 // las guías solo salen en el pie del blog; en las páginas de la agencia hay un único enlace
 const footer = (blog = false) => `<footer class="ft"><div class="ft-in${blog ? '' : ' sin-guias'}">
 <div><a class="brand" href="/"><img src="/logo.png" width="38" height="38" alt="Logo de O.N.E Agency" loading="lazy"><span>O.N.E <b>Agency</b></span></a><p>Diseño web, posicionamiento y automatización para empresas de toda España.</p></div>
@@ -428,7 +433,7 @@ ${blog ? `<div><h3>Guías</h3>${site.clusters.map((c) => `<a href="/blog/${c.id}
 </div><div class="ft-b"><span>© ${new Date().getFullYear()} O.N.E Agency. Todos los derechos reservados.</span><span><a href="/privacidad/">Política de privacidad y cookies</a> · <a href="/blog/feed.xml">RSS</a></span></div></footer>
 <div id="ck" role="dialog" aria-label="Aviso de cookies"><b>Cookies</b><br>Usamos cookies para mejorar la web, solo si las aceptas. <a href="/privacidad/">Política de privacidad y cookies</a>
 <div class="r"><button class="ok" id="ck-ok" type="button">Aceptar</button><button class="no" id="ck-no" type="button">Rechazar</button></div></div>
-<script>${SCRIPT}</script></body></html>`;
+<script>${SCRIPT}</script>${blog ? '' : accesosJs}</body></html>`;
 
 const orgRef = { '@id': SITE + '/#organization' };
 const orgLd = () => ({ '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE + '/#organization', name: site.name, url: SITE + '/', logo: SITE + '/logo.png', email: 'oneagencywebsia@gmail.com', telephone: '+34684787701', address: { '@type': 'PostalAddress', addressLocality: 'Santaella', addressRegion: 'Córdoba', postalCode: '14546', addressCountry: 'ES' }, founder: [{ '@type': 'Person', name: site.author.name, url: site.author.url }, { '@type': 'Person', name: 'Telmo Gutiérrez', jobTitle: 'Cofundador' }], sameAs: [...site.author.sameAs.filter((u) => u.includes('linkedin')), 'https://www.instagram.com/one.agency.es'] });
@@ -868,17 +873,20 @@ for (const f of ['sobre-nosotros', 'soluciones-para-instaladores', 'recursos/cal
   t = t.replace(/<header class="hd">[\s\S]*?<\/header>/, () => header().slice(header().indexOf('<header')))
     .replace(/<footer class="ft">[\s\S]*?<\/footer>/, () => footer().slice(0, footer().indexOf('</footer>') + 9))
     .replace(/\n?<style id="menu-css">[\s\S]*?<\/style>/, '')
+    .replace(/\n?<script id="ntv">[\s\S]*?<\/script>/, '')
+    .replace('</body>', () => `${accesosJs}</body>`)
     .replace('@media(max-width:780px){.nav a:not(.btn){display:none}.nav{gap:10px}.hd-in{gap:12px}.brand span.w{display:none}}', '')
     .replace(/\n?<style id="lp-css">[\s\S]*?<\/style>/, '')
     .replace('</head>', () => `<style id="menu-css">${menuCss}</style>${t.includes('class="lp"') ? `<style id="lp-css">${LP_CSS}</style>` : ''}</head>`);
-  fs.writeFileSync(p, t);
+  fs.writeFileSync(p, ponEntrada(t));
 }
 
 // efectos de scroll: la misma versión en todas las páginas hechas a mano
 for (const f of ['.', 'automatizacion', 'contacto', 'como-trabajamos', 'preguntas-frecuentes', 'sobre-nosotros', 'soluciones-para-instaladores']) {
   const p = path.join(ROOT, f, 'index.html');
   const js = fs.readFileSync(path.join(ROOT, 'tools/scroll.js'), 'utf8');
-  fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/<script id="sxjs">[\s\S]*?<\/script>/, () => `<script id="sxjs">${js}</script>`));
+  fs.writeFileSync(p, ponEntrada(fs.readFileSync(p, 'utf8').replace(/<script id="sxjs">[\s\S]*?<\/script>/, () => `<script id="sxjs">${js}</script>`)
+    .replace(/<script id="ntv">[\s\S]*?<\/script>/, () => accesosJs)));
 }
 
 // sitemap

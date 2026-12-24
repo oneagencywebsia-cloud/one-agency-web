@@ -371,7 +371,46 @@ th{background:#F1F5F9;color:var(--ink);font-weight:800;font-size:.82rem;letter-s
 @media(max-width:900px){.lp-hero{padding:18px 0 52px}.lp-hero>.lp-in,.lp-s>.lp-in,.lp-caso>.lp-in{grid-template-columns:minmax(0,1fr);gap:26px}.lp-hero.solo>.lp-in,.lp-hero.solo .crumbs{text-align:left}.lp-hero.solo .lp-b{justify-content:flex-start}.lp-h{position:static}.lp-s{padding:52px 0}.lp-caso:nth-of-type(odd) .v{order:0}.lp .vis.flujo img{margin:0 auto}.lp .vis.flujo figcaption{text-align:center}}
 @media(max-width:900px){.lp-cards.tres{gap:16px}.lp-cards.tres .f{height:180px}.lp-cards.tres .x{padding:18px 18px 20px}}
 @media(max-width:640px){.lp-in{padding:0 20px}.lp-fin{padding:44px 0}.lp-s:nth-of-type(odd)+.lp-fin{padding-top:8px}.lp-fin .cta{padding:24px 20px}.lp-fin .cta .btn{width:100%;text-align:center;justify-content:center;padding-left:12px;padding-right:12px}.lp-b .btn{width:100%}.lp-c ul.fichas,.lp-c ul.ligas,.lp-cards,.lp-cards.tres{grid-template-columns:minmax(0,1fr)}.lp-cards.tres .f{height:200px}.lp-c ul.fichas>li{padding:18px 20px}.lp-card .f{height:200px}.lp-faq .lp-h{text-align:left}.lp-duo{gap:12px}.lp-duo figcaption{padding:12px 14px 14px;font-size:.92rem}}
-</style></head><body><a class="skip" href="#main">Saltar al contenido</a>
+</style></head><body><style id="nt-css">#nt{position:fixed;inset:0;z-index:100020;pointer-events:none;display:flex;align-items:center;justify-content:center;
+background:radial-gradient(60% 55% at 22% 18%,rgba(59,130,246,.55),transparent 70%),radial-gradient(55% 55% at 80% 85%,rgba(249,115,22,.5),transparent 70%),#0B1224;
+transform:translateY(102%);border-radius:50% 50% 0 0/9% 9% 0 0;will-change:transform}
+#nt.in{transform:translateY(0);border-radius:0;transition:transform .34s cubic-bezier(.7,0,.2,1),border-radius .34s cubic-bezier(.7,0,.2,1)}
+#nt .nt-card{position:relative;text-align:center;color:#fff;padding:0 24px;max-width:92vw}
+#nt .nt-t{font-weight:800;letter-spacing:-.02em;line-height:1.05;font-size:clamp(34px,7.5vw,73.6px);margin:0;display:flex;flex-wrap:wrap;justify-content:center;column-gap:.28em;overflow:hidden;padding:.08em 0}
+#nt .nt-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:ntv .95s cubic-bezier(.2,.7,.2,1) both}
+#nt:has(.nt-v){background:#151d38;align-items:flex-end}
+#nt:has(.nt-v)::before,#nt:has(.nt-v)::after{display:none}
+@keyframes ntv{from{scale:1.04;opacity:.35}to{scale:1;opacity:1}}
+#nt .nt-v~.nt-card{margin-bottom:5vh;text-shadow:0 2px 18px rgba(5,10,30,.9)}
+#nt .nt-v~.nt-card .nt-ic{display:none}
+@media (min-aspect-ratio:1/1) and (max-aspect-ratio:8/5){#nt .nt-v{inset:50% 0 auto;translate:0 -58%;height:auto;aspect-ratio:16/9;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}#nt .nt-v~.nt-card{margin-bottom:9vh}}
+@media (max-aspect-ratio:1/1){#nt .nt-v{inset:14% 0 auto;height:auto;aspect-ratio:4/3;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 82%,transparent)}#nt .nt-v~.nt-card{margin-bottom:22vh}}
+#nt .nt-ia{position:absolute;right:14px;bottom:12px;color:#fff;font-size:.7rem;opacity:.75;text-shadow:0 1px 3px #000}
+#nt.solo .nt-l,#nt.solo .nt-t{opacity:1;transform:none}
+/* .995 y no 1: asi el navegador pinta ya la pagina que hay debajo y el fundido no se atasca */
+#nt.llega{opacity:.995;transform:none;border-radius:0;will-change:opacity;animation:ntfin .6s ease 3s forwards}
+#nt.llega .nt-v{animation:ntsigue 2.4s cubic-bezier(.2,.6,.3,1) both}
+#nt.llega .nt-t{opacity:1;transform:none;transition:opacity .3s ease}
+#nt.llega.fuera{animation:ntsale .7s cubic-bezier(.45,0,.35,1) both}
+#nt.llega.fuera .nt-t{opacity:0}
+@keyframes ntsigue{from{scale:1}to{scale:1.07}}
+@keyframes ntsale{from{opacity:.995}to{opacity:0}}
+@keyframes ntfin{from{opacity:.995}to{visibility:hidden;opacity:0}}
+</style><script id="nt-in">/* al llegar desde un acceso del menu: la pagina empieza con el ultimo fotograma de la animacion y se funde con el contenido, sin corte */
+(function(){try{
+var d=JSON.parse(sessionStorage.getItem('acceso')||'null');if(!d)return;sessionStorage.removeItem('acceso');
+if(Date.now()-d.t>8000||d.u!==location.pathname)return;
+var o=document.createElement('div');o.id='nt';o.className='llega';o.setAttribute('aria-hidden','true');
+var i=new Image();i.className='nt-v';i.alt='';i.decoding='sync';i.src=d.f;o.appendChild(i);
+var c=document.createElement('div');c.className='nt-card';var t=document.createElement('div');t.className='nt-t';t.textContent=d.n;c.appendChild(t);o.appendChild(c);
+var s=document.createElement('small');s.className='nt-ia';s.textContent='V\u00EDdeo generado con IA';o.appendChild(s);
+document.body.appendChild(o);
+/* el fundido empieza cuando la pagina ya esta pintada: seis fotogramas seguidos sin tirones (o 0,8 s como mucho) */
+var ya=0;function va(){o.classList.add('fuera');setTimeout(function(){o.remove()},800)}
+function sal(){if(ya)return;ya=1;var t0=performance.now(),a=t0,n=0;requestAnimationFrame(function f(){var b=performance.now();n=b-a<34?n+1:0;a=b;(n>5&&b-t0>90)||b-t0>800?va():requestAnimationFrame(f)})}
+addEventListener('load',sal);document.addEventListener('DOMContentLoaded',function(){setTimeout(sal,350)});setTimeout(sal,2200);
+}catch(e){}})();
+</script><a class="skip" href="#main">Saltar al contenido</a>
 <header class="hd"><div class="hd-in">
 <a class="brand" href="/" aria-label="O.N.E Agency, inicio"><img src="/logo.png" width="38" height="38" alt="Logo de O.N.E Agency" decoding="async"><span class="w">O.N.E <b>Agency</b></span></a>
 <nav class="nav" aria-label="Principal">
@@ -415,5 +454,22 @@ th{background:#F1F5F9;color:var(--ink);font-weight:800;font-size:.82rem;letter-s
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.15});
     rv.forEach(function(el){io.observe(el)});
   }
+})();
+</script><script id="ntv">/* animacion al pulsar un acceso del menu: una sola version, build.mjs la copia en todas las paginas de la agencia */
+(function(){
+var M={'web-posicionamiento':'web',servicios:'auto',resultados:'resultados',proceso:'proceso',nosotros:'nosotros',faq:'faq',casos:'casos',contacto:'contacto'};
+var cache={};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData))return;
+function get(n){if(cache[n])return cache[n];var v=document.createElement('video');v.className='nt-v';v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';var f='/media/nav/'+n+(matchMedia('(max-width:900px)').matches?'-m':'');v.poster=f+'.webp?v=2';v.src=f+'.mp4?v=2';return cache[n]=v;}
+window.__ntVideo=function(id){var n=M[id];if(!n)return null;var v=get(n);try{v.currentTime=0;}catch(e){}var p=v.play();if(p&&p.catch)p.catch(function(){});return v;};
+var P={"/servicios/":"servicios","/servicios/webs-para-empresas/":"web","/servicios/posicionamiento-web/":"resultados","/automatizacion/":"auto","/casos/":"casos","/como-trabajamos/":"proceso","/sobre-nosotros/":"nosotros","/preguntas-frecuentes/":"faq","/contacto/":"contacto"};
+function dest(e){var a=e.target.closest&&e.target.closest('#nav-links a[href],.mnav-links a[href],.hd .nav a[href],.mm nav a[href]');return a&&P[a.getAttribute('href')]?a:null;}
+function alMenu(e){var a=dest(e);if(a)get(P[a.getAttribute('href')]);}
+document.addEventListener('pointerover',alMenu,{passive:true});document.addEventListener('touchstart',alMenu,{passive:true});
+/* guarda el fotograma en el que se queda el video: la pagina nueva empieza por el (tools/entrada.js) */
+function ir(u,v,n){try{v.pause();var f=v.poster;if(v.readyState>1){var k=document.createElement('canvas'),w=Math.min(v.videoWidth,1280);k.width=w;k.height=Math.round(w*v.videoHeight/v.videoWidth);k.getContext('2d').drawImage(v,0,0,k.width,k.height);f=k.toDataURL('image/jpeg',.86)}sessionStorage.setItem('acceso',JSON.stringify({u:u,n:n,f:f,t:Date.now()}))}catch(e){}location.href=u}
+/* cada acceso del menu es otra pagina: se ensena su animacion y despues se abre */
+document.addEventListener('click',function(e){var a=dest(e);if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey||a.getAttribute('href')===location.pathname||document.getElementById('nt'))return;e.preventDefault();var u=a.getAttribute('href'),v=get(P[u]),o=document.createElement('div');try{v.currentTime=0;}catch(x){}var p=v.play();if(p&&p.catch)p.catch(function(){});o.id='nt';o.appendChild(v);var c=document.createElement('div');c.className='nt-card';var t=document.createElement('div');t.className='nt-t';t.textContent=a.textContent.trim();c.appendChild(t);o.appendChild(c);var s=document.createElement('small');s.className='nt-ia';s.textContent='V\u00EDdeo generado con IA';o.appendChild(s);document.body.appendChild(o);void o.offsetWidth;o.classList.add('in','show','solo');var pre=document.createElement('link');pre.rel='prefetch';pre.href=u;document.head.appendChild(pre);setTimeout(function(){ir(u,v,t.textContent)},1000);},true);
+addEventListener('pageshow',function(e){if(e.persisted){var o=document.getElementById('nt');if(o)o.remove();}});
 })();
 </script></body></html>
