@@ -199,6 +199,9 @@ img{max-width:100%;height:auto}
 .mm nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 24px 40px -24px rgba(15,23,42,.4);padding:6px 20px 16px;max-height:calc(100vh - 70px);overflow:auto}
 .mm nav a{display:block;padding:13px 2px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700}
 @media(max-width:1180px){.mm{display:block}}
+@media(min-width:1181px){.hd .nav .n-g2{margin-left:clamp(6px,.9vw,14px)}.hd .nav .n-blog{margin-left:clamp(4px,.7vw,10px);padding-left:clamp(12px,1.4vw,20px);border-left:1px solid rgba(30,64,175,.28)}}
+.mm nav a.n-blog{margin-top:14px;padding:13px 14px;border:0;border-radius:12px;background:#EFF6FF;color:var(--blue-d)}.hd .btn{white-space:nowrap}@media(min-width:1181px) and (max-width:1300px){.hd .nav{gap:9px}.hd .nav a:not(.btn){font-size:.79rem}.hd .nav .btn{padding:9px 13px;font-size:.8rem}}@media(max-width:480px){.hd-blog .hd-in{gap:9px;padding-left:16px;padding-right:16px}.hd-blog .brand{gap:8px}.b-blog{padding-left:9px;font-size:1rem}.hd-blog .btn{padding:9px 11px;font-size:.81rem}}.brand img{flex:0 0 38px}@media(max-width:345px){.hd-blog .hd-in{gap:7px;padding-left:12px;padding-right:12px}.hd-blog .btn{padding:9px 8px;font-size:.76rem}}
+.b-blog{color:var(--ink2);text-decoration:none;font-weight:700;padding-left:12px;border-left:1px solid rgba(30,64,175,.28)}.b-blog:hover{color:var(--blue-d)}.nav a.n-on,.mm nav a.n-on{color:var(--blue-d)}@media(min-width:1181px){.nav a.n-on{box-shadow:0 2px 0 var(--orange)}}
 body{padding-bottom:0!important}@media(max-width:1020px){body:has(#sticky) .ft{padding-bottom:104px}}
 .crumbs{max-width:1180px;margin:0 auto;padding:22px 20px 0;font-size:.82rem;color:var(--soft)}
 .crumbs a{color:var(--soft);text-decoration:none}.crumbs a:hover{color:var(--blue-d)}.crumbs i{margin:0 7px;font-style:normal;opacity:.6}
@@ -397,9 +400,22 @@ const header = () => `<a class="skip" href="#main">Saltar al contenido</a>
 <header class="hd"><div class="hd-in">
 <a class="brand" href="/" aria-label="O.N.E Agency, inicio"><img src="/logo.png" width="38" height="38" alt="Logo de O.N.E Agency" decoding="async"><span class="w">O.N.E <b>Agency</b></span></a>
 <nav class="nav" aria-label="Principal">
-<a href="/servicios/">Servicios</a><a href="/servicios/webs-para-empresas/">Diseño web</a><a href="/servicios/posicionamiento-web/">Posicionamiento</a><a href="/automatizacion/">Automatización</a><a href="/casos/">Casos de éxito</a><a href="/como-trabajamos/">Cómo trabajamos</a><a href="/sobre-nosotros/">Nosotros</a><a href="/blog/">Blog</a><a href="/contacto/">Contacto</a>
+<a href="/servicios/">Servicios</a><a href="/servicios/webs-para-empresas/">Diseño web</a><a href="/servicios/posicionamiento-web/">Posicionamiento</a><a href="/automatizacion/">Automatización</a><a class="n-g2" href="/casos/">Casos de éxito</a><a href="/como-trabajamos/">Cómo trabajamos</a><a href="/sobre-nosotros/">Nosotros</a><a href="/contacto/">Contacto</a><a class="n-blog" href="/blog/">Blog</a>
 <a class="btn btn-sm" data-cta="header" href="${ctaUrl('header', '', '', 'header')}">Diagnóstico gratuito</a>
-</nav><details class="mm"><summary aria-label="Menú"><i></i></summary><nav aria-label="Menú"><a href="/servicios/">Todos los servicios</a><a href="/servicios/webs-para-empresas/">Diseño web</a><a href="/servicios/posicionamiento-web/">Posicionamiento</a><a href="/automatizacion/">Automatización</a><a href="/casos/">Casos de éxito</a><a href="/como-trabajamos/">Cómo trabajamos</a><a href="/sobre-nosotros/">Nosotros</a><a href="/preguntas-frecuentes/">Preguntas frecuentes</a><a href="/blog/">Blog</a><a href="/contacto/">Contacto</a></nav></details></div></header>`;
+</nav><details class="mm"><summary aria-label="Menú"><i></i></summary><nav aria-label="Menú"><a href="/servicios/">Todos los servicios</a><a href="/servicios/webs-para-empresas/">Diseño web</a><a href="/servicios/posicionamiento-web/">Posicionamiento</a><a href="/automatizacion/">Automatización</a><a href="/casos/">Casos de éxito</a><a href="/como-trabajamos/">Cómo trabajamos</a><a href="/sobre-nosotros/">Nosotros</a><a href="/preguntas-frecuentes/">Preguntas frecuentes</a><a href="/contacto/">Contacto</a><a class="n-blog" href="/blog/">Blog: guías para tu negocio</a></nav></details></div></header>`;
+
+// El blog tiene su propia cabecera: sus temas y una salida clara hacia la agencia.
+const TEMAS = { 'automatizacion-ia': 'Automatización', 'chatbots-whatsapp': 'WhatsApp', sectores: 'Por sectores', 'administracion-facturacion': 'Administración', 'coste-roi': 'Costes', 'ia-empresas': 'ChatGPT e IA', 'herramientas-n8n': 'n8n' };
+const blogHeader = (actual = '') => {
+  const temas = Object.entries(TEMAS).map(([id, n]) => { if (!site.clusters.some((c) => c.id === id)) throw new Error('tema desconocido: ' + id); return `<a href="/blog/${id}/"${id === actual ? ' class="n-on" aria-current="true"' : ''}>${n}</a>`; }).join('');
+  return `<a class="skip" href="#main">Saltar al contenido</a>
+<header class="hd hd-blog"><div class="hd-in">
+<span class="brand"><a class="brand" href="/" aria-label="O.N.E Agency, inicio"><img src="/logo.png" width="38" height="38" alt="Logo de O.N.E Agency" decoding="async"><span class="w">O.N.E <b>Agency</b></span></a><a class="b-blog" href="/blog/">Blog</a></span>
+<nav class="nav" aria-label="Temas del blog">
+${temas}<a class="n-blog" href="/servicios/">Servicios de la agencia</a>
+<a class="btn btn-sm" data-cta="header" href="${ctaUrl('header', '', '', 'header')}">Diagnóstico gratuito</a>
+</nav><details class="mm"><summary aria-label="Menú"><i></i></summary><nav aria-label="Menú del blog"><a href="/blog/">Todas las guías</a>${temas}<a class="n-blog" href="/">Ir a la web de la agencia</a><a href="/servicios/">Servicios</a><a href="/casos/">Casos de éxito</a><a href="/contacto/">Contacto</a></nav></details></div></header>`;
+};
 
 const footer = () => `<footer class="ft"><div class="ft-in">
 <div><a class="brand" href="/"><img src="/logo.png" width="38" height="38" alt="Logo de O.N.E Agency" loading="lazy"><span>O.N.E <b>Agency</b></span></a><p>Diseño web, posicionamiento y automatización para empresas de toda España.</p></div>
@@ -517,7 +533,7 @@ function articlePage(a) {
   if (faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 
   const sideCta = `<div class="sc"><b>${esc(a.fm.ctaTitle)}</b><p>${esc(a.fm.ctaText)}</p><a class="btn" data-cta="sidebar" href="${ctaUrl(a.slug, a.fm.sector, a.fm.cluster, 'sidebar')}">Diagnóstico gratuito</a><small>30 minutos · sin compromiso</small></div>`;
-  const html = `${head({ title: seoTitle, desc, url, ogImage: og, jsonld: ld, type: 'article' })}<body>${header()}
+  const html = `${head({ title: seoTitle, desc, url, ogImage: og, jsonld: ld, type: 'article' })}<body>${blogHeader(a.fm.cluster)}
 ${crumbsHtml(crumbItems)}
 <div class="wrap" id="main" role="main"><article>
 <a class="kick" href="/blog/${c.id}/">${esc(c.name)}</a>
@@ -583,7 +599,7 @@ function hubPage() {
     { '@context': 'https://schema.org', '@type': 'Blog', name: `Blog de ${site.name}`, url: SITE + url, inLanguage: 'es-ES', publisher: { '@type': 'Organization', name: site.name, '@id': SITE + '/#organization' } },
     breadcrumbLd([['Inicio', '/'], ['Blog', url]]),
   ];
-  return `${head({ title: 'Blog de automatización con IA para empresas | O.N.E Agency', desc: 'Guías prácticas de automatización con IA para pymes y empresas de España: chatbots, WhatsApp, n8n, facturación, costes y casos por sector.', url, jsonld: ld })}<body>${header()}
+  return `${head({ title: 'Blog de automatización con IA para empresas | O.N.E Agency', desc: 'Guías prácticas de automatización con IA para pymes y empresas de España: chatbots, WhatsApp, n8n, facturación, costes y casos por sector.', url, jsonld: ld })}<body>${blogHeader()}
 ${crumbsHtml([['Inicio', '/'], ['Blog', url]])}
 <main class="hub" id="main"><span class="kick">Blog</span><h1>Automatización con IA para empresas, explicada sin humo</h1>
 <p class="lead" style="max-width:760px">Guías prácticas para pymes y negocios de toda España: qué automatizar, cómo hacerlo, cuánto cuesta y qué resultados esperar. Escritas por quien construye estos sistemas cada semana.</p>
@@ -618,7 +634,7 @@ function clusterPage(c) {
     breadcrumbLd([['Inicio', '/'], ['Blog', '/blog/'], [c.name, url]]),
   ];
   if (faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
-  return `${head({ title: c.seoTitle || `${c.name}: guías y artículos | O.N.E Agency`, desc: c.seoDesc || c.desc, url, jsonld: ld })}<body>${header()}
+  return `${head({ title: c.seoTitle || `${c.name}: guías y artículos | O.N.E Agency`, desc: c.seoDesc || c.desc, url, jsonld: ld })}<body>${blogHeader(c.id)}
 ${crumbsHtml([['Inicio', '/'], ['Blog', '/blog/'], [c.name, url]])}
 <main class="hub" id="main"><span class="kick">${esc(c.name)}</span><h1>${esc(c.name)}</h1><p class="lead" style="max-width:760px">${esc(c.desc)}</p>${c.intro ? `<p style="max-width:760px">${esc(c.intro)}</p>` : ''}
 ${body ? `<div style="max-width:820px">${body}</div>\n<h2>Todas las guías de ${esc(c.name)}</h2>` : ''}<ul class="lista" style="max-width:820px">${list.map(filaHtml).join('')}</ul>
