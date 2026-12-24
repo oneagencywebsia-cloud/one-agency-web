@@ -154,6 +154,13 @@ dialog.cerrando::backdrop{animation:vela .2s ease reverse forwards}
 .quitar{background:none;border:0;min-height:32px;color:var(--text3);font-weight:600;text-decoration:underline;margin-bottom:6px}
 textarea.resumen{font-size:1.05rem;font-weight:600;line-height:1.45}
 .inicial img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+
+/* propuesta y precios */
+.oferta{border-radius:20px;padding:14px;margin-bottom:14px;background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.25)}
+.precios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.precios input{font-size:1.25rem;font-weight:800}
+.total{font-weight:700;color:#9A3412;font-size:.92rem}
+.precio{display:block;margin-top:8px;font-weight:800;font-size:.9rem;color:#9A3412}
 </style>
 </head>
 <body>
@@ -270,6 +277,7 @@ function tarjeta(c, n) {
       h('span', { class: 'inicial', 'aria-hidden': 'true' }, esImagen(c.imagen) ? h('img', { src: c.imagen, alt: '' }) : c.nombre.charAt(0).toUpperCase()),
       h('div', {}, h('b', {}, c.nombre), h('small', {}, c.empresa || c.sector || c.email || c.telefono))),
     texto && c.etapa !== 'cliente' && h('span', { class: 'dias' + (d >= 7 ? ' tarde' : d >= 3 ? ' medio' : '') }, texto),
+    conOferta(c) && precioDe(c) && h('span', { class: 'precio' }, precioDe(c)),
     accionesDe(c));
 }
 
@@ -319,6 +327,16 @@ function guardar(c, datos, mensaje) {
     catch (e) { aviso(e.message); if (clave) await cargar().catch(() => {}); }
   });
   return cola;
+}
+const conOferta = c => c.etapa === 'propuesta' || c.etapa === 'cliente';
+const euros = n => Number(n).toLocaleString('es-ES', { maximumFractionDigits: 2, useGrouping: 'always' }) + ' €';
+const precioDe = c => [c.implementacion && euros(c.implementacion), c.mensual && euros(c.mensual) + '/mes'].filter(Boolean).join(' + ');
+// "1.200,50 €" → "1200.50"; devuelve null si no es un número
+function aNumero(texto) {
+  let t = String(texto).replace(/[\s€]/g, '');
+  if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+  else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+  return t === '' || /^\d{1,7}(\.\d{1,2})?$/.test(t) ? t : null;
 }
 const esImagen = v => /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(v || '');
 
@@ -388,11 +406,34 @@ function abrir(c) {
   });
   pintarFoto();
 
+  const propuesta = h('textarea', { rows: '3', maxlength: '2000', placeholder: 'Qué incluye: web, posicionamiento, automatización…' });
+  propuesta.value = c.propuesta || '';
+  const campoPrecio = valor => { const i = h('input', { type: 'text', inputmode: 'decimal', maxlength: '14', placeholder: '0' }); i.value = valor ? valor.replace('.', ',') : ''; return i; };
+  const implementacion = campoPrecio(c.implementacion), mensual = campoPrecio(c.mensual);
+  const total = h('div', { class: 'total', 'aria-live': 'polite' });
+  function pintarTotal() {
+    const a = aNumero(implementacion.value), b = aNumero(mensual.value);
+    total.textContent = a === null || b === null ? 'Escribe solo números' : (a || b) ? 'Primer año: ' + euros(Number(a) + Number(b) * 12) : '';
+  }
+  implementacion.addEventListener('input', pintarTotal); mensual.addEventListener('input', pintarTotal);
+  pintarTotal();
+  const oferta = conOferta(c) && h('div', { class: 'oferta' },
+    h('label', {}, 'Propuesta', propuesta),
+    h('div', { class: 'precios' }, h('label', {}, 'Implementación (€)', implementacion), h('label', {}, 'Cuota mensual (€)', mensual)),
+    total);
+
   // guarda lo escrito (también al cambiar de columna, para no perderlo)
   function guardarCambios() {
     const cambios = { resumen: resumen.value.trim(), nota: nota.value.trim() };
     if (imagen !== (c.imagen || '')) cambios.imagen = imagen;
-    if (cambios.resumen === (c.resumen || '') && cambios.nota === c.nota && cambios.imagen === undefined) return false;
+    if (oferta) {
+      const a = aNumero(implementacion.value), b = aNumero(mensual.value);
+      if (a === null || b === null) { aviso('En los precios escribe solo números'); return false; }
+      if (propuesta.value.trim() !== (c.propuesta || '')) cambios.propuesta = propuesta.value.trim();
+      if (a !== (c.implementacion || '')) cambios.implementacion = a;
+      if (b !== (c.mensual || '')) cambios.mensual = b;
+    }
+    if (Object.entries(cambios).every(([k, v]) => v === (c[k] || ''))) return true;
     Object.assign(c, cambios);
     pintar();
     guardar(c, { accion: 'ficha', ...cambios }, 'Guardado');
@@ -405,16 +446,22 @@ function abrir(c) {
       h('button', { onclick: () => cerrar(d) }, 'Cerrar')),
     foto, quitar,
     h('label', {}, 'De qué va la empresa', resumen),
+    oferta,
     h('div', { class: 'datos' },
       c.sector && h('span', {}, c.sector), c.telefono && h('span', {}, c.telefono), c.email && h('span', {}, c.email), web,
       c.fecha && h('span', {}, 'Llegó el ' + c.fecha), c.estado && h('span', {}, 'Ahora: ' + c.estado), c.aviso && h('span', {}, c.aviso)),
     accionesDe(c),
     h('div', { class: 'pasos', style: 'margin-top:16px' }, ...ETAPAS.map(([id, nombre, color]) =>
-      h('button', { style: '--c:' + color, 'aria-pressed': String(c.etapa === id), onclick: () => { guardarCambios(); cerrar(d); if (id !== c.etapa) mover(c, id); } }, nombre))),
+      h('button', { style: '--c:' + color, 'aria-pressed': String(c.etapa === id), onclick: () => {
+        if (id === c.etapa || !guardarCambios()) return;
+        mover(c, id);
+        // al pasar a propuesta la ficha se queda abierta para rellenar los precios
+        if (id === 'propuesta') abrir(c); else cerrar(d);
+      } }, nombre))),
     h('label', {}, 'Nota', nota),
-    h('button', { class: 'primary', style: 'width:100%', onclick: () => { guardarCambios(); cerrar(d); } }, 'Guardar'),
+    h('button', { class: 'primary', style: 'width:100%', onclick: () => { if (guardarCambios()) cerrar(d); } }, 'Guardar'),
     h('div', { class: 'fila' },
-      h('button', { onclick: () => { guardarCambios(); c.ultimo = hoyTexto(); cerrar(d); pintar(); guardar(c, { accion: 'contactado' }, 'Apuntado: hablado hoy'); } }, 'Ya he hablado hoy'),
+      h('button', { onclick: () => { if (!guardarCambios()) return; c.ultimo = hoyTexto(); cerrar(d); pintar(); guardar(c, { accion: 'contactado' }, 'Apuntado: hablado hoy'); } }, 'Ya he hablado hoy'),
       botonDescartar(c, d)));
   d.showModal();
   d.scrollTop = 0;
