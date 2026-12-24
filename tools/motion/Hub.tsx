@@ -5,7 +5,7 @@ import {AbsoluteFill, Composition, Easing, Img, continueRender, delayRender, int
 
 const FPS = 30;
 const DUR = 480;
-const C = {cyan: '#22D3EE', blue: '#3B82F6', amber: '#FBBF24', orange: '#F97316', white: '#FFFFFF', soft: '#A9BCDD', card: '#0F2143', line: 'rgba(148,180,255,.22)'};
+const C = {cyan: '#2563EB', blue: '#3B82F6', amber: '#F97316', orange: '#EA580C', violet: '#8B5CF6', white: '#0F172A', soft: '#64748B', card: '#FFFFFF', line: 'rgba(37,99,235,.16)'};
 
 const fontHandle = delayRender('archivo');
 new FontFace('Archivo', `url(${staticFile('archivo.woff2')})`, {weight: '100 900', stretch: '62% 125%'}).load().then((f) => {
@@ -40,31 +40,31 @@ const Network: React.FC<{f: number}> = ({f}) => {
   const lines: React.ReactNode[] = [];
   pts.forEach((a, i) => pts.slice(i + 1).forEach((b, j) => {
     const d = Math.hypot(a.X - b.X, a.Y - b.Y);
-    if (d < 215) lines.push(<line key={`${i}-${j}`} x1={a.X} y1={a.Y} x2={b.X} y2={b.Y} stroke={a.c} strokeOpacity={(1 - d / 215) * 0.34} strokeWidth={1.6} />);
+    if (d < 215) lines.push(<line key={`${i}-${j}`} x1={a.X} y1={a.Y} x2={b.X} y2={b.Y} stroke={a.c} strokeOpacity={(1 - d / 215) * 0.22} strokeWidth={1.6} />);
   }));
   return (
     <svg width={1080} height={1080} style={{position: 'absolute'}}>
       {lines}
-      {pts.map((p, i) => <circle key={i} cx={p.X} cy={p.Y} r={3.4} fill={p.c} fillOpacity={0.75} />)}
+      {pts.map((p, i) => <circle key={i} cx={p.X} cy={p.Y} r={3.4} fill={p.c} fillOpacity={0.4} />)}
     </svg>
   );
 };
 
-const card = (extra: React.CSSProperties = {}): React.CSSProperties => ({background: C.card, border: `2px solid ${C.line}`, borderRadius: 30, boxShadow: '0 30px 70px rgba(0,0,0,.45)', ...extra});
+const card = (extra: React.CSSProperties = {}): React.CSSProperties => ({background: C.card, border: `2px solid ${C.line}`, borderRadius: 30, boxShadow: '0 30px 60px -24px rgba(37,99,235,.30)', ...extra});
 const row: React.CSSProperties = {display: 'flex', alignItems: 'center'};
 
 // Cada escena: titular que sube palabra a palabra + su pieza
 const Scene: React.FC<{f: number; from: number; title: string; icon: string; color: string; children: (l: number) => React.ReactNode}> = ({f, from, title, icon, color, children}) => {
   const l = f - from;
-  if (l < -6 || l >= 81) return null;
-  const move = (a: number) => interpolate(l, [a, a + 12], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
-  const out = move(69);
-  const inn = move(-6);
+  if (l < -9 || l >= 84) return null;
+  const move = (a: number) => interpolate(l, [a, a + 18], [0, 1], {...clamp, easing: Easing.bezier(0.65, 0, 0.35, 1)});
+  const out = move(66);
+  const inn = move(-9);
   return (
     <AbsoluteFill style={{transform: `translateX(${(1 - inn - out) * 1080}px)`}}>
       <div style={{position: 'absolute', left: 70, top: 66, width: 940, ...row, gap: 30}}>
-        <div style={{width: 112, height: 112, borderRadius: 32, background: color, boxShadow: `0 0 50px ${color}`, ...row, justifyContent: 'center', transform: `scale(${pop(l, -6)}) rotate(${(1 - pop(l, -6)) * -30}deg)`}}>
-          <Icon n={icon} s={62} c="#04122B" />
+        <div style={{width: 112, height: 112, borderRadius: 32, background: color, boxShadow: `0 20px 36px -14px ${color}`, ...row, justifyContent: 'center', transform: `scale(${pop(l, -6)}) rotate(${(1 - pop(l, -6)) * -30}deg)`}}>
+          <Icon n={icon} s={62} c="#fff" />
         </div>
         <div style={{fontSize: 90, fontWeight: 800, color: C.white, letterSpacing: -2, ...row, gap: 22}}>
           {title.split(' ').map((w, i) => (
@@ -79,7 +79,7 @@ const Scene: React.FC<{f: number; from: number; title: string; icon: string; col
   );
 };
 
-const Bar: React.FC<{w: number; h?: number; c?: string}> = ({w, h = 20, c = 'rgba(169,188,221,.35)'}) => <div style={{width: w, height: h, borderRadius: h, background: c}} />;
+const Bar: React.FC<{w: number; h?: number; c?: string}> = ({w, h = 20, c = '#E2E8F0'}) => <div style={{width: w, height: h, borderRadius: h, background: c}} />;
 
 const Web = (l: number) => {
   const q = 'tu servicio en tu pueblo';
@@ -92,32 +92,32 @@ const Web = (l: number) => {
         <span style={{fontSize: 52, fontWeight: 600, color: '#0F172A'}}>{typed}<span style={{color: C.blue, opacity: l % 16 < 9 ? 1 : 0}}>|</span></span>
       </div>
       {[0, 1].map((i) => (
-        <div key={i} style={card({position: 'absolute', left: 30, top: interpolate(rise, [0, 1], [190 + i * 158, 372 + i * 158]), width: 880, height: 136, opacity: tween(l, 24 + i * 3, 34 + i * 3, 0, 0.6), padding: '34px 40px', boxSizing: 'border-box'})}>
+        <div key={i} style={card({position: 'absolute', left: 30, top: interpolate(rise, [0, 1], [190 + i * 158, 372 + i * 158]), width: 880, height: 136, opacity: tween(l, 24 + i * 3, 34 + i * 3, 0, 1), padding: '34px 40px', boxSizing: 'border-box'})}>
           <Bar w={420 - i * 60} h={26} /><div style={{height: 18}} /><Bar w={640 - i * 90} />
         </div>
       ))}
-      <div style={card({position: 'absolute', left: 0, top: interpolate(rise, [0, 1], [520, 180]), width: 940, height: 166, opacity: tween(l, 28, 36), border: `3px solid ${C.cyan}`, boxShadow: `0 0 ${20 + rise * 50}px rgba(34,211,238,.6)`, ...row, gap: 30, padding: '0 40px', boxSizing: 'border-box', background: '#12315C', zIndex: 2})}>
-        <div style={{width: 92, height: 92, borderRadius: 26, background: C.cyan, ...row, justifyContent: 'center'}}><Icon n="web" s={56} c="#04122B" /></div>
+      <div style={card({position: 'absolute', left: 0, top: interpolate(rise, [0, 1], [520, 180]), width: 940, height: 166, opacity: tween(l, 28, 36), border: `3px solid ${C.cyan}`, boxShadow: `0 0 ${20 + rise * 50}px rgba(37,99,235,.28)`, ...row, gap: 30, padding: '0 40px', boxSizing: 'border-box', background: '#EFF6FF', zIndex: 2})}>
+        <div style={{width: 92, height: 92, borderRadius: 26, background: C.cyan, ...row, justifyContent: 'center'}}><Icon n="web" s={56} c="#fff" /></div>
         <div style={{flex: 1}}>
-          <div style={{fontSize: 56, fontWeight: 800, color: '#fff'}}>Tu negocio</div>
+          <div style={{fontSize: 56, fontWeight: 800, color: '#0F172A'}}>Tu negocio</div>
           <div style={{fontSize: 34, fontWeight: 500, color: C.soft}}>Web clara, con tus servicios</div>
         </div>
-        <div style={{fontSize: 34, fontWeight: 800, color: '#04122B', background: C.amber, borderRadius: 40, padding: '12px 28px', transform: `scale(${pop(l, 50)})`}}>Llamar</div>
+        <div style={{fontSize: 34, fontWeight: 800, color: '#fff', background: C.amber, borderRadius: 40, padding: '12px 28px', transform: `scale(${pop(l, 50)})`}}>Llamar</div>
       </div>
     </>
   );
 };
 
 const Bubble: React.FC<{l: number; at: number; mine?: boolean; y: number; text: string}> = ({l, at, mine, y, text}) => (
-  <div style={{position: 'absolute', top: y, [mine ? 'right' : 'left']: 0, maxWidth: 780, padding: '30px 44px', borderRadius: 44, borderBottomRightRadius: mine ? 8 : 44, borderBottomLeftRadius: mine ? 44 : 8, background: mine ? '#22C55E' : '#fff', color: mine ? '#04220F' : '#0F172A', fontSize: 46, fontWeight: 600, lineHeight: 1.25, transformOrigin: mine ? 'right bottom' : 'left bottom', transform: `scale(${pop(l, at)})`, boxShadow: '0 24px 50px rgba(0,0,0,.4)'}}>{text}</div>
+  <div style={{position: 'absolute', top: y, [mine ? 'right' : 'left']: 0, maxWidth: 780, padding: '30px 44px', borderRadius: 44, borderBottomRightRadius: mine ? 8 : 44, borderBottomLeftRadius: mine ? 44 : 8, background: mine ? 'linear-gradient(135deg,#3B82F6,#1D4ED8)' : '#F1F5F9', color: mine ? '#fff' : '#0F172A', fontSize: 46, fontWeight: 600, lineHeight: 1.25, transformOrigin: mine ? 'right bottom' : 'left bottom', transform: `scale(${pop(l, at)})`, boxShadow: '0 24px 44px -22px rgba(15,23,42,.35)'}}>{text}</div>
 );
 
 const Chat = (l: number) => (
   <>
     <Bubble l={l} at={0} y={20} text="Hola, ¿tenéis hueco el jueves?" />
     {l >= 16 && l < 28 && (
-      <div style={{position: 'absolute', right: 0, top: 190, ...row, gap: 16, background: '#22C55E', borderRadius: 40, padding: '34px 44px'}}>
-        {[0, 1, 2].map((i) => <div key={i} style={{width: 20, height: 20, borderRadius: 20, background: '#04220F', opacity: 0.35 + 0.65 * Math.max(0, Math.sin((l - i * 3) / 2.4))}} />)}
+      <div style={{position: 'absolute', right: 0, top: 190, ...row, gap: 16, background: C.blue, borderRadius: 40, padding: '34px 44px'}}>
+        {[0, 1, 2].map((i) => <div key={i} style={{width: 20, height: 20, borderRadius: 20, background: '#fff', opacity: 0.35 + 0.65 * Math.max(0, Math.sin((l - i * 3) / 2.4))}} />)}
       </div>
     )}
     <Bubble l={l} at={28} mine y={190} text="¡Claro! A las 10:00 o a las 17:00. ¿Cuál te va mejor?" />
@@ -138,13 +138,13 @@ const Citas = (l: number) => (
         const s = pop(l, -4 + (i % 5) * 2 + Math.floor(i / 5) * 2);
         const hit = chosen ? pop(l, 34) : 0;
         return (
-          <div key={i} style={{height: 90, borderRadius: 22, transform: `scale(${s * (1 + hit * 0.16)})`, background: chosen && l >= 34 ? C.amber : busy ? 'rgba(59,130,246,.5)' : 'rgba(148,180,255,.10)', border: `2px solid ${C.line}`, boxShadow: chosen && l >= 34 ? `0 0 60px ${C.amber}` : 'none', ...row, justifyContent: 'center'}}>
-            {chosen && l >= 34 && <span style={{fontSize: 40, fontWeight: 900, color: '#04122B'}}>10:00</span>}
+          <div key={i} style={{height: 90, borderRadius: 22, transform: `scale(${s * (1 + hit * 0.16)})`, background: chosen && l >= 34 ? C.amber : busy ? 'rgba(37,99,235,.26)' : '#F1F5F9', border: `2px solid ${C.line}`, boxShadow: chosen && l >= 34 ? `0 0 60px ${C.amber}` : 'none', ...row, justifyContent: 'center'}}>
+            {chosen && l >= 34 && <span style={{fontSize: 40, fontWeight: 900, color: '#fff'}}>10:00</span>}
           </div>
         );
       })}
     </div>
-    <div style={{...row, justifyContent: 'center', gap: 18, marginTop: 34, fontSize: 42, fontWeight: 700, color: '#fff', opacity: tween(l, 40, 50), transform: `translateY(${tween(l, 40, 52, 30, 0)}px)`}}>
+    <div style={{...row, justifyContent: 'center', gap: 18, marginTop: 34, fontSize: 42, fontWeight: 700, color: '#0F172A', opacity: tween(l, 40, 50), transform: `translateY(${tween(l, 40, 52, 30, 0)}px)`}}>
       <Icon n="check" s={48} c={C.cyan} />Cita apuntada y recordatorio enviado
     </div>
   </div>
@@ -154,10 +154,10 @@ const Facturas = (l: number) => {
   const scan = tween(l, 12, 38);
   return (
     <>
-      <div style={{position: 'absolute', left: 0, top: 40, width: 360, height: 500, borderRadius: 22, background: '#F8FAFC', padding: 40, boxSizing: 'border-box', transform: `rotate(${tween(l, 0, 14, -14, -4)}deg)`, boxShadow: '0 30px 60px rgba(0,0,0,.5)'}}>
+      <div style={{position: 'absolute', left: 0, top: 40, width: 360, height: 500, borderRadius: 22, background: '#fff', border: '2px solid #E2E8F0', padding: 40, boxSizing: 'border-box', transform: `rotate(${tween(l, 0, 14, -14, -4)}deg)`, boxShadow: '0 30px 56px -22px rgba(15,23,42,.35)'}}>
         <div style={{fontSize: 44, fontWeight: 900, color: '#0F172A'}}>Factura</div>
         {[250, 190, 270, 150, 230, 200].map((w, i) => <div key={i} style={{marginTop: 34}}><Bar w={w} c="#CBD5E1" /></div>)}
-        <div style={{position: 'absolute', left: 12, right: 12, top: 20 + scan * 450, height: 8, borderRadius: 8, background: C.cyan, boxShadow: `0 0 40px 14px rgba(34,211,238,.6)`, opacity: l > 12 && l < 40 ? 1 : 0}} />
+        <div style={{position: 'absolute', left: 12, right: 12, top: 20 + scan * 450, height: 8, borderRadius: 8, background: C.cyan, boxShadow: `0 0 40px 14px rgba(37,99,235,.45)`, opacity: l > 12 && l < 40 ? 1 : 0}} />
       </div>
       <div style={card({position: 'absolute', right: 0, top: 40, width: 520, height: 500, padding: 36, boxSizing: 'border-box'})}>
         {['Proveedor', 'Fecha', 'Importe', 'IVA'].map((k, i) => {
@@ -166,7 +166,7 @@ const Facturas = (l: number) => {
             <div key={k} style={{...row, justifyContent: 'space-between', height: 106, borderBottom: i < 3 ? `2px solid ${C.line}` : 'none'}}>
               <span style={{fontSize: 40, fontWeight: 700, color: C.soft}}>{k}</span>
               <div style={{...row, gap: 20}}>
-                <Bar w={tween(l, at, at + 10, 0, 130)} h={24} c="#fff" />
+                <Bar w={tween(l, at, at + 10, 0, 130)} h={24} c={C.cyan} />
                 <div style={{transform: `scale(${pop(l, at + 8)})`}}><Icon n="check" s={46} c={C.cyan} /></div>
               </div>
             </div>
@@ -190,27 +190,27 @@ const Informes = (l: number) => {
           const g = pop(l, 6 + i * 3);
           return <rect key={i} x={30 + i * 148} y={470 - v * g} width={82} height={v * g} rx={18} fill={i === 5 ? C.amber : C.blue} />;
         })}
-        <path d={path} fill="none" stroke={C.cyan} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - draw} style={{filter: `drop-shadow(0 0 12px ${C.cyan})`}} />
+        <path d={path} fill="none" stroke={C.violet} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - draw} style={{filter: `drop-shadow(0 6px 10px rgba(139,92,246,.4))`}} />
       </svg>
-      <div style={{position: 'absolute', left: 0, right: 0, bottom: 34, textAlign: 'center', fontSize: 42, fontWeight: 700, color: '#fff', opacity: tween(l, 36, 48)}}>Cada mes ves qué ha funcionado</div>
+      <div style={{position: 'absolute', left: 0, right: 0, bottom: 34, textAlign: 'center', fontSize: 42, fontWeight: 700, color: '#0F172A', opacity: tween(l, 36, 48)}}>Cada mes ves qué ha funcionado</div>
     </div>
   );
 };
 
 const SERVICES = [
   {n: 'web', t: 'Web', c: C.cyan},
-  {n: 'chat', t: 'WhatsApp', c: '#22C55E'},
+  {n: 'chat', t: 'WhatsApp', c: C.violet},
   {n: 'cal', t: 'Citas', c: C.amber},
-  {n: 'doc', t: 'Facturas', c: C.orange},
-  {n: 'bars', t: 'Informes', c: C.blue},
+  {n: 'doc', t: 'Facturas', c: '#1D4ED8'},
+  {n: 'bars', t: 'Informes', c: C.orange},
 ];
 const START = 60;
 
 // Logo con las cinco piezas alrededor. Es el primer y el ultimo estado: el bucle cierra aqui
 const Home: React.FC<{f: number}> = ({f}) => {
   // entra y sale con el mismo empujon que las escenas
-  const push = (a: number) => interpolate(f, [a, a + 12], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
-  const x = f < 100 ? -push(54) : 1 - push(429);
+  const push = (a: number) => interpolate(f, [a, a + 18], [0, 1], {...clamp, easing: Easing.bezier(0.65, 0, 0.35, 1)});
+  const x = f < 100 ? -push(51) : 1 - push(426);
   if (Math.abs(x) >= 1) return null;
   const s = 1;
   const t = (f / DUR) * Math.PI * 2;
@@ -222,7 +222,7 @@ const Home: React.FC<{f: number}> = ({f}) => {
         return <div key={i} style={{position: 'absolute', left: 540 - 225, top: 480 - 225, width: 450, height: 450, borderRadius: '50%', border: `4px solid ${i === 1 ? C.orange : C.cyan}`, transform: `scale(${1 + p * 0.85})`, opacity: (1 - p) * 0.55}} />;
       })}
       <div style={{position: 'absolute', left: 540 - 230, top: 480 - 230, width: 460, height: 460, transform: `scale(${(0.55 + 0.45 * s) * beat})`}}>
-        <div style={{position: 'absolute', inset: -10, borderRadius: '50%', background: `conic-gradient(from ${(f / DUR) * 1440}deg, ${C.cyan}, ${C.blue}, ${C.orange}, ${C.amber}, ${C.cyan})`, boxShadow: '0 0 90px rgba(34,211,238,.45)'}} />
+        <div style={{position: 'absolute', inset: -10, borderRadius: '50%', background: `conic-gradient(from ${(f / DUR) * 1440}deg, ${C.cyan}, ${C.violet}, ${C.amber}, ${C.blue}, ${C.cyan})`, boxShadow: '0 34px 80px -20px rgba(37,99,235,.55)'}} />
         <Img src={staticFile('logo.png')} style={{position: 'absolute', width: '100%', height: '100%', borderRadius: '50%'}} />
       </div>
       {SERVICES.map((sv, i) => {
@@ -231,8 +231,8 @@ const Home: React.FC<{f: number}> = ({f}) => {
         const x = 540 + Math.cos(a) * R;
         const y = 480 + Math.sin(a) * R;
         return (
-          <div key={sv.n} style={{position: 'absolute', left: x - 62, top: y - 62, width: 124, height: 124, borderRadius: 38, background: sv.c, boxShadow: `0 0 46px ${sv.c}`, ...row, justifyContent: 'center', transform: `scale(${s})`}}>
-            <Icon n={sv.n} s={66} c="#04122B" />
+          <div key={sv.n} style={{position: 'absolute', left: x - 62, top: y - 62, width: 124, height: 124, borderRadius: 38, background: sv.c, boxShadow: `0 22px 40px -14px ${sv.c}`, ...row, justifyContent: 'center', transform: `scale(${s})`}}>
+            <Icon n={sv.n} s={66} c="#fff" />
           </div>
         );
       })}
@@ -249,9 +249,9 @@ const Dock: React.FC<{f: number}> = ({f}) => {
         const on = i === active;
         const p = on ? (f - START - i * 75) / 75 : 0;
         return (
-          <div key={sv.n} style={{position: 'relative', width: 188, height: 84, borderRadius: 26, overflow: 'hidden', background: on ? '#fff' : 'rgba(15,33,67,.9)', border: `2px solid ${on ? '#fff' : C.line}`, ...row, justifyContent: 'center', fontSize: 34, fontWeight: 800, color: on ? '#04122B' : '#D6E2FA', boxSizing: 'border-box'}}>
+          <div key={sv.n} style={{position: 'relative', width: 188, height: 84, borderRadius: 26, overflow: 'hidden', background: on ? 'linear-gradient(135deg,#3B82F6,#1D4ED8)' : '#fff', border: `2px solid ${on ? '#1D4ED8' : C.line}`, ...row, justifyContent: 'center', fontSize: 34, fontWeight: 800, color: on ? '#fff' : '#334155', boxSizing: 'border-box'}}>
             {sv.t}
-            {on && <div style={{position: 'absolute', left: 0, bottom: 0, height: 9, width: `${p * 100}%`, background: sv.c}} />}
+            {on && <div style={{position: 'absolute', left: 0, bottom: 0, height: 9, width: `${p * 100}%`, background: '#FB923C'}} />}
           </div>
         );
       })}
@@ -260,11 +260,11 @@ const Dock: React.FC<{f: number}> = ({f}) => {
 };
 
 const Hub: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useCurrentFrame() / 2;
   const parts = [Web, Chat, Citas, Facturas, Informes];
   const titles = ['Te encuentran', 'Te escriben', 'Reservan', 'Se apunta solo', 'Lo ves claro'];
   return (
-    <AbsoluteFill style={{fontFamily: 'Archivo', background: 'radial-gradient(120% 100% at 50% 30%, #102A55 0%, #07142B 55%, #030A18 100%)', overflow: 'hidden'}}>
+    <AbsoluteFill style={{fontFamily: 'Archivo', background: 'radial-gradient(60% 55% at 8% 6%, rgba(59,130,246,.13), transparent 70%), radial-gradient(60% 55% at 94% 10%, rgba(249,115,22,.12), transparent 70%), radial-gradient(70% 60% at 50% 100%, rgba(139,92,246,.09), transparent 70%), #FFFFFF', overflow: 'hidden'}}>
       <Network f={f} />
       <Home f={f} />
       {parts.map((P, i) => (
@@ -275,4 +275,4 @@ const Hub: React.FC = () => {
   );
 };
 
-registerRoot(() => <Composition id="Hub" component={Hub} durationInFrames={DUR} fps={FPS} width={1080} height={1080} />);
+registerRoot(() => <Composition id="Hub" component={Hub} durationInFrames={DUR * 2} fps={FPS * 2} width={1080} height={1080} />);
