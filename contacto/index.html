@@ -4137,16 +4137,23 @@ html body main section.pg-cab.pg-cab{padding-top:128px!important}@media(max-widt
 }
 </style></head>
 
-<body><style id="nt-css">#nt{position:fixed;inset:0;z-index:100020;pointer-events:none;display:flex;align-items:center;justify-content:center;
-background:radial-gradient(60% 55% at 22% 18%,rgba(59,130,246,.55),transparent 70%),radial-gradient(55% 55% at 80% 85%,rgba(249,115,22,.5),transparent 70%),#0B1224;
-transform:translateY(102%);border-radius:50% 50% 0 0/9% 9% 0 0;will-change:transform}
-#nt.in{transform:translateY(0);border-radius:0;transition:transform .34s cubic-bezier(.7,0,.2,1),border-radius .34s cubic-bezier(.7,0,.2,1)}
+<body><style id="nt-css">#nt{position:fixed;inset:0;z-index:100020;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;--tapa:#151d38;background:var(--tapa);
+transform:translateY(calc(100% + 10vh));border-radius:0;will-change:transform}
+#nt.in{transform:translateY(0);border-radius:0;transition:transform .36s cubic-bezier(.7,0,.2,1)}
+/* la curva es una pieza aparte encima del video: asi no hay que recortarlo mientras sube y no asoma por las esquinas */
+#nt.in.out{transform:translateY(calc(-100% - 10vh));transition:transform .46s cubic-bezier(.7,0,.2,1)}
+#nt::before{content:"";display:block;position:absolute;inset:auto 0 calc(100% - 1px);height:9vh;background:var(--tapa);border-radius:50% 50% 0 0/100% 100% 0 0;opacity:1}
+#nt::after{content:"";display:block;position:absolute;inset:0 0 auto;height:24vh;background:linear-gradient(var(--tapa),transparent);opacity:1}
+#nt.out::before{inset:calc(100% - 1px) 0 auto;border-radius:0 0 50% 50%/0 0 100% 100%}
+/* secciones sin video: su fondo de siempre */
+#nt:not(:has(.nt-v)){--tapa:#0B1224;align-items:center;background:radial-gradient(60% 55% at 22% 18%,rgba(59,130,246,.55),transparent 70%),radial-gradient(55% 55% at 80% 85%,rgba(249,115,22,.5),transparent 70%),#0B1224}
 #nt .nt-card{position:relative;text-align:center;color:#fff;padding:0 24px;max-width:92vw}
 #nt .nt-t{font-weight:800;letter-spacing:-.02em;line-height:1.05;font-size:clamp(34px,7.5vw,73.6px);margin:0;display:flex;flex-wrap:wrap;justify-content:center;column-gap:.28em;overflow:hidden;padding:.08em 0}
 #nt .nt-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:ntv .95s cubic-bezier(.2,.7,.2,1) both}
-#nt:has(.nt-v){background:#151d38;align-items:flex-end}
-#nt:has(.nt-v)::before,#nt:has(.nt-v)::after{display:none}
-@keyframes ntv{from{scale:1.04;opacity:.35}to{scale:1;opacity:1}}
+/* .999: el video se pinta siempre como una imagen mas y no cambia de capa (ni de tono) al terminar de moverse */
+#nt .nt-v{opacity:.999}
+#nt .nt-v.espera{opacity:0;transition:opacity .24s ease}#nt .nt-v.espera.ya{opacity:.999}
+@keyframes ntv{from{scale:1.04}to{scale:1}}
 #nt .nt-v~.nt-card{margin-bottom:5vh;text-shadow:0 2px 18px rgba(5,10,30,.9)}
 #nt .nt-v~.nt-card .nt-ic{display:none}
 @media (min-aspect-ratio:1/1) and (max-aspect-ratio:8/5){#nt .nt-v{inset:50% 0 auto;translate:0 -58%;height:auto;aspect-ratio:16/9;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}#nt .nt-v~.nt-card{margin-bottom:9vh}}
@@ -4154,6 +4161,7 @@ transform:translateY(102%);border-radius:50% 50% 0 0/9% 9% 0 0;will-change:trans
 #nt .nt-ia{position:absolute;right:14px;bottom:12px;color:#fff;font-size:.7rem;opacity:.75;text-shadow:0 1px 3px #000}
 #nt.solo .nt-l,#nt.solo .nt-t{opacity:1;transform:none}
 /* .995 y no 1: asi el navegador pinta ya la pagina que hay debajo y el fundido no se atasca */
+#nt.llega::before{display:none}
 #nt.llega{opacity:.995;transform:none;border-radius:0;will-change:opacity;animation:ntfin .6s ease 3s forwards}
 #nt.llega .nt-v{animation:ntsigue 2.4s cubic-bezier(.2,.6,.3,1) both}
 #nt.llega .nt-t{opacity:1;transform:none;transition:opacity .3s ease}
@@ -4164,9 +4172,11 @@ transform:translateY(102%);border-radius:50% 50% 0 0/9% 9% 0 0;will-change:trans
 @keyframes ntfin{from{opacity:.995}to{visibility:hidden;opacity:0}}
 </style><script id="nt-in">/* al llegar desde un acceso del menu: la pagina empieza con el ultimo fotograma de la animacion y se funde con el contenido, sin corte */
 (function(){try{
-var d=JSON.parse(sessionStorage.getItem('acceso')||'null');if(!d)return;sessionStorage.removeItem('acceso');
+var d=JSON.parse(sessionStorage.getItem('acceso')||'null');if(!d)return;sessionStorage.removeItem('acceso');var pts=sessionStorage.getItem('acceso2');sessionStorage.removeItem('acceso2');
 if(Date.now()-d.t>8000||d.u!==location.pathname)return;
 var o=document.createElement('div');o.id='nt';o.className='llega';o.setAttribute('aria-hidden','true');
+/* primero punto a punto, que se ve ya en el primer pintado; encima, el jpg nitido en cuanto se abre */
+try{if(pts){var h=pts.slice(0,20).split('|')[0],wh=h.split('x'),k=document.createElement('canvas');k.width=+wh[0];k.height=+wh[1];k.className='nt-v';var x=k.getContext('2d'),m=x.createImageData(k.width,k.height),q=m.data,j=h.length+1;for(var y=0;y<q.length;y+=4){var a=pts.charCodeAt(j++)-256,b=pts.charCodeAt(j++)-256;q[y]=a>>4;q[y+1]=(a&15)<<4|b>>8;q[y+2]=b&255;q[y+3]=255}x.putImageData(m,0,0);o.appendChild(k)}}catch(e){}
 var i=new Image();i.className='nt-v';i.alt='';i.decoding='sync';i.src=d.f;o.appendChild(i);
 var c=document.createElement('div');c.className='nt-card';var t=document.createElement('div');t.className='nt-t';t.textContent=d.n;c.appendChild(t);o.appendChild(c);
 var s=document.createElement('small');s.className='nt-ia';s.textContent='V\u00EDdeo generado con IA';o.appendChild(s);
@@ -4197,7 +4207,6 @@ addEventListener('load',sal);document.addEventListener('DOMContentLoaded',functi
         <li class="nav-g2"><a href="/casos/" class="nav-link">Casos de éxito</a></li>
         <li><a href="/como-trabajamos/" class="nav-link">Cómo trabajamos</a></li>
         <li><a href="/sobre-nosotros/" class="nav-link">Nosotros</a></li>
-        <li><a href="/contacto/" class="nav-link active" aria-current="page">Contacto</a></li>
       </ul>
       <a href="#contacto" class="btn-primary btn-nav" id="nav-cta">Hablar con un experto</a>
       <button class="mobile-menu-toggle" id="menu-toggle" aria-label="Abrir menú">
@@ -4214,7 +4223,7 @@ addEventListener('load',sal);document.addEventListener('DOMContentLoaded',functi
         <a class="mnav-brand" href="/"><img src="/logo.png" width="38" height="38" alt="Logo de O.N.E Agency" decoding="async"><span>O.N.E Agency</span></a>
         <button class="mnav-x" id="mnav-close" type="button" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
-      <ul class="mnav-links"><li><a href="/servicios/" style="--i:0"><span>Servicios</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/servicios/webs-para-empresas/" style="--i:0"><span>Diseño web</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/servicios/posicionamiento-web/" style="--i:1"><span>Posicionamiento</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/automatizacion/" style="--i:2"><span>Automatización</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/casos/" style="--i:3"><span>Casos de éxito</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/como-trabajamos/" style="--i:4"><span>Cómo trabajamos</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/sobre-nosotros/" style="--i:5"><span>Nosotros</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/preguntas-frecuentes/" style="--i:6"><span>Preguntas</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/contacto/" aria-current="page" style="--i:7"><span>Contacto</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul>
+      <ul class="mnav-links"><li><a href="/servicios/" style="--i:0"><span>Servicios</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/servicios/webs-para-empresas/" style="--i:0"><span>Diseño web</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/servicios/posicionamiento-web/" style="--i:1"><span>Posicionamiento</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/automatizacion/" style="--i:2"><span>Automatización</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/casos/" style="--i:3"><span>Casos de éxito</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/como-trabajamos/" style="--i:4"><span>Cómo trabajamos</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/sobre-nosotros/" style="--i:5"><span>Nosotros</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/preguntas-frecuentes/" style="--i:6"><span>Preguntas</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul>
       <div class="mnav-cta" style="--i:9">
         <a class="mnav-btn" href="#contacto">Diagnóstico gratuito</a>
         <a class="mnav-wa" href="https://wa.me/34684787701?text=Hola%20%C3%81ngel%2C%20vengo%20de%20one-agency.es%20y%20quiero%20hablar%20contigo.&amp;utm_source=web&amp;utm_medium=whatsapp&amp;utm_campaign=menu" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
@@ -4575,7 +4584,8 @@ if (navbar) {
     e.preventDefault();
     var mm = document.getElementById('mnav');
     var wasOpen = !!(mm && mm.classList.contains('open'));
-    if (wasOpen && window.__closeMenu) window.__closeMenu(true);
+    /* el menu se cierra cuando la animacion ya lo tapa: si no, asoma la pagina blanca */
+    if (wasOpen && window.__closeMenu) setTimeout(function () { window.__closeMenu(true); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 420);
     kill();
     var NT = {
       servicios:   ['<svg class="nt-svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>', 'Qu\u00E9 automatizamos por ti', 'Tareas que dejan de ocuparte'],
@@ -4618,8 +4628,9 @@ if (navbar) {
       ov.appendChild(card); document.body.appendChild(ov);
       void ov.offsetWidth; ov.classList.add('in');
       setTimeout(function () { ov.classList.add('show'); }, 230);
+      /* se baja a la seccion mientras la animacion lo tapa todo: al salir ya esta pintada y no da tirones */
+      setTimeout(jump, clip ? 1480 : 700);
       setTimeout(function () {
-        jump();
         t.classList.remove('anchor-enter'); void t.offsetWidth; t.classList.add('anchor-enter');
         ov.classList.add('out');
         setTimeout(function () { ov.remove(); show(t); t.classList.remove('anchor-enter'); }, 560);
@@ -5832,17 +5843,30 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 var M={'web-posicionamiento':'web',servicios:'auto',resultados:'resultados',proceso:'proceso',nosotros:'nosotros',faq:'faq',casos:'casos',contacto:'contacto'};
 var cache={};
 if(matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData))return;
-function get(n){if(cache[n])return cache[n];var v=document.createElement('video');v.className='nt-v';v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';var f='/media/nav/'+n+(matchMedia('(max-width:900px)').matches?'-m':'');v.poster=f+'.webp?v=2';v.src=f+'.mp4?v=2';return cache[n]=v;}
-window.__ntVideo=function(id){var n=M[id];if(!n)return null;var v=get(n);try{v.currentTime=0;}catch(e){}var p=v.play();if(p&&p.catch)p.catch(function(){});return v;};
-var P={"/servicios/":"servicios","/servicios/webs-para-empresas/":"web","/servicios/posicionamiento-web/":"resultados","/automatizacion/":"auto","/casos/":"casos","/como-trabajamos/":"proceso","/sobre-nosotros/":"nosotros","/preguntas-frecuentes/":"faq","/contacto/":"contacto"};
+function ruta(n){return '/media/nav/'+n+(matchMedia('(max-width:900px)').matches?'-m':'')}
+var fotos={};function foto(n){if(!fotos[n]){fotos[n]=new Image();fotos[n].alt='';fotos[n].className='nt-v';fotos[n].src=ruta(n)+'.webp?v=2'}return fotos[n]}
+function get(n){if(cache[n])return cache[n];foto(n);var v=document.createElement('video');v.className='nt-v';v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.src=ruta(n)+'.mp4?v=2';return cache[n]=v;}
+/* portada debajo y video encima: mientras el video arranca (o si el movil no lo deja arrancar) se ve la portada, nunca un hueco.
+   si la portada aun no ha llegado, entra fundiendose en vez de aparecer de golpe */
+function capas(n,o){var im=foto(n),v=get(n),d=[im,v],lista=im.complete&&im.naturalWidth;d.forEach(function(x){x.classList.remove('espera','ya');if(!lista)x.classList.add('espera');o.appendChild(x)});
+if(!lista){var ver=function(){d.forEach(function(x){x.classList.add('ya')})};im.addEventListener('load',ver,{once:true});v.addEventListener('loadeddata',ver,{once:true})}
+try{v.currentTime=0}catch(e){}var p=v.play();if(p&&p.catch)p.catch(function(){});return v}
+window.__ntVideo=function(id){var n=M[id];if(!n)return null;var f=document.createDocumentFragment();capas(n,f);return f;};
+var P={"/servicios/":"servicios","/servicios/webs-para-empresas/":"web","/servicios/posicionamiento-web/":"resultados","/automatizacion/":"auto","/casos/":"casos","/como-trabajamos/":"proceso","/sobre-nosotros/":"nosotros","/preguntas-frecuentes/":"faq"};
 function dest(e){var a=e.target.closest&&e.target.closest('#nav-links a[href],.mnav-links a[href],.hd .nav a[href],.mm nav a[href]');return a&&P[a.getAttribute('href')]?a:null;}
-function alMenu(e){var a=dest(e);if(a)get(P[a.getAttribute('href')]);}
+/* al abrir el menu o acercarse a el se piden ya las portadas (unos 20 KB cada una): al pulsar no aparece nada de golpe */
+function portadas(e){if(!portadas.ya&&e.target.closest&&e.target.closest('#menu-toggle,.mm summary,#nav-links,.hd .nav')){portadas.ya=1;for(var k in P)foto(P[k])}}
+function alMenu(e){portadas(e);var a=dest(e);if(a)get(P[a.getAttribute('href')]);else if(window.__closeMenu&&(a=e.target.closest&&e.target.closest('a[href^="#"]'))&&M[a.getAttribute('href').slice(1)])get(M[a.getAttribute('href').slice(1)]);}
 document.addEventListener('pointerover',alMenu,{passive:true});document.addEventListener('touchstart',alMenu,{passive:true});
-/* guarda el fotograma en el que se queda el video: la pagina nueva empieza por el (tools/entrada.js) */
-function ir(u,v,n){try{v.pause();var f=v.poster;if(v.readyState>1){var k=document.createElement('canvas'),w=Math.min(v.videoWidth,1280);k.width=w;k.height=Math.round(w*v.videoHeight/v.videoWidth);k.getContext('2d').drawImage(v,0,0,k.width,k.height);f=k.toDataURL('image/jpeg',.86)}sessionStorage.setItem('acceso',JSON.stringify({u:u,n:n,f:f,t:Date.now()}))}catch(e){}location.href=u}
+/* guarda el fotograma en el que se queda el video: la pagina nueva empieza por el (tools/entrada.js).
+   va dos veces: en jpg (nitido) y punto a punto, que se pinta al instante; safari tarda unos fotogramas en abrir el jpg y el dibujo pestaneaba */
+function lienzo(q,w){var k=document.createElement('canvas'),a=q.videoWidth||q.naturalWidth||q.width,b=q.videoHeight||q.naturalHeight||q.height;k.width=Math.min(a,w);k.height=Math.round(k.width*b/a);k.getContext('2d').drawImage(q,0,0,k.width,k.height);return k}
+function ir(u,n,v,t){try{v.pause();var q=v.readyState>1?v:foto(n),k=lienzo(q,1280);
+try{var p=lienzo(k,600),d=p.getContext('2d').getImageData(0,0,p.width,p.height).data,c=new Uint16Array(d.length/2),z=0,s='';for(var i=0;i<d.length;i+=4){c[z++]=256+(d[i]<<4|d[i+1]>>4);c[z++]=256+((d[i+1]&15)<<8|d[i+2])}for(i=0;i<c.length;i+=8192)s+=String.fromCharCode.apply(null,c.subarray(i,i+8192));sessionStorage.setItem('acceso2',p.width+'x'+p.height+'|'+s)}catch(e){}
+sessionStorage.setItem('acceso',JSON.stringify({u:u,n:t,f:k.toDataURL('image/jpeg',.86),t:Date.now()}))}catch(e){}location.href=u}
 /* cada acceso del menu es otra pagina: se ensena su animacion y despues se abre */
-document.addEventListener('click',function(e){var a=dest(e);if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey||a.getAttribute('href')===location.pathname||document.getElementById('nt'))return;e.preventDefault();var u=a.getAttribute('href'),v=get(P[u]),o=document.createElement('div');try{v.currentTime=0;}catch(x){}var p=v.play();if(p&&p.catch)p.catch(function(){});o.id='nt';o.appendChild(v);var c=document.createElement('div');c.className='nt-card';var t=document.createElement('div');t.className='nt-t';t.textContent=a.textContent.trim();c.appendChild(t);o.appendChild(c);var s=document.createElement('small');s.className='nt-ia';s.textContent='V\u00EDdeo generado con IA';o.appendChild(s);document.body.appendChild(o);void o.offsetWidth;o.classList.add('in','show','solo');var pre=document.createElement('link');pre.rel='prefetch';pre.href=u;document.head.appendChild(pre);setTimeout(function(){ir(u,v,t.textContent)},1000);},true);
-addEventListener('pageshow',function(e){if(e.persisted){var o=document.getElementById('nt');if(o)o.remove();}});
+document.addEventListener('click',function(e){var a=dest(e);if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey||a.getAttribute('href')===location.pathname||document.getElementById('nt'))return;e.preventDefault();/* el menu del movil se queda abierto debajo: si se cierra, asoma la pagina blanca */e.stopPropagation();var u=a.getAttribute('href'),n=P[u],o=document.createElement('div');o.id='nt';var v=capas(n,o);var c=document.createElement('div');c.className='nt-card';var t=document.createElement('div');t.className='nt-t';t.textContent=a.textContent.trim();c.appendChild(t);o.appendChild(c);var s=document.createElement('small');s.className='nt-ia';s.textContent='V\u00EDdeo generado con IA';o.appendChild(s);document.body.appendChild(o);void o.offsetWidth;o.classList.add('in','show','solo');var pre=document.createElement('link');pre.rel='prefetch';pre.href=u;document.head.appendChild(pre);setTimeout(function(){ir(u,n,v,t.textContent)},1000);},true);
+addEventListener('pageshow',function(e){if(e.persisted){var o=document.getElementById('nt');if(o)o.remove();if(window.__closeMenu)window.__closeMenu(true);var m=document.querySelector('.mm[open]');if(m)m.open=false;}});
 })();
 </script>
 <style>

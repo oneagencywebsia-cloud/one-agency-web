@@ -401,9 +401,9 @@ const header = () => `${ENTRADA}<a class="skip" href="#main">Saltar al contenido
 <header class="hd"><div class="hd-in">
 <a class="brand" href="/" aria-label="O.N.E Agency, inicio"><img src="/logo.png" width="38" height="38" alt="Logo de O.N.E Agency" decoding="async"><span class="w">O.N.E <b>Agency</b></span></a>
 <nav class="nav" aria-label="Principal">
-<a href="/servicios/">Servicios</a><a href="/servicios/webs-para-empresas/">Diseño web</a><a href="/servicios/posicionamiento-web/">Posicionamiento</a><a href="/automatizacion/">Automatización</a><a class="n-g2" href="/casos/">Casos de éxito</a><a href="/como-trabajamos/">Cómo trabajamos</a><a href="/sobre-nosotros/">Nosotros</a><a href="/contacto/">Contacto</a>
+<a href="/servicios/">Servicios</a><a href="/servicios/webs-para-empresas/">Diseño web</a><a href="/servicios/posicionamiento-web/">Posicionamiento</a><a href="/automatizacion/">Automatización</a><a class="n-g2" href="/casos/">Casos de éxito</a><a href="/como-trabajamos/">Cómo trabajamos</a><a href="/sobre-nosotros/">Nosotros</a>
 <a class="btn btn-sm" data-cta="header" href="${ctaUrl('header', '', '', 'header')}">Diagnóstico gratuito</a>
-</nav><details class="mm"><summary aria-label="Menú"><i></i></summary><nav aria-label="Menú"><a href="/servicios/">Todos los servicios</a><a href="/servicios/webs-para-empresas/">Diseño web</a><a href="/servicios/posicionamiento-web/">Posicionamiento</a><a href="/automatizacion/">Automatización</a><a href="/casos/">Casos de éxito</a><a href="/como-trabajamos/">Cómo trabajamos</a><a href="/sobre-nosotros/">Nosotros</a><a href="/preguntas-frecuentes/">Preguntas frecuentes</a><a href="/contacto/">Contacto</a></nav></details></div></header>`;
+</nav><details class="mm"><summary aria-label="Menú"><i></i></summary><nav aria-label="Menú"><a href="/servicios/">Todos los servicios</a><a href="/servicios/webs-para-empresas/">Diseño web</a><a href="/servicios/posicionamiento-web/">Posicionamiento</a><a href="/automatizacion/">Automatización</a><a href="/casos/">Casos de éxito</a><a href="/como-trabajamos/">Cómo trabajamos</a><a href="/sobre-nosotros/">Nosotros</a><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></nav></details></div></header>`;
 
 // El blog tiene su propia cabecera: sus temas y una salida clara hacia la agencia.
 const TEMAS = { 'automatizacion-ia': 'Automatización', 'chatbots-whatsapp': 'WhatsApp', sectores: 'Por sectores', 'administracion-facturacion': 'Administración', 'coste-roi': 'Costes', 'ia-empresas': 'ChatGPT e IA', 'herramientas-n8n': 'n8n' };
@@ -415,7 +415,7 @@ const blogHeader = (actual = '') => {
 <nav class="nav" aria-label="Temas del blog">
 ${temas}<a class="n-blog" href="/servicios/">Servicios de la agencia</a>
 <a class="btn btn-sm" data-cta="header" href="${ctaUrl('header', '', '', 'header')}">Diagnóstico gratuito</a>
-</nav><details class="mm"><summary aria-label="Menú"><i></i></summary><nav aria-label="Menú del blog"><a href="/blog/">Todas las guías</a>${temas}<a class="n-blog" href="/">Ir a la web de la agencia</a><a href="/servicios/">Servicios</a><a href="/casos/">Casos de éxito</a><a href="/contacto/">Contacto</a></nav></details></div></header>`;
+</nav><details class="mm"><summary aria-label="Menú"><i></i></summary><nav aria-label="Menú del blog"><a href="/blog/">Todas las guías</a>${temas}<a class="n-blog" href="/">Ir a la web de la agencia</a><a href="/servicios/">Servicios</a><a href="/casos/">Casos de éxito</a></nav></details></div></header>`;
 };
 
 // animación al pulsar un acceso del menú: misma versión en todas las páginas de la agencia
