@@ -4291,6 +4291,23 @@ html body main section:not(.hero):not(.viaje):not(.manifiesto){padding-top:68px;
 @media(max-width:980px){.dolores{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.dolores{grid-template-columns:1fr;gap:12px}.dolor{display:grid;grid-template-columns:48px 1fr;column-gap:14px;row-gap:4px;padding:16px}.dolor-ic{width:48px;height:48px;grid-row:span 2}.dolor-t{font-size:1rem}.dolor-s{margin:0;font-size:.85rem}}
 </style>
+<style>
+.ir-auto{padding:8px 16px 28px}
+.ir-auto a{display:flex;flex-direction:column;align-items:center;gap:4px;max-width:560px;margin:0 auto;padding:18px 22px;text-align:center;text-decoration:none;background:#fff;border:1px solid rgba(37,99,235,.22);border-radius:20px;box-shadow:0 18px 36px -24px rgba(37,99,235,.6)}
+.ir-auto span{font-weight:800;color:#1D4ED8;font-size:1.05rem}
+.ir-auto span::after{content:" →"}
+.ir-auto small{color:#475569;font-size:.85rem}
+.casos-fila{display:contents}
+@media(max-width:620px){
+  html body .casos-fila,html body #proceso .steps-grid{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:86%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:4px 2px 18px;align-items:stretch}
+  html body .casos-fila>*,html body #proceso .steps-grid>*{scroll-snap-align:center;min-width:0;margin:0!important;opacity:1!important;transform:none!important}
+  html body .casos-fila>.case-wrapper{display:flex!important;flex-direction:column}
+  html body #proceso .split-media{display:none}
+  html body #nosotros .founder-avatar-wrap{display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;grid-auto-columns:1fr;justify-items:center;align-content:start;gap:6px}
+  html body #nosotros .founder-avatar img{width:96px;height:96px}
+  html body #nosotros .founder-bio+.founder-bio,html body #nosotros .founder-values{display:none}
+}
+</style>
 </head>
 
 <body>
@@ -4308,8 +4325,8 @@ html body main section:not(.hero):not(.viaje):not(.manifiesto){padding-top:68px;
       </a>
       <ul class="nav-links" id="nav-links">
         <li><a href="#web-posicionamiento" class="nav-link">Web y Google</a></li>
-        <li><a href="#servicios" class="nav-link">Automatización</a></li>
-        <li><a href="#resultados" class="nav-link">Resultados</a></li>
+        <li><a href="/automatizacion/#servicios" class="nav-link">Automatización</a></li>
+        <li><a href="/automatizacion/#resultados" class="nav-link">Resultados</a></li>
         <li><a href="#proceso" class="nav-link">Proceso</a></li>
         <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
         <li><a href="#faq" class="nav-link">FAQ</a></li>
@@ -4332,7 +4349,7 @@ html body main section:not(.hero):not(.viaje):not(.manifiesto){padding-top:68px;
         <a class="mnav-brand" href="#hero"><img src="/logo.png" width="38" height="38" alt="Logo de O.N.E Agency" decoding="async"><span>O.N.E Agency</span></a>
         <button class="mnav-x" id="mnav-close" type="button" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
-      <ul class="mnav-links"><li><a href="#web-posicionamiento" style="--i:0"><span>Web y Google</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#servicios" style="--i:1"><span>Automatización</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#resultados" style="--i:2"><span>Resultados</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#proceso" style="--i:3"><span>Proceso</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#nosotros" style="--i:4"><span>Nosotros</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#faq" style="--i:5"><span>FAQ</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#casos" style="--i:6"><span>Casos de éxito</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/blog/" style="--i:7"><span>Blog</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#contacto" style="--i:8"><span>Contacto</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul>
+      <ul class="mnav-links"><li><a href="#web-posicionamiento" style="--i:0"><span>Web y Google</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/automatizacion/#servicios" style="--i:1"><span>Automatización</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/automatizacion/#resultados" style="--i:2"><span>Resultados</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#proceso" style="--i:3"><span>Proceso</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#nosotros" style="--i:4"><span>Nosotros</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#faq" style="--i:5"><span>FAQ</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#casos" style="--i:6"><span>Casos de éxito</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/blog/" style="--i:7"><span>Blog</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="#contacto" style="--i:8"><span>Contacto</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul>
       <div class="mnav-cta" style="--i:9">
         <a class="mnav-btn" href="#contacto">Diagnóstico gratuito</a>
         <a class="mnav-wa" href="https://wa.me/34684787701?text=Hola%20%C3%81ngel%2C%20vengo%20de%20one-agency.es%20y%20quiero%20hablar%20contigo.&amp;utm_source=web&amp;utm_medium=whatsapp&amp;utm_campaign=menu" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
@@ -4387,6 +4404,19 @@ html body main section:not(.hero):not(.viaje):not(.manifiesto){padding-top:68px;
   <!-- RECORRIDO CON SCROLL -->
 
   <!-- PRODUCTO PRINCIPAL -->
+  <section class="social-proof" id="social-proof">
+    <div class="section-container">
+      <h2 class="dolor-h">¿Te pasa algo de esto?</h2>
+      <ul class="dolores">
+        <li><a class="dolor b" href="#web-posicionamiento"><span class="dolor-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span class="dolor-t">Te buscan en Google y sale tu competencia</span><span class="dolor-s">Posicionamiento mes a mes <b aria-hidden="true">→</b></span></a></li>
+        <li><a class="dolor o" href="/servicios/webs-para-empresas/"><span class="dolor-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg></span><span class="dolor-t">No tienes web, o la que tienes no te trae llamadas</span><span class="dolor-s">Web profesional en semanas <b aria-hidden="true">→</b></span></a></li>
+        <li><a class="dolor b" href="/servicios/chatbots-whatsapp/"><span class="dolor-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="dolor-t">Te escriben fuera de horario y se van a otro</span><span class="dolor-s">Chatbot de WhatsApp <b aria-hidden="true">→</b></span></a></li>
+        <li><a class="dolor o" href="/servicios/automatizacion-con-ia/"><span class="dolor-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="dolor-t">Se te van las horas copiando datos a mano</span><span class="dolor-s">Automatización de tareas <b aria-hidden="true">→</b></span></a></li>
+      </ul>
+      <p class="dolor-cta"><a href="#contacto" class="btn-primary">Cuéntanos tu caso</a><span>El diagnóstico es gratuito.</span></p>
+    </div>
+  </section>
+
   <section class="producto" id="web-posicionamiento" aria-labelledby="producto-titulo">
     <style>.producto{padding:96px 0 40px}.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.prod-card{padding:34px 30px}.prod-card h3{font-size:1.45rem;margin:6px 0 8px}.prod-when{font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#1d4ed8}.prod-card ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}.prod-card li{display:flex;gap:10px;align-items:flex-start;color:var(--text3)}.prod-card li svg{flex:none;margin-top:4px;color:#059669}.prod-note{max-width:720px;margin:28px auto 0;text-align:center;color:var(--text3)}.prod-ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:24px}@media(max-width:820px){.producto{padding:64px 0 24px}.prod-grid{grid-template-columns:1fr}}</style>
     <div class="section-container">
@@ -4414,11 +4444,6 @@ html body main section:not(.hero):not(.viaje):not(.manifiesto){padding-top:68px;
         <a href="#contacto" class="btn-primary btn-glow">Pedir diagnóstico gratuito</a>
         <a href="/servicios/webs-para-empresas/" class="btn-outline">Ver el servicio completo</a>
       </div>
-      <div class="otros reveal">
-        <style>.otros{margin-top:64px}.otros h3{text-align:center;font-size:1.45rem;margin-bottom:22px}.otros-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.otro-card{display:flex;flex-direction:column;gap:8px;padding:22px 20px;text-decoration:none;color:var(--text)}.otro-card span{color:var(--text3);font-size:.94rem;flex:1}.otro-card em{font-style:normal;font-weight:700;color:#1d4ed8;font-size:.9rem}.otro-card:hover{border-color:#3B82F6}@media(max-width:900px){.otros-grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.otros-grid{grid-template-columns:1fr}}</style>
-        <h3>Y si tu negocio necesita más, también lo hacemos</h3>
-        <div class="otros-grid"><a class="otro-card glass-card" href="/servicios/automatizacion-con-ia/"><video data-auto muted loop playsinline preload="auto" width="560" height="308" poster="/media/video/acc-auto.webp" aria-hidden="true"><source src="/media/video/acc-auto.mp4" type="video/mp4"></video><strong>Automatización de procesos</strong><span>Facturas, presupuestos, informes y tareas repetidas hechas solas.</span><em>Ver más →</em></a><a class="otro-card glass-card" href="/servicios/chatbots-whatsapp/"><video data-auto muted loop playsinline preload="auto" width="560" height="308" poster="/media/video/acc-chat.webp" aria-hidden="true"><source src="/media/video/acc-chat.mp4" type="video/mp4"></video><strong>Chatbots de WhatsApp</strong><span>Respuesta a tus clientes a cualquier hora, con paso a una persona.</span><em>Ver más →</em></a><a class="otro-card glass-card" href="/casos/automatizacion-empresa-electricidad-ia/"><video data-auto muted loop playsinline preload="auto" width="560" height="308" poster="/media/video/acc-app.webp" aria-hidden="true"><source src="/media/video/acc-app.mp4" type="video/mp4"></video><strong>Apps para tu equipo</strong><span>Partes de trabajo desde el móvil, con la marca de tu empresa.</span><em>Ver más →</em></a><a class="otro-card glass-card" href="/soluciones-para-instaladores/"><video data-auto muted loop playsinline preload="auto" width="560" height="308" poster="/media/video/acc-inst.webp" aria-hidden="true"><source src="/media/video/acc-inst.mp4" type="video/mp4"></video><strong>Soluciones para instaladores</strong><span>Web, presupuestos y documentación para empresas de oficios.</span><em>Ver más →</em></a></div><p class="acc-nota">Vídeos ilustrativos generados con IA.</p>
-      </div>
     </div>
   </section>
 
@@ -4429,6 +4454,7 @@ html body main section:not(.hero):not(.viaje):not(.manifiesto){padding-top:68px;
         <h2 class="section-title">Esto no es una maqueta. <span class="gradient-text">Ya funciona cada día</span></h2>
         <p class="section-subtitle">Proyectos reales que hemos construido para clientes reales — sin humo, con su marca.</p>
       </div>
+      <div class="casos-fila">
       <div class="case-wrapper reveal reveal-delay-1">
         <div class="case-logo-card is-dark">
           <img src="/media/casos/fishzone/logo-fishzone.png" width="96" height="96" loading="lazy" decoding="async" alt="Logo de FishZone, medallón dorado" />
@@ -4473,175 +4499,16 @@ html body main section:not(.hero):not(.viaje):not(.manifiesto){padding-top:68px;
           <a href="/casos/automatizacion-empresa-electricidad-ia/" class="btn-primary">Ver el caso completo →</a>
         </div>
       </div>
+      </div>
 
     </div>
   </section>
 
   <!-- SOCIAL PROOF -->
-  <section class="social-proof" id="social-proof">
-    <div class="section-container">
-      <h2 class="dolor-h">¿Te pasa algo de esto?</h2>
-      <ul class="dolores">
-        <li><a class="dolor b" href="#web-posicionamiento"><span class="dolor-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span class="dolor-t">Te buscan en Google y sale tu competencia</span><span class="dolor-s">Posicionamiento mes a mes <b aria-hidden="true">→</b></span></a></li>
-        <li><a class="dolor o" href="/servicios/webs-para-empresas/"><span class="dolor-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg></span><span class="dolor-t">No tienes web, o la que tienes no te trae llamadas</span><span class="dolor-s">Web profesional en semanas <b aria-hidden="true">→</b></span></a></li>
-        <li><a class="dolor b" href="/servicios/chatbots-whatsapp/"><span class="dolor-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="dolor-t">Te escriben fuera de horario y se van a otro</span><span class="dolor-s">Chatbot de WhatsApp <b aria-hidden="true">→</b></span></a></li>
-        <li><a class="dolor o" href="/servicios/automatizacion-con-ia/"><span class="dolor-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="dolor-t">Se te van las horas copiando datos a mano</span><span class="dolor-s">Automatización de tareas <b aria-hidden="true">→</b></span></a></li>
-      </ul>
-      <p class="dolor-cta"><a href="#contacto" class="btn-primary">Cuéntanos tu caso</a><span>El diagnóstico es gratuito.</span></p>
-    </div>
-  </section>
 
   <!-- MARQUEE STRIP -->
 
   <!-- SERVICIOS -->
-  <section class="servicios" id="servicios" aria-label="Servicios de automatización">
-    <div class="section-container">
-      <div class="split">
-      <div class="section-header reveal">
-        <span class="section-tag">TAMBIÉN HACEMOS</span>
-        <h2 class="section-title">Cuando tu web ya trae contactos, <span class="gradient-text">automatizamos el resto</span></h2>
-        <p class="section-subtitle">Automatización y chatbots para que ningún contacto se quede sin respuesta
-          y tu equipo pierda menos tiempo en tareas repetidas.</p>
-      </div>
-      <figure class="split-media reveal"><video data-auto muted loop playsinline preload="auto" width="1280" height="704" poster="/media/video/furgoneta.webp" aria-label="Instalador cargando una bobina de cable en su furgoneta por la mañana"><source src="/media/video/furgoneta-m.mp4" type="video/mp4" media="(max-width: 700px)"><source src="/media/video/furgoneta.mp4" type="video/mp4"></video><figcaption>Vídeo ilustrativo generado con IA</figcaption></figure>
-      </div>
-      <div class="services-grid">
-
-        <div class="service-card-flip reveal" tabindex="0" role="button" aria-label="Adiós a las tareas repetitivas — pulsa para ver detalles">
-          <div class="service-card-inner">
-            <div class="service-card-front">
-              <div class="svc-anim" aria-hidden="true"><svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid meet" focusable="false"><path d="M-10 116H310" stroke="#3B82F6" stroke-opacity=".25" stroke-width="2" stroke-dasharray="7 7" class="sa-dash"/><g class="sa-in" style="animation-delay:-0.0s"><rect x="20" y="64" width="46" height="56" rx="6" fill="#fff" stroke="#CBD5E1"/><rect x="28" y="76" width="30" height="4" rx="2" fill="#CBD5E1" /><rect x="28" y="86" width="22" height="4" rx="2" fill="#CBD5E1" /><rect x="28" y="96" width="28" height="4" rx="2" fill="#CBD5E1" /></g><g class="sa-out" style="animation-delay:-0.0s"><rect x="178" y="64" width="46" height="56" rx="6" fill="#fff" stroke="#CBD5E1"/><rect x="186" y="76" width="30" height="4" rx="2" fill="#CBD5E1" /><rect x="186" y="86" width="22" height="4" rx="2" fill="#CBD5E1" /><rect x="186" y="96" width="28" height="4" rx="2" fill="#CBD5E1" /><circle cx="220" cy="68" r="9" fill="#10B981"/><path d="M216 68l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g class="sa-in" style="animation-delay:-1.2s"><rect x="20" y="64" width="46" height="56" rx="6" fill="#fff" stroke="#CBD5E1"/><rect x="28" y="76" width="30" height="4" rx="2" fill="#CBD5E1" /><rect x="28" y="86" width="22" height="4" rx="2" fill="#CBD5E1" /><rect x="28" y="96" width="28" height="4" rx="2" fill="#CBD5E1" /></g><g class="sa-out" style="animation-delay:-1.2s"><rect x="178" y="64" width="46" height="56" rx="6" fill="#fff" stroke="#CBD5E1"/><rect x="186" y="76" width="30" height="4" rx="2" fill="#CBD5E1" /><rect x="186" y="86" width="22" height="4" rx="2" fill="#CBD5E1" /><rect x="186" y="96" width="28" height="4" rx="2" fill="#CBD5E1" /><circle cx="220" cy="68" r="9" fill="#10B981"/><path d="M216 68l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g class="sa-in" style="animation-delay:-2.4s"><rect x="20" y="64" width="46" height="56" rx="6" fill="#fff" stroke="#CBD5E1"/><rect x="28" y="76" width="30" height="4" rx="2" fill="#CBD5E1" /><rect x="28" y="86" width="22" height="4" rx="2" fill="#CBD5E1" /><rect x="28" y="96" width="28" height="4" rx="2" fill="#CBD5E1" /></g><g class="sa-out" style="animation-delay:-2.4s"><rect x="178" y="64" width="46" height="56" rx="6" fill="#fff" stroke="#CBD5E1"/><rect x="186" y="76" width="30" height="4" rx="2" fill="#CBD5E1" /><rect x="186" y="86" width="22" height="4" rx="2" fill="#CBD5E1" /><rect x="186" y="96" width="28" height="4" rx="2" fill="#CBD5E1" /><circle cx="220" cy="68" r="9" fill="#10B981"/><path d="M216 68l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="120" y="62" width="60" height="60" rx="18" fill="#fff" stroke="#3B82F6" stroke-width="1.5"/><g transform="translate(0 0)"><g class="sa-spin"><rect x="146" y="58" width="8" height="14" rx="3" fill="#3B82F6" transform="rotate(0 150 92)"/><rect x="146" y="58" width="8" height="14" rx="3" fill="#3B82F6" transform="rotate(45 150 92)"/><rect x="146" y="58" width="8" height="14" rx="3" fill="#3B82F6" transform="rotate(90 150 92)"/><rect x="146" y="58" width="8" height="14" rx="3" fill="#3B82F6" transform="rotate(135 150 92)"/><rect x="146" y="58" width="8" height="14" rx="3" fill="#3B82F6" transform="rotate(180 150 92)"/><rect x="146" y="58" width="8" height="14" rx="3" fill="#3B82F6" transform="rotate(225 150 92)"/><rect x="146" y="58" width="8" height="14" rx="3" fill="#3B82F6" transform="rotate(270 150 92)"/><rect x="146" y="58" width="8" height="14" rx="3" fill="#3B82F6" transform="rotate(315 150 92)"/><circle cx="150" cy="92" r="24" fill="#3B82F6"/><circle cx="150" cy="92" r="9" fill="#fff"/></g></g></svg></div>
-              <div class="service-overlay">
-                <h3>Adiós a las tareas repetitivas</h3>
-              </div>
-            </div>
-            <div class="service-card-back glass-card">
-              <div class="back-icon"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></div>
-              <h3>Adiós a las tareas repetitivas</h3>
-              <p>Todo lo que tu equipo hace una y otra vez — emails, formularios, actualizaciones — lo hacemos
-                automático. Tu equipo se enfoca en lo que de verdad importa.</p>
-              <div class="service-features">
-                <span class="feature-tag">Sin errores humanos</span>
-                <span class="feature-tag">Disponible 24/7</span>
-                <span class="feature-tag">Resultados inmediatos</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="service-card-flip reveal reveal-delay-1" tabindex="0" role="button" aria-label="Atiende clientes aunque estés dormido — pulsa para ver detalles">
-          <div class="service-card-inner">
-            <div class="service-card-front">
-              <div class="svc-anim" aria-hidden="true"><svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid meet" focusable="false"><path d="M258 24a22 22 0 1 0 14 38 18 18 0 0 1-14-38z" fill="#FBBF24" class="sa-float"/><circle cx="40" cy="30" r="2.5" fill="#3B82F6" class="sa-twinkle" style="animation-delay:-0.0s"/><circle cx="92" cy="18" r="2.5" fill="#3B82F6" class="sa-twinkle" style="animation-delay:-0.7s"/><circle cx="205" cy="20" r="2.5" fill="#3B82F6" class="sa-twinkle" style="animation-delay:-1.4s"/><circle cx="228" cy="70" r="2.5" fill="#3B82F6" class="sa-twinkle" style="animation-delay:-2.0999999999999996s"/><circle cx="20" cy="78" r="2.5" fill="#3B82F6" class="sa-twinkle" style="animation-delay:-2.8s"/><g class="sa-msg1"><rect x="34" y="46" width="140" height="30" rx="15" fill="#fff" /><rect x="50" y="56" width="100" height="4" rx="2" fill="#94A3B8" /><rect x="50" y="64" width="76" height="4" rx="2" fill="#94A3B8" /></g><g class="sa-msg2"><rect x="112" y="84" width="158" height="30" rx="15" fill="#3B82F6" /><rect x="128" y="94" width="118" height="4" rx="2" fill="#DBEAFE" /><rect x="128" y="102" width="94" height="4" rx="2" fill="#DBEAFE" /></g><g class="sa-typing"><rect x="34" y="122" width="62" height="24" rx="12" fill="#fff" /><circle cx="52" cy="134" r="3.5" fill="#94A3B8" class="sa-hop" style="animation-delay:-1.0s"/><circle cx="65" cy="134" r="3.5" fill="#94A3B8" class="sa-hop" style="animation-delay:-0.8200000000000001s"/><circle cx="78" cy="134" r="3.5" fill="#94A3B8" class="sa-hop" style="animation-delay:-0.64s"/></g><g class="sa-msg3"><circle cx="252" cy="134" r="11" fill="#10B981"/><path d="M248 134l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
-              <div class="service-overlay">
-                <h3>Atiende clientes aunque estés dormido</h3>
-              </div>
-            </div>
-            <div class="service-card-back glass-card">
-              <div class="back-icon"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><path d="M8 16h.01M16 16h.01"/></svg></div>
-              <h3>Atiende clientes aunque estés dormido</h3>
-              <p>Un asistente virtual inteligente que responde dudas, agenda citas y resuelve consultas por WhatsApp o
-                tu web — las 24 horas, los 7 días de la semana.</p>
-              <div class="service-features">
-                <span class="feature-tag">WhatsApp</span>
-                <span class="feature-tag">Web Chat</span>
-                <span class="feature-tag">Sin esperas</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="service-card-flip reveal reveal-delay-2" tabindex="0" role="button" aria-label="Sabe qué funciona en tu negocio — pulsa para ver detalles">
-          <div class="service-card-inner">
-            <div class="service-card-front">
-              <div class="svc-anim" aria-hidden="true"><svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid meet" focusable="false"><path d="M30 40H270" stroke="#94A3B8" stroke-opacity=".25"/><path d="M30 70H270" stroke="#94A3B8" stroke-opacity=".25"/><path d="M30 100H270" stroke="#94A3B8" stroke-opacity=".25"/><path d="M30 130H270" stroke="#94A3B8" stroke-opacity=".25"/><rect x="44" y="106" width="22" height="34" rx="5" fill="#3B82F6" class="sa-bar" opacity="0.45" style="animation-delay:0.0s"/><rect x="82" y="88" width="22" height="52" rx="5" fill="#3B82F6" class="sa-bar" opacity="0.56" style="animation-delay:0.12s"/><rect x="120" y="96" width="22" height="44" rx="5" fill="#3B82F6" class="sa-bar" opacity="0.67" style="animation-delay:0.24s"/><rect x="158" y="70" width="22" height="70" rx="5" fill="#3B82F6" class="sa-bar" opacity="0.78" style="animation-delay:0.36s"/><rect x="196" y="78" width="22" height="62" rx="5" fill="#3B82F6" class="sa-bar" opacity="0.89" style="animation-delay:0.48s"/><rect x="234" y="44" width="22" height="96" rx="5" fill="#F97316" class="sa-bar" opacity="1.00" style="animation-delay:0.6s"/><path pathLength="1" d="M55 96L93 80 131 86 169 58 207 66 245 30" fill="none" stroke="#F97316" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="sa-draw"/><circle cx="245" cy="30" r="6" fill="#F97316" class="sa-ping"/><circle cx="245" cy="30" r="4" fill="#F97316"/></svg></div>
-              <div class="service-overlay">
-                <h3>Sabe qué funciona en tu negocio</h3>
-              </div>
-            </div>
-            <div class="service-card-back glass-card">
-              <div class="back-icon"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></div>
-              <h3>Sabe qué funciona en tu negocio</h3>
-              <p>Te mostramos en una pantalla simple qué está vendiendo, qué no y por qué. Sin necesidad de ser
-                matemático ni experto en datos.</p>
-              <div class="service-features">
-                <span class="feature-tag">Informes automáticos</span>
-                <span class="feature-tag">Alertas clave</span>
-                <span class="feature-tag">Fácil de entender</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="service-card-flip reveal reveal-delay-1" tabindex="0" role="button" aria-label="Consigue clientes mientras trabajas — pulsa para ver detalles">
-          <div class="service-card-inner">
-            <div class="service-card-front">
-              <div class="svc-anim" aria-hidden="true"><svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid meet" focusable="false"><circle cx="150" cy="88" r="28" fill="none" stroke="#3B82F6" stroke-opacity=".22"/><circle cx="150" cy="88" r="54" fill="none" stroke="#3B82F6" stroke-opacity=".22"/><circle cx="150" cy="88" r="80" fill="none" stroke="#3B82F6" stroke-opacity=".22"/><g class="sa-sweep"><circle cx="150" cy="88" r="80" fill="none"/><path d="M150 88L150 8A80 80 0 0 1 219 48Z" fill="#3B82F6" opacity=".2"/></g><g class="sa-pull" style="--x:-104px;--y:-44px;animation-delay:-0.0s"><circle cx="150" cy="88" r="12" fill="#fff" stroke="#F97316" stroke-width="1.5"/><circle cx="150" cy="84" r="3.5" fill="#F97316"/><path d="M143 95a7 6 0 0 1 14 0z" fill="#F97316"/></g><g class="sa-pull" style="--x:100px;--y:-52px;animation-delay:-0.9s"><circle cx="150" cy="88" r="12" fill="#fff" stroke="#F97316" stroke-width="1.5"/><circle cx="150" cy="84" r="3.5" fill="#F97316"/><path d="M143 95a7 6 0 0 1 14 0z" fill="#F97316"/></g><g class="sa-pull" style="--x:-92px;--y:46px;animation-delay:-1.8s"><circle cx="150" cy="88" r="12" fill="#fff" stroke="#F97316" stroke-width="1.5"/><circle cx="150" cy="84" r="3.5" fill="#F97316"/><path d="M143 95a7 6 0 0 1 14 0z" fill="#F97316"/></g><g class="sa-pull" style="--x:112px;--y:34px;animation-delay:-2.7s"><circle cx="150" cy="88" r="12" fill="#fff" stroke="#F97316" stroke-width="1.5"/><circle cx="150" cy="84" r="3.5" fill="#F97316"/><path d="M143 95a7 6 0 0 1 14 0z" fill="#F97316"/></g><g class="sa-pull" style="--x:-30px;--y:-76px;animation-delay:-3.6s"><circle cx="150" cy="88" r="12" fill="#fff" stroke="#F97316" stroke-width="1.5"/><circle cx="150" cy="84" r="3.5" fill="#F97316"/><path d="M143 95a7 6 0 0 1 14 0z" fill="#F97316"/></g><circle cx="150" cy="88" r="18" fill="#3B82F6" class="sa-beat"/><path d="M142 88l6 6 11-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-              <div class="service-overlay">
-                <h3>Consigue clientes mientras trabajas</h3>
-              </div>
-            </div>
-            <div class="service-card-back glass-card">
-              <div class="back-icon"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></div>
-              <h3>Consigue clientes mientras trabajas</h3>
-              <p>Enviamos emails de seguimiento, publicamos en redes sociales y contactamos a tus leads de forma
-                automática. Tú solo cierras la venta.</p>
-              <div class="service-features">
-                <span class="feature-tag">Emails automáticos</span>
-                <span class="feature-tag">Redes sociales</span>
-                <span class="feature-tag">Más ventas</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="service-card-flip reveal reveal-delay-2" tabindex="0" role="button" aria-label="Olvídate de picar datos a mano — pulsa para ver detalles">
-          <div class="service-card-inner">
-            <div class="service-card-front">
-              <div class="svc-anim" aria-hidden="true"><svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid meet" focusable="false"><rect x="32" y="30" width="78" height="112" rx="8" fill="#fff" stroke="#CBD5E1"/><rect x="44" y="42" width="36" height="7" rx="3" fill="#3B82F6" /><rect x="44" y="60" width="54" height="4" rx="2" fill="#CBD5E1" /><rect x="44" y="72" width="44" height="4" rx="2" fill="#CBD5E1" /><rect x="44" y="84" width="34" height="4" rx="2" fill="#CBD5E1" /><rect x="44" y="96" width="54" height="4" rx="2" fill="#CBD5E1" /><rect x="44" y="108" width="44" height="4" rx="2" fill="#CBD5E1" /><rect x="44" y="120" width="34" height="4" rx="2" fill="#CBD5E1" /><g class="sa-scan"><rect x="28" y="30" width="86" height="3" rx="1.5" fill="#F97316" /><rect x="28" y="33" width="86" height="14" rx="0" fill="#F97316" opacity=".14"/></g><rect x="170" y="40" width="108" height="94" rx="8" fill="#fff" stroke="#CBD5E1"/><rect x="170" y="40" width="108" height="20" rx="8" fill="#3B82F6" /><rect x="177" y="68" width="28" height="13" rx="3" fill="#DBEAFE" class="sa-cell" style="animation-delay:0.00s"/><rect x="210" y="68" width="28" height="13" rx="3" fill="#DBEAFE" class="sa-cell" style="animation-delay:0.22s"/><rect x="243" y="68" width="28" height="13" rx="3" fill="#DBEAFE" class="sa-cell" style="animation-delay:0.44s"/><rect x="177" y="89" width="28" height="13" rx="3" fill="#DBEAFE" class="sa-cell" style="animation-delay:0.66s"/><rect x="210" y="89" width="28" height="13" rx="3" fill="#DBEAFE" class="sa-cell" style="animation-delay:0.88s"/><rect x="243" y="89" width="28" height="13" rx="3" fill="#DBEAFE" class="sa-cell" style="animation-delay:1.10s"/><rect x="177" y="110" width="28" height="13" rx="3" fill="#DBEAFE" class="sa-cell" style="animation-delay:1.32s"/><rect x="210" y="110" width="28" height="13" rx="3" fill="#DBEAFE" class="sa-cell" style="animation-delay:1.54s"/><rect x="243" y="110" width="28" height="13" rx="3" fill="#DBEAFE" class="sa-cell" style="animation-delay:1.76s"/><rect x="98" y="62" width="18" height="8" rx="4" fill="#F97316" class="sa-fly" style="animation-delay:-0.0s"/><rect x="98" y="86" width="18" height="8" rx="4" fill="#F97316" class="sa-fly" style="animation-delay:-0.8s"/><rect x="98" y="110" width="18" height="8" rx="4" fill="#F97316" class="sa-fly" style="animation-delay:-1.6s"/></svg></div>
-              <div class="service-overlay">
-                <h3>Olvídate de picar datos a mano</h3>
-              </div>
-            </div>
-            <div class="service-card-back glass-card">
-              <div class="back-icon"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
-              <h3>Olvídate de picar datos a mano</h3>
-              <p>La IA lee tus facturas, contratos y formularios, extrae la información importante y la guarda donde
-                toca. Sin tocar un teclado.</p>
-              <div class="service-features">
-                <span class="feature-tag">Facturas</span>
-                <span class="feature-tag">Contratos</span>
-                <span class="feature-tag">Cero errores</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="service-card-flip reveal reveal-delay-3" tabindex="0" role="button" aria-label="Que tus herramientas hablen entre sí — pulsa para ver detalles">
-          <div class="service-card-inner">
-            <div class="service-card-front">
-              <div class="svc-anim" aria-hidden="true"><svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid meet" focusable="false"><path d="M52 38L150 88" stroke="#3B82F6" stroke-opacity=".3" stroke-width="2"/><path pathLength="1" d="M52 38L150 88" stroke="#3B82F6" stroke-width="4" stroke-linecap="round" class="sa-pulse" style="animation-delay:-0.0s"/><g class="sa-float" style="animation-delay:-0.0s"><rect x="34" y="23" width="36" height="30" rx="9" fill="#fff" stroke="#3B82F6" stroke-width="1.5"/><circle cx="52" cy="38" r="7" fill="#3B82F6"/></g><path d="M248 38L150 88" stroke="#F97316" stroke-opacity=".3" stroke-width="2"/><path pathLength="1" d="M248 38L150 88" stroke="#F97316" stroke-width="4" stroke-linecap="round" class="sa-pulse" style="animation-delay:-0.5s"/><g class="sa-float" style="animation-delay:-0.8s"><rect x="230" y="23" width="36" height="30" rx="9" fill="#fff" stroke="#F97316" stroke-width="1.5"/><circle cx="248" cy="38" r="7" fill="#F97316"/></g><path d="M40 130L150 88" stroke="#10B981" stroke-opacity=".3" stroke-width="2"/><path pathLength="1" d="M40 130L150 88" stroke="#10B981" stroke-width="4" stroke-linecap="round" class="sa-pulse" style="animation-delay:-1.0s"/><g class="sa-float" style="animation-delay:-1.6s"><rect x="22" y="115" width="36" height="30" rx="9" fill="#fff" stroke="#10B981" stroke-width="1.5"/><circle cx="40" cy="130" r="7" fill="#10B981"/></g><path d="M260 130L150 88" stroke="#8B5CF6" stroke-opacity=".3" stroke-width="2"/><path pathLength="1" d="M260 130L150 88" stroke="#8B5CF6" stroke-width="4" stroke-linecap="round" class="sa-pulse" style="animation-delay:-1.5s"/><g class="sa-float" style="animation-delay:-2.4000000000000004s"><rect x="242" y="115" width="36" height="30" rx="9" fill="#fff" stroke="#8B5CF6" stroke-width="1.5"/><circle cx="260" cy="130" r="7" fill="#8B5CF6"/></g><path d="M150 16L150 88" stroke="#0EA5E9" stroke-opacity=".3" stroke-width="2"/><path pathLength="1" d="M150 16L150 88" stroke="#0EA5E9" stroke-width="4" stroke-linecap="round" class="sa-pulse" style="animation-delay:-2.0s"/><g class="sa-float" style="animation-delay:-3.2s"><rect x="132" y="1" width="36" height="30" rx="9" fill="#fff" stroke="#0EA5E9" stroke-width="1.5"/><circle cx="150" cy="16" r="7" fill="#0EA5E9"/></g><circle cx="150" cy="88" r="26" fill="#3B82F6" class="sa-ping"/><circle cx="150" cy="88" r="24" fill="#3B82F6"/><g class="sa-spin"><circle cx="150" cy="88" r="13" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="22 8"/></g></svg></div>
-              <div class="service-overlay">
-                <h3>Que tus herramientas hablen entre sí</h3>
-              </div>
-            </div>
-            <div class="service-card-back glass-card">
-              <div class="back-icon"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
-              <h3>Que tus herramientas hablen entre sí</h3>
-              <p>Conectamos tu tienda online, tu email, tu contabilidad y tu atención al cliente para que funcionen
-                juntos de forma coordinada y automática — sin que tengas que mover un dedo.</p>
-              <div class="service-features">
-                <span class="feature-tag">Todo conectado</span>
-                <span class="feature-tag">Sin duplicados</span>
-                <span class="feature-tag">Ahorro de tiempo</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
 
   <!-- RESULTADOS -->
 
@@ -4665,308 +4532,10 @@ html body main section:not(.hero):not(.viaje):not(.manifiesto){padding-top:68px;
   <!-- FAQ -->
 
   <!-- FOOTER -->
-  <details class="mas-auto" id="mas-automatizacion">
-    <summary><span>Ver más sobre automatización</span><small>Resultados, inteligencia artificial, herramientas y antes y después</small></summary>
-  <section class="resultados" id="resultados" aria-label="Resultados">
-    <div class="section-container">
-      <div class="split split-flip">
-      <div class="section-header reveal">
-        <span class="section-tag">POTENCIAL DE MEJORA</span>
-        <h2 class="section-title">Lo que la automatización <span class="gradient-text">puede hacer por ti</span></h2>
-        <p class="section-subtitle" style="margin-top:8px;font-size:0.85rem;color:var(--text4)">Estimaciones basadas en datos del sector de automatización empresarial (McKinsey, Zapier State of Business Automation 2024)</p>
-      </div>
-      <figure class="split-media reveal"><video data-auto muted loop playsinline preload="auto" width="1280" height="704" poster="/media/video/panaderia.webp" aria-label="Panadera atendiendo su horno mientras el negocio sigue funcionando"><source src="/media/video/panaderia-m.mp4" type="video/mp4" media="(max-width: 700px)"><source src="/media/video/panaderia.mp4" type="video/mp4"></video><figcaption>Vídeo ilustrativo generado con IA</figcaption></figure>
-      </div>
-      <div class="results-grid">
-        <div class="result-card glass-card reveal">
-          <div class="result-icon" aria-hidden="true"></div>
-          <div class="result-num"><span class="counter" data-target="80" aria-live="polite" aria-label="80 por ciento">0</span>%</div>
-          <div class="result-label">reducción de tareas manuales</div>
-          <div class="result-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="80%">
-            <div class="result-bar-fill" style="width:80%"></div>
-          </div>
-        </div>
-        <div class="result-card glass-card reveal reveal-delay-1">
-          <div class="result-icon" aria-hidden="true"></div>
-          <div class="result-num"><span class="counter" data-target="40" aria-live="polite" aria-label="40 por ciento">0</span>%</div>
-          <div class="result-label">ahorro en costes operativos</div>
-          <div class="result-bar" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" aria-label="40%">
-            <div class="result-bar-fill" style="width:40%"></div>
-          </div>
-        </div>
-        <div class="result-card glass-card reveal reveal-delay-2">
-          <div class="result-icon" aria-hidden="true"></div>
-          <div class="result-num"><span class="counter" data-target="3" aria-live="polite" aria-label="3 veces más">0</span>x</div>
-          <div class="result-label">más productividad del equipo</div>
-          <div class="result-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="75%">
-            <div class="result-bar-fill" style="width:75%"></div>
-          </div>
-        </div>
-        <div class="result-card glass-card reveal reveal-delay-3">
-          <div class="result-icon" aria-hidden="true"></div>
-          <div class="result-num"><span class="counter" data-target="72" aria-live="polite" aria-label="72 horas">0</span>h</div>
-          <div class="result-label">primera automatización sencilla (los proyectos completos, según alcance)</div>
-          <div class="result-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="60%">
-            <div class="result-bar-fill" style="width:60%"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="ia-section" id="ia" aria-label="Cómo usamos Inteligencia Artificial">
-    <div class="section-container">
-      <div class="split">
-      <div class="section-header reveal">
-        <span class="section-tag">INTELIGENCIA ARTIFICIAL</span>
-        <h2 class="section-title">Cómo la IA <span class="gradient-text">potencia tu negocio</span></h2>
-        <p class="section-subtitle">No es magia. Es tecnología bien aplicada. Aquí te explicamos cómo usamos inteligencia artificial e integraciones en tus automatizaciones.</p>
-      </div>
-      <figure class="split-media reveal"><video id="v-noche" data-auto muted loop playsinline preload="auto" width="1280" height="704" poster="/media/video/mensaje-de-noche.webp" aria-label="Un móvil recibe un mensaje en el mostrador de una clínica cerrada por la noche: el momento en que un asistente de WhatsApp puede responder por ti."><source src="/media/video/mensaje-de-noche-m.mp4" type="video/mp4" media="(max-width: 700px)"><source src="/media/video/mensaje-de-noche.mp4" type="video/mp4"></video><figcaption>Un mensaje a las once de la noche: un <a href="/servicios/chatbots-whatsapp/">asistente de WhatsApp</a> puede contestarlo. Vídeo generado con IA.</figcaption></figure>
-      </div>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Un mensaje que llega fuera de horario", "description": "Un móvil recibe un mensaje en el mostrador de una clínica cerrada por la noche: el momento en que un asistente de WhatsApp puede responder por ti.", "thumbnailUrl": "https://one-agency.es/media/video/mensaje-de-noche.webp", "contentUrl": "https://one-agency.es/media/video/mensaje-de-noche.mp4", "uploadDate": "2026-12-19T12:00:00+01:00", "duration": "PT10S"}</script>
-      <div class="ia-grid reveal reveal-delay-1">
-        <div class="ia-card">
-          <h3>Procesamiento de Lenguaje</h3>
-          <p><strong>Qué hacemos:</strong> Generamos emails personalizados, respuestas automáticas, resúmenes de documentos, clasificación inteligente de datos.</p>
-          <p class="ia-example"><strong>Ejemplo:</strong> Un cliente recibe 100 mails diarios. La IA los clasifica, responde los frecuentes y agrupa los urgentes.</p>
-        </div>
-        <div class="ia-card ia-card-orange">
-          <h3>Visión por Computadora</h3>
-          <p><strong>Qué hacemos:</strong> Extracción de datos de documentos (facturas, recibos), validación de imágenes, análisis de formularios.</p>
-          <p class="ia-example"><strong>Ejemplo:</strong> Procesas 50 facturas/día. La IA extrae datos (monto, fecha, proveedor) automáticamente.</p>
-        </div>
-        <div class="ia-card">
-          <h3>Análisis Predictivo</h3>
-          <p><strong>Qué hacemos:</strong> Predicción de comportamiento de clientes, detección de anomalías, recomendaciones inteligentes.</p>
-          <p class="ia-example"><strong>Ejemplo:</strong> Identifica qué clientes van a abandonar. Automáticamente les envía una oferta personalizada.</p>
-        </div>
-      </div>
-      <div class="ia-bottom-banner">
-        <p>La IA no reemplaza a tu equipo. <strong>Lo empodera.</strong> Eliminamos lo repetitivo, dejamos lo creativo para humanos.</p>
-      </div>
-    </div>
-  </section>
-  <section class="tools-section" id="herramientas" aria-label="Herramientas que usamos para automatizar tu negocio">
-    <div class="section-container">
-      <div class="section-header reveal">
-        <span class="section-tag">CON QUÉ TRABAJAMOS</span>
-        <h2 class="section-title">Las herramientas que ponemos <span class="gradient-text">a trabajar para ti</span></h2>
-        <p class="section-subtitle">No necesitas saber qué es cada una: nosotros las montamos, las conectamos y las mantenemos. Toca cualquiera para ver, sin tecnicismos, qué hace y qué ganas tú con ella.</p>
-      </div>
 
-      <p class="tools-intro reveal reveal-delay-1">La misma tecnología que usan empresas mucho más grandes, aplicada a tu negocio y a tu presupuesto.</p>
-
-      <div class="tools-wall reveal reveal-delay-1" id="tools-wall">
-        <button type="button" class="tool-chip is-active" style="--b:#EA4B71" data-name="n8n" data-what="El motor que conecta tus aplicaciones y ejecuta los procesos automaticos, paso a paso." data-benefit="Aqui montamos tus flujos: «entra un cliente → se guarda, te avisa y le manda un WhatsApp». Todo solo, sin que nadie tenga que acordarse." aria-expanded="true" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="n8n"><path fill="#EA4B71" d="M21.4737 5.6842c-1.1772 0-2.1663.8051-2.4468 1.8947h-2.8955c-1.235 0-2.289.893-2.492 2.111l-.1038.623a1.263 1.263 0 0 1-1.246 1.0555H11.289c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947s-2.1663.8051-2.4467 1.8947H4.973c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947C1.1311 9.4737 0 10.6047 0 12s1.131 2.5263 2.5263 2.5263c1.1772 0 2.1663-.8051 2.4468-1.8947h1.4223c.2804 1.0896 1.2696 1.8947 2.4467 1.8947 1.1772 0 2.1663-.8051 2.4468-1.8947h1.0008a1.263 1.263 0 0 1 1.2459 1.0555l.1038.623c.203 1.218 1.257 2.111 2.492 2.111h.3692c.2804 1.0895 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263c-1.1772 0-2.1664.805-2.4468 1.8947h-.3692a1.263 1.263 0 0 1-1.246-1.0555l-.1037-.623A2.52 2.52 0 0 0 13.9607 12a2.52 2.52 0 0 0 .821-1.4794l.1038-.623a1.263 1.263 0 0 1 1.2459-1.0555h2.8955c.2805 1.0896 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263m0 1.2632a1.263 1.263 0 0 1 1.2631 1.2631 1.263 1.263 0 0 1-1.2631 1.2632 1.263 1.263 0 0 1-1.2632-1.2632 1.263 1.263 0 0 1 1.2632-1.2631M2.5263 10.7368A1.263 1.263 0 0 1 3.7895 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 1.2632 12a1.263 1.263 0 0 1 1.2631-1.2632m6.3158 0A1.263 1.263 0 0 1 10.1053 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 7.579 12a1.263 1.263 0 0 1 1.2632-1.2632m10.1053 3.7895a1.263 1.263 0 0 1 1.2631 1.2632 1.263 1.263 0 0 1-1.2631 1.2631 1.263 1.263 0 0 1-1.2632-1.2631 1.263 1.263 0 0 1 1.2632-1.2632"/></svg>
-          <span>n8n</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#4285F4" data-name="Google Cloud" data-what="Los servidores de Google donde vive y se ejecuta tu automatizacion, 24/7." data-benefit="La misma infraestructura que usan las grandes marcas: rapida, segura y siempre encendida. No se cae aunque entren cientos de pedidos a la vez." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="Google Cloud"><path fill="#4285F4" d="M12.19 2.38a9.344 9.344 0 0 0-9.234 6.893c.053-.02-.055.013 0 0-3.875 2.551-3.922 8.11-.247 10.941l.006-.007-.007.03a6.717 6.717 0 0 0 4.077 1.356h5.173l.03.03h5.192c6.687.053 9.376-8.605 3.835-12.35a9.365 9.365 0 0 0-2.821-4.552l-.043.043.006-.05A9.344 9.344 0 0 0 12.19 2.38zm-.358 4.146c1.244-.04 2.518.368 3.486 1.15a5.186 5.186 0 0 1 1.862 4.078v.518c3.53-.07 3.53 5.262 0 5.193h-5.193l-.008.009v-.04H6.785a2.59 2.59 0 0 1-1.067-.23h.001a2.597 2.597 0 1 1 3.437-3.437l3.013-3.012A6.747 6.747 0 0 0 8.11 8.24c.018-.01.04-.026.054-.023a5.186 5.186 0 0 1 3.67-1.69z"/></svg>
-          <span>Google Cloud</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#2496ED" data-name="Docker" data-what="La forma de empaquetar tu automatizacion para que funcione igual en cualquier servidor." data-benefit="Nada de «en mi ordenador funcionaba»: lo que probamos es exactamente lo que se pone en marcha. Menos fallos raros y despliegues sin sorpresas." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="Docker"><path fill="#2496ED" d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></svg>
-          <span>Docker</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#F38020" data-name="Cloudflare" data-what="La capa que acelera y protege tu web y tus servicios." data-benefit="Tu web carga mas rapido en todo el mundo y queda protegida frente a ataques y caidas. Mas ventas y menos sustos." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="Cloudflare"><path fill="#F38020" d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></svg>
-          <span>Cloudflare</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#dddddd" data-name="Vercel" data-what="El sitio donde publicamos webs y paneles y se actualizan solos." data-benefit="Cada mejora sale publicada en segundos y sin cortes de servicio. Tu web siempre rapida y al dia." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="Vercel"><path fill="#000000" d="M24 22.525H0l12-21.05 12 21.05z"/></svg>
-          <span>Vercel</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#FF4438" data-name="Redis" data-what="Memoria ultrarrapida para que todo responda al instante y sin atascos." data-benefit="Aunque lleguen muchas peticiones a la vez, las cosas pasan en el orden correcto, sin duplicados ni bloqueos. El cliente nota respuesta inmediata." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="Redis"><path fill="#FF4438" d="M22.71 13.145c-1.66 2.092-3.452 4.483-7.038 4.483-3.203 0-4.397-2.825-4.48-5.12.701 1.484 2.073 2.685 4.214 2.63 4.117-.133 6.94-3.852 6.94-7.239 0-4.05-3.022-6.972-8.268-6.972-3.752 0-8.4 1.428-11.455 3.685C2.59 6.937 3.885 9.958 4.35 9.626c2.648-1.904 4.748-3.13 6.784-3.744C8.12 9.244.886 17.05 0 18.425c.1 1.261 1.66 4.648 2.424 4.648.232 0 .431-.133.664-.365a100.49 100.49 0 0 0 5.54-6.765c.222 3.104 1.748 6.898 6.014 6.898 3.819 0 7.604-2.756 9.33-8.965.2-.764-.73-1.361-1.261-.73zm-4.349-5.013c0 1.959-1.926 2.922-3.685 2.922-.941 0-1.664-.247-2.235-.568 1.051-1.592 2.092-3.225 3.21-4.973 1.972.334 2.71 1.43 2.71 2.619z"/></svg>
-          <span>Redis</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#3FCF8E" data-name="Supabase" data-what="La base de datos donde se guarda ordenada toda tu informacion." data-benefit="Todos tus datos en un solo sitio, encontrables al instante y con copia de seguridad automatica. Se acabaron los Excel sueltos." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="Supabase"><path fill="#3FCF8E" d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"/></svg>
-          <span>Supabase</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#4169E1" data-name="PostgreSQL" data-what="La base de datos profesional que hay debajo de todo." data-benefit="El motor probado que usan bancos y grandes apps. Tus datos integros y rapidos aunque tu negocio crezca mucho." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="PostgreSQL"><path fill="#8CB4FF" d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/></svg>
-          <span>PostgreSQL</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#34A853" data-name="Google Sheets" data-what="La hoja de calculo de siempre, pero conectada a tus automatizaciones." data-benefit="Tu equipo sigue en un Excel normal y el sistema lee y escribe solo. Cero curva de aprendizaje." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="Google Sheets"><path fill="#34A853" d="M11.318 12.545H7.91v-1.909h3.41v1.91zM14.728 0v6h6l-6-6zm1.363 10.636h-3.41v1.91h3.41v-1.91zm0 3.273h-3.41v1.91h3.41v-1.91zM20.727 6.5v15.864c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0h9.318v6.5h6.5zm-3.273 2.773H6.545v7.909h10.91v-7.91zm-6.136 4.636H7.91v1.91h3.41v-1.91z"/></svg>
-          <span>Google Sheets</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#18BFFF" data-name="Airtable" data-what="Una hoja de calculo con superpoderes: base de datos facil de usar." data-benefit="Organiza clientes, inventario o proyectos en tablas visuales que cualquiera entiende, y se conecta al resto sin programar." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="Airtable"><path fill="#18BFFF" d="M11.992 1.966c-.434 0-.87.086-1.28.257L1.779 5.917c-.503.208-.49.908.012 1.116l8.982 3.558a3.266 3.266 0 0 0 2.454 0l8.982-3.558c.503-.196.503-.908.012-1.116l-8.957-3.694a3.255 3.255 0 0 0-1.272-.257zM23.4 8.056a.589.589 0 0 0-.222.045l-10.012 3.877a.612.612 0 0 0-.38.564v8.896a.6.6 0 0 0 .821.552L23.62 18.1a.583.583 0 0 0 .38-.551V8.653a.6.6 0 0 0-.6-.596zM.676 8.095a.644.644 0 0 0-.48.19C.086 8.396 0 8.53 0 8.69v8.355c0 .442.515.737.908.54l6.27-3.006.307-.147 2.969-1.436c.466-.22.43-.908-.061-1.092L.883 8.138a.57.57 0 0 0-.207-.044z"/></svg>
-          <span>Airtable</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#10A37F" data-name="OpenAI (ChatGPT)" data-what="La IA que redacta, resume y entiende texto como una persona." data-benefit="Contesta emails y consultas frecuentes, clasifica lo que entra, resume documentos y atiende dudas con el tono de tu marca, 24/7." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="OpenAI (ChatGPT)"><path fill="#0d0d0d" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>
-          <span>OpenAI (ChatGPT)</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#8E75B2" data-name="Gemini" data-what="La IA de Google, potente leyendo imagenes y documentos." data-benefit="Le pasas facturas, tickets o formularios y saca los datos solos. Y cuando hay muchos datos, te devuelve una decision clara, no una hoja de numeros." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="Gemini"><path fill="#8E75B2" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg>
-          <span>Gemini</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#D97757" data-name="Claude (Anthropic)" data-what="IA muy fiable para tareas que necesitan criterio y precision." data-benefit="La usamos para lo delicado: revisar contratos, seguir protocolos complejos o redactar sin salirse de tus normas. Precision donde un error cuesta dinero." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="Claude (Anthropic)"><path fill="#D97757" d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></svg>
-          <span>Claude (Anthropic)</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#cccccc" data-name="ElevenLabs" data-what="IA que genera voz humana natural a partir de texto." data-benefit="Locuciones para tus videos, mensajes de voz y audios de atencion telefonica en minutos, sin estudio de grabacion." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="ElevenLabs"><path fill="#0d0d0d" d="M4.6035 0v24h4.9317V0zm9.8613 0v24h4.9317V0z"/></svg>
-          <span>ElevenLabs</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#25D366" data-name="WhatsApp" data-what="El canal donde ya estan tus clientes y si abren los mensajes." data-benefit="Confirmaciones de cita, seguimiento de pedidos y respuestas automaticas por WhatsApp. Menos llamadas perdidas y mas ventas cerradas." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="WhatsApp"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-          <span>WhatsApp</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#26A5E4" data-name="Telegram" data-what="Mensajeria que usamos como tu mando a distancia y panel de avisos." data-benefit="Te enteras al momento en el movil de cada venta, incidencia o cliente nuevo. Y si quieres lanzar algo (un informe, un envio), lo pides por chat." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="Telegram"><path fill="#26A5E4" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-          <span>Telegram</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#EA4335" data-name="Gmail / Workspace" data-what="El correo de tu empresa, convertido en un canal automatico." data-benefit="Clasifica, responde y reenvia correos segun reglas y con IA. La bandeja de entrada deja de comerte la manana." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="Gmail / Workspace"><path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
-          <span>Gmail / Workspace</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#ECB22E" data-name="Slack" data-what="El chat interno de tu equipo, tambien como centro de avisos." data-benefit="Cada evento importante (venta, incidencia, tarea) aparece en el canal correcto y tu equipo actua al momento." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="Slack"><path fill="#611F69" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>
-          <span>Slack</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#4285F4" data-name="Google Calendar" data-what="La agenda de Google, conectada a tus procesos." data-benefit="Las reuniones, visitas y recordatorios se crean y actualizan solos. Tu calendario siempre cuadra con la realidad." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="Google Calendar"><path fill="#4285F4" d="M18.316 5.684H24v12.632h-5.684V5.684zM5.684 24h12.632v-5.684H5.684V24zM18.316 5.684V0H1.895A1.894 1.894 0 0 0 0 1.895v16.421h5.684V5.684h12.632zm-7.207 6.25v-.065c.272-.144.5-.349.687-.617s.279-.595.279-.982c0-.379-.099-.72-.3-1.025a2.05 2.05 0 0 0-.832-.714 2.703 2.703 0 0 0-1.197-.257c-.6 0-1.094.156-1.481.467-.386.311-.65.671-.793 1.078l1.085.452c.086-.249.224-.461.413-.633.189-.172.445-.257.767-.257.33 0 .602.088.816.264a.86.86 0 0 1 .322.703c0 .33-.12.589-.36.778-.24.19-.535.284-.886.284h-.567v1.085h.633c.407 0 .748.109 1.02.327.272.218.407.499.407.843 0 .336-.129.614-.387.832s-.565.327-.924.327c-.351 0-.651-.103-.897-.311-.248-.208-.422-.502-.521-.881l-1.096.452c.178.616.505 1.082.977 1.401.472.319.984.478 1.538.477a2.84 2.84 0 0 0 1.293-.291c.382-.193.684-.458.902-.794.218-.336.327-.72.327-1.149 0-.429-.115-.797-.344-1.105a2.067 2.067 0 0 0-.881-.689zm2.093-1.931l.602.913L15 10.045v5.744h1.187V8.446h-.827l-2.158 1.557z"/></svg>
-          <span>Google Calendar</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#4285F4" data-name="Google Drive" data-what="Tus archivos en la nube, conectados a las automatizaciones." data-benefit="Contratos, PDFs y fotos se guardan, nombran y ordenan solos en la carpeta correcta. Se acabo buscar documentos." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="Google Drive"><path fill="#4285F4" d="M12.01 1.485c-2.082 0-3.754.02-3.743.047.01.02 1.708 3.001 3.774 6.62l3.76 6.574h3.76c2.081 0 3.753-.02 3.742-.047-.005-.02-1.708-3.001-3.775-6.62l-3.76-6.574zm-4.76 1.73a789.828 789.861 0 0 0-3.63 6.319L0 15.868l1.89 3.298 1.885 3.297 3.62-6.335 3.618-6.33-1.88-3.287C8.1 4.704 7.255 3.22 7.25 3.214zm2.259 12.653-.203.348c-.114.198-.96 1.672-1.88 3.287a423.93 423.948 0 0 1-1.698 2.97c-.01.026 3.24.042 7.222.042h7.244l1.796-3.157c.992-1.734 1.85-3.23 1.906-3.323l.104-.167h-7.249z"/></svg>
-          <span>Google Drive</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#0467DF" data-name="Meta (IG y Facebook)" data-what="Tus anuncios y mensajes de Instagram y Facebook." data-benefit="Cada persona que deja un comentario, un DM o pincha en un anuncio entra directa en tu sistema y recibe respuesta en segundos. Ningun interesado se enfria." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="Meta (IG y Facebook)"><path fill="#0467DF" d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg>
-          <span>Meta (IG y Facebook)</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#4285F4" data-name="Google Ads" data-what="Los anuncios en el buscador de Google y YouTube." data-benefit="Cada persona que llega desde un anuncio entra en tu sistema y se le hace seguimiento. Sabes que campana te trae clientes de verdad." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="Google Ads"><path fill="#4285F4" d="M3.9998 22.9291C1.7908 22.9291 0 21.1383 0 18.9293s1.7908-3.9998 3.9998-3.9998 3.9998 1.7908 3.9998 3.9998-1.7908 3.9998-3.9998 3.9998zm19.4643-6.0004L15.4632 3.072C14.3586 1.1587 11.9121.5028 9.9988 1.6074S7.4295 5.1585 8.5341 7.0718l8.0009 13.8567c1.1046 1.9133 3.5511 2.5679 5.4644 1.4646 1.9134-1.1046 2.568-3.5511 1.4647-5.4644zM7.5137 4.8438L1.5645 15.1484A4.5 4.5 0 0 1 4 14.4297c2.5597-.0075 4.6248 2.1585 4.4941 4.7148l3.2168-5.5723-3.6094-6.25c-.4499-.7793-.6322-1.6394-.5878-2.4784z"/></svg>
-          <span>Google Ads</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#ff0050" data-name="TikTok" data-what="La red del video corto y su sistema de anuncios." data-benefit="Comentarios, mensajes y leads de TikTok entran en tu embudo automaticamente. No pierdes el tiron de un video viral." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="TikTok"><path fill="#ff2d55" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
-          <span>TikTok</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#FF7A59" data-name="HubSpot" data-what="Un CRM: la agenda inteligente de todos tus clientes y oportunidades." data-benefit="Cada lead entra solo, con su historial y su siguiente paso. Tu comercial deja de perder oportunidades por olvidos." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="HubSpot"><path fill="#FF7A59" d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"/></svg>
-          <span>HubSpot</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#635BFF" data-name="Stripe" data-what="La pasarela que cobra online y gestiona suscripciones." data-benefit="Cobros, facturas y recordatorios de pago automaticos. Menos morosidad y menos tiempo en administracion." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="Stripe"><path fill="#8b85ff" d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.594-7.305h.003z"/></svg>
-          <span>Stripe</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#006BFF" data-name="Calendly" data-what="Reservas de citas sin correos de ida y vuelta." data-benefit="El cliente elige hueco, se crea la reunion y salen los recordatorios solos. Menos ausencias y agenda siempre ordenada." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="Calendly"><path fill="#4d94ff" d="M19.655 14.262c.281 0 .557.023.828.064 0 .005-.005.01-.005.014-.105.267-.234.534-.381.786l-1.219 2.106c-1.112 1.936-3.177 3.127-5.411 3.127h-2.432c-2.23 0-4.294-1.191-5.412-3.127l-1.218-2.106a6.251 6.251 0 0 1 0-6.252l1.218-2.106C6.736 4.832 8.8 3.641 11.035 3.641h2.432c2.23 0 4.294 1.191 5.411 3.127l1.219 2.106c.147.252.271.519.381.786 0 .004.005.009.005.014-.267.041-.543.064-.828.064-1.816 0-2.501-.607-3.291-1.306-.764-.676-1.711-1.517-3.44-1.517h-1.029c-1.251 0-2.387.455-3.2 1.278-.796.805-1.233 1.904-1.233 3.099v1.411c0 1.196.437 2.295 1.233 3.099.813.823 1.949 1.278 3.2 1.278h1.034c1.729 0 2.676-.841 3.439-1.517.791-.703 1.471-1.306 3.287-1.301Zm.005-3.237c.399 0 .794-.036 1.179-.11-.002-.004-.002-.01-.002-.014-.073-.414-.193-.823-.349-1.218.731-.12 1.407-.396 1.986-.819 0-.004-.005-.013-.005-.018-.331-1.085-.832-2.101-1.489-3.03-.649-.915-1.435-1.719-2.331-2.395-1.867-1.398-4.088-2.138-6.428-2.138-1.448 0-2.855.28-4.175.841-1.273.543-2.423 1.315-3.407 2.299S2.878 6.552 2.341 7.83c-.557 1.324-.842 2.726-.842 4.175 0 1.448.281 2.855.842 4.174.542 1.274 1.314 2.423 2.298 3.407s2.129 1.761 3.407 2.299c1.324.556 2.727.841 4.175.841 2.34 0 4.561-.74 6.428-2.137a10.815 10.815 0 0 0 2.331-2.396c.652-.929 1.158-1.949 1.489-3.03 0-.004.005-.014.005-.018-.579-.423-1.255-.699-1.986-.819.161-.395.276-.804.349-1.218.005-.009.005-.014.005-.023.869.166 1.692.506 2.404 1.035.685.505.552 1.075.446 1.416C22.184 20.437 17.619 24 12.221 24c-6.625 0-12-5.375-12-12s5.37-12 12-12c5.398 0 9.963 3.563 11.471 8.464.106.341.239.915-.446 1.421-.717.529-1.535.873-2.404 1.034.128.716.128 1.45 0 2.166-.387-.074-.782-.11-1.182-.11-4.184 0-3.968 2.823-6.736 2.823h-1.029c-1.899 0-3.15-1.357-3.15-3.095v-1.411c0-1.738 1.251-3.094 3.15-3.094h1.034c2.768 0 2.552 2.823 6.731 2.827Z"/></svg>
-          <span>Calendly</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#7AB55C" data-name="Shopify" data-what="La plataforma donde montas y gestionas tu tienda online." data-benefit="Pedidos, stock y avisos al cliente sincronizados con el resto de tu operativa. La tienda se gestiona casi sola." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="Shopify"><path fill="#95c97a" d="M15.337 23.979l7.216-1.561s-2.604-17.613-2.625-17.73c-.018-.116-.114-.192-.211-.192s-1.929-.136-1.929-.136-1.275-1.274-1.439-1.411c-.045-.037-.075-.057-.121-.074l-.914 21.104h.023zM11.71 11.305s-.81-.424-1.774-.424c-1.447 0-1.504.906-1.504 1.141 0 1.232 3.24 1.715 3.24 4.629 0 2.295-1.44 3.76-3.406 3.76-2.354 0-3.54-1.465-3.54-1.465l.646-2.086s1.245 1.066 2.28 1.066c.675 0 .975-.545.975-.932 0-1.619-2.654-1.694-2.654-4.359-.034-2.237 1.571-4.416 4.827-4.416 1.257 0 1.875.361 1.875.361l-.945 2.715-.02.01zM11.17.83c.136 0 .271.038.405.135-.984.465-2.064 1.639-2.508 3.992-.656.213-1.293.405-1.889.578C7.697 3.75 8.951.84 11.17.84V.83zm1.235 2.949v.135c-.754.232-1.583.484-2.394.736.466-1.777 1.333-2.645 2.085-2.971.193.501.309 1.176.309 2.1zm.539-2.234c.694.074 1.141.867 1.429 1.755-.349.114-.735.231-1.158.366v-.252c0-.752-.096-1.371-.271-1.871v.002zm2.992 1.289c-.02 0-.06.021-.078.021s-.289.075-.714.21c-.423-1.233-1.176-2.37-2.508-2.37h-.115C12.135.209 11.669 0 11.265 0 8.159 0 6.675 3.877 6.21 5.846c-1.194.365-2.063.636-2.16.674-.675.213-.694.232-.772.87-.075.462-1.83 14.063-1.83 14.063L15.009 24l.927-21.166z"/></svg>
-          <span>Shopify</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#F22F46" data-name="Twilio" data-what="El sistema para enviar SMS y llamadas automaticas." data-benefit="Confirmaciones y avisos urgentes por SMS, que se leen si o si, sin depender de que abran una app." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="Twilio"><path fill="#F22F46" d="M12 0C5.381-.008.008 5.352 0 11.971V12c0 6.64 5.359 12 12 12 6.64 0 12-5.36 12-12 0-6.641-5.36-12-12-12zm0 20.801c-4.846.015-8.786-3.904-8.801-8.75V12c-.014-4.846 3.904-8.786 8.75-8.801H12c4.847-.014 8.786 3.904 8.801 8.75V12c.015 4.847-3.904 8.786-8.75 8.801H12zm5.44-11.76c0 1.359-1.12 2.479-2.481 2.479-1.366-.007-2.472-1.113-2.479-2.479 0-1.361 1.12-2.481 2.479-2.481 1.361 0 2.481 1.12 2.481 2.481zm0 5.919c0 1.36-1.12 2.48-2.481 2.48-1.367-.008-2.473-1.114-2.479-2.48 0-1.359 1.12-2.479 2.479-2.479 1.361-.001 2.481 1.12 2.481 2.479zm-5.919 0c0 1.36-1.12 2.48-2.479 2.48-1.368-.007-2.475-1.113-2.481-2.48 0-1.359 1.12-2.479 2.481-2.479 1.358-.001 2.479 1.12 2.479 2.479zm0-5.919c0 1.359-1.12 2.479-2.479 2.479-1.367-.007-2.475-1.112-2.481-2.479 0-1.361 1.12-2.481 2.481-2.481 1.358 0 2.479 1.12 2.479 2.481z"/></svg>
-          <span>Twilio</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#FFE01B" data-name="Mailchimp" data-what="La herramienta de email marketing y newsletters." data-benefit="Secuencias de bienvenida, recuperacion de carritos y newsletters que se envian solas segun lo que hace cada cliente." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="Mailchimp"><path fill="#FFE01B" d="M11.267 0C6.791-.015-1.82 10.246 1.397 12.964l.79.669a3.88 3.88 0 0 0-.22 1.792c.084.84.518 1.644 1.22 2.266.666.59 1.542.964 2.392.964 1.406 3.24 4.62 5.228 8.386 5.34 4.04.12 7.433-1.776 8.854-5.182.093-.24.488-1.316.488-2.267 0-.956-.54-1.352-.885-1.352-.01-.037-.078-.286-.172-.586-.093-.3-.19-.51-.19-.51.375-.563.382-1.065.332-1.35-.053-.353-.2-.653-.496-.964-.296-.311-.902-.63-1.753-.868l-.446-.124c-.002-.019-.024-1.053-.043-1.497-.014-.32-.042-.822-.197-1.315-.186-.668-.508-1.253-.911-1.627 1.112-1.152 1.806-2.422 1.804-3.511-.003-2.095-2.576-2.729-5.746-1.416l-.672.285A678.22 678.22 0 0 0 12.7.504C12.304.159 11.817.002 11.267 0zm.073.873c.166 0 .322.019.465.058.297.084 1.28 1.224 1.28 1.224s-1.826 1.013-3.52 2.426c-2.28 1.757-4.005 4.311-5.037 7.082-.811.158-1.526.618-1.963 1.253-.261-.218-.748-.64-.834-.804-.698-1.326.761-3.902 1.781-5.357C5.834 3.44 9.37.867 11.34.873zM19.798 7.354l.056.001a.896.896 0 0 1 .456.146c.534.355.61 1.216.638 1.845.015.36.059 1.229.074 1.478.034.571.184.651.487.751.17.057.33.098.563.164.706.198 1.125.4 1.39.658.157.162.23.333.253.497.083.608-.472 1.36-1.942 2.041-1.607.746-3.557.935-4.904.785l-.471-.053c-1.078-.145-1.693 1.247-1.046 2.201.417.615 1.552 1.015 2.688 1.015 2.604 0 4.605-1.111 5.35-2.072a.987.987 0 0 0 .06-.085c.036-.055.006-.085-.04-.054-.608.416-3.31 2.069-6.2 1.571 0 0-.351-.057-.672-.182-.255-.1-.788-.344-.853-.891 2.333.72 3.801.039 3.801.039a.072.072 0 0 0 .042-.072.067.067 0 0 0-.074-.06s-1.911.283-3.718-.378c.197-.64.72-.408 1.51-.345a11.045 11.045 0 0 0 3.647-.394c.818-.234 1.892-.697 2.727-1.356.281.618.38 1.299.38 1.299s.219-.04.4.073c.173.106.299.326.213.895-.176 1.063-.628 1.926-1.387 2.72a5.714 5.714 0 0 1-1.666 1.244c-.34.18-.704.334-1.087.46-2.863.935-5.794-.093-6.739-2.3a3.545 3.545 0 0 1-.189-.522c-.403-1.455-.06-3.2 1.008-4.299.065-.07.132-.153.132-.256 0-.087-.055-.179-.102-.243-.374-.543-1.669-1.466-1.409-3.254.187-1.284 1.31-2.189 2.357-2.135.089.004.177.01.266.015.453.027.85.085 1.223.1.625.028 1.187-.063 1.853-.618.225-.187.405-.35.71-.401.028-.005.092-.028.215-.028z"/></svg>
-          <span>Mailchimp</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#F06A6A" data-name="Asana" data-what="El tablero donde el equipo ve las tareas y quien hace que." data-benefit="Cuando entra un proyecto o una incidencia, la tarea se crea sola y con su responsable. Nada se queda en el aire." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="Asana"><path fill="#F06A6A" d="M18.78 12.653c-2.882 0-5.22 2.336-5.22 5.22s2.338 5.22 5.22 5.22 5.22-2.34 5.22-5.22-2.336-5.22-5.22-5.22zm-13.56 0c-2.88 0-5.22 2.337-5.22 5.22s2.338 5.22 5.22 5.22 5.22-2.338 5.22-5.22-2.336-5.22-5.22-5.22zm12-6.525c0 2.883-2.337 5.22-5.22 5.22-2.882 0-5.22-2.337-5.22-5.22 0-2.88 2.338-5.22 5.22-5.22 2.883 0 5.22 2.34 5.22 5.22z"/></svg>
-          <span>Asana</span>
-        </button>
-        <button type="button" class="tool-chip" style="--b:#8b949e" data-name="GitHub" data-what="Donde se guarda y versiona todo el codigo de tus automatizaciones." data-benefit="Cada cambio queda registrado y es reversible. Tu sistema es auditable y no depende de una sola persona." aria-expanded="false" aria-controls="tools-panel">
-          <svg viewBox="0 0 24 24" role="img" aria-label="GitHub"><path fill="#181717" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-          <span>GitHub</span>
-        </button>
-      </div>
-      <p class="tools-hint reveal">Toca una herramienta para ver qué hace por tu negocio</p>
-
-      <div class="tools-panel" id="tools-panel" style="--b:#EA4B71" aria-live="polite">
-        <div class="tools-panel-logo"><svg viewBox="0 0 24 24" role="img" aria-label="n8n"><path fill="#EA4B71" d="M21.4737 5.6842c-1.1772 0-2.1663.8051-2.4468 1.8947h-2.8955c-1.235 0-2.289.893-2.492 2.111l-.1038.623a1.263 1.263 0 0 1-1.246 1.0555H11.289c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947s-2.1663.8051-2.4467 1.8947H4.973c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947C1.1311 9.4737 0 10.6047 0 12s1.131 2.5263 2.5263 2.5263c1.1772 0 2.1663-.8051 2.4468-1.8947h1.4223c.2804 1.0896 1.2696 1.8947 2.4467 1.8947 1.1772 0 2.1663-.8051 2.4468-1.8947h1.0008a1.263 1.263 0 0 1 1.2459 1.0555l.1038.623c.203 1.218 1.257 2.111 2.492 2.111h.3692c.2804 1.0895 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263c-1.1772 0-2.1664.805-2.4468 1.8947h-.3692a1.263 1.263 0 0 1-1.246-1.0555l-.1037-.623A2.52 2.52 0 0 0 13.9607 12a2.52 2.52 0 0 0 .821-1.4794l.1038-.623a1.263 1.263 0 0 1 1.2459-1.0555h2.8955c.2805 1.0896 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263m0 1.2632a1.263 1.263 0 0 1 1.2631 1.2631 1.263 1.263 0 0 1-1.2631 1.2632 1.263 1.263 0 0 1-1.2632-1.2632 1.263 1.263 0 0 1 1.2632-1.2631M2.5263 10.7368A1.263 1.263 0 0 1 3.7895 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 1.2632 12a1.263 1.263 0 0 1 1.2631-1.2632m6.3158 0A1.263 1.263 0 0 1 10.1053 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 7.579 12a1.263 1.263 0 0 1 1.2632-1.2632m10.1053 3.7895a1.263 1.263 0 0 1 1.2631 1.2632 1.263 1.263 0 0 1-1.2631 1.2631 1.263 1.263 0 0 1-1.2632-1.2631 1.263 1.263 0 0 1 1.2632-1.2632"/></svg></div>
-        <div class="tools-panel-body">
-          <h3 class="tools-panel-name">n8n</h3>
-          <p class="tools-panel-what">El motor que conecta tus aplicaciones y ejecuta los procesos automaticos, paso a paso.</p>
-          <p class="tools-panel-benefit">Aqui montamos tus flujos: «entra un cliente → se guarda, te avisa y le manda un WhatsApp». Todo solo, sin que nadie tenga que acordarse.</p>
-        </div>
-      </div>
-
-      <div class="tools-extra reveal">
-        <p>¿Usas otra herramienta que no está aquí (tu ERP, tu TPV, tu CRM…)? <strong>También la integramos.</strong> Si tiene una conexión (API), la conectamos: no te pedimos que cambies de programa, hacemos que lo que ya tienes trabaje junto.</p>
-      </div>
-
-      <div class="tools-cta reveal">
-        <p>Cuéntanos qué herramientas usas hoy y te decimos <strong>qué se puede automatizar</strong> — sin compromiso.</p>
-        <a href="#contacto" class="btn-primary btn-glow">Quiero mi diagnóstico gratuito</a>
-      </div>
-    </div>
-  </section>
-  <section class="comparison-section" id="comparacion" aria-label="Comparación antes y después de automatizar">
-    <div class="section-container">
-      <div class="split split-flip">
-      <div class="section-header reveal">
-        <span class="section-tag">EL CAMBIO</span>
-        <h2 class="section-title">Antes vs <span class="gradient-text">Después</span></h2>
-        <p class="section-subtitle">Esto es lo que cambia cuando automatizas tu negocio.</p>
-      </div>
-      <figure class="split-media reveal"><video data-auto muted loop playsinline preload="auto" width="1280" height="704" poster="/media/video/despacho.webp" aria-label="Expedientes apilados en la mesa de un despacho"><source src="/media/video/despacho-m.mp4" type="video/mp4" media="(max-width: 700px)"><source src="/media/video/despacho.mp4" type="video/mp4"></video><figcaption>Vídeo ilustrativo generado con IA</figcaption></figure>
-      </div>
-      <div class="comparison-grid">
-        <!-- ANTES -->
-        <div class="reveal">
-          <h3 class="comparison-col-title comparison-col-title-before">ANTES</h3>
-          <div class="comparison-list">
-            <div class="comparison-item comparison-item-before">
-              <p><strong>Entrada de datos manual</strong> — 3 horas/día en Excel</p>
-            </div>
-            <div class="comparison-item comparison-item-before">
-              <p><strong>Errores humanos</strong> — Duplicados, datos incompletos, inconsistencias</p>
-            </div>
-            <div class="comparison-item comparison-item-before">
-              <p><strong>Respuestas lentas</strong> — 24-48h para contestar clientes</p>
-            </div>
-            <div class="comparison-item comparison-item-before">
-              <p><strong>Equipo quemado</strong> — Trabajo repetitivo mata la motivación</p>
-            </div>
-            <div class="comparison-item comparison-item-before">
-              <p><strong>Informes manuales</strong> — Horas de compilar datos cada semana</p>
-            </div>
-            <div class="comparison-item comparison-item-before">
-              <p><strong>Costes operativos altos</strong> — Pagas más horas de trabajo</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- DESPUÉS -->
-        <div class="reveal reveal-delay-1">
-          <h3 class="comparison-col-title comparison-col-title-after">DESPUÉS</h3>
-          <div class="comparison-list">
-            <div class="comparison-item comparison-item-after">
-              <p><strong>Datos automáticos</strong> — Se sincroniza en tiempo real sin intervención</p>
-            </div>
-            <div class="comparison-item comparison-item-after">
-              <p><strong>Errores mínimos y auditables</strong> — Datos consistentes, sin entradas manuales</p>
-            </div>
-            <div class="comparison-item comparison-item-after">
-              <p><strong>Respuestas en segundos</strong> — IA responde 24/7 automáticamente</p>
-            </div>
-            <div class="comparison-item comparison-item-after">
-              <p><strong>Equipo enfocado</strong> — Tu gente trabaja en estrategia, no en tareas</p>
-            </div>
-            <div class="comparison-item comparison-item-after">
-              <p><strong>Reportes en 1 click</strong> — Dashboards actualizados automáticamente</p>
-            </div>
-            <div class="comparison-item comparison-item-after">
-              <p><strong>Costes optimizados</strong> — 30-40% menos en operaciones</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  </details>
+  <div class="ir-auto">
+    <a href="/automatizacion/"><span>También automatizamos tu negocio</span><small>Chatbot de WhatsApp, tareas repetitivas e informes</small></a>
+  </div>
 
   <section class="proceso" id="proceso" aria-label="Proceso de trabajo">
     <div class="section-container">
@@ -5098,8 +4667,8 @@ html body main section:not(.hero):not(.viaje):not(.manifiesto){padding-top:68px;
         </div>
         <button type="submit" class="btn-primary btn-glow btn-full btn-cta-mega" id="form-submit">
           <span id="btn-text">
-            <span class="btn-cta-main">Hablemos ya — empieza hoy</span>
-            <span class="btn-cta-sub">Te respondemos en menos de 24h</span>
+            <span class="btn-cta-main">Enviar y elegir hora</span>
+            <span class="btn-cta-sub">Diagnóstico gratuito de 30 minutos</span>
           </span>
           <span id="btn-loading" style="display:none">Enviando tu solicitud...</span>
         </button>
@@ -5297,16 +4866,16 @@ html body main section:not(.hero):not(.viaje):not(.manifiesto){padding-top:68px;
         <a href="/soluciones-para-instaladores/">Para instaladores</a>
         <a href="/servicios/automatizacion-ia-cordoba/">Automatización IA en Córdoba</a>
         <a href="/servicios/chatbots-whatsapp-cordoba/">Chatbots WhatsApp en Córdoba</a>
-        <a href="#servicios">Tareas repetitivas</a>
-        <a href="#servicios">Atención al cliente 24/7</a>
-        <a href="#servicios">Informes automáticos</a>
-        <a href="#servicios">Marketing automático</a>
-        <a href="#servicios">Todo conectado</a>
+        <a href="/automatizacion/#servicios">Tareas repetitivas</a>
+        <a href="/automatizacion/#servicios">Atención al cliente 24/7</a>
+        <a href="/automatizacion/#servicios">Informes automáticos</a>
+        <a href="/automatizacion/#servicios">Marketing automático</a>
+        <a href="/automatizacion/#servicios">Todo conectado</a>
       </div>
       <div class="footer-col">
         <h3>Empresa</h3>
         <a href="#proceso">Cómo trabajamos</a>
-        <a href="#resultados">Resultados</a>
+        <a href="/automatizacion/#resultados">Resultados</a>
         <a href="#nosotros">Nosotros</a>
         <a href="/sobre-nosotros/">Sobre Ángel Carrillo</a>
         <a href="https://angelcarrillo.es/" target="_blank" rel="noopener">Web personal de Ángel Carrillo</a>
@@ -5834,6 +5403,7 @@ setTimeout(function() {
       }
       if (!allOk) throw new Error('One or more webhooks failed');
       form.reset();
+      if (window.__agenda) window.__agenda(payload);
       try { if (typeof gtag === 'function') gtag('event', 'generate_lead', { fuente: (window.__leadSrc ? window.__leadSrc().fuente : '') || 'directo', sector: sectorFinal }); } catch (e) {}
       showSuccessMessage(successMsg);
     }).catch(function(err) {
@@ -6777,12 +6347,77 @@ addEventListener('pageshow',function(e){if(e.persisted){var o=document.getElemen
 }
 </style>
 <script>
-/* si se navega a un apartado que esta plegado, se abre */
+/* enlaces antiguos a apartados que ahora estan en /automatizacion/ */
+(function(){var h=location.hash;if(/^#(servicios|resultados|ia|herramientas|comparacion|mas-automatizacion)$/.test(h))location.replace('/automatizacion/'+h)})();
+</script>
+
+<style>
+/* agenda tras enviar el formulario */
+.contact-form.agendando>*:not(.form-title):not(.agenda){display:none!important}
+.agenda{text-align:left;color:#0F172A}
+.agenda p{margin:0 0 14px;font-size:.92rem;line-height:1.5;color:#475569}
+.agenda .ag-q{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.agenda button{font:inherit;cursor:pointer;border:1px solid rgba(37,99,235,.28);background:#fff;color:#0F172A;border-radius:14px;padding:11px 10px;min-height:46px}
+.agenda button small{display:block;font-size:.72rem;color:#64748B}
+.agenda button[aria-pressed="true"]{background:linear-gradient(135deg,#3B82F6,#1D4ED8);border-color:#1D4ED8;color:#fff}
+.agenda button[aria-pressed="true"] small{color:#DBEAFE}
+.agenda button:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
+.agenda .ag-d{display:grid;grid-template-columns:1fr 84px 84px;gap:8px;align-items:center;margin-bottom:8px}
+.agenda .ag-d b{font-size:.92rem;text-transform:capitalize}
+.agenda .ag-ok{display:block;width:100%;margin-top:14px;background:linear-gradient(135deg,#F97316,#EA580C);border:0;color:#fff;font-weight:800}
+.agenda .ag-ok:disabled{opacity:.45;cursor:default}
+.agenda .ag-wa{display:block;margin-top:14px;text-align:center;font-size:.85rem;color:#1D4ED8}
+.agenda h4{margin:0 0 8px;font-size:1.15rem}
+</style>
+<script>
+/* tras enviar el formulario se reserva el diagnostico */
 (function(){
-  function abre(h){var t=h&&h.length>1&&document.getElementById(h.slice(1));var d=t&&t.closest('details');if(d&&!d.open){d.open=true;requestAnimationFrame(function(){t.scrollIntoView()})}}
-  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)abre(a.getAttribute('href'))},true);
-  addEventListener('hashchange',function(){abre(location.hash)});
-  abre(location.hash);
+  var API='https://angel-n8nprobar.p08ks6.easypanel.host/webhook/';
+  var WA='https://wa.me/34684787701?text=Hola%2C%20he%20enviado%20el%20formulario%20y%20quiero%20buscar%20otra%20hora';
+  window.__agenda=function(lead){
+    var form=document.getElementById('contact-form'),caja=document.createElement('div');
+    var quien='angel',slot=null,dias=[];
+    caja.className='agenda';caja.setAttribute('aria-live','polite');
+    function el(t,txt,c){var e=document.createElement(t);if(txt)e.textContent=txt;if(c)e.className=c;return e}
+    function boton(txt,on){var b=el('button',txt);b.type='button';b.onclick=on;return b}
+    function carga(){
+      slot=null;dias=null;pinta();
+      fetch(API+'one-agency-huecos?quien='+quien).then(function(r){return r.json()}).then(function(j){dias=j.dias||[];pinta()}).catch(function(){dias=[];pinta()});
+    }
+    function pinta(aviso){
+      caja.textContent='';
+      caja.appendChild(el('p',aviso||'Recibido. Ahora elige cuándo hablamos: son 30 minutos.'));
+      var q=el('div','','ag-q');
+      [['angel','Ángel','Fundador'],['telmo','Telmo','Cofundador']].forEach(function(p){
+        var b=boton(p[1],function(){if(quien!==p[0]){quien=p[0];carga()}});
+        b.appendChild(el('small',p[2]));b.setAttribute('aria-pressed',quien===p[0]);q.appendChild(b);
+      });
+      caja.appendChild(q);
+      if(dias===null)caja.appendChild(el('p','Buscando huecos...'));
+      else if(!dias.length)caja.appendChild(el('p','Ahora mismo no puedo mostrar horas. Te escribimos en menos de 24h.'));
+      else dias.forEach(function(d){
+        var f=el('div','','ag-d');f.appendChild(el('b',d.etiqueta));
+        d.horas.forEach(function(h){var b=boton(h.h,function(){slot=h.v;pinta()});b.setAttribute('aria-pressed',slot===h.v);f.appendChild(b)});
+        caja.appendChild(f);
+      });
+      var ok=boton('Confirmar cita',reserva);ok.className='ag-ok';ok.disabled=!slot;caja.appendChild(ok);
+      var wa=el('a','Ninguna me viene bien: escribir por WhatsApp','ag-wa');wa.href=WA;wa.target='_blank';wa.rel='noopener';caja.appendChild(wa);
+    }
+    function reserva(e){
+      e.target.disabled=true;e.target.textContent='Reservando...';
+      fetch(API+'one-agency-cita',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({quien:quien,slot:slot,name:lead.name,empresa:lead.empresa,email:lead.email,telefono:lead.telefono})})
+      .then(function(r){return r.json()}).then(function(j){
+        if(j.ok){
+          caja.textContent='';caja.appendChild(el('h4','Cita reservada'));
+          caja.appendChild(el('p',j.texto.charAt(0).toUpperCase()+j.texto.slice(1)+' con '+j.con+'. Te hemos enviado la invitación al correo y te llamaremos a esa hora.'));
+          try{if(typeof gtag==='function')gtag('event','cita_reservada',{con:quien})}catch(x){}
+        }else if(j.motivo==='ya'){caja.textContent='';caja.appendChild(el('p','Ya tienes una cita reservada con este correo. Mira tu bandeja de entrada.'))}
+        else{slot=null;carga()}
+      }).catch(function(){pinta('No se ha podido reservar. Inténtalo otra vez o escríbenos por WhatsApp.')});
+    }
+    form.classList.add('agendando');form.appendChild(caja);carga();
+    form.scrollIntoView({behavior:'smooth',block:'start'});
+  };
 })();
 </script>
 </body>

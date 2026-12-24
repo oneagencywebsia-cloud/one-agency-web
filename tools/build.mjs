@@ -708,6 +708,7 @@ for (const s of services) {
   sitemap.push({ url: s.url, lastmod: s.modified, cf: 'monthly', pr: '0.9', img: imagesOf(s.slug) });
 }
 sitemap.push({ url: '/soluciones-para-instaladores/', lastmod: TODAY, cf: 'monthly', pr: '0.9' });
+sitemap.push({ url: '/automatizacion/', lastmod: TODAY, cf: 'monthly', pr: '0.9' });
 sitemap.push({ url: '/sobre-nosotros/', lastmod: TODAY, cf: 'monthly', pr: '0.8' });
 sitemap.push({ url: '/recursos/calculadora-coste-herramientas-ia/', lastmod: TODAY, cf: 'monthly', pr: '0.8' });
 for (const r of resources) {
