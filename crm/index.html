@@ -167,6 +167,14 @@ textarea.resumen{font-size:1.05rem;font-weight:600;line-height:1.45}
 #muelle div.destino{background:var(--c);color:#fff;border-style:solid;transform:translateY(-8px) scale(1.06)}
 .pista{display:none;text-align:center;color:var(--text3);font-size:.8rem;margin:-4px 0 10px}
 @media(max-width:860px){.pista{display:block}}
+
+/* datos del contacto */
+.lista{background:#fff;border:1px solid rgba(15,23,42,.09);border-radius:18px;padding:0 14px;margin-bottom:14px}
+.dato{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0}
+.dato+.dato{border-top:1px solid rgba(15,23,42,.08)}
+.dato span{flex:none;color:var(--text3);font-size:.88rem}
+.dato b{min-width:0;font-weight:600;font-size:.94rem;text-align:right;overflow-wrap:anywhere}
+.dato a{color:var(--blue);text-decoration:none}
 </style>
 </head>
 <body>
@@ -439,6 +447,21 @@ function botonDescartar(c, d) {
   return b;
 }
 
+// datos del formulario, en filas con su nombre
+function datosDe(c) {
+  const fila = (nombre, valor) => valor && h('div', { class: 'dato' }, h('span', {}, nombre), h('b', {}, valor));
+  const enlace = /^https?:\/\//i.test(c.web) && h('a', { href: c.web, target: '_blank', rel: 'noopener noreferrer' }, c.web.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, ''));
+  // "Nuevo" o "Hablando" ya se ven por la columna: solo se cuenta lo que añade algo
+  const estado = String(c.estado || '').replace(/[^\p{L}\p{N} .\/-]/gu, '').trim();
+  const seguimiento = estado.match(/follow-?up\s*(\d+)/i);
+  const repetido = /^(nuevo|hablando|propuesta|cliente)$/i.test(estado);
+  const filas = [
+    fila('Sector', c.sector), fila('Teléfono', c.telefono), fila('Email', c.email), fila('Web', enlace || c.web), fila('Llegó', c.fecha),
+    seguimiento ? fila('Seguimiento', 'Correo ' + seguimiento[1] + ' enviado') : fila('Estado', !repetido && estado),
+    fila('Aviso', c.aviso)
+  ].filter(Boolean);
+  return filas.length ? h('div', { class: 'lista' }, ...filas) : '';
+}
 function abrir(c) {
   const d = $('ficha');
   let imagen = c.imagen || '';
@@ -499,18 +522,15 @@ function abrir(c) {
     return true;
   }
 
-  const web = /^https?:\/\//i.test(c.web) && h('a', { href: c.web, target: '_blank', rel: 'noopener noreferrer' }, c.web);
   d.replaceChildren(
     h('div', { class: 'cab' }, h('div', {}, h('h3', {}, c.nombre), h('div', { class: 'datos' }, c.empresa)),
       h('button', { onclick: () => cerrar(d) }, 'Cerrar')),
     foto, quitar,
     h('label', {}, 'De qué va la empresa', resumen),
     oferta || '',
-    h('div', { class: 'datos' },
-      c.sector && h('span', {}, c.sector), c.telefono && h('span', {}, c.telefono), c.email && h('span', {}, c.email), web,
-      c.fecha && h('span', {}, 'Llegó el ' + c.fecha), c.estado && h('span', {}, 'Ahora: ' + c.estado), c.aviso && h('span', {}, c.aviso)),
+    datosDe(c),
     accionesDe(c),
-    h('label', {}, 'Nota', nota),
+    h('label', { style: 'margin-top:14px' }, 'Nota', nota),
     h('button', { class: 'primary', style: 'width:100%', onclick: () => { if (guardarCambios()) cerrar(d); } }, 'Guardar'),
     h('div', { class: 'fila' },
       h('button', { onclick: () => { if (!guardarCambios()) return; c.ultimo = hoyTexto(); cerrar(d); pintar(); guardar(c, { accion: 'contactado' }, 'Apuntado: hablado hoy'); } }, 'Ya he hablado hoy'),
