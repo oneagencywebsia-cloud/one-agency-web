@@ -25,7 +25,8 @@ const rmrf = (p) => fs.rmSync(p, { recursive: true, force: true });
 const writeOut = (rel, content) => {
   const f = path.join(ROOT, rel);
   fs.mkdirSync(path.dirname(f), { recursive: true });
-  fs.writeFileSync(f, content, 'utf8');
+  // ctaUrl marca utm_source=blog: fuera del blog el contacto viene de la web, no de una guía
+  fs.writeFileSync(f, rel.startsWith('blog/') ? content : content.replaceAll('utm_source=blog', 'utm_source=web'), 'utf8');
 };
 
 // ───────────────────────── markdown (subconjunto propio) ─────────────────────────
@@ -200,8 +201,7 @@ img{max-width:100%;height:auto}
 .mm nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 24px 40px -24px rgba(15,23,42,.4);padding:6px 20px 16px;max-height:calc(100vh - 70px);overflow:auto}
 .mm nav a{display:block;padding:13px 2px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700}
 @media(max-width:1180px){.mm{display:block}}
-@media(min-width:1181px){.hd .nav .n-g2{margin-left:clamp(6px,.9vw,14px)}.hd .nav .n-blog{margin-left:clamp(4px,.7vw,10px);padding-left:clamp(12px,1.4vw,20px);border-left:1px solid rgba(30,64,175,.28)}}
-.mm nav a.n-blog{margin-top:14px;padding:13px 14px;border:0;border-radius:12px;background:#EFF6FF;color:var(--blue-d)}.hd .btn{white-space:nowrap}@media(min-width:1181px) and (max-width:1300px){.hd .nav{gap:9px}.hd .nav a:not(.btn){font-size:.79rem}.hd .nav .btn{padding:9px 13px;font-size:.8rem}}@media(max-width:480px){.hd-blog .hd-in{gap:9px;padding-left:16px;padding-right:16px}.hd-blog .brand{gap:8px}.b-blog{padding-left:9px;font-size:1rem}.hd-blog .btn{padding:9px 11px;font-size:.81rem}}.brand img{flex:0 0 38px}@media(max-width:345px){.hd-blog .hd-in{gap:7px;padding-left:12px;padding-right:12px}.hd-blog .btn{padding:9px 8px;font-size:.76rem}}
+.hd .btn{white-space:nowrap}@media(min-width:1181px) and (max-width:1300px){.hd .nav{gap:9px}.hd .nav a:not(.btn){font-size:.79rem}.hd .nav .btn{padding:9px 13px;font-size:.8rem}}@media(max-width:480px){.hd-blog .hd-in{gap:9px;padding-left:16px;padding-right:16px}.hd-blog .brand{gap:8px}.b-blog{padding-left:9px;font-size:1rem}.hd-blog .btn{padding:9px 11px;font-size:.81rem}}.brand img{flex:0 0 38px}@media(max-width:345px){.hd-blog .hd-in{gap:7px;padding-left:12px;padding-right:12px}.hd-blog .btn{padding:9px 8px;font-size:.76rem}}
 .b-blog{color:var(--ink2);text-decoration:none;font-weight:700;padding-left:12px;border-left:1px solid rgba(30,64,175,.28)}.b-blog:hover{color:var(--blue-d)}.nav a.n-on,.mm nav a.n-on{color:var(--blue-d)}@media(min-width:1181px){.nav a.n-on{box-shadow:0 2px 0 var(--orange)}}
 body{padding-bottom:0!important}@media(max-width:1020px){body:has(#sticky) .ft{padding-bottom:104px}}
 .crumbs{max-width:1180px;margin:0 auto;padding:22px 20px 0;font-size:.82rem;color:var(--soft)}
@@ -391,21 +391,37 @@ addEventListener('load',function(){setTimeout(function(){(window.requestIdleCall
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${img}">
 <style>@font-face{font-family:'Archivo';font-style:normal;font-weight:400 800;font-stretch:100% 125%;font-display:swap;src:url(/fonts/archivo-latin-v2.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}address{font-style:normal;margin:0}</style><link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/archivo-latin-v2.woff2">
 <style>${CSS}</style>
+${/^\/blog\//.test(url) ? '' : `<style id="cab-css">${CAB_CSS}</style>`}
 <style id="sx">${fs.readFileSync(path.join(ROOT, 'tools/scroll.css'), 'utf8')}</style>
 <script id="sxjs">${fs.readFileSync(path.join(ROOT, 'tools/scroll.js'), 'utf8')}</script>
 ${jsonld.concat(JSON.stringify(jsonld).includes('"Organization"') ? [] : [orgLd()]).map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}${/datePublished|dateModified/.test(JSON.stringify(jsonld)) ? '' : `<meta property="article:modified_time" content="${TODAY}T09:00:00+01:00">`}<link rel="alternate" type="text/markdown" href="${url}index.md">
 </head>`;
 }
 
-const header = () => `${ENTRADA}<a class="skip" href="#main">Saltar al contenido</a>
-<header class="hd"><div class="hd-in">
-<a class="brand" href="/" aria-label="O.N.E Agency, inicio"><img src="/logo.png" width="38" height="38" alt="Logo de O.N.E Agency" decoding="async"><span class="w">O.N.E <b>Agency</b></span></a>
+// menú del móvil: el HTML y los estilos se leen de la landing, para que haya una sola versión
+const LANDING = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').replace(/\r\n/g, '\n');
+const trozo = (a, b) => { const i = LANDING.indexOf(a), j = LANDING.indexOf(b, i); if (i < 0 || j < 0) throw new Error('no encuentro en la landing: ' + a); return LANDING.slice(i, j); };
+const MNAV = trozo('<div class="mnav" id="mnav"', '<main>').trim();
+const CAB_CSS = trozo('.mobile-menu-toggle{display:none', '</style>').trim() + '\n' + trozo('/* ── MENU MOVIL ── */', '/* ── TRANSICION ENTRE SECCIONES') + fs.readFileSync(path.join(ROOT, 'tools/cabecera.css'), 'utf8');
+const MENU_JS = `<script id="mnjs">${fs.readFileSync(path.join(ROOT, 'tools/menu.js'), 'utf8')}</script>`;
+const ACCESOS = [['/servicios/', 'Servicios'], ['/servicios/webs-para-empresas/', 'Diseño web'], ['/servicios/posicionamiento-web/', 'Posicionamiento'], ['/automatizacion/', 'Automatización'], ['/casos/', 'Casos de éxito'], ['/como-trabajamos/', 'Cómo trabajamos'], ['/sobre-nosotros/', 'Nosotros']];
+// cabecera de la agencia: la misma barra y el mismo menú que la landing
+const cabecera = (url = '') => {
+  const aqui = (t) => (url ? t.replaceAll(`<a href="${url}"`, `<a href="${url}" aria-current="page"`) : t);
+  const menu = MNAV.replace('href="#hero"', 'href="/"').replace('href="#contacto"', `data-cta="menu" href="${ctaUrl('menu', '', '', 'menu')}"`);
+  if (/href="#/.test(menu)) throw new Error('el menú de la landing tiene anclas que no existen en otras páginas');
+  return `<header class="hd hd-ag"><div class="hd-in">
+<a class="brand" href="/" aria-label="O.N.E Agency, inicio"><img src="/logo.png" width="40" height="40" alt="Logo de O.N.E Agency" decoding="async"><span class="w">O.N.E <b>Agency</b></span></a>
 <nav class="nav" aria-label="Principal">
-<a href="/servicios/">Servicios</a><a href="/servicios/webs-para-empresas/">Diseño web</a><a href="/servicios/posicionamiento-web/">Posicionamiento</a><a href="/automatizacion/">Automatización</a><a class="n-g2" href="/casos/">Casos de éxito</a><a href="/como-trabajamos/">Cómo trabajamos</a><a href="/sobre-nosotros/">Nosotros</a>
-<a class="btn btn-sm" data-cta="header" href="${ctaUrl('header', '', '', 'header')}">Diagnóstico gratuito</a>
-</nav><details class="mm"><summary aria-label="Menú"><i></i></summary><nav aria-label="Menú"><a href="/servicios/">Todos los servicios</a><a href="/servicios/webs-para-empresas/">Diseño web</a><a href="/servicios/posicionamiento-web/">Posicionamiento</a><a href="/automatizacion/">Automatización</a><a href="/casos/">Casos de éxito</a><a href="/como-trabajamos/">Cómo trabajamos</a><a href="/sobre-nosotros/">Nosotros</a><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></nav></details></div></header>`;
+${aqui(ACCESOS.map(([u, n]) => `<a href="${u}"${u === '/casos/' ? ' class="n-g2"' : ''}>${n}</a>`).join(''))}
+<a class="btn" data-cta="header" href="${ctaUrl('header', '', '', 'header')}">Hablar con un experto</a>
+</nav><button class="mobile-menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-controls="mnav" aria-expanded="false"><span></span><span></span><span></span></button></div></header>
+<!--mnav-->${aqui(menu)}${MENU_JS}<!--/mnav-->`;
+};
+const header = (url) => `${ENTRADA}<a class="skip" href="#main">Saltar al contenido</a>
+${cabecera(url)}`;
 
-// El blog tiene su propia cabecera: sus temas y una salida clara hacia la agencia.
+// El blog tiene su propia cabecera: solo sus temas y el diagnóstico. A la agencia se llega por los botones, el logo y el pie.
 const TEMAS = { 'automatizacion-ia': 'Automatización', 'chatbots-whatsapp': 'WhatsApp', sectores: 'Por sectores', 'administracion-facturacion': 'Administración', 'coste-roi': 'Costes', 'ia-empresas': 'ChatGPT e IA', 'herramientas-n8n': 'n8n' };
 const blogHeader = (actual = '') => {
   const temas = Object.entries(TEMAS).map(([id, n]) => { if (!site.clusters.some((c) => c.id === id)) throw new Error('tema desconocido: ' + id); return `<a href="/blog/${id}/"${id === actual ? ' class="n-on" aria-current="true"' : ''}>${n}</a>`; }).join('');
@@ -413,9 +429,9 @@ const blogHeader = (actual = '') => {
 <header class="hd hd-blog"><div class="hd-in">
 <span class="brand"><a class="brand" href="/" aria-label="O.N.E Agency, inicio"><img src="/logo.png" width="38" height="38" alt="Logo de O.N.E Agency" decoding="async"><span class="w">O.N.E <b>Agency</b></span></a><a class="b-blog" href="/blog/">Blog</a></span>
 <nav class="nav" aria-label="Temas del blog">
-${temas}<a class="n-blog" href="/servicios/">Servicios de la agencia</a>
+${temas}
 <a class="btn btn-sm" data-cta="header" href="${ctaUrl('header', '', '', 'header')}">Diagnóstico gratuito</a>
-</nav><details class="mm"><summary aria-label="Menú"><i></i></summary><nav aria-label="Menú del blog"><a href="/blog/">Todas las guías</a>${temas}<a class="n-blog" href="/">Ir a la web de la agencia</a><a href="/servicios/">Servicios</a><a href="/casos/">Casos de éxito</a></nav></details></div></header>`;
+</nav><details class="mm"><summary aria-label="Menú"><i></i></summary><nav aria-label="Menú del blog"><a href="/blog/">Todas las guías</a>${temas}</nav></details></div></header>`;
 };
 
 // animación al pulsar un acceso del menú: misma versión en todas las páginas de la agencia
@@ -573,7 +589,7 @@ function casesHubPage() {
   const fz = caso('marca-y-web-de-pesca-fishzone'), ce = caso('automatizacion-empresa-electricidad-ia');
   const bloque = (c, titulo, texto) => `<section class="lp-s lp-caso"><div class="lp-in"><a class="v${c.fm.cover ? '' : ' logo'}" href="${c.url}" aria-hidden="true" tabindex="-1"><img src="${esc(c.fm.cover || c.fm.clientLogo)}" alt="" width="${c.fm.cover ? 1600 : 512}" height="${c.fm.cover ? 900 : 512}" loading="lazy" decoding="async"></a><div class="lp-c"><h2>${titulo}</h2><h3 style="margin-top:0"><a href="${c.url}">${esc(c.fm.title)}</a></h3><p>${texto}</p><p><a class="btn" href="${c.url}">Ver el caso de ${esc(c.fm.clientName)}</a></p></div></div></section>`;
   const otros = cases.filter((c) => c !== fz && c !== ce);
-  return `${head({ title: 'Casos de éxito: IA, webs y marcas reales | O.N.E Agency', desc: 'Casos reales de O.N.E Agency: automatización con IA, diseño web y creación de marca para negocios y proyectos de Córdoba y toda España, con resultados medibles.', url, jsonld: ld }).replace('</head>', `<style id="lp-css">${LP_CSS}</style></head>`)}<body>${header()}
+  return `${head({ title: 'Casos de éxito: IA, webs y marcas reales | O.N.E Agency', desc: 'Casos reales de O.N.E Agency: automatización con IA, diseño web y creación de marca para negocios y proyectos de Córdoba y toda España, con resultados medibles.', url, jsonld: ld }).replace('</head>', `<style id="lp-css">${LP_CSS}</style></head>`)}<body>${header('/casos/')}
 <main class="lp" id="main">
 ${hero({ migas: crumbsHtml([['Inicio', '/'], ['Casos de éxito', url]]), h1: acentuar('Casos de éxito en diseño web, marca e IA', 'diseño web, marca e IA'), lead: 'Nada de maquetas ni demos: son proyectos que ya funcionan, desde sistemas de automatización con IA hasta marcas y webs completas. Qué necesitaban, qué construimos y qué resultado tienen hoy.', botones: `<a class="btn" data-cta="hero" href="${ctaUrl('casos-hub', '', 'sectores', 'hero')}">Reservar diagnóstico gratuito</a><a class="btn btn-ghost" href="/como-trabajamos/">Cómo trabajamos</a>` })}
 ${bloque(fz, 'Caso de diseño web y posicionamiento', 'FishZone empezó sin nombre ni web. Trabajamos la marca, la web y los contenidos a la vez, para que Google entendiera desde el principio de qué trata. Si buscas algo parecido, mira el <a href="/servicios/webs-para-empresas/">diseño web para empresas</a> y el <a href="/servicios/posicionamiento-web/">posicionamiento web en Google</a>.')}
@@ -674,7 +690,7 @@ function casePage(p) {
   const chips = (p.fm.chips || '').split(',').map((s) => s.trim()).filter(Boolean);
   const seoTitle = p.fm.seoTitle || `${p.fm.title} | ${site.name}`;
   const sticky = `<div class="sticky" id="sticky"><a class="btn" data-cta="sticky" href="${ctaUrl(p.slug, p.fm.sector, cluster, 'sticky')}">Reservar diagnóstico gratuito</a></div>`;
-  return `${head({ title: seoTitle, desc: p.fm.description, url, ogImage: og, jsonld: ld, type: 'article' })}<body>${header()}
+  return `${head({ title: seoTitle, desc: p.fm.description, url, ogImage: og, jsonld: ld, type: 'article' })}<body>${header(url)}
 ${crumbsHtml(crumbs)}
 <div class="case-hero reveal-io"><div class="case-hero-in">
 <div class="case-brand"><img src="${esc(p.fm.clientLogo || '/logo.png')}" alt="" loading="lazy" width="40" height="40"><span>Caso de éxito · O.N.E Agency${p.fm.clientLogo ? ' × ' + esc(p.fm.clientName || '') : ''}</span></div>
@@ -723,7 +739,7 @@ function servicesHubPage() {
   ];
   const foto = { '/servicios/webs-para-empresas/': 'panaderia', '/servicios/chatbots-whatsapp/': 'whatsapp', '/servicios/automatizacion-con-ia/': 'oficina' };
   const tarjeta = ([u, n, x]) => `<a class="lp-card" href="${u}"><div class="f">${foto[u] ? `<img src="/media/servicios/${foto[u]}.webp" alt="" width="1280" height="704" loading="lazy" decoding="async">` : DIBUJOS[u.split('/')[2]].replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"')}</div><div class="x"><b>${n}</b>${x}<em>Ver qué incluye</em></div></a>`;
-  return `${head({ title: 'Servicios digitales para empresas | O.N.E Agency', desc, url, ogImage: url + 'og.jpg', jsonld: ld }).replace('</head>', `<style id="lp-css">${LP_CSS}</style></head>`)}<body>${header()}
+  return `${head({ title: 'Servicios digitales para empresas | O.N.E Agency', desc, url, ogImage: url + 'og.jpg', jsonld: ld }).replace('</head>', `<style id="lp-css">${LP_CSS}</style></head>`)}<body>${header('/servicios/')}
 <main class="lp" id="main">
 ${hero({ migas: crumbsHtml([['Inicio', '/'], ['Servicios', url]]), h1: acentuar('Servicios digitales para empresas', 'para empresas'), lead: 'No necesitas saber cómo se llama lo que te hace falta. Busca tu problema y entra: cada servicio tiene su página, con lo que incluye, lo que tarda y lo que no podemos prometerte.', botones: `<a class="btn" data-cta="hero" href="${ctaUrl('servicios-hub', '', 'web-seo', 'hero')}">Reservar diagnóstico gratuito</a><a class="btn btn-ghost" href="/casos/">Ver proyectos reales</a>` })}
 ${grupos.slice(0, 2).map(([g, d, l], i) => `<section class="lp-s lp-anc"><div class="lp-in"><div class="lp-h"><h2>${g}</h2><p class="lp-sub">${d}</p></div><div class="lp-cards${l.length === 3 ? ' tres' : ''}">${l.map(tarjeta).join('')}</div><p class="lp-nota">Imágenes ilustrativas${i ? '' : ', la foto está'} ${i ? 'generadas' : 'generada'} con IA.</p></div></section>`).join('\n')}
@@ -760,7 +776,7 @@ function simplePage(p, { serviceLd = false } = {}) {
   const sticky = showCta ? `<div class="sticky" id="sticky"><a class="btn" data-cta="sticky" href="${ctaUrl(p.slug, p.fm.sector, cluster, 'sticky')}">Reservar diagnóstico gratuito</a></div>` : '';
   if (p.kind === 'service') {
     const visual = vis ? vis.top.replace(/<style>[\s\S]*?<\/style>/, '') : DIBUJOS[p.slug] || '';
-    return `${head({ title: seoTitle, desc: p.fm.description, url, ogImage: og, jsonld: ld }).replace('</head>', `<style id="lp-css">${LP_CSS}</style></head>`)}<body>${header()}
+    return `${head({ title: seoTitle, desc: p.fm.description, url, ogImage: og, jsonld: ld }).replace('</head>', `<style id="lp-css">${LP_CSS}</style></head>`)}<body>${header(url)}
 <main class="lp" id="main"><article>
 ${hero({ migas: crumbsHtml(crumbs), h1: acentuar(esc(p.fm.title), p.fm.acento), lead: esc(p.fm.lead || ''), visual, botones: `<a class="btn" data-cta="hero" href="${ctaUrl(p.slug, p.fm.sector, cluster, 'hero')}">Reservar diagnóstico gratuito</a><a class="btn btn-ghost" href="/casos/">Ver proyectos reales</a>` })}
 ${secciones(body, vis ? vis.mid : '')}
@@ -768,7 +784,7 @@ ${cierre(ctaBox(cluster, p.slug, p.fm.sector, 'final'))}
 </article></main>${sticky}
 ${footer()}`;
   }
-  return `${head({ title: seoTitle, desc: p.fm.description, url, ogImage: og, jsonld: ld })}<body>${header()}
+  return `${head({ title: seoTitle, desc: p.fm.description, url, ogImage: og, jsonld: ld })}<body>${header(url)}
 ${p.kind === 'legal' ? '' : crumbsHtml(crumbs)}
 <div class="wrap one" id="main" role="main"><article>
 <h1>${esc(p.fm.title)}</h1>
@@ -861,7 +877,7 @@ for (const l of legal) {
 }
 
 // 404
-writeOut('404.html', `${head({ title: 'Página no encontrada | O.N.E Agency', desc: 'La página que buscas no existe.', url: '/404.html', noindex: true })}<body>${header()}
+writeOut('404.html', `${head({ title: 'Página no encontrada | O.N.E Agency', desc: 'La página que buscas no existe.', url: '/404.html', noindex: true })}<body>${header('')}
 <main class="hub" id="main" style="text-align:center;padding-top:70px"><span class="kick">Error 404</span><h1>Esta página no existe</h1><p class="lead">Puede que el enlace haya cambiado. Prueba con estas guías o vuelve al inicio.</p>
 <p><a class="btn" href="/">Ir al inicio</a> &nbsp; <a class="btn btn-ghost" href="/blog/">Ver el blog</a></p></main>${footer()}`);
 
@@ -870,15 +886,15 @@ for (const f of ['sobre-nosotros', 'soluciones-para-instaladores', 'recursos/cal
   const p = path.join(ROOT, f, 'index.html');
   let t = fs.readFileSync(p, 'utf8');
   const menuCss = CSS.slice(CSS.indexOf('@media(min-width:1181px){.hd .hd-in'), CSS.indexOf('.crumbs{'));
-  t = t.replace(/<header class="hd">[\s\S]*?<\/header>/, () => header().slice(header().indexOf('<header')))
+  t = t.replace(/<header class="hd[^"]*">[\s\S]*?<\/header>(?:\s*<!--mnav-->[\s\S]*?<!--\/mnav-->)?/, () => cabecera(`/${f}/`))
     .replace(/<footer class="ft">[\s\S]*?<\/footer>/, () => footer().slice(0, footer().indexOf('</footer>') + 9))
     .replace(/\n?<style id="menu-css">[\s\S]*?<\/style>/, '')
     .replace(/\n?<script id="ntv">[\s\S]*?<\/script>/, '')
     .replace('</body>', () => `${accesosJs}</body>`)
     .replace('@media(max-width:780px){.nav a:not(.btn){display:none}.nav{gap:10px}.hd-in{gap:12px}.brand span.w{display:none}}', '')
     .replace(/\n?<style id="lp-css">[\s\S]*?<\/style>/, '')
-    .replace('</head>', () => `<style id="menu-css">${menuCss}</style>${t.includes('class="lp"') ? `<style id="lp-css">${LP_CSS}</style>` : ''}</head>`);
-  fs.writeFileSync(p, ponEntrada(t));
+    .replace('</head>', () => `<style id="menu-css">${menuCss}${CAB_CSS}</style>${t.includes('class="lp"') ? `<style id="lp-css">${LP_CSS}</style>` : ''}</head>`);
+  fs.writeFileSync(p, ponEntrada(t).replaceAll('utm_source=blog', 'utm_source=web'));
 }
 
 // efectos de scroll: la misma versión en todas las páginas hechas a mano

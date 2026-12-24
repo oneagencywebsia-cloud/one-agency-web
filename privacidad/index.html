@@ -43,8 +43,7 @@ img{max-width:100%;height:auto}
 .mm nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 24px 40px -24px rgba(15,23,42,.4);padding:6px 20px 16px;max-height:calc(100vh - 70px);overflow:auto}
 .mm nav a{display:block;padding:13px 2px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700}
 @media(max-width:1180px){.mm{display:block}}
-@media(min-width:1181px){.hd .nav .n-g2{margin-left:clamp(6px,.9vw,14px)}.hd .nav .n-blog{margin-left:clamp(4px,.7vw,10px);padding-left:clamp(12px,1.4vw,20px);border-left:1px solid rgba(30,64,175,.28)}}
-.mm nav a.n-blog{margin-top:14px;padding:13px 14px;border:0;border-radius:12px;background:#EFF6FF;color:var(--blue-d)}.hd .btn{white-space:nowrap}@media(min-width:1181px) and (max-width:1300px){.hd .nav{gap:9px}.hd .nav a:not(.btn){font-size:.79rem}.hd .nav .btn{padding:9px 13px;font-size:.8rem}}@media(max-width:480px){.hd-blog .hd-in{gap:9px;padding-left:16px;padding-right:16px}.hd-blog .brand{gap:8px}.b-blog{padding-left:9px;font-size:1rem}.hd-blog .btn{padding:9px 11px;font-size:.81rem}}.brand img{flex:0 0 38px}@media(max-width:345px){.hd-blog .hd-in{gap:7px;padding-left:12px;padding-right:12px}.hd-blog .btn{padding:9px 8px;font-size:.76rem}}
+.hd .btn{white-space:nowrap}@media(min-width:1181px) and (max-width:1300px){.hd .nav{gap:9px}.hd .nav a:not(.btn){font-size:.79rem}.hd .nav .btn{padding:9px 13px;font-size:.8rem}}@media(max-width:480px){.hd-blog .hd-in{gap:9px;padding-left:16px;padding-right:16px}.hd-blog .brand{gap:8px}.b-blog{padding-left:9px;font-size:1rem}.hd-blog .btn{padding:9px 11px;font-size:.81rem}}.brand img{flex:0 0 38px}@media(max-width:345px){.hd-blog .hd-in{gap:7px;padding-left:12px;padding-right:12px}.hd-blog .btn{padding:9px 8px;font-size:.76rem}}
 .b-blog{color:var(--ink2);text-decoration:none;font-weight:700;padding-left:12px;border-left:1px solid rgba(30,64,175,.28)}.b-blog:hover{color:var(--blue-d)}.nav a.n-on,.mm nav a.n-on{color:var(--blue-d)}@media(min-width:1181px){.nav a.n-on{box-shadow:0 2px 0 var(--orange)}}
 body{padding-bottom:0!important}@media(max-width:1020px){body:has(#sticky) .ft{padding-bottom:104px}}
 .crumbs{max-width:1180px;margin:0 auto;padding:22px 20px 0;font-size:.82rem;color:var(--soft)}
@@ -180,6 +179,65 @@ th{background:#F1F5F9;color:var(--ink);font-weight:800;font-size:.82rem;letter-s
 .swatches small{color:var(--soft);font-weight:600;margin-left:2px}
 @media(max-width:560px){.cfig-row{gap:8px}.cfig{padding:10px}.case-cover-wrap{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js-reveal .reveal-io{opacity:1!important;transform:none!important}}
+</style>
+<style id="cab-css">.mobile-menu-toggle{display:none;flex-direction:column;gap:5px;background:rgba(255,255,255,.85);border:1px solid rgba(59,130,246,.22);border-radius:12px;padding:8px;cursor:pointer;position:relative;z-index:1001;-webkit-tap-highlight-color:transparent;touch-action:manipulation;min-width:44px;min-height:44px;align-items:center;justify-content:center;box-shadow:0 6px 16px -8px rgba(59,130,246,.35)}
+.mobile-menu-toggle span{display:block;width:22px;height:2px;background:var(--text2,#334155);border-radius:2px}
+.mobile-menu-toggle:active{transform:scale(.95)}
+.mobile-menu-toggle:focus-visible{outline:2px solid #3B82F6;outline-offset:3px}
+@media(max-width:1180px){.mobile-menu-toggle{display:flex}}
+/* ── MENU MOVIL ── */
+.mnav{position:fixed;inset:0;z-index:100010;visibility:hidden;pointer-events:none;transition:visibility 0s linear .5s}
+.mnav.open{visibility:visible;pointer-events:auto;transition-delay:0s}
+.mnav-bg{position:absolute;inset:0;background:radial-gradient(60% 40% at 15% 6%,rgba(59,130,246,.5),transparent 70%),radial-gradient(55% 40% at 95% 100%,rgba(249,115,22,.42),transparent 70%),#0B1224;
+  clip-path:circle(0 at calc(100% - 38px) 38px);transition:clip-path .5s cubic-bezier(.7,0,.2,1)}
+.mnav-bg::after{content:"";position:absolute;inset:0;opacity:.06;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:48px 48px}
+.mnav.open .mnav-bg{clip-path:circle(150% at calc(100% - 38px) 38px)}
+.mnav-in{position:relative;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;
+  padding:calc(env(safe-area-inset-top,0px) + 14px) 24px calc(env(safe-area-inset-bottom,0px) + 22px)}
+.mnav-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.mnav-brand{display:flex;align-items:center;gap:10px;color:#EAF0FF;text-decoration:none;font-weight:800;font-stretch:118%;font-size:1rem}
+.mnav-brand img{width:38px;height:38px;border-radius:50%}
+.mnav-x{width:46px;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.mnav-x:focus-visible,.mnav-links a:focus-visible,.mnav-btn:focus-visible,.mnav-wa:focus-visible{outline:2px solid #6AA3FF;outline-offset:3px}
+.mnav-links{list-style:none;margin:0;padding:0}
+.mnav-links a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12);color:#EAF0FF;text-decoration:none;
+  font-weight:800;font-stretch:112%;letter-spacing:-.02em;font-size:clamp(1.5rem,7vw,2.1rem);line-height:1.1;-webkit-tap-highlight-color:transparent}
+.mnav-links a:active{color:#6AA3FF}
+.mnav-ar{color:#FF8A3D;flex-shrink:0;transition:transform .25s ease}
+.mnav-links a:active .mnav-ar{transform:translateX(6px)}
+.mnav-links li,.mnav-cta,.mnav-foot{opacity:0;transform:translateY(26px);transition:opacity .4s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+.mnav.open .mnav-links li,.mnav.open .mnav-cta,.mnav.open .mnav-foot{opacity:1;transform:none;transition-delay:calc(.14s + var(--i,0)*.04s)}
+.mnav-links li{--i:0}
+.mnav-links li:nth-child(n){transition-delay:0s}
+.mnav.open .mnav-links li:nth-child(n){transition-delay:calc(.14s + var(--n,0)*.04s)}
+.mnav-cta{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.mnav-btn,.mnav-wa{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-weight:800;font-stretch:108%;font-size:1rem;padding:16px 20px;border-radius:14px;min-height:52px}
+.mnav-btn{color:#fff;background:linear-gradient(135deg,#2563EB,#7C4DFF 55%,#F97316)}
+.mnav-wa{color:#7DF0A8;border:1.5px solid rgba(37,211,102,.55);background:rgba(37,211,102,.08)}
+.mnav-foot{margin:18px 0 0;text-align:center;color:#8FA2CC;font-size:.82rem}
+.mnav.instant,.mnav.instant *{transition:none!important}
+@media (min-width:1181px){.mnav{display:none}}
+@media (prefers-reduced-motion:reduce){.mnav,.mnav *{transition:none!important}}
+/* cabecera de la agencia en las paginas claras: mismas medidas y mismo aspecto que la barra de la landing (.navbar) */
+.hd-ag{position:fixed;left:0;right:0;height:68px;border:0;background:linear-gradient(180deg,rgba(59,130,246,.06),rgba(249,115,22,.03) 70%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 12px 44px -26px rgba(59,130,246,.42);transition:background .3s ease,box-shadow .3s ease}
+.hd-ag.scrolled{background:rgba(255,255,255,.93);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 14px 38px -16px rgba(59,130,246,.32)}
+.hd.hd-ag .hd-in{max-width:1320px;height:100%;padding:0 18px;gap:14px}
+.hd-ag .brand{white-space:nowrap;font-size:17.6px}.hd-ag .brand img{width:40px;height:40px;flex:0 0 40px}
+.hd.hd-ag .nav{gap:2px}
+.hd-ag .nav a:not(.btn){position:relative;display:inline-flex;align-items:center;padding:8px 9px;border-radius:8px;font-size:13.76px;font-weight:500;color:var(--mut);transition:color .25s ease,background .25s ease}
+.hd-ag .nav a:not(.btn):after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--orange));transform:scaleX(0);transition:transform .3s ease}
+.hd-ag .nav a:not(.btn):hover{color:var(--ink);background:rgba(59,130,246,.08)}.hd-ag .nav a:not(.btn):hover:after,.hd-ag .nav a[aria-current]:after{transform:none}
+.hd-ag .nav a[aria-current]{color:var(--ink)}
+.hd.hd-ag .nav .n-g2{margin-left:clamp(8px,1.1vw,18px)}
+.hd.hd-ag .nav .btn{margin-left:12px;padding:10px 16px;font-size:14px;font-weight:600;background:linear-gradient(135deg,#1D4ED8,#3B82F6 40%,#F97316) 0 0/200% 200%;box-shadow:0 16px 40px -12px rgba(59,130,246,.55),0 8px 20px -10px rgba(249,115,22,.4)}
+body:has(.hd-ag){padding-top:68px}body:has(main.lp):has(.hd-ag){padding-top:0}body:has(.hd-ag) .lp-hero{padding-top:102px}
+.mobile-menu-toggle{margin-left:auto}
+@media(min-width:1181px) and (max-width:1300px){.hd.hd-ag .nav a:not(.btn){padding:8px 6px;font-size:12.8px}.hd.hd-ag .nav .btn{font-size:12.8px}}
+@media(max-width:1180px){.hd-ag .nav{display:none}}
+@media(max-width:980px){.hd-ag{height:84px}.hd.hd-ag .hd-in{padding:0 24px}body:has(.hd-ag){padding-top:84px}body:has(.hd-ag) .lp-hero{padding-top:100px}}
+@media(max-width:600px){.hd.hd-ag .hd-in{padding:0 14px}}
+@media(max-width:400px){.hd-ag .brand span.w{display:inline}.hd-ag .brand{font-size:16.5px}}
+@media(max-width:319px){.hd-ag .brand span.w{display:none}}
 </style>
 <style id="sx">main,.sx-clip{overflow-x:clip}
 .sx-wait{opacity:0}
@@ -376,12 +434,41 @@ function sal(){if(ya)return;ya=1;var t0=performance.now(),a=t0,n=0;requestAnimat
 addEventListener('load',sal);document.addEventListener('DOMContentLoaded',function(){setTimeout(sal,350)});setTimeout(sal,2200);
 }catch(e){}})();
 </script><a class="skip" href="#main">Saltar al contenido</a>
-<header class="hd"><div class="hd-in">
-<a class="brand" href="/" aria-label="O.N.E Agency, inicio"><img src="/logo.png" width="38" height="38" alt="Logo de O.N.E Agency" decoding="async"><span class="w">O.N.E <b>Agency</b></span></a>
+<header class="hd hd-ag"><div class="hd-in">
+<a class="brand" href="/" aria-label="O.N.E Agency, inicio"><img src="/logo.png" width="40" height="40" alt="Logo de O.N.E Agency" decoding="async"><span class="w">O.N.E <b>Agency</b></span></a>
 <nav class="nav" aria-label="Principal">
-<a href="/servicios/">Servicios</a><a href="/servicios/webs-para-empresas/">Diseño web</a><a href="/servicios/posicionamiento-web/">Posicionamiento</a><a href="/automatizacion/">Automatización</a><a class="n-g2" href="/casos/">Casos de éxito</a><a href="/como-trabajamos/">Cómo trabajamos</a><a href="/sobre-nosotros/">Nosotros</a>
-<a class="btn btn-sm" data-cta="header" href="/contacto/?fuente=header&amp;utm_source=blog&amp;utm_medium=cta-header#contacto">Diagnóstico gratuito</a>
-</nav><details class="mm"><summary aria-label="Menú"><i></i></summary><nav aria-label="Menú"><a href="/servicios/">Todos los servicios</a><a href="/servicios/webs-para-empresas/">Diseño web</a><a href="/servicios/posicionamiento-web/">Posicionamiento</a><a href="/automatizacion/">Automatización</a><a href="/casos/">Casos de éxito</a><a href="/como-trabajamos/">Cómo trabajamos</a><a href="/sobre-nosotros/">Nosotros</a><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></nav></details></div></header>
+<a href="/servicios/">Servicios</a><a href="/servicios/webs-para-empresas/">Diseño web</a><a href="/servicios/posicionamiento-web/">Posicionamiento</a><a href="/automatizacion/">Automatización</a><a href="/casos/" class="n-g2">Casos de éxito</a><a href="/como-trabajamos/">Cómo trabajamos</a><a href="/sobre-nosotros/">Nosotros</a>
+<a class="btn" data-cta="header" href="/contacto/?fuente=header&amp;utm_source=web&amp;utm_medium=cta-header#contacto">Hablar con un experto</a>
+</nav><button class="mobile-menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-controls="mnav" aria-expanded="false"><span></span><span></span><span></span></button></div></header>
+<!--mnav--><div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menú" aria-hidden="true">
+    <div class="mnav-bg"></div>
+    <div class="mnav-in">
+      <div class="mnav-top">
+        <a class="mnav-brand" href="/"><img src="/logo.png" width="38" height="38" alt="Logo de O.N.E Agency" decoding="async"><span>O.N.E Agency</span></a>
+        <button class="mnav-x" id="mnav-close" type="button" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <ul class="mnav-links"><li><a href="/servicios/" style="--i:0"><span>Servicios</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/servicios/webs-para-empresas/" style="--i:0"><span>Diseño web</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/servicios/posicionamiento-web/" style="--i:1"><span>Posicionamiento</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/automatizacion/" style="--i:2"><span>Automatización</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/casos/" style="--i:3"><span>Casos de éxito</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/como-trabajamos/" style="--i:4"><span>Cómo trabajamos</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/sobre-nosotros/" style="--i:5"><span>Nosotros</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/preguntas-frecuentes/" style="--i:6"><span>Preguntas</span><svg class="mnav-ar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul>
+      <div class="mnav-cta" style="--i:9">
+        <a class="mnav-btn" data-cta="menu" href="/contacto/?fuente=menu&amp;utm_source=web&amp;utm_medium=cta-menu#contacto">Diagnóstico gratuito</a>
+        <a class="mnav-wa" href="https://wa.me/34684787701?text=Hola%20%C3%81ngel%2C%20vengo%20de%20one-agency.es%20y%20quiero%20hablar%20contigo.&amp;utm_source=web&amp;utm_medium=whatsapp&amp;utm_campaign=menu" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+      </div>
+      <p class="mnav-foot" style="--i:10">Santaella, Córdoba · one-agency.es</p>
+    </div>
+  </div><script id="mnjs">/* menu del movil en las paginas claras de la agencia: es el mismo de la landing (el HTML y los estilos salen de index.html) */
+(function(){
+var b=document.getElementById('menu-toggle'),m=document.getElementById('mnav'),x=document.getElementById('mnav-close'),h=document.querySelector('.hd-ag'),l,i,arriba;
+if(h){var ver=function(){var s=scrollY>40;if(s!==arriba){arriba=s;h.classList.toggle('scrolled',s)}};addEventListener('scroll',ver,{passive:true});ver()}
+if(!b||!m)return;
+l=m.querySelectorAll('.mnav-links li,.mnav-cta,.mnav-foot');for(i=0;i<l.length;i++)l[i].style.setProperty('--n',i);
+function abrir(si,ya){var antes=m.classList.contains('open');if(ya)m.classList.add('instant');m.classList.toggle('open',si);m.setAttribute('aria-hidden',si?'false':'true');b.setAttribute('aria-expanded',si?'true':'false');document.body.style.overflow=si?'hidden':'';
+if(si&&!antes)setTimeout(function(){x.focus({preventScroll:true})},60);if(!si&&antes&&!ya)b.focus({preventScroll:true});if(ya)setTimeout(function(){m.classList.remove('instant')},80)}
+window.__closeMenu=function(ya){abrir(false,ya)};
+b.addEventListener('click',function(){abrir(true)});x.addEventListener('click',function(){abrir(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))abrir(false)});
+m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))abrir(false,true)});
+addEventListener('resize',function(){if(innerWidth>1180&&m.classList.contains('open'))abrir(false,true)});
+})();
+</script><!--/mnav-->
 
 <div class="wrap one" id="main" role="main"><article>
 <h1>Política de privacidad y cookies</h1>
@@ -417,7 +504,7 @@ addEventListener('load',sal);document.addEventListener('DOMContentLoaded',functi
 
 <div><h3>Servicios</h3><a href="/servicios/">Todos los servicios</a><a href="/servicios/webs-para-empresas/">Diseño web para empresas</a><a href="/servicios/posicionamiento-web/">Posicionamiento web</a><a href="/servicios/automatizacion-con-ia/">Automatización con IA</a><a href="/servicios/chatbots-whatsapp/">Chatbots y WhatsApp</a><a href="/servicios/apps-para-empresas/">Apps para empresas</a><a href="/soluciones-para-instaladores/">Para instaladores</a><a href="/servicios/automatizacion-ia-cordoba/">Automatización IA en Córdoba</a><a href="/servicios/chatbots-whatsapp-cordoba/">Chatbots WhatsApp en Córdoba</a><a href="/servicios/diseno-web-cordoba/">Diseño web en Córdoba</a><a href="/recursos/calculadora-ahorro-automatizacion/">Calculadora de ahorro</a><a href="/recursos/calculadora-coste-herramientas-ia/">Calculadora de costes de IA</a>
         <a href="https://coverlyst.com/" target="_blank" rel="noopener">Coverlyst: guías de precios de IA</a></div>
-<div><h3>Empresa</h3><a href="/">Inicio</a><a href="/sobre-nosotros/">Nosotros</a><a href="/como-trabajamos/">Cómo trabajamos</a><a href="/casos/">Casos de éxito</a><a href="/preguntas-frecuentes/">Preguntas frecuentes</a><a href="/blog/">Guías y consejos</a><a href="/contacto/">Contacto</a><a href="/contacto/?fuente=footer&amp;utm_source=blog&amp;utm_medium=cta-footer#contacto">Diagnóstico gratuito</a><address><a href="mailto:oneagencywebsia@gmail.com">oneagencywebsia<wbr>@gmail.com</a></address></div>
+<div><h3>Empresa</h3><a href="/">Inicio</a><a href="/sobre-nosotros/">Nosotros</a><a href="/como-trabajamos/">Cómo trabajamos</a><a href="/casos/">Casos de éxito</a><a href="/preguntas-frecuentes/">Preguntas frecuentes</a><a href="/blog/">Guías y consejos</a><a href="/contacto/">Contacto</a><a href="/contacto/?fuente=footer&amp;utm_source=web&amp;utm_medium=cta-footer#contacto">Diagnóstico gratuito</a><address><a href="mailto:oneagencywebsia@gmail.com">oneagencywebsia<wbr>@gmail.com</a></address></div>
 </div><div class="ft-b"><span>© 2026 O.N.E Agency. Todos los derechos reservados.</span><span><a href="/privacidad/">Política de privacidad y cookies</a> · <a href="/blog/feed.xml">RSS</a></span></div></footer>
 <div id="ck" role="dialog" aria-label="Aviso de cookies"><b>Cookies</b><br>Usamos cookies para mejorar la web, solo si las aceptas. <a href="/privacidad/">Política de privacidad y cookies</a>
 <div class="r"><button class="ok" id="ck-ok" type="button">Aceptar</button><button class="no" id="ck-no" type="button">Rechazar</button></div></div>
