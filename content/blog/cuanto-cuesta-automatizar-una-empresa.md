@@ -7,7 +7,10 @@ cluster: coste-roi
 type: pillar
 keyword: cuánto cuesta automatizar una empresa
 date: 2026-09-21
-modified: 2026-12-07
+modified: 2026-12-24
+ctaTitle: ¿Cuánto costaría en tu empresa?
+ctaText: En 30 minutos ponemos números a tu caso: qué automatizar, qué costaría y si te compensa.
+servicio: /servicios/automatizacion-con-ia/
 ---
 
 "¿Cuánto cuesta automatizar mi empresa?" es la primera pregunta de cualquier propietario, y la respuesta honesta es **"depende"**. Pero "depende" no ayuda a decidir. Lo que sí puedes hacer es entender de qué se compone el coste, qué factores lo mueven y cómo compararlo con lo que te devuelve la automatización.
@@ -24,7 +27,7 @@ En ese diagnóstico, de 30 minutos, ponemos números a tu caso:
 - Cuántas horas se podrían liberar.
 - Qué costaría el proyecto y en qué plazo se amortizaría.
 
-<p><strong>¿Quieres saber cuánto costaría en tu empresa y si compensa?</strong> <a data-cta="respuesta" href="/?fuente=cuanto-cuesta-automatizar-una-empresa&amp;utm_source=blog&amp;utm_medium=cta-respuesta&amp;utm_campaign=coste-roi#contacto">Reserva tu diagnóstico gratuito →</a> Sin compromiso.</p>
+<p><strong>¿Quieres saber cuánto costaría en tu empresa y si compensa?</strong> <a data-cta="respuesta" href="/contacto/?fuente=cuanto-cuesta-automatizar-una-empresa&amp;utm_source=blog&amp;utm_medium=cta-respuesta&amp;utm_campaign=coste-roi#contacto">Reserva tu diagnóstico gratuito →</a> Sin compromiso.</p>
 
 :::tip En 30 segundos
 El coste de automatizar se compone de una parte de implantación (única) y otra recurrente (herramientas, uso de IA, canales y mantenimiento). Se decide comparándolo con el tiempo y los errores que evitas. Un buen proyecto se plantea con un piloto acotado y un retorno estimado antes de empezar.

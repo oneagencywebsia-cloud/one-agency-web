@@ -8,7 +8,15 @@ type: satellite
 keyword: automatizar tienda online
 sector: E-commerce
 date: 2026-09-21
+modified: 2026-12-24
+ctaTitle: ¿Cuántas veces al día te preguntan por un pedido?
+ctaText: En 30 minutos vemos qué mensajes y tareas de tu tienda podrían resolverse solos.
+servicio: /servicios/chatbots-whatsapp/
 ---
+
+:::tip En 30 segundos
+Empieza por las preguntas que más se repiten y el estado de los pedidos. Después, los carritos abandonados y la posventa. Prueba siempre con pocos pedidos antes de activarlo para todos: aquí un fallo se repite en cientos.
+:::
 
 Una tienda online funciona casi sola mientras el volumen es bajo. Cuando crece, aparecen los cuellos de botella: consultas repetidas, pedidos que gestionar, incidencias de envío, devoluciones, facturas, stock desincronizado. Lo que antes eran cinco minutos al día se convierte en la mitad de la jornada.
 

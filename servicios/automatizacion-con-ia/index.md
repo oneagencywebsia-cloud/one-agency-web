@@ -2,7 +2,7 @@
 
 > Automatizamos las tareas repetitivas de tu empresa con IA y n8n: captación, atención, facturación e informes. Empieza con un diagnóstico gratuito.
 
-Fuente: https://one-agency.es/servicios\automatizacion-con-ia/
+Fuente: https://one-agency.es/servicios/automatizacion-con-ia/
 
 ---
 

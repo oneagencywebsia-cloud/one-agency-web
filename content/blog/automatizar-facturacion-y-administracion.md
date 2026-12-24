@@ -7,7 +7,10 @@ cluster: administracion-facturacion
 type: pillar
 keyword: automatizar facturación
 date: 2026-09-21
-modified: 2026-12-01
+modified: 2026-12-24
+ctaTitle: ¿Cuántas horas al mes se te van en facturas?
+ctaText: En 30 minutos vemos cómo te llegan, quién las registra y qué parte podría hacerse sola.
+servicio: /servicios/automatizacion-con-ia/
 ---
 
 La administración de una pyme suele recaer en una o dos personas, o directamente en el propietario. Y consume tiempo en tareas que se repiten cada semana: registrar facturas, pasar datos entre programas, perseguir cobros, preparar la documentación para la gestoría.

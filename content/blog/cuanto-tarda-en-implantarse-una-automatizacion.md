@@ -7,7 +7,15 @@ cluster: coste-roi
 type: satellite
 keyword: cuánto tarda implantar automatización
 date: 2026-09-21
+modified: 2026-12-24
+ctaTitle: ¿Lo necesitas para una fecha concreta?
+ctaText: Cuéntanos cuál y en 30 minutos te decimos si es realista y qué podría estar listo primero.
+servicio: /servicios/automatizacion-con-ia/
 ---
+
+:::tip En 30 segundos
+Un primer proceso acotado puede estar funcionando en pocas semanas. Lo que más tiempo lleva no es la tecnología: es definir bien el proceso, ordenar los datos y decidir rápido. Y el piloto no se salta.
+:::
 
 "¿Cuánto tardáis?" es la segunda pregunta después del precio. Y la respuesta sincera es que **la parte técnica suele ser la más corta**. Lo que más tiempo consume es definir bien el proceso, preparar los datos y validar que el sistema hace lo que debe.
 

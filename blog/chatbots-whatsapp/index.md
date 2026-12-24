@@ -2,7 +2,7 @@
 
 > Guías sobre chatbots y WhatsApp para empresas: cómo funciona la atención al cliente automática, cuánto cuesta, qué necesitas y cómo implantarla bien.
 
-Fuente: https://one-agency.es/blog\chatbots-whatsapp/
+Fuente: https://one-agency.es/blog/chatbots-whatsapp/
 
 ---
 
@@ -14,4 +14,4 @@ Atención al cliente automática por WhatsApp y web: cómo funciona un chatbot c
 
 WhatsApp es donde ya hablan tus clientes. Estas guías explican cómo montar una atención automática que responde, recoge datos y pasa a una persona cuando hace falta, qué coste tiene y cuánto tarda en estar funcionando.
 
-[Guía completaChatbot para empresas con WhatsApp: guía completaChatbot para empresas y pymes en WhatsApp: qué hace, tipos, de qué depende el precio, qué exige la ley y cómo ponerlo en marcha paso a paso.10 min de lectura](https://one-agency.es/blog/chatbot-whatsapp-empresas/)
+- [**Chatbot para empresas con WhatsApp: guía completa**: Chatbot para empresas y pymes en WhatsApp: qué hace, tipos, de qué depende el precio, qué exige la ley y cómo ponerlo en marcha paso a paso. · Guía completa, 10 min](https://one-agency.es/blog/chatbot-whatsapp-empresas/)

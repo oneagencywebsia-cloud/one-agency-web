@@ -7,6 +7,10 @@ cluster: sectores
 type: pillar
 keyword: automatización con IA por sectores
 date: 2026-09-21
+modified: 2026-12-24
+ctaTitle: ¿Qué tarea de tu negocio te cansa más?
+ctaText: Cuéntanosla y en 30 minutos te decimos si se puede automatizar y por dónde empezaríamos.
+servicio: /servicios/automatizacion-con-ia/
 ---
 
 "Automatizar" suena genérico hasta que lo aterrizas a tu negocio. Un constructor pierde tiempo en presupuestos y seguimiento de proveedores; una clínica, en citas y recordatorios; una tienda, en pedidos y consultas de stock; un despacho, en documentación y plazos. Los síntomas cambian, pero el patrón es el mismo: **tareas repetitivas con reglas claras**.

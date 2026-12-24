@@ -2,7 +2,7 @@
 
 > Cómo automatizar facturas, cobros, conciliación bancaria e informes con IA: qué se puede hacer, qué controles poner y qué normativa tener en cuenta.
 
-Fuente: https://one-agency.es/blog\automatizar-facturacion-y-administracion/
+Fuente: https://one-agency.es/blog/automatizar-facturacion-y-administracion/
 
 ---
 
@@ -12,15 +12,15 @@ Fuente: https://one-agency.es/blog\automatizar-facturacion-y-administracion/
 
 Facturas de proveedores, facturas a clientes, cobros e informes: la administración es el terreno donde la automatización devuelve más horas con menos riesgo, si se hace con controles.
 
-Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/)Actualizado el 1 de diciembre de 20266 min de lectura
-
-La administración de una pyme suele recaer en una o dos personas, o directamente en el propietario. Y consume tiempo en tareas que se repiten cada semana: registrar facturas, pasar datos entre programas, perseguir cobros, preparar la documentación para la gestoría.
-
-Son tareas con reglas bastante claras y con datos muy estructurados, lo que las convierte en un **excelente candidato a automatizar**. Esta guía explica qué se puede automatizar, qué controles conviene poner y qué normativa hay que tener presente.
+Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/) · Actualizado el 24 de diciembre de 2026 · 6 min de lectura
 
 **En 30 segundos**
 
 Lo que más tiempo devuelve: leer y registrar facturas de proveedores, emitir y enviar facturas a clientes, reclamar cobros con recordatorios y preparar informes y documentación para la gestoría. La clave no es quitar a las personas del circuito, sino que revisen solo las excepciones.
+
+La administración de una pyme suele recaer en una o dos personas, o directamente en el propietario. Y consume tiempo en tareas que se repiten cada semana: registrar facturas, pasar datos entre programas, perseguir cobros, preparar la documentación para la gestoría.
+
+Son tareas con reglas bastante claras y con datos muy estructurados, lo que las convierte en un **excelente candidato a automatizar**. Esta guía explica qué se puede automatizar, qué controles conviene poner y qué normativa hay que tener presente.
 
 Si tu caso es más concreto, mira cómo [automatizar un despacho de abogados o una gestoría](https://one-agency.es/blog/automatizar-un-despacho-de-abogados-o-gestoria/) o una [empresa de construcción y obra](https://one-agency.es/blog/automatizar-una-empresa-de-construccion-y-obra/).
 
@@ -140,6 +140,11 @@ Desarrollador full-stack especializado en automatización con IA. Diseña e impl
 
 [Sobre el autor](https://one-agency.es/sobre-nosotros/) · [Casos reales](https://one-agency.es/casos/) · [Contacto](https://one-agency.es/contacto/)
 
-## Sigue leyendo
+## Qué puedes mirar ahora
 
-[Guía completaAutomatización con IA por sectores: qué automatizar en cada negocioGuía de automatización con IA por sectores: obra, comercio, clínicas, despachos, logística, agencias e inmobiliarias. Qué automatizar primero en cada uno.5 min de lectura](https://one-agency.es/blog/automatizacion-con-ia-por-sectores/)[Guía completaAutomatización de procesos con IA para pymes: guía completaQué es la automatización de procesos con IA, qué tareas de una pyme puedes automatizar, cómo implantarla paso a paso y qué errores evitar.9 min de lectura](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/)[Guía completaChatbot para empresas con WhatsApp: guía completaChatbot para empresas y pymes en WhatsApp: qué hace, tipos, de qué depende el precio, qué exige la ley y cómo ponerlo en marcha paso a paso.10 min de lectura](https://one-agency.es/blog/chatbot-whatsapp-empresas/)[Guía completaChatGPT y agentes de IA para empresas: usos, límites y RGPDCómo usar ChatGPT y agentes de IA en una empresa con criterio: usos con valor real, límites, qué datos no compartir, RGPD y Reglamento europeo de IA.6 min de lectura](https://one-agency.es/blog/chatgpt-y-agentes-de-ia-para-empresas/)[Guía completaCuánto cuesta automatizar una empresa con IA: guía de costesDe qué se compone el coste de automatizar una empresa con IA, qué lo sube o lo baja, cómo comparar presupuestos y cómo calcular en cuánto tiempo se amortiza.6 min de lectura](https://one-agency.es/blog/cuanto-cuesta-automatizar-una-empresa/)[Guía completan8n en español: qué es y cómo usarlo en tu empresaQué es n8n, cómo funciona, qué puedes automatizar con él, cómo se compara con Make y Zapier y cuándo conviene alojarlo tú mismo. Guía para empresas.6 min de lectura](https://one-agency.es/blog/n8n-que-es-y-como-usarlo-en-tu-empresa/)
+- [**Automatización con IA para tu empresa**: Qué hacemos, cómo lo hacemos y qué puedes esperar.](https://one-agency.es/servicios/automatizacion-con-ia/)
+- [**Un caso real: la app de una empresa de electricidad**: Cómo pasó de apuntar los partes a mano a registrarlos desde el móvil.](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
+- [**Automatización con IA por sectores: qué automatizar en cada negocio**: Guía de automatización con IA por sectores: obra, comercio, clínicas, despachos, logística, agencias e inmobiliarias. Qué automatizar primero en cada uno. · Guía completa, 5 min](https://one-agency.es/blog/automatizacion-con-ia-por-sectores/)
+- [**Automatización de procesos con IA para pymes: guía completa**: Qué es la automatización de procesos con IA, qué tareas de una pyme puedes automatizar, cómo implantarla paso a paso y qué errores evitar. · Guía completa, 9 min](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/)
+- [**Chatbot para empresas con WhatsApp: guía completa**: Chatbot para empresas y pymes en WhatsApp: qué hace, tipos, de qué depende el precio, qué exige la ley y cómo ponerlo en marcha paso a paso. · Guía completa, 10 min](https://one-agency.es/blog/chatbot-whatsapp-empresas/)
+- [**ChatGPT y agentes de IA para empresas: usos, límites y RGPD**: Cómo usar ChatGPT y agentes de IA en una empresa con criterio: usos con valor real, límites, qué datos no compartir, RGPD y Reglamento europeo de IA. · Guía completa, 6 min](https://one-agency.es/blog/chatgpt-y-agentes-de-ia-para-empresas/)

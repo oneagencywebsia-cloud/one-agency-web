@@ -7,7 +7,15 @@ cluster: sectores
 type: satellite
 keyword: automatizar inmobiliaria
 date: 2026-09-21
+modified: 2026-12-24
+ctaTitle: ¿Cuánto tardas en contestar a un interesado?
+ctaText: En 30 minutos vemos por dónde te llegan las consultas y cómo contestarlas al momento, también cuando estás de visita.
+servicio: /servicios/chatbots-whatsapp/
 ---
+
+:::tip En 30 segundos
+Quien responde primero tiene ventaja. Automatiza la respuesta inmediata a cada consulta y su registro en el CRM; después, la agenda, los recordatorios de visitas y el seguimiento. La visita, la negociación y el asesoramiento siguen siendo del agente.
+:::
 
 Una consulta de un portal inmobiliario que se responde en cinco minutos tiene muchas más posibilidades de convertirse en visita que la que se responde al día siguiente. Pero los agentes están en la calle, en visitas y con clientes, y las consultas llegan a todas horas. El resultado es que muchos contactos se enfrían.
 

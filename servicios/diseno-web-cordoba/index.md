@@ -2,7 +2,7 @@
 
 > Diseño de webs rápidas para empresas de Córdoba y Andalucía, pensadas para captar clientes y conectadas con tu CRM y WhatsApp. Diagnóstico gratuito de tu web.
 
-Fuente: https://one-agency.es/servicios\diseno-web-cordoba/
+Fuente: https://one-agency.es/servicios/diseno-web-cordoba/
 
 ---
 

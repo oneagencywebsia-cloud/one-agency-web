@@ -8,7 +8,15 @@ type: satellite
 keyword: automatizar comercio
 sector: Comercio
 date: 2026-09-21
+modified: 2026-12-24
+ctaTitle: ¿Atiendes la tienda con el móvil en la mano?
+ctaText: En 30 minutos vemos qué mensajes se repiten y cuáles podrían contestarse solos.
+servicio: /servicios/chatbots-whatsapp/
 ---
+
+:::tip En 30 segundos
+Empieza por contestar solas las preguntas de siempre en WhatsApp: horarios, productos y envíos. Después, registra los pedidos y avisa al cliente cuando el suyo está listo. El stock, las reseñas y las campañas vienen luego. El trato en la tienda sigue siendo tuyo.
+:::
 
 El comercio de proximidad tiene una ventaja que las grandes cadenas no pueden copiar: el trato. Pero quien atiende una tienda suele estar a la vez con el cliente que tiene delante, con el teléfono que suena y con el WhatsApp que no para. Las tareas administrativas se hacen "cuando se puede", es decir, tarde y mal.
 

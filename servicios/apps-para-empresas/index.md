@@ -2,7 +2,7 @@
 
 > Apps a medida para empresas: partes de trabajo, clientes y avisos en el móvil de tu equipo, con tu marca y sin licencias por usuario. Mira un caso real.
 
-Fuente: https://one-agency.es/servicios\apps-para-empresas/
+Fuente: https://one-agency.es/servicios/apps-para-empresas/
 
 ---
 

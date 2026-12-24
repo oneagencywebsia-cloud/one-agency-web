@@ -8,7 +8,15 @@ type: satellite
 keyword: automatizar presupuestos obra
 sector: Construcción / Obra
 date: 2026-09-21
+modified: 2026-12-24
+ctaTitle: ¿Haces los presupuestos por la noche?
+ctaText: En 30 minutos vemos cómo los preparas hoy y qué parte podría llegarte ya hecha para revisar.
+servicio: /servicios/apps-para-empresas/
 ---
+
+:::tip En 30 segundos
+El sistema recoge la petición y prepara el borrador del presupuesto con tus partidas y precios; tú lo revisas y lo envías. En la obra, el encargado manda el parte desde el móvil y las horas, el material y las fotos quedan ordenados. Para empezar necesitas una base de partidas con precios.
+:::
 
 En una empresa de obra hay dos flujos de trabajo que se repiten constantemente y que consumen mucho tiempo de gente muy cualificada: **hacer presupuestos** y **registrar lo que pasa en la obra**. Ambos combinan datos repetitivos con decisiones que sí requieren criterio, lo que los convierte en un caso ideal de automatización parcial: el sistema prepara, la persona decide.
 

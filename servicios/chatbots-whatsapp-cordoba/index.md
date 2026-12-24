@@ -2,7 +2,7 @@
 
 > Chatbots de WhatsApp con IA para empresas de Córdoba y Andalucía: atienden clientes, recogen datos y agendan citas. Diagnóstico gratuito, sede en Santaella.
 
-Fuente: https://one-agency.es/servicios\chatbots-whatsapp-cordoba/
+Fuente: https://one-agency.es/servicios/chatbots-whatsapp-cordoba/
 
 ---
 

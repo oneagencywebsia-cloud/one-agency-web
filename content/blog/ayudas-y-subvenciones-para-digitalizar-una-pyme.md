@@ -7,7 +7,15 @@ cluster: coste-roi
 type: satellite
 keyword: ayudas digitalización pymes
 date: 2026-09-21
+modified: 2026-12-24
+ctaTitle: ¿Quieres digitalizarte y no sabes qué pedir?
+ctaText: En 30 minutos definimos qué necesitas de verdad. Los requisitos de cada ayuda los confirmas después con tu asesoría.
+servicio: /servicios/automatizacion-con-ia/
 ---
+
+:::tip En 30 segundos
+Puede haber ayudas, pero abren, cierran y cambian de requisitos. Mira la Base de Datos Nacional de Subvenciones, Red.es, tu comunidad autónoma y tu Cámara de Comercio. No empieces a gastar antes de leer las bases, y haz la cuenta como si no te la fueran a dar.
+:::
 
 Antes de invertir en automatizar, es razonable preguntarse si hay alguna ayuda pública que reduzca el coste. La respuesta suele ser "puede que sí", pero con un matiz importante: **las convocatorias abren y cierran, cambian sus requisitos y sus importes, y no existe una lista permanente**. Esta guía te da un mapa de dónde mirar y qué cuidar, no un catálogo de convocatorias vigentes.
 

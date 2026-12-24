@@ -2,7 +2,7 @@
 
 > Qué costes tiene un chatbot de WhatsApp con IA: implantación, mensajes de Meta, modelo de IA, herramientas y mantenimiento, y cómo saber si compensa.
 
-Fuente: https://one-agency.es/blog\cuanto-cuesta-un-chatbot-de-whatsapp-para-empresas/
+Fuente: https://one-agency.es/blog/cuanto-cuesta-un-chatbot-de-whatsapp-para-empresas/
 
 ---
 
@@ -12,7 +12,11 @@ Fuente: https://one-agency.es/blog\cuanto-cuesta-un-chatbot-de-whatsapp-para-emp
 
 El precio de un chatbot de WhatsApp no es un número: es la suma de varias partes. Te explicamos cuáles son, cuáles son variables y cómo calcular si te compensa.
 
-Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/)Actualizado el 7 de diciembre de 20264 min de lectura
+Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/) · Actualizado el 24 de diciembre de 2026 · 5 min de lectura
+
+**En 30 segundos**
+
+Pagas dos cosas: la implantación, una sola vez, y un coste mensual de mensajes, IA y mantenimiento que varía con el uso. Un asistente que solo responde dudas es mucho más sencillo que uno que también agenda citas y actualiza tu CRM, y eso es lo que más mueve el precio.
 
 Cuando una empresa pide "un chatbot de WhatsApp" suele esperar un precio único, como el de una suscripción. En la práctica, un asistente que atiende de verdad a tus clientes se compone de piezas con costes distintos, algunas puntuales y otras que dependen del uso.
 
@@ -24,7 +28,7 @@ Se paga en dos bloques: una implantación puntual, que depende de lo que deba ha
 
 Lo que más cambia el resultado es si solo responde preguntas frecuentes o también agenda citas y actualiza tu CRM, cuántas conversaciones recibes y lo ordenada que esté tu información. En el diagnóstico revisamos tu caso y te decimos qué puede responder solo un asistente de IA y qué debe seguir en manos de tu equipo.
 
-**¿Quieres un presupuesto pensado para tus conversaciones reales?** [Reserva tu diagnóstico gratuito →](https://one-agency.es/?fuente=cuanto-cuesta-un-chatbot-de-whatsapp-para-empresas&utm_source=blog&utm_medium=cta-respuesta&utm_campaign=chatbots-whatsapp#contacto) Son 30 minutos, sin compromiso.
+**¿Quieres un presupuesto pensado para tus conversaciones reales?** [Reserva tu diagnóstico gratuito →](https://one-agency.es/contacto/?fuente=cuanto-cuesta-un-chatbot-de-whatsapp-para-empresas&utm_source=blog&utm_medium=cta-respuesta&utm_campaign=chatbots-whatsapp#contacto) Son 30 minutos, sin compromiso.
 
 ## Las cinco partes del coste
 
@@ -105,6 +109,11 @@ Desarrollador full-stack especializado en automatización con IA. Diseña e impl
 
 [Sobre el autor](https://one-agency.es/sobre-nosotros/) · [Casos reales](https://one-agency.es/casos/) · [Contacto](https://one-agency.es/contacto/)
 
-## Sigue leyendo
+## Qué puedes mirar ahora
 
-[Guía completaCuánto cuesta automatizar una empresa con IA: guía de costesDe qué se compone el coste de automatizar una empresa con IA, qué lo sube o lo baja, cómo comparar presupuestos y cómo calcular en cuánto tiempo se amortiza.6 min de lectura](https://one-agency.es/blog/cuanto-cuesta-automatizar-una-empresa/)[Coste y retornoAutomatización a medida o herramientas ya hechas: cuál elegirComparativa entre automatizar con software ya hecho (SaaS) y con flujos a medida. Ventajas, límites, costes y cuándo conviene cada opción en una pyme.3 min de lectura](https://one-agency.es/blog/automatizacion-a-medida-o-herramientas-listas/)[Coste y retornoAutomatizar o contratar a alguien: cómo decidir con números¿Compensa más automatizar una tarea o contratar a una persona? Criterios, comparativa de costes y casos en los que cada opción tiene más sentido en una pyme.4 min de lectura](https://one-agency.es/blog/automatizar-o-contratar-a-alguien/)[Guía completaAutomatización con IA por sectores: qué automatizar en cada negocioGuía de automatización con IA por sectores: obra, comercio, clínicas, despachos, logística, agencias e inmobiliarias. Qué automatizar primero en cada uno.5 min de lectura](https://one-agency.es/blog/automatizacion-con-ia-por-sectores/)[Guía completaAutomatización de procesos con IA para pymes: guía completaQué es la automatización de procesos con IA, qué tareas de una pyme puedes automatizar, cómo implantarla paso a paso y qué errores evitar.9 min de lectura](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/)[Guía completaCómo automatizar la facturación y la administración de tu empresaCómo automatizar facturas, cobros, conciliación bancaria e informes con IA: qué se puede hacer, qué controles poner y qué normativa tener en cuenta.6 min de lectura](https://one-agency.es/blog/automatizar-facturacion-y-administracion/)
+- [**Un chatbot de WhatsApp para tu negocio**: Qué incluye, qué límites tiene y qué necesitas para empezar.](https://one-agency.es/servicios/chatbots-whatsapp/)
+- [**Un caso real: la app de una empresa de electricidad**: Cómo pasó de apuntar los partes a mano a registrarlos desde el móvil.](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
+- [**Cuánto cuesta automatizar una empresa con IA: guía de costes**: De qué se compone el coste de automatizar una empresa con IA, qué lo sube o lo baja, cómo comparar presupuestos y cómo calcular en cuánto tiempo se amortiza. · Guía completa, 6 min](https://one-agency.es/blog/cuanto-cuesta-automatizar-una-empresa/)
+- [**Automatización a medida o herramientas ya hechas: cuál elegir**: Comparativa entre automatizar con software ya hecho (SaaS) y con flujos a medida. Ventajas, límites, costes y cuándo conviene cada opción en una pyme. · 4 min](https://one-agency.es/blog/automatizacion-a-medida-o-herramientas-listas/)
+- [**Automatizar o contratar a alguien: cómo decidir con números**: ¿Compensa más automatizar una tarea o contratar a una persona? Criterios, comparativa de costes y casos en los que cada opción tiene más sentido en una pyme. · 4 min](https://one-agency.es/blog/automatizar-o-contratar-a-alguien/)
+- [**Automatización con IA por sectores: qué automatizar en cada negocio**: Guía de automatización con IA por sectores: obra, comercio, clínicas, despachos, logística, agencias e inmobiliarias. Qué automatizar primero en cada uno. · Guía completa, 5 min](https://one-agency.es/blog/automatizacion-con-ia-por-sectores/)

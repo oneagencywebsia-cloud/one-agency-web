@@ -90,7 +90,7 @@ function parseBlocks(src, pageUrl) {
       const head = cells(rows[0]);
       const body = rows.slice(2).map(cells);
       const th = head.map((c) => `<th>${inline(c, pageUrl)}</th>`).join('');
-      const tb = body.map((r) => `<tr>${r.map((c, k) => (k === 0 ? `<th scope="row">${inline(c, pageUrl)}</th>` : `<td>${inline(c, pageUrl)}</td>`)).join('')}</tr>`).join('');
+      const tb = body.map((r) => `<tr>${r.map((c, k) => (k === 0 ? `<th scope="row">${inline(c, pageUrl)}</th>` : `<td${head[k] ? ` data-l="${esc(stripTags(inline(head[k], pageUrl)))}"` : ''}>${inline(c, pageUrl)}</td>`)).join('')}</tr>`).join('');
       blocks.push({ t: 'table', html: `<div class="tw"><table><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table></div>` });
       continue;
     }
@@ -199,11 +199,14 @@ img{max-width:100%;height:auto}
 .mm nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 24px 40px -24px rgba(15,23,42,.4);padding:6px 20px 16px;max-height:calc(100vh - 70px);overflow:auto}
 .mm nav a{display:block;padding:13px 2px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700}
 @media(max-width:1180px){.mm{display:block}}
+body{padding-bottom:0!important}@media(max-width:1020px){body:has(#sticky) .ft{padding-bottom:104px}}
 .crumbs{max-width:1180px;margin:0 auto;padding:22px 20px 0;font-size:.82rem;color:var(--soft)}
 .crumbs a{color:var(--soft);text-decoration:none}.crumbs a:hover{color:var(--blue-d)}.crumbs i{margin:0 7px;font-style:normal;opacity:.6}
 .wrap{max-width:1180px;margin:0 auto;padding:18px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:48px;align-items:start}
 .wrap.one{grid-template-columns:minmax(0,820px);justify-content:center}
-@media(max-width:1020px){.wrap{grid-template-columns:minmax(0,1fr)}.side{order:-1}}
+@media(max-width:1020px){.wrap{grid-template-columns:minmax(0,1fr)}.side{display:none!important}}
+.wrap:not(.one){max-width:1130px;grid-template-columns:minmax(0,740px) 290px;justify-content:space-between}.crumbs:has(+.wrap:not(.one)){max-width:1130px}@media(max-width:1020px){.wrap:not(.one){grid-template-columns:minmax(0,740px);justify-content:center}}
+h1,h2,h3{text-wrap:balance}
 article{min-width:0}
 .kick{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-d);background:rgba(59,130,246,.09);border:1px solid rgba(59,130,246,.2);padding:5px 12px;border-radius:99px;text-decoration:none}
 h1{font-size:clamp(1.9rem,4.4vw,2.85rem);line-height:1.13;letter-spacing:-.025em;color:var(--ink);margin:14px 0 14px;font-weight:800}
@@ -224,7 +227,8 @@ blockquote{margin:1.4em 0;padding:16px 20px;border-left:5px solid var(--blue);ba
 .note-tip{border-left-color:#22C55E}.note-warn{border-left-color:var(--orange);background:#FFF7ED}.note-example{border-left-color:var(--violet);background:#F5F3FF}
 .tw{overflow-x:auto;margin:1.4em 0;border:1px solid var(--line);border-radius:var(--r);background:#fff}
 table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:520px}th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:#F1F5F9;color:var(--ink);font-weight:800;font-size:.82rem;letter-spacing:.02em}tbody th{background:none;font-size:inherit;letter-spacing:0;font-weight:700;text-align:left}tr:last-child td{border-bottom:0}
+th{background:#F1F5F9;color:var(--ink);font-weight:800;font-size:.82rem;letter-spacing:.02em}tbody th{background:none;font-size:inherit;letter-spacing:0;font-weight:700;text-align:left}tr:last-child>*{border-bottom:0}
+@media(max-width:640px){.tw{border:0;background:none;overflow:visible}table,tbody,tr,th[scope=row],td{display:block;min-width:0}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}tbody tr{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}tbody th,td{border:0;padding:0}tbody th{font-size:1.02rem;margin-bottom:8px}td+td{margin-top:8px}td[data-l]:before{content:attr(data-l);display:block;font-size:.78rem;font-weight:700;color:var(--soft)}td:empty{display:none}}
 .side{position:sticky;top:84px;display:flex;flex-direction:column;gap:18px}
 @media(max-width:1020px){.side{position:static}}
 .toc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;font-size:.88rem;box-shadow:0 14px 34px -26px rgba(15,23,42,.5)}
@@ -254,6 +258,14 @@ th{background:#F1F5F9;color:var(--ink);font-weight:800;font-size:.82rem;letter-s
 .card .m{margin-top:12px;font-size:.78rem;color:var(--soft)}
 .tag{align-self:flex-start;font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:rgba(249,115,22,.12);color:#C2410C}
 .tag.p{background:rgba(59,130,246,.12);color:var(--blue-d)}
+.sv{display:grid;grid-template-columns:minmax(220px,.7fr) 1.6fr;gap:8px 48px;padding:34px 0;border-top:1px solid var(--line)}.hub .sv h2{margin:0 0 6px}.sv ul{list-style:none;margin:0;padding:0}.sv li+li{border-top:1px solid var(--line)}.sv li a{display:block;padding:16px 0;text-decoration:none;color:var(--mut)}.sv li:first-child a{padding-top:4px}.sv li b{display:block;color:var(--ink);font-size:1.15rem}.sv li a:hover b{color:var(--blue-d);text-decoration:underline;text-underline-offset:4px}@media(max-width:760px){.sv{grid-template-columns:1fr;padding:26px 0}.sv li:first-child a{padding-top:12px}}
+.lista{list-style:none!important;margin:0!important;padding:0!important}.lista li{margin:0!important}.lista li+li{border-top:1px solid var(--line)}.lista a{display:grid;gap:3px;padding:15px 0;text-decoration:none;color:var(--mut);font-size:.92rem;line-height:1.5}.lista b{color:var(--ink);font-size:1.08rem;line-height:1.35}.lista a:hover b{color:var(--blue-d);text-decoration:underline;text-underline-offset:4px}.sv .lista a{display:grid}.sv .lista b{font-size:1.05rem}.hub .sv h2{line-height:1.25}.sv .lista li:first-child a{padding-top:4px}.lista small{font-size:.82rem;color:var(--soft)}
+.pasa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:26px 0 44px}.pasa a{display:block;padding:22px 24px;border-radius:18px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--mut);transition:border-color .2s,box-shadow .2s}.pasa a:hover{border-color:var(--blue);box-shadow:0 18px 40px -26px rgba(29,78,216,.6)}.pasa b{display:block;color:var(--ink);font-size:1.22rem;line-height:1.3;margin-bottom:5px}.pasa span{color:var(--blue-d);font-weight:700;font-size:.95rem}
+.resumen{margin:0 0 1.7em;padding:20px 24px;border-radius:18px;background:#fff;border:1px solid #BFDBFE;box-shadow:0 18px 40px -30px rgba(29,78,216,.55);color:var(--ink2)}.resumen .note-t{display:block;font-size:1.08rem;margin-bottom:6px;color:var(--ink)}.resumen p{margin:0}
+.toc-m{display:none;margin:0 0 1.7em;border:1px solid var(--line);border-radius:14px;background:#fff}.toc-m summary{list-style:none;cursor:pointer;padding:13px 18px;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;gap:12px}.toc-m summary::-webkit-details-marker{display:none}.toc-m summary:after{content:"+";color:var(--orange);font-size:1.3rem;line-height:1.2}.toc-m[open] summary:after{content:"–"}.toc-m ol{margin:0;padding:0 18px 14px 38px;font-size:.95rem}.toc-m li{margin:0}.toc-m a{display:block;padding:7px 0;color:var(--mut);text-decoration:none;line-height:1.4}@media(max-width:1020px){.toc-m{display:block}}
+.pasos3{margin:0 0 20px;padding-left:1.25em;color:#DBEAFE}.pasos3 li{margin:.25em 0}.pasos3 li::marker{color:#FDBA74;font-weight:800}.cta .wa{color:#fff;font-weight:600;font-size:.95rem;text-underline-offset:4px}.cta .wa:hover{color:#FDBA74}
+.author img{flex:0 0 60px;width:60px;height:60px;border-radius:50%}
+@media(max-width:640px){article h2{font-size:1.42rem;margin:1.9em 0 .5em}article h3{margin:1.5em 0 .35em}.wrap{padding-bottom:44px}.hub{padding-bottom:44px}.hub h2{margin-top:1.7em}.cta{padding:24px 22px;margin:2em 0;border-radius:18px}.cta .btn{width:100%;text-align:center;justify-content:center}.meta{gap:2px 12px;font-size:.8rem}.pasa{grid-template-columns:1fr;gap:12px;margin:20px 0 34px}.pasa a{padding:17px 18px}.pasa b{font-size:1.12rem}.author{padding:18px;gap:14px;margin-top:2em}.more{margin-top:2em}.resumen{padding:17px 18px}.sv .lista a span{display:none}}
 .hub{max-width:1180px;margin:0 auto;padding:16px 20px 70px}
 .hub h2{font-size:1.5rem;color:var(--ink);letter-spacing:-.015em;margin:2.2em 0 .3em}.hub .sub{color:var(--mut);margin:0 0 16px}
 .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}
@@ -268,7 +280,7 @@ th{background:#F1F5F9;color:var(--ink);font-weight:800;font-size:.82rem;letter-s
 .ft-b{max-width:1180px;margin:30px auto 0;padding-top:18px;border-top:1px solid #1E293B;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;color:#94A3B8;font-size:.82rem}.ft-b a{display:inline;margin:0}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:none;transform:translateY(110%);transition:transform .3s ease}
 .sticky.on{transform:none}.sticky .btn{width:100%}
-@media(max-width:1020px){.sticky{display:block}body{padding-bottom:70px}}
+@media(max-width:1020px){.sticky{display:block}}
 #ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;max-width:560px;margin:0 auto;background:#0F172A;color:#E2E8F0;border-radius:16px;padding:16px 18px;font-size:.86rem;line-height:1.5;box-shadow:0 26px 60px -20px rgba(0,0,0,.6);display:none}
 #ck b{color:#fff}#ck .r{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}#ck button{cursor:pointer;border:0;border-radius:10px;padding:9px 16px;font-weight:700;font-family:inherit}
 #ck .ok{background:linear-gradient(135deg,var(--blue),var(--orange));color:#fff}#ck .no{background:#1E293B;color:#E2E8F0}#ck a{color:#93C5FD}
@@ -330,7 +342,7 @@ const SCRIPT = `
   function set(v){try{localStorage.setItem('priv_ok',v)}catch(e){}if(ck)ck.style.display='none';if(typeof gtag==='function')gtag('consent','update',{analytics_storage:v==='1'?'granted':'denied'})}
   var a=document.getElementById('ck-ok'),n=document.getElementById('ck-no');
   if(a)a.onclick=function(){set('1')};if(n)n.onclick=function(){set('0')};
-  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-cta]');if(t&&typeof gtag==='function')gtag('event','cta_click',{cta_position:t.getAttribute('data-cta'),page_path:location.pathname})});
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-cta]');if(t&&location.pathname.indexOf('/blog/')===0&&location.pathname.length>6){try{sessionStorage.setItem('lead_title',document.querySelector('h1').textContent.trim())}catch(x){}}if(t&&typeof gtag==='function')gtag('event','cta_click',{cta_position:t.getAttribute('data-cta'),page_path:location.pathname})});
   var st=document.getElementById('sticky');
   if(st){var on=function(){st.classList.toggle('on',window.scrollY>520)};window.addEventListener('scroll',on,{passive:true});on()}
   var rv=document.querySelectorAll('.reveal-io');
@@ -412,10 +424,15 @@ const crumbsHtml = (items) => `<nav class="crumbs" aria-label="Migas de pan">${i
 function ctaBox(cluster, slug, sector, pos, variant = 'full') {
   const c = cluster === 'web-seo' ? { cta: site.ctaWeb } : cluster === 'apps' ? { cta: site.ctaApps } : clusterById[cluster] || site.clusters[0];
   const u = ctaUrl(slug, sector, cluster, pos);
+  const art = articleBySlug[slug];
   if (variant === 'mini') {
-    return `<div class="cta mini"><span class="k">Diagnóstico gratuito</span><h3>${esc(c.cta.title)}</h3><p>${esc(c.cta.text)}</p><div class="row"><a class="btn" data-cta="${pos}" href="${u}">Reservar diagnóstico gratuito</a></div></div>`;
+    return `<div class="cta mini"><span class="k">Diagnóstico gratuito</span><h3>${esc(art ? art.fm.ctaTitle : c.cta.title)}</h3><p>${esc(art ? art.fm.ctaText : c.cta.text)}</p><div class="row"><a class="btn" data-cta="${pos}" href="${u}">Reservar diagnóstico gratuito</a></div></div>`;
   }
-  return `<div class="cta"><span class="k">Diagnóstico gratuito · 30 minutos</span><h2>${esc(c.cta.title)}</h2><p>${esc(c.cta.text)} Sin compromiso.</p><div class="row"><a class="btn" data-cta="${pos}" href="${u}">Reservar mi diagnóstico gratuito →</a><small>Respondemos en menos de 24 h</small></div></div>`;
+  if (art) {
+    const wa = 'https://wa.me/34684787701?text=' + encodeURIComponent(`Hola, vengo de la guía «${art.fm.title}» y tengo una duda: `);
+    return `<div class="cta"><h2>${esc(c.cta.title)}</h2><p>Lo vemos contigo en el diagnóstico gratuito. Así funciona:</p><ol class="pasos3"><li>Nos dejas tus datos.</li><li>Eliges día y hora.</li><li>Hablamos 30 minutos y te decimos por dónde empezar, sin compromiso.</li></ol><div class="row"><a class="btn" data-cta="${pos}" href="${u}">Elegir día y hora</a><a class="wa" data-cta="whatsapp" href="${wa}" target="_blank" rel="noopener">Solo tengo una duda: WhatsApp</a></div></div>`;
+  }
+  return `<div class="cta"><span class="k">Diagnóstico gratuito · 30 minutos</span><h2>${esc(c.cta.title)}</h2><p>${esc(c.cta.text)} Sin compromiso.</p><div class="row"><a class="btn" data-cta="${pos}" href="${u}">Reservar diagnóstico gratuito</a><small>Respondemos en menos de 24 h</small></div></div>`;
 }
 
 function resourceBox() {
@@ -477,12 +494,15 @@ function articlePage(a) {
   const og = `${url}og.jpg`;
   const mins = Math.max(3, Math.round(a.words / 200));
   const isPillar = a.fm.type === 'pillar';
-  let body = bodyWithCtas(a, a.fm.cluster).replace('@@FAQ@@', renderFaq(faq));
-  const toc = h2s.length >= 4 ? `<nav class="toc" aria-label="Índice"><b>En este artículo</b><ol>${h2s.map((h) => `<li><a href="#${h.id}">${esc(h.text)}</a></li>`).join('')}</ol></nav>` : '';
+  const corto = a.blocks.find((b) => b.t === 'note' && /<strong class="note-t">En 30 segundos/.test(b.html));
+  const resumen = corto ? corto.html.replace('class="note note-tip"', 'class="resumen"') : '';
+  let body = bodyWithCtas({ ...a, blocks: a.blocks.filter((b) => b !== corto) }, a.fm.cluster).replace('@@FAQ@@', renderFaq(faq));
+  const tocM = h2s.length >= 4 ? `<details class="toc-m"><summary>Ir a lo que me interesa</summary><ol>${h2s.map((h) => `<li><a href="#${h.id}">${esc(h.text.replace(/^\d+\.\s+/, ''))}</a></li>`).join('')}</ol></details>` : '';
+  const toc = h2s.length >= 4 ? `<nav class="toc" aria-label="Índice"><b>En este artículo</b><ol>${h2s.map((h) => `<li><a href="#${h.id}">${esc(h.text.replace(/^\d+\.\s+/, ''))}</a></li>`).join('')}</ol></nav>` : '';
   const related = articles.filter((x) => x.fm.cluster === a.fm.cluster && x.slug !== a.slug).sort((x, y) => (x.fm.type === 'pillar' ? -1 : 1) - (y.fm.type === 'pillar' ? -1 : 1)).slice(0, 3);
-  const others = articles.filter((x) => x.fm.cluster !== a.fm.cluster && x.fm.type === 'pillar').slice(0, 6 - related.length);
-  const more = [...related, ...others].slice(0, 6);
-  const moreHtml = more.length ? `<section class="more"><h2>Sigue leyendo</h2><div class="grid">${more.map(cardHtml).join('')}</div></section>` : '';
+  const others = articles.filter((x) => x.fm.cluster !== a.fm.cluster && x.fm.type === 'pillar').slice(0, 4 - related.length);
+  const more = [...related, ...others].slice(0, 4);
+  const moreHtml = more.length ? `<section class="more"><h2>Qué puedes mirar ahora</h2><ul class="lista">${servicioFila(a.fm.servicio)}<li><a href="/casos/automatizacion-empresa-electricidad-ia/"><b>Un caso real: la app de una empresa de electricidad</b><span>Cómo pasó de apuntar los partes a mano a registrarlos desde el móvil.</span></a></li>${more.map(filaHtml).join('')}</ul></section>` : '';
   const crumbItems = [['Inicio', '/'], ['Blog', '/blog/'], [c.name, `/blog/${c.id}/`], [a.fm.title, url]];
   const ld = [
     {
@@ -496,20 +516,22 @@ function articlePage(a) {
   ];
   if (faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 
-  const sideCta = `<div class="sc"><b>${esc(c.cta.title)}</b><p>${esc(c.cta.text)}</p><a class="btn" data-cta="sidebar" href="${ctaUrl(a.slug, a.fm.sector, a.fm.cluster, 'sidebar')}">Diagnóstico gratuito</a><small>30 minutos · sin compromiso</small></div>`;
+  const sideCta = `<div class="sc"><b>${esc(a.fm.ctaTitle)}</b><p>${esc(a.fm.ctaText)}</p><a class="btn" data-cta="sidebar" href="${ctaUrl(a.slug, a.fm.sector, a.fm.cluster, 'sidebar')}">Diagnóstico gratuito</a><small>30 minutos · sin compromiso</small></div>`;
   const html = `${head({ title: seoTitle, desc, url, ogImage: og, jsonld: ld, type: 'article' })}<body>${header()}
 ${crumbsHtml(crumbItems)}
 <div class="wrap" id="main" role="main"><article>
 <a class="kick" href="/blog/${c.id}/">${esc(c.name)}</a>
 <h1>${esc(a.fm.title)}</h1>
 <p class="lead">${esc(a.fm.lead || desc)}</p>
-<div class="meta"><span class="av" aria-hidden="true">AC</span><span>Por <a href="${site.author.url}" rel="author">${esc(site.author.name)}</a></span><span>Actualizado el ${fmtDate(a.modified)}</span><span>${mins} min de lectura</span></div>
+<div class="meta"><img src="/media/equipo/angel-carrillo.webp" alt="" width="30" height="30" style="border-radius:50%" decoding="async"><span>Por <a href="${site.author.url}" rel="author">${esc(site.author.name)}</a></span><span>Actualizado el ${fmtDate(a.modified)}</span><span>${mins} min de lectura</span></div>
+${resumen}
+${tocM}
 ${body}
 ${ctaBox(a.fm.cluster, a.slug, a.fm.sector, 'final')}
-<div class="author"><span class="av" aria-hidden="true">AC</span><div><b>${esc(site.author.name)}</b> · ${esc(site.author.role)}<p>${esc(site.author.bio)}</p><p><a href="/sobre-nosotros/">Sobre el autor</a> · <a href="/casos/">Casos reales</a> · <a href="/contacto/">Contacto</a></p></div></div>
+<div class="author"><img src="/media/equipo/angel-carrillo.webp" alt="Ángel Carrillo" width="60" height="60" loading="lazy" decoding="async"><div><b>${esc(site.author.name)}</b> · ${esc(site.author.role)}<p>${esc(site.author.bio)}</p><p><a href="/sobre-nosotros/">Sobre el autor</a> · <a href="/casos/">Casos reales</a> · <a href="/contacto/">Contacto</a></p></div></div>
 ${moreHtml}
 </article><aside class="side">${toc}${sideCta}</aside></div>
-<div class="sticky" id="sticky"><a class="btn" data-cta="sticky" href="${ctaUrl(a.slug, a.fm.sector, a.fm.cluster, 'sticky')}">⚡ Reservar diagnóstico gratuito</a></div>
+<div class="sticky" id="sticky"><a class="btn" data-cta="sticky" href="${ctaUrl(a.slug, a.fm.sector, a.fm.cluster, 'sticky')}">Reservar diagnóstico gratuito</a></div>
 ${footer()}`;
   return html;
 }
@@ -536,6 +558,19 @@ ${ctaBox('sectores', 'casos-hub', '', 'hub')}
 </main>${footer()}`;
 }
 
+function filaHtml(a) {
+  const mins = Math.max(3, Math.round(a.words / 200));
+  return `<li><a href="${a.url}"><b>${esc(a.fm.title)}</b><span>${esc(a.fm.description)}</span><small>${a.fm.type === 'pillar' ? 'Guía completa, ' : ''}${mins} min</small></a></li>`;
+}
+
+function servicioFila(u) {
+  const S = { '/servicios/automatizacion-con-ia/': ['Automatización con IA para tu empresa', 'Qué hacemos, cómo lo hacemos y qué puedes esperar.'], '/servicios/chatbots-whatsapp/': ['Un chatbot de WhatsApp para tu negocio', 'Qué incluye, qué límites tiene y qué necesitas para empezar.'], '/servicios/apps-para-empresas/': ['Una app a medida para tu equipo', 'Partes, clientes y avisos en el móvil, con tu marca.'] }[u];
+  if (!S) throw new Error('servicio desconocido: ' + u);
+  return `<li><a href="${u}"><b>${S[0]}</b><span>${S[1]}</span></a></li>`;
+}
+
+const stickyHtml = (slug, cluster) => `<div class="sticky" id="sticky"><a class="btn" data-cta="sticky" href="${ctaUrl(slug, '', cluster, 'sticky')}">Reservar diagnóstico gratuito</a></div>`;
+
 function cardHtml(a) {
   const c = clusterById[a.fm.cluster];
   const mins = Math.max(3, Math.round(a.words / 200));
@@ -548,23 +583,25 @@ function hubPage() {
     { '@context': 'https://schema.org', '@type': 'Blog', name: `Blog de ${site.name}`, url: SITE + url, inLanguage: 'es-ES', publisher: { '@type': 'Organization', name: site.name, '@id': SITE + '/#organization' } },
     breadcrumbLd([['Inicio', '/'], ['Blog', url]]),
   ];
-  const pillars = site.clusters.map((c) => articleBySlug[c.pillar]).filter(Boolean);
-  const latest = [...articles].filter((a) => a.fm.type !== 'pillar').sort((x, y) => y.date.localeCompare(x.date)).slice(0, 12);
-  const casesSection = cases.length ? `<h2>Casos de éxito</h2><p class="sub">Sistemas reales que ya funcionan en empresas de toda España. <a href="/casos/">Ver todos →</a></p><div class="grid">${cases.map(caseCardHtml).join('')}</div>` : '';
   return `${head({ title: 'Blog de automatización con IA para empresas | O.N.E Agency', desc: 'Guías prácticas de automatización con IA para pymes y empresas de España: chatbots, WhatsApp, n8n, facturación, costes y casos por sector.', url, jsonld: ld })}<body>${header()}
 ${crumbsHtml([['Inicio', '/'], ['Blog', url]])}
 <main class="hub" id="main"><span class="kick">Blog</span><h1>Automatización con IA para empresas, explicada sin humo</h1>
 <p class="lead" style="max-width:760px">Guías prácticas para pymes y negocios de toda España: qué automatizar, cómo hacerlo, cuánto cuesta y qué resultados esperar. Escritas por quien construye estos sistemas cada semana.</p>
-<h2>Guías completas por tema</h2><p class="sub">Empieza por la guía del tema que más te interese.</p>
-<div class="grid">${pillars.map(cardHtml).join('')}</div>
-${casesSection}
+<h2>¿Qué te pasa hoy?</h2>
+<div class="pasa">
+<a href="/blog/chatbot-whatsapp-empresas/"><b>No doy abasto con el WhatsApp</b><span>Cómo funciona un chatbot</span></a>
+<a href="/blog/automatizar-facturacion-y-administracion/"><b>Se me va la semana en papeleo</b><span>Cómo automatizar la administración</span></a>
+<a href="/blog/que-procesos-automatizar-primero/"><b>Quiero automatizar y no sé por dónde empezar</b><span>Cómo elegir la primera tarea</span></a>
+<a href="/blog/cuanto-cuesta-automatizar-una-empresa/"><b>Me interesa, pero no sé cuánto cuesta</b><span>De qué depende el precio</span></a>
+</div>
 ${site.clusters.map((c) => {
-    const list = articles.filter((a) => a.fm.cluster === c.id && a.fm.type !== 'pillar');
+    const list = articles.filter((a) => a.fm.cluster === c.id).sort((x, y) => (x.fm.type === 'pillar' ? -1 : 1) - (y.fm.type === 'pillar' ? -1 : 1));
     if (!list.length) return '';
-    return `<h2>${esc(c.name)}</h2><p class="sub">${esc(c.desc)} <a href="/blog/${c.id}/">Ver todo →</a></p><div class="grid">${list.slice(0, 6).map(cardHtml).join('')}</div>`;
+    return `<section class="sv"><div><h2><a href="/blog/${c.id}/" style="color:inherit;text-decoration:none">${esc(c.name)}</a></h2><p class="sub">${esc(c.desc)}</p></div><ul class="lista">${list.map(filaHtml).join('')}</ul></section>`;
   }).join('')}
+${cases.length ? `<section class="sv"><div><h2>Casos de éxito</h2><p class="sub">Dos proyectos reales que ya funcionan. <a href="/casos/">Ver los casos</a></p></div><ul class="lista">${cases.map((cs) => `<li><a href="${cs.url}"><b>${esc(cs.fm.title)}</b><span>${esc(cs.fm.description)}</span></a></li>`).join('')}</ul></section>` : ''}
 ${ctaBox('automatizacion-ia', 'blog-hub', '', 'hub')}
-</main>${footer()}`;
+</main>${stickyHtml('blog-hub', 'automatizacion-ia')}${footer()}`;
 }
 
 function clusterPage(c) {
@@ -584,10 +621,10 @@ function clusterPage(c) {
   return `${head({ title: c.seoTitle || `${c.name}: guías y artículos | O.N.E Agency`, desc: c.seoDesc || c.desc, url, jsonld: ld })}<body>${header()}
 ${crumbsHtml([['Inicio', '/'], ['Blog', '/blog/'], [c.name, url]])}
 <main class="hub" id="main"><span class="kick">${esc(c.name)}</span><h1>${esc(c.name)}</h1><p class="lead" style="max-width:760px">${esc(c.desc)}</p>${c.intro ? `<p style="max-width:760px">${esc(c.intro)}</p>` : ''}
-${body ? `<div style="max-width:820px">${body}</div>\n<h2>Todas las guías de ${esc(c.name)}</h2>` : ''}<div class="grid">${list.map(cardHtml).join('')}</div>
-${relatedCases.length ? `<h2>Casos de éxito de este tema</h2><p class="sub">Empresas reales a las que ya se lo hemos construido.</p><div class="grid">${relatedCases.map(caseCardHtml).join('')}</div>` : ''}
+${body ? `<div style="max-width:820px">${body}</div>\n<h2>Todas las guías de ${esc(c.name)}</h2>` : ''}<ul class="lista" style="max-width:820px">${list.map(filaHtml).join('')}</ul>
+${relatedCases.length ? `<h2>Casos de éxito de este tema</h2><p class="sub">Proyectos reales que ya funcionan.</p><div class="grid">${relatedCases.map(caseCardHtml).join('')}</div>` : ''}
 ${ctaBox(c.id, 'cluster-' + c.id, '', 'cluster')}
-</main>${footer()}`;
+</main>${stickyHtml('cluster-' + c.id, c.id)}${footer()}`;
 }
 
 function casePage(p) {
@@ -610,7 +647,7 @@ function casePage(p) {
   if (faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
   const chips = (p.fm.chips || '').split(',').map((s) => s.trim()).filter(Boolean);
   const seoTitle = p.fm.seoTitle || `${p.fm.title} | ${site.name}`;
-  const sticky = `<div class="sticky" id="sticky"><a class="btn" data-cta="sticky" href="${ctaUrl(p.slug, p.fm.sector, cluster, 'sticky')}">⚡ Reservar diagnóstico gratuito</a></div>`;
+  const sticky = `<div class="sticky" id="sticky"><a class="btn" data-cta="sticky" href="${ctaUrl(p.slug, p.fm.sector, cluster, 'sticky')}">Reservar diagnóstico gratuito</a></div>`;
   return `${head({ title: seoTitle, desc: p.fm.description, url, ogImage: og, jsonld: ld, type: 'article' })}<body>${header()}
 ${crumbsHtml(crumbs)}
 <div class="case-hero reveal-io"><div class="case-hero-in">
@@ -660,7 +697,7 @@ function servicesHubPage() {
   ];
   return `${head({ title: 'Servicios digitales para empresas | O.N.E Agency', desc, url, ogImage: url + 'og.jpg', jsonld: ld })}<body>${header()}
 ${crumbsHtml([['Inicio', '/'], ['Servicios', url]])}
-<main class="hub" id="main"><style>.sv{display:grid;grid-template-columns:minmax(220px,.7fr) 1.6fr;gap:8px 48px;padding:34px 0;border-top:1px solid var(--line)}.hub .sv h2{margin:0 0 6px}.sv ul{list-style:none;margin:0;padding:0}.sv li+li{border-top:1px solid var(--line)}.sv li a{display:block;padding:16px 0;text-decoration:none;color:var(--mut)}.sv li:first-child a{padding-top:4px}.sv li b{display:block;color:var(--ink);font-size:1.15rem}.sv li a:hover b{color:var(--blue-d);text-decoration:underline;text-underline-offset:4px}@media(max-width:760px){.sv{grid-template-columns:1fr;padding:26px 0}.sv li:first-child a{padding-top:12px}}</style>
+<main class="hub" id="main">
 <h1>Servicios digitales para empresas</h1>
 <p class="lead" style="max-width:720px">No necesitas saber cómo se llama lo que te hace falta. Busca tu problema y entra: cada servicio tiene su página, con lo que incluye, lo que tarda y lo que no podemos prometerte.</p>
 ${grupos.map(([t, d, l]) => `<section class="sv"><div><h2>${t}</h2><p class="sub">${d}</p></div><ul>${l.map(([u, n, x]) => `<li><a href="${u}"><b>${n}</b>${x}</a></li>`).join('')}</ul></section>`).join('\n')}
@@ -694,7 +731,7 @@ function simplePage(p, { serviceLd = false } = {}) {
   const showCta = p.kind !== 'legal';
   const seoTitle = p.fm.seoTitle || `${p.fm.title} | ${site.name}`;
   const og = p.kind === 'legal' ? '/og-image.jpg' : `${url}og.jpg`;
-  const sticky = showCta ? `<div class="sticky" id="sticky"><a class="btn" data-cta="sticky" href="${ctaUrl(p.slug, p.fm.sector, cluster, 'sticky')}">⚡ Reservar diagnóstico gratuito</a></div>` : '';
+  const sticky = showCta ? `<div class="sticky" id="sticky"><a class="btn" data-cta="sticky" href="${ctaUrl(p.slug, p.fm.sector, cluster, 'sticky')}">Reservar diagnóstico gratuito</a></div>` : '';
   return `${head({ title: seoTitle, desc: p.fm.description, url, ogImage: og, jsonld: ld })}<body>${header()}
 ${p.kind === 'legal' ? '' : crumbsHtml(crumbs)}
 <div class="wrap one" id="main" role="main"><article>
@@ -803,6 +840,13 @@ for (const f of ['sobre-nosotros', 'soluciones-para-instaladores', 'recursos/cal
     .replace('@media(max-width:780px){.nav a:not(.btn){display:none}.nav{gap:10px}.hd-in{gap:12px}.brand span.w{display:none}}', '')
     .replace('</head>', () => `<style id="menu-css">${menuCss}</style></head>`);
   fs.writeFileSync(p, t);
+}
+
+// efectos de scroll: la misma versión en todas las páginas hechas a mano
+for (const f of ['.', 'automatizacion', 'contacto', 'como-trabajamos', 'preguntas-frecuentes', 'sobre-nosotros', 'soluciones-para-instaladores']) {
+  const p = path.join(ROOT, f, 'index.html');
+  const js = fs.readFileSync(path.join(ROOT, 'tools/scroll.js'), 'utf8');
+  fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/<script id="sxjs">[\s\S]*?<\/script>/, () => `<script id="sxjs">${js}</script>`));
 }
 
 // sitemap

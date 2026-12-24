@@ -8,7 +8,15 @@ type: satellite
 keyword: automatizar academia centro formación
 sector: Educación
 date: 2026-09-21
+modified: 2026-12-24
+ctaTitle: ¿Secretaría no da abasto en matrícula?
+ctaText: En 30 minutos vemos qué preguntas se repiten y cómo contestarlas sin perder el trato.
+servicio: /servicios/chatbots-whatsapp/
 ---
+
+:::tip En 30 segundos
+En época de matrícula, un asistente puede contestar por WhatsApp qué cursos hay, cuándo empiezan y cuánto cuestan. Después se automatizan el seguimiento de los interesados y los recordatorios de pago y de clase. El momento de decidir la matrícula sigue pidiendo una persona.
+:::
 
 Las academias, autoescuelas, centros de idiomas y de formación profesional comparten un patrón de trabajo: picos de consultas en épocas de matrícula, muchísima información repetida (horarios, precios, requisitos, fechas), captación constante de nuevos alumnos y un trabajo administrativo continuo de cobros, asistencias y comunicaciones.
 

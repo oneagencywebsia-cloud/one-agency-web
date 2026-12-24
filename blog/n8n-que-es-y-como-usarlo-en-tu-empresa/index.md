@@ -2,7 +2,7 @@
 
 > Qué es n8n, cómo funciona, qué puedes automatizar con él, cómo se compara con Make y Zapier y cuándo conviene alojarlo tú mismo. Guía para empresas.
 
-Fuente: https://one-agency.es/blog\n8n-que-es-y-como-usarlo-en-tu-empresa/
+Fuente: https://one-agency.es/blog/n8n-que-es-y-como-usarlo-en-tu-empresa/
 
 ---
 
@@ -12,15 +12,15 @@ Fuente: https://one-agency.es/blog\n8n-que-es-y-como-usarlo-en-tu-empresa/
 
 n8n es la plataforma de automatización que más usamos en proyectos reales. Aquí explicamos qué es, qué permite hacer, qué ventajas tiene frente a Make y Zapier y qué debes tener en cuenta antes de adoptarla.
 
-Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/)Actualizado el 21 de septiembre de 20266 min de lectura
-
-Si has buscado cómo conectar tus aplicaciones entre sí sin programar desde cero, seguramente te has cruzado con **n8n**. Es una de las plataformas de automatización más potentes del mercado y, al mismo tiempo, una de las peor explicadas para quien no es técnico.
-
-Esta guía la explica en lenguaje llano: qué es, cómo funciona, qué se puede hacer con ella (incluida la inteligencia artificial), cómo se compara con Make y Zapier y qué debes considerar antes de meterla en tu empresa.
+Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/) · Actualizado el 24 de diciembre de 2026 · 6 min de lectura
 
 **En 30 segundos**
 
 n8n es una herramienta visual para conectar aplicaciones y automatizar procesos con "flujos" formados por bloques. Destaca por su flexibilidad, por poder alojarse en tus propios servidores y por integrar bien la IA. Es ideal para procesos con lógica compleja o volumen alto; para tareas muy simples, Zapier o Make pueden ser más cómodos.
+
+Si has buscado cómo conectar tus aplicaciones entre sí sin programar desde cero, seguramente te has cruzado con **n8n**. Es una de las plataformas de automatización más potentes del mercado y, al mismo tiempo, una de las peor explicadas para quien no es técnico.
+
+Esta guía la explica en lenguaje llano: qué es, cómo funciona, qué se puede hacer con ella (incluida la inteligencia artificial), cómo se compara con Make y Zapier y qué debes considerar antes de meterla en tu empresa.
 
 ## Qué es n8n
 
@@ -145,6 +145,11 @@ Desarrollador full-stack especializado en automatización con IA. Diseña e impl
 
 [Sobre el autor](https://one-agency.es/sobre-nosotros/) · [Casos reales](https://one-agency.es/casos/) · [Contacto](https://one-agency.es/contacto/)
 
-## Sigue leyendo
+## Qué puedes mirar ahora
 
-[Guía completaAutomatización con IA por sectores: qué automatizar en cada negocioGuía de automatización con IA por sectores: obra, comercio, clínicas, despachos, logística, agencias e inmobiliarias. Qué automatizar primero en cada uno.5 min de lectura](https://one-agency.es/blog/automatizacion-con-ia-por-sectores/)[Guía completaAutomatización de procesos con IA para pymes: guía completaQué es la automatización de procesos con IA, qué tareas de una pyme puedes automatizar, cómo implantarla paso a paso y qué errores evitar.9 min de lectura](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/)[Guía completaCómo automatizar la facturación y la administración de tu empresaCómo automatizar facturas, cobros, conciliación bancaria e informes con IA: qué se puede hacer, qué controles poner y qué normativa tener en cuenta.6 min de lectura](https://one-agency.es/blog/automatizar-facturacion-y-administracion/)[Guía completaChatbot para empresas con WhatsApp: guía completaChatbot para empresas y pymes en WhatsApp: qué hace, tipos, de qué depende el precio, qué exige la ley y cómo ponerlo en marcha paso a paso.10 min de lectura](https://one-agency.es/blog/chatbot-whatsapp-empresas/)[Guía completaChatGPT y agentes de IA para empresas: usos, límites y RGPDCómo usar ChatGPT y agentes de IA en una empresa con criterio: usos con valor real, límites, qué datos no compartir, RGPD y Reglamento europeo de IA.6 min de lectura](https://one-agency.es/blog/chatgpt-y-agentes-de-ia-para-empresas/)[Guía completaCuánto cuesta automatizar una empresa con IA: guía de costesDe qué se compone el coste de automatizar una empresa con IA, qué lo sube o lo baja, cómo comparar presupuestos y cómo calcular en cuánto tiempo se amortiza.6 min de lectura](https://one-agency.es/blog/cuanto-cuesta-automatizar-una-empresa/)
+- [**Automatización con IA para tu empresa**: Qué hacemos, cómo lo hacemos y qué puedes esperar.](https://one-agency.es/servicios/automatizacion-con-ia/)
+- [**Un caso real: la app de una empresa de electricidad**: Cómo pasó de apuntar los partes a mano a registrarlos desde el móvil.](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
+- [**Automatización con IA por sectores: qué automatizar en cada negocio**: Guía de automatización con IA por sectores: obra, comercio, clínicas, despachos, logística, agencias e inmobiliarias. Qué automatizar primero en cada uno. · Guía completa, 5 min](https://one-agency.es/blog/automatizacion-con-ia-por-sectores/)
+- [**Automatización de procesos con IA para pymes: guía completa**: Qué es la automatización de procesos con IA, qué tareas de una pyme puedes automatizar, cómo implantarla paso a paso y qué errores evitar. · Guía completa, 9 min](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/)
+- [**Cómo automatizar la facturación y la administración de tu empresa**: Cómo automatizar facturas, cobros, conciliación bancaria e informes con IA: qué se puede hacer, qué controles poner y qué normativa tener en cuenta. · Guía completa, 6 min](https://one-agency.es/blog/automatizar-facturacion-y-administracion/)
+- [**Chatbot para empresas con WhatsApp: guía completa**: Chatbot para empresas y pymes en WhatsApp: qué hace, tipos, de qué depende el precio, qué exige la ley y cómo ponerlo en marcha paso a paso. · Guía completa, 10 min](https://one-agency.es/blog/chatbot-whatsapp-empresas/)

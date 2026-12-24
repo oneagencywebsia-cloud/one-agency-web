@@ -2,7 +2,7 @@
 
 > Cómo automatizar presupuestos y partes de obra en una constructora o empresa de reformas: flujo, datos necesarios, controles y errores a evitar.
 
-Fuente: https://one-agency.es/blog\automatizar-presupuestos-y-partes-de-obra/
+Fuente: https://one-agency.es/blog/automatizar-presupuestos-y-partes-de-obra/
 
 ---
 
@@ -12,7 +12,11 @@ Fuente: https://one-agency.es/blog\automatizar-presupuestos-y-partes-de-obra/
 
 Presupuestar y controlar la obra son las dos tareas que más se benefician de un flujo automático. Te contamos cómo se monta, qué datos hacen falta y dónde debe mirar una persona.
 
-Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/)Actualizado el 21 de septiembre de 20264 min de lectura
+Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/) · Actualizado el 24 de diciembre de 2026 · 5 min de lectura
+
+**En 30 segundos**
+
+El sistema recoge la petición y prepara el borrador del presupuesto con tus partidas y precios; tú lo revisas y lo envías. En la obra, el encargado manda el parte desde el móvil y las horas, el material y las fotos quedan ordenados. Para empezar necesitas una base de partidas con precios.
 
 En una empresa de obra hay dos flujos de trabajo que se repiten constantemente y que consumen mucho tiempo de gente muy cualificada: **hacer presupuestos** y **registrar lo que pasa en la obra**. Ambos combinan datos repetitivos con decisiones que sí requieren criterio, lo que los convierte en un caso ideal de automatización parcial: el sistema prepara, la persona decide.
 
@@ -131,6 +135,11 @@ Desarrollador full-stack especializado en automatización con IA. Diseña e impl
 
 [Sobre el autor](https://one-agency.es/sobre-nosotros/) · [Casos reales](https://one-agency.es/casos/) · [Contacto](https://one-agency.es/contacto/)
 
-## Sigue leyendo
+## Qué puedes mirar ahora
 
-[Guía completaAutomatización con IA por sectores: qué automatizar en cada negocioGuía de automatización con IA por sectores: obra, comercio, clínicas, despachos, logística, agencias e inmobiliarias. Qué automatizar primero en cada uno.5 min de lectura](https://one-agency.es/blog/automatizacion-con-ia-por-sectores/)[Automatización por sectoresCómo automatizar un comercio: pedidos, stock y clientesQué automatizar en una tienda o comercio local: consultas por WhatsApp, pedidos, stock, reposición y fidelización de clientes. Ejemplos y primeros pasos.4 min de lectura](https://one-agency.es/blog/automatizar-un-comercio-pedidos-stock-y-clientes/)[Automatización por sectoresCómo automatizar un despacho de abogados o una gestoríaQué automatizar en un despacho o gestoría: recepción de clientes, documentación, plazos, clasificación de correos y facturación, cuidando la confidencialidad.5 min de lectura](https://one-agency.es/blog/automatizar-un-despacho-de-abogados-o-gestoria/)[Guía completaAutomatización de procesos con IA para pymes: guía completaQué es la automatización de procesos con IA, qué tareas de una pyme puedes automatizar, cómo implantarla paso a paso y qué errores evitar.9 min de lectura](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/)[Guía completaCómo automatizar la facturación y la administración de tu empresaCómo automatizar facturas, cobros, conciliación bancaria e informes con IA: qué se puede hacer, qué controles poner y qué normativa tener en cuenta.6 min de lectura](https://one-agency.es/blog/automatizar-facturacion-y-administracion/)[Guía completaChatbot para empresas con WhatsApp: guía completaChatbot para empresas y pymes en WhatsApp: qué hace, tipos, de qué depende el precio, qué exige la ley y cómo ponerlo en marcha paso a paso.10 min de lectura](https://one-agency.es/blog/chatbot-whatsapp-empresas/)
+- [**Una app a medida para tu equipo**: Partes, clientes y avisos en el móvil, con tu marca.](https://one-agency.es/servicios/apps-para-empresas/)
+- [**Un caso real: la app de una empresa de electricidad**: Cómo pasó de apuntar los partes a mano a registrarlos desde el móvil.](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
+- [**Automatización con IA por sectores: qué automatizar en cada negocio**: Guía de automatización con IA por sectores: obra, comercio, clínicas, despachos, logística, agencias e inmobiliarias. Qué automatizar primero en cada uno. · Guía completa, 5 min](https://one-agency.es/blog/automatizacion-con-ia-por-sectores/)
+- [**Cómo automatizar un comercio: pedidos, stock y clientes**: Qué automatizar en una tienda o comercio local: consultas por WhatsApp, pedidos, stock, reposición y fidelización de clientes. Ejemplos y primeros pasos. · 4 min](https://one-agency.es/blog/automatizar-un-comercio-pedidos-stock-y-clientes/)
+- [**Cómo automatizar un despacho de abogados o una gestoría**: Qué automatizar en un despacho o gestoría: recepción de clientes, documentación, plazos, clasificación de correos y facturación, cuidando la confidencialidad. · 5 min](https://one-agency.es/blog/automatizar-un-despacho-de-abogados-o-gestoria/)
+- [**Automatización de procesos con IA para pymes: guía completa**: Qué es la automatización de procesos con IA, qué tareas de una pyme puedes automatizar, cómo implantarla paso a paso y qué errores evitar. · Guía completa, 9 min](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/)

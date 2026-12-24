@@ -8,7 +8,15 @@ type: satellite
 keyword: automatizar empresa construcción
 sector: Construcción / Obra
 date: 2026-09-21
+modified: 2026-12-24
+ctaTitle: ¿La oficina te espera al volver de la obra?
+ctaText: En 30 minutos vemos qué papeleo te quita más tiempo y qué podría hacerse solo.
+servicio: /servicios/apps-para-empresas/
 ---
+
+:::tip En 30 segundos
+El orden que recomendamos: recoger las solicitudes y responder al momento, hacer seguimiento de los presupuestos enviados y pasar los partes de obra al móvil. El control de la documentación de subcontratas y los cobros vienen después.
+:::
 
 Quien dirige una empresa de construcción o reformas conoce bien el patrón: por la mañana en obra, por la tarde y por la noche con presupuestos, llamadas a proveedores, partes y facturas. El trabajo productivo ocurre en la obra; el administrativo se acumula fuera de horas.
 

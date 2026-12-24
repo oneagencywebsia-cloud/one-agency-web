@@ -7,7 +7,15 @@ cluster: automatizacion-ia
 type: satellite
 keyword: errores al automatizar
 date: 2026-09-21
+modified: 2026-12-24
+ctaTitle: ¿Ya lo intentaste y no salió bien?
+ctaText: En 30 minutos miramos qué falló y si merece la pena retomarlo o empezar por otro sitio.
+servicio: /servicios/automatizacion-con-ia/
 ---
+
+:::tip En 30 segundos
+Casi nunca falla la tecnología. Falla empezar por lo más complejo, no tener claro el proceso, no medir antes y después, y olvidarse del mantenimiento. Al final de la guía tienes una lista para comprobarlo antes de empezar.
+:::
 
 Automatizar bien es sobre todo una cuestión de método. La tecnología está madura; lo que falla, casi siempre, es la preparación, el alcance o el seguimiento. Estos son los diez errores más habituales.
 

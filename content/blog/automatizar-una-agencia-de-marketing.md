@@ -8,7 +8,15 @@ type: satellite
 keyword: automatizar agencia marketing
 sector: Marketing / Publicidad
 date: 2026-09-21
+modified: 2026-12-24
+ctaTitle: ¿Cuántas horas al mes se te van en informes?
+ctaText: En 30 minutos vemos de dónde sacas los datos y qué parte del informe podría prepararse sola.
+servicio: /servicios/automatizacion-con-ia/
 ---
+
+:::tip En 30 segundos
+Empieza por los informes: el sistema recoge las métricas, las pone en tu plantilla y redacta un resumen que tú revisas. Prueba con un solo cliente. Después, la respuesta a los leads y el alta de clientes nuevos. La estrategia y la creatividad se quedan en el equipo.
+:::
 
 Una agencia de marketing tiene una paradoja: su producto es el pensamiento estratégico y la creatividad, pero una parte grande del tiempo del equipo se va en tareas operativas: sacar cifras de cinco plataformas, montar informes en el mismo formato cada mes, perseguir aprobaciones, dar de alta clientes, pasar leads de una herramienta a otra.
 

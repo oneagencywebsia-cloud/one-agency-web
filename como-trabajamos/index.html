@@ -5619,6 +5619,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <script id="sxjs">/* Efectos de scroll: solo transform, opacity y clip-path. Sin librerías. */
 (function () {
   function iniciar() {
+    // el blog es para leer: sin efectos que escondan texto, tablas o botones
+    if (/^\/blog\//.test(location.pathname)) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
     var alto = innerHeight, quita = ['sx-wait', 'sx-go'];
 
@@ -5643,7 +5645,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       var n = 0;
       document.querySelectorAll(sel).forEach(function (el) {
         // nunca lo que ya se ve al cargar, ni el formulario, ni la historia con scroll
-        if (el.closest('.viaje,.contact-form,nav,header,[hidden]') || el.dataset.sx || el.getBoundingClientRect().top < alto) return;
+        if (el.closest('.viaje,.contact-form,.sticky,.cta,.sc,nav,header,[hidden]') || el.dataset.sx || el.getBoundingClientRect().top < alto) return;
         el.dataset.sx = 1;
         el.style.setProperty('--sx', efecto || (n % 2 ? 'sx-der' : 'sx-izq'));
         if (escalonado) el.style.setProperty('--sxd', (n % 4) * 0.09 + 's');
@@ -5663,7 +5665,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     preparar('.tech-item, .comparison-item, .badge, .guias-all', 'sx-fila', true);
     preparar('.prod-card, .otro-card, .guia-card, .service-card-flip, .case-wrapper, .comparison-col, .card, main .glass-card', '', true);
     preparar('.split-media, article figure, main figure', 'sx-foto');
-    preparar('.faq-item, .prod-card li, .comparison-col li, article li, .case-feature', 'sx-fila', true);
+    preparar('.faq-item, .prod-card li, .comparison-col li, .case-feature', 'sx-fila', true);
     preparar('.btn-primary, .btn-outline, .btn, .feature-tag, .badge', 'sx-pop', true);
 
 
@@ -5681,7 +5683,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       cintas.push({ caja: c, tira: c.firstChild, dir: i % 2 ? 1 : -1 });
     });
 
-    var fotos = [].slice.call(document.querySelectorAll('.split-media video, article figure video, article figure img'));
+    var fotos = [].slice.call(document.querySelectorAll('.split-media video'));
     var mf = document.getElementById('manifiesto'), palabras = [], encendidas = -1;
     if (mf && innerHeight >= 500) {
       mf.classList.add('on');

@@ -2,7 +2,7 @@
 
 > ChatGPT, agentes de IA y RGPD: cómo usar inteligencia artificial en una empresa con criterio, sin riesgos y con casos de uso reales para una pyme.
 
-Fuente: https://one-agency.es/blog\ia-empresas/
+Fuente: https://one-agency.es/blog/ia-empresas/
 
 ---
 
@@ -14,4 +14,4 @@ ChatGPT, agentes de IA y RGPD: cómo usar la inteligencia artificial en una empr
 
 Usar ChatGPT y agentes de IA en una empresa exige criterio: qué datos compartir, cómo cumplir el RGPD y dónde aporta valor real. Estas guías te ayudan a adoptarla sin riesgos innecesarios.
 
-[Guía completaChatGPT y agentes de IA para empresas: usos, límites y RGPDCómo usar ChatGPT y agentes de IA en una empresa con criterio: usos con valor real, límites, qué datos no compartir, RGPD y Reglamento europeo de IA.6 min de lectura](https://one-agency.es/blog/chatgpt-y-agentes-de-ia-para-empresas/)
+- [**ChatGPT y agentes de IA para empresas: usos, límites y RGPD**: Cómo usar ChatGPT y agentes de IA en una empresa con criterio: usos con valor real, límites, qué datos no compartir, RGPD y Reglamento europeo de IA. · Guía completa, 6 min](https://one-agency.es/blog/chatgpt-y-agentes-de-ia-para-empresas/)

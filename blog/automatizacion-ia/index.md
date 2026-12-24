@@ -2,7 +2,7 @@
 
 > Qué es la automatización de procesos con IA, ejemplos reales por área y sector, por dónde empezar y de qué dependen el coste y el plazo.
 
-Fuente: https://one-agency.es/blog\automatizacion-ia/
+Fuente: https://one-agency.es/blog/automatizacion-ia/
 
 ---
 
@@ -101,4 +101,5 @@ Una agencia de automatización o un profesional que conozca tus herramientas. O.
 
 ## Todas las guías de Automatización con IA
 
-[Guía completaAutomatización de procesos con IA para pymes: guía completaQué es la automatización de procesos con IA, qué tareas de una pyme puedes automatizar, cómo implantarla paso a paso y qué errores evitar.9 min de lectura](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/)[Automatización con IA10 errores al automatizar una empresa (y cómo evitarlos)Los errores más frecuentes al automatizar procesos con IA en una pyme: desde elegir mal el primer proceso hasta olvidar el mantenimiento. Y cómo evitarlos.3 min de lectura](https://one-agency.es/blog/errores-al-automatizar-una-empresa/)
+- [**Automatización de procesos con IA para pymes: guía completa**: Qué es la automatización de procesos con IA, qué tareas de una pyme puedes automatizar, cómo implantarla paso a paso y qué errores evitar. · Guía completa, 9 min](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/)
+- [**10 errores al automatizar una empresa (y cómo evitarlos)**: Los errores más frecuentes al automatizar procesos con IA en una pyme: desde elegir mal el primer proceso hasta olvidar el mantenimiento. Y cómo evitarlos. · 4 min](https://one-agency.es/blog/errores-al-automatizar-una-empresa/)

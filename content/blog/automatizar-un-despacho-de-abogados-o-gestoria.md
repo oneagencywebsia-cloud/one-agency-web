@@ -8,8 +8,15 @@ type: satellite
 keyword: automatizar despacho abogados gestoría
 sector: Legal / Consultoría
 date: 2026-09-21
-modified: 2026-12-07
+modified: 2026-12-24
+ctaTitle: ¿Cuántas veces pides el mismo documento?
+ctaText: En 30 minutos vemos qué tareas administrativas le quitan más horas a tu despacho y cuáles se pueden automatizar.
+servicio: /servicios/automatizacion-con-ia/
 ---
+
+:::tip En 30 segundos
+Lo primero que compensa es pedir y recibir la documentación del cliente con recordatorios automáticos. Luego, los avisos de plazos y la clasificación del correo. El criterio jurídico o fiscal y la confidencialidad no se automatizan: la revisión final es siempre del profesional.
+:::
 
 Un despacho de abogados o una gestoría opera con un volumen enorme de información que debe estar ordenada: documentos de clientes, plazos, notificaciones, presupuestos, facturas. Buena parte del tiempo de los profesionales, y sobre todo del personal administrativo, se va en pedir documentación, clasificar correos y recordar fechas.
 
@@ -23,7 +30,7 @@ Se pueden automatizar la recepción de consultas, la petición y el archivo de d
 
 Sí, en las tareas que rodean al expediente: archivar en su carpeta lo que envía el cliente, avisar cuando la documentación está completa, registrar los plazos en un calendario central y rellenar modelos con sus datos. No decide la estrategia ni sustituye la revisión del profesional.
 
-<p><strong>¿Cuál de estas tareas le quita más horas a tu despacho?</strong> <a data-cta="respuesta" href="/?sector=Legal+%2F+Consultor%C3%ADa&amp;fuente=automatizar-un-despacho-de-abogados-o-gestoria&amp;utm_source=blog&amp;utm_medium=cta-respuesta&amp;utm_campaign=sectores#contacto">Cuéntanoslo en un diagnóstico gratuito →</a> En 30 minutos te proponemos por dónde empezar, sin compromiso.</p>
+<p><strong>¿Cuál de estas tareas le quita más horas a tu despacho?</strong> <a data-cta="respuesta" href="/contacto/?sector=Legal+%2F+Consultor%C3%ADa&amp;fuente=automatizar-un-despacho-de-abogados-o-gestoria&amp;utm_source=blog&amp;utm_medium=cta-respuesta&amp;utm_campaign=sectores#contacto">Cuéntanoslo en un diagnóstico gratuito →</a> En 30 minutos te proponemos por dónde empezar, sin compromiso.</p>
 
 ## 1. Recepción y primer filtro de consultas
 

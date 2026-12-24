@@ -7,6 +7,10 @@ cluster: herramientas-n8n
 type: pillar
 keyword: n8n en español
 date: 2026-09-21
+modified: 2026-12-24
+ctaTitle: ¿Quieres usar n8n sin montarlo tú?
+ctaText: Cuéntanos qué quieres conectar y en 30 minutos te decimos si n8n encaja y cómo sería el primer flujo.
+servicio: /servicios/automatizacion-con-ia/
 ---
 
 Si has buscado cómo conectar tus aplicaciones entre sí sin programar desde cero, seguramente te has cruzado con **n8n**. Es una de las plataformas de automatización más potentes del mercado y, al mismo tiempo, una de las peor explicadas para quien no es técnico.

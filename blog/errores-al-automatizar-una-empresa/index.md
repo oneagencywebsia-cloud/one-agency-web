@@ -2,7 +2,7 @@
 
 > Los errores más frecuentes al automatizar procesos con IA en una pyme: desde elegir mal el primer proceso hasta olvidar el mantenimiento. Y cómo evitarlos.
 
-Fuente: https://one-agency.es/blog\errores-al-automatizar-una-empresa/
+Fuente: https://one-agency.es/blog/errores-al-automatizar-una-empresa/
 
 ---
 
@@ -12,7 +12,11 @@ Fuente: https://one-agency.es/blog\errores-al-automatizar-una-empresa/
 
 La mayoría de los proyectos de automatización que fallan no lo hacen por la tecnología, sino por decisiones previas. Estos son los diez errores que más vemos y cómo esquivarlos.
 
-Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/)Actualizado el 21 de septiembre de 20263 min de lectura
+Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/) · Actualizado el 24 de diciembre de 2026 · 4 min de lectura
+
+**En 30 segundos**
+
+Casi nunca falla la tecnología. Falla empezar por lo más complejo, no tener claro el proceso, no medir antes y después, y olvidarse del mantenimiento. Al final de la guía tienes una lista para comprobarlo antes de empezar.
 
 Automatizar bien es sobre todo una cuestión de método. La tecnología está madura; lo que falla, casi siempre, es la preparación, el alcance o el seguimiento. Estos son los diez errores más habituales.
 
@@ -96,6 +100,11 @@ Desarrollador full-stack especializado en automatización con IA. Diseña e impl
 
 [Sobre el autor](https://one-agency.es/sobre-nosotros/) · [Casos reales](https://one-agency.es/casos/) · [Contacto](https://one-agency.es/contacto/)
 
-## Sigue leyendo
+## Qué puedes mirar ahora
 
-[Guía completaAutomatización de procesos con IA para pymes: guía completaQué es la automatización de procesos con IA, qué tareas de una pyme puedes automatizar, cómo implantarla paso a paso y qué errores evitar.9 min de lectura](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/)[Guía completaAutomatización con IA por sectores: qué automatizar en cada negocioGuía de automatización con IA por sectores: obra, comercio, clínicas, despachos, logística, agencias e inmobiliarias. Qué automatizar primero en cada uno.5 min de lectura](https://one-agency.es/blog/automatizacion-con-ia-por-sectores/)[Guía completaCómo automatizar la facturación y la administración de tu empresaCómo automatizar facturas, cobros, conciliación bancaria e informes con IA: qué se puede hacer, qué controles poner y qué normativa tener en cuenta.6 min de lectura](https://one-agency.es/blog/automatizar-facturacion-y-administracion/)[Guía completaChatbot para empresas con WhatsApp: guía completaChatbot para empresas y pymes en WhatsApp: qué hace, tipos, de qué depende el precio, qué exige la ley y cómo ponerlo en marcha paso a paso.10 min de lectura](https://one-agency.es/blog/chatbot-whatsapp-empresas/)[Guía completaChatGPT y agentes de IA para empresas: usos, límites y RGPDCómo usar ChatGPT y agentes de IA en una empresa con criterio: usos con valor real, límites, qué datos no compartir, RGPD y Reglamento europeo de IA.6 min de lectura](https://one-agency.es/blog/chatgpt-y-agentes-de-ia-para-empresas/)[Guía completaCuánto cuesta automatizar una empresa con IA: guía de costesDe qué se compone el coste de automatizar una empresa con IA, qué lo sube o lo baja, cómo comparar presupuestos y cómo calcular en cuánto tiempo se amortiza.6 min de lectura](https://one-agency.es/blog/cuanto-cuesta-automatizar-una-empresa/)
+- [**Automatización con IA para tu empresa**: Qué hacemos, cómo lo hacemos y qué puedes esperar.](https://one-agency.es/servicios/automatizacion-con-ia/)
+- [**Un caso real: la app de una empresa de electricidad**: Cómo pasó de apuntar los partes a mano a registrarlos desde el móvil.](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
+- [**Automatización de procesos con IA para pymes: guía completa**: Qué es la automatización de procesos con IA, qué tareas de una pyme puedes automatizar, cómo implantarla paso a paso y qué errores evitar. · Guía completa, 9 min](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/)
+- [**Automatización con IA por sectores: qué automatizar en cada negocio**: Guía de automatización con IA por sectores: obra, comercio, clínicas, despachos, logística, agencias e inmobiliarias. Qué automatizar primero en cada uno. · Guía completa, 5 min](https://one-agency.es/blog/automatizacion-con-ia-por-sectores/)
+- [**Cómo automatizar la facturación y la administración de tu empresa**: Cómo automatizar facturas, cobros, conciliación bancaria e informes con IA: qué se puede hacer, qué controles poner y qué normativa tener en cuenta. · Guía completa, 6 min](https://one-agency.es/blog/automatizar-facturacion-y-administracion/)
+- [**Chatbot para empresas con WhatsApp: guía completa**: Chatbot para empresas y pymes en WhatsApp: qué hace, tipos, de qué depende el precio, qué exige la ley y cómo ponerlo en marcha paso a paso. · Guía completa, 10 min](https://one-agency.es/blog/chatbot-whatsapp-empresas/)

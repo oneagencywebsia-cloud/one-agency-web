@@ -7,7 +7,15 @@ cluster: coste-roi
 type: satellite
 keyword: agencia automatización IA
 date: 2026-09-21
+modified: 2026-12-24
+ctaTitle: ¿Estás comparando agencias?
+ctaText: Haznos las preguntas de esta guía en una llamada de 30 minutos y compara las respuestas.
+servicio: /servicios/automatizacion-con-ia/
 ---
+
+:::tip En 30 segundos
+Una buena agencia pregunta antes de vender, te enseña trabajos reales, separa los costes puntuales de los recurrentes y deja por escrito de quién es lo que construye. Desconfía de los resultados garantizados, de las prisas y de quien no habla de protección de datos.
+:::
 
 El mercado de la automatización con IA se ha llenado de proveedores en poco tiempo. Hay profesionales muy buenos y también quien vende humo con un par de plantillas. Como cliente, no necesitas dominar la tecnología: necesitas saber qué preguntar.
 

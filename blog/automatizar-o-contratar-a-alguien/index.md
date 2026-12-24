@@ -2,7 +2,7 @@
 
 > ¿Compensa más automatizar una tarea o contratar a una persona? Criterios, comparativa de costes y casos en los que cada opción tiene más sentido en una pyme.
 
-Fuente: https://one-agency.es/blog\automatizar-o-contratar-a-alguien/
+Fuente: https://one-agency.es/blog/automatizar-o-contratar-a-alguien/
 
 ---
 
@@ -12,7 +12,11 @@ Fuente: https://one-agency.es/blog\automatizar-o-contratar-a-alguien/
 
 Cuando el trabajo se acumula, la reacción es contratar. A veces es lo correcto y a veces es pagar a una persona por hacer lo que un sistema haría mejor. Así se decide.
 
-Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/)Actualizado el 21 de septiembre de 20264 min de lectura
+Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/) · Actualizado el 24 de diciembre de 2026 · 4 min de lectura
+
+**En 30 segundos**
+
+Automatiza lo repetitivo, con reglas claras y mucho volumen. Contrata para lo que pide criterio, trato o decisiones. En muchas empresas gana la mezcla: primero se automatiza la parte mecánica del puesto y después se contrata solo para el resto.
 
 Cuando una pyme crece, el trabajo repetitivo crece con ella. La solución tradicional es contratar a alguien. La alternativa es automatizar lo repetitivo para que el equipo actual llegue más lejos. No son opciones excluyentes, pero conviene saber cuándo tiene más sentido cada una.
 
@@ -105,6 +109,11 @@ Desarrollador full-stack especializado en automatización con IA. Diseña e impl
 
 [Sobre el autor](https://one-agency.es/sobre-nosotros/) · [Casos reales](https://one-agency.es/casos/) · [Contacto](https://one-agency.es/contacto/)
 
-## Sigue leyendo
+## Qué puedes mirar ahora
 
-[Guía completaCuánto cuesta automatizar una empresa con IA: guía de costesDe qué se compone el coste de automatizar una empresa con IA, qué lo sube o lo baja, cómo comparar presupuestos y cómo calcular en cuánto tiempo se amortiza.6 min de lectura](https://one-agency.es/blog/cuanto-cuesta-automatizar-una-empresa/)[Coste y retornoAutomatización a medida o herramientas ya hechas: cuál elegirComparativa entre automatizar con software ya hecho (SaaS) y con flujos a medida. Ventajas, límites, costes y cuándo conviene cada opción en una pyme.3 min de lectura](https://one-agency.es/blog/automatizacion-a-medida-o-herramientas-listas/)[Coste y retornoAyudas y subvenciones para digitalizar una pyme en EspañaTipos de ayudas para digitalizar y automatizar una pyme en España, dónde buscarlas, requisitos habituales y errores que evitar al solicitarlas.4 min de lectura](https://one-agency.es/blog/ayudas-y-subvenciones-para-digitalizar-una-pyme/)[Guía completaAutomatización con IA por sectores: qué automatizar en cada negocioGuía de automatización con IA por sectores: obra, comercio, clínicas, despachos, logística, agencias e inmobiliarias. Qué automatizar primero en cada uno.5 min de lectura](https://one-agency.es/blog/automatizacion-con-ia-por-sectores/)[Guía completaAutomatización de procesos con IA para pymes: guía completaQué es la automatización de procesos con IA, qué tareas de una pyme puedes automatizar, cómo implantarla paso a paso y qué errores evitar.9 min de lectura](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/)[Guía completaCómo automatizar la facturación y la administración de tu empresaCómo automatizar facturas, cobros, conciliación bancaria e informes con IA: qué se puede hacer, qué controles poner y qué normativa tener en cuenta.6 min de lectura](https://one-agency.es/blog/automatizar-facturacion-y-administracion/)
+- [**Automatización con IA para tu empresa**: Qué hacemos, cómo lo hacemos y qué puedes esperar.](https://one-agency.es/servicios/automatizacion-con-ia/)
+- [**Un caso real: la app de una empresa de electricidad**: Cómo pasó de apuntar los partes a mano a registrarlos desde el móvil.](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
+- [**Cuánto cuesta automatizar una empresa con IA: guía de costes**: De qué se compone el coste de automatizar una empresa con IA, qué lo sube o lo baja, cómo comparar presupuestos y cómo calcular en cuánto tiempo se amortiza. · Guía completa, 6 min](https://one-agency.es/blog/cuanto-cuesta-automatizar-una-empresa/)
+- [**Automatización a medida o herramientas ya hechas: cuál elegir**: Comparativa entre automatizar con software ya hecho (SaaS) y con flujos a medida. Ventajas, límites, costes y cuándo conviene cada opción en una pyme. · 4 min](https://one-agency.es/blog/automatizacion-a-medida-o-herramientas-listas/)
+- [**Ayudas y subvenciones para digitalizar una pyme en España**: Tipos de ayudas para digitalizar y automatizar una pyme en España, dónde buscarlas, requisitos habituales y errores que evitar al solicitarlas. · 5 min](https://one-agency.es/blog/ayudas-y-subvenciones-para-digitalizar-una-pyme/)
+- [**Automatización con IA por sectores: qué automatizar en cada negocio**: Guía de automatización con IA por sectores: obra, comercio, clínicas, despachos, logística, agencias e inmobiliarias. Qué automatizar primero en cada uno. · Guía completa, 5 min](https://one-agency.es/blog/automatizacion-con-ia-por-sectores/)

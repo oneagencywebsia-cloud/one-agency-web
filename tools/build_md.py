@@ -30,7 +30,9 @@ def extract(html):
     for t in root.find_all(class_=re.compile(r'cta|sticky|reveal-io|skip|crumbs|hero-scroll-hint|float|mnav|nt-')):
         if t.name in ('div','span','a') and 'cta' in ' '.join(t.get('class', [])) and t.name == 'div':
             t.decompose()
-    for t in root.find_all(class_='av'): t.decompose()
+    for t in root.find_all(class_=['av', 'toc-m']): t.decompose()
+    for t in root.select('.lista a > span'): t.insert_before(': ')
+    for t in root.select('.lista a > small, .meta > span + span'): t.insert_before(' · ')
     for a in root.find_all('a', href=True):
         if a['href'].startswith('/') and not a['href'].startswith('//'): a['href'] = BASE + a['href']
     text = md(str(root), heading_style='ATX', bullets='-', strip=['img'])
@@ -39,7 +41,7 @@ def extract(html):
     return title, desc, text
 
 def main():
-    pages = sorted(p for p in glob.glob('**/index.html', recursive=True) if not p.replace('\\', '/').startswith('crm/'))  # el CRM es privado
+    pages = sorted(p for p in (q.replace('\\', '/') for q in glob.glob('**/index.html', recursive=True)) if not p.startswith('crm/'))  # el CRM es privado
     out = {}
     for p in pages:
         if p.startswith(('node_modules/', 'tools/')): continue
@@ -51,6 +53,10 @@ def main():
         open(mdpath, 'w', encoding='utf8').write(head + text + '\n')
         out[p] = (title, desc, url, text)
         link = f'<link rel="alternate" type="text/markdown" href="{url[len(BASE):]}index.md">'
+        limpio = re.sub(r'<link rel="alternate" type="text/markdown" href="[^"]*">', lambda m: link, html)
+        if limpio != html:
+            html = limpio
+            open(p, 'w', encoding='utf8').write(html)
         if 'type="text/markdown"' not in html:
             html = html.replace('</head>', link + '</head>', 1)
             open(p, 'w', encoding='utf8').write(html)

@@ -7,7 +7,10 @@ cluster: chatbots-whatsapp
 type: pillar
 keyword: chatbot whatsapp empresas
 date: 2026-09-21
-modified: 2026-12-23
+modified: 2026-12-24
+ctaTitle: ¿Cuántos WhatsApps se te quedan sin contestar?
+ctaText: En 30 minutos vemos qué te preguntan tus clientes y qué podría responder solo un asistente.
+servicio: /servicios/chatbots-whatsapp/
 ---
 
 Un **chatbot para empresas** es un asistente automático que contesta a tus clientes por WhatsApp o en la web a cualquier hora, con la información de tu negocio, y pasa la conversación a una persona cuando hace falta. Sirve para preguntas frecuentes, citas, pedidos y solicitudes de presupuesto.

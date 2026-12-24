@@ -8,7 +8,15 @@ type: satellite
 keyword: automatizar clínica citas
 sector: Salud
 date: 2026-09-21
+modified: 2026-12-24
+ctaTitle: ¿Cuántos huecos te deja la gente que no viene?
+ctaText: En 30 minutos vemos cómo gestionas las citas y qué recordatorios podrían salir solos.
+servicio: /servicios/chatbots-whatsapp/
 ---
+
+:::tip En 30 segundos
+Empieza por los recordatorios y las confirmaciones de cita: dan resultado pronto y tienen poco riesgo. Después, la reserva y el cambio de citas conectados a tu agenda. La IA se queda en lo administrativo: ni diagnostica ni interpreta pruebas, y los datos de salud exigen una protección especial.
+:::
 
 En una clínica, la recepción concentra muchísimo trabajo repetitivo: dar cita, cambiarla, confirmar, recordar, resolver dudas de horarios y tarifas, reclamar documentación previa. Y cada hueco por una ausencia no avisada es una hora de profesional sin ingresos.
 

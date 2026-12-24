@@ -7,7 +7,15 @@ cluster: coste-roi
 type: satellite
 keyword: automatizar o contratar
 date: 2026-09-21
+modified: 2026-12-24
+ctaTitle: ¿Vas a contratar porque se acumula el trabajo?
+ctaText: Antes de publicar la oferta, vemos en 30 minutos qué parte de ese puesto podría hacerse sola.
+servicio: /servicios/automatizacion-con-ia/
 ---
+
+:::tip En 30 segundos
+Automatiza lo repetitivo, con reglas claras y mucho volumen. Contrata para lo que pide criterio, trato o decisiones. En muchas empresas gana la mezcla: primero se automatiza la parte mecánica del puesto y después se contrata solo para el resto.
+:::
 
 Cuando una pyme crece, el trabajo repetitivo crece con ella. La solución tradicional es contratar a alguien. La alternativa es automatizar lo repetitivo para que el equipo actual llegue más lejos. No son opciones excluyentes, pero conviene saber cuándo tiene más sentido cada una.
 

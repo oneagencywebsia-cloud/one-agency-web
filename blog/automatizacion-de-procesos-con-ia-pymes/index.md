@@ -2,7 +2,7 @@
 
 > Qué es la automatización de procesos con IA, qué tareas de una pyme puedes automatizar, cómo implantarla paso a paso y qué errores evitar.
 
-Fuente: https://one-agency.es/blog\automatizacion-de-procesos-con-ia-pymes/
+Fuente: https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/
 
 ---
 
@@ -12,15 +12,15 @@ Fuente: https://one-agency.es/blog\automatizacion-de-procesos-con-ia-pymes/
 
 Qué se puede automatizar en una pyme con inteligencia artificial, cómo decidir por dónde empezar y cómo implantarlo sin que se convierta en un proyecto eterno.
 
-Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/)Actualizado el 4 de noviembre de 20269 min de lectura
-
-Casi todas las pymes tienen el mismo problema: personas cualificadas dedicando horas a tareas que no requieren su criterio. Copiar datos de un correo a una hoja de cálculo, responder por décima vez la misma pregunta, pasar facturas al programa de contabilidad, recordar a un cliente que tiene una cita. Nada de eso da ventaja competitiva, pero se come la semana.
-
-La **automatización de procesos con inteligencia artificial** consiste en que un sistema haga esas tareas por ti, de forma fiable y sin supervisión constante. Esta guía explica qué es, qué se puede automatizar, cómo decidir por dónde empezar y cómo implantarlo paso a paso.
+Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/) · Actualizado el 24 de diciembre de 2026 · 9 min de lectura
 
 **En 30 segundos**
 
 Automatizar bien no es "poner IA en todo". Es elegir procesos repetitivos y frecuentes, conectarlos con las herramientas que ya usas y dejar a las personas solo las decisiones que de verdad lo necesitan. Se empieza por un proceso, se mide el resultado y se escala.
+
+Casi todas las pymes tienen el mismo problema: personas cualificadas dedicando horas a tareas que no requieren su criterio. Copiar datos de un correo a una hoja de cálculo, responder por décima vez la misma pregunta, pasar facturas al programa de contabilidad, recordar a un cliente que tiene una cita. Nada de eso da ventaja competitiva, pero se come la semana.
+
+La **automatización de procesos con inteligencia artificial** consiste en que un sistema haga esas tareas por ti, de forma fiable y sin supervisión constante. Esta guía explica qué es, qué se puede automatizar, cómo decidir por dónde empezar y cómo implantarlo paso a paso.
 
 ## Qué es la automatización de procesos con IA
 
@@ -192,6 +192,11 @@ Desarrollador full-stack especializado en automatización con IA. Diseña e impl
 
 [Sobre el autor](https://one-agency.es/sobre-nosotros/) · [Casos reales](https://one-agency.es/casos/) · [Contacto](https://one-agency.es/contacto/)
 
-## Sigue leyendo
+## Qué puedes mirar ahora
 
-[Automatización con IA10 errores al automatizar una empresa (y cómo evitarlos)Los errores más frecuentes al automatizar procesos con IA en una pyme: desde elegir mal el primer proceso hasta olvidar el mantenimiento. Y cómo evitarlos.3 min de lectura](https://one-agency.es/blog/errores-al-automatizar-una-empresa/)[Guía completaAutomatización con IA por sectores: qué automatizar en cada negocioGuía de automatización con IA por sectores: obra, comercio, clínicas, despachos, logística, agencias e inmobiliarias. Qué automatizar primero en cada uno.5 min de lectura](https://one-agency.es/blog/automatizacion-con-ia-por-sectores/)[Guía completaCómo automatizar la facturación y la administración de tu empresaCómo automatizar facturas, cobros, conciliación bancaria e informes con IA: qué se puede hacer, qué controles poner y qué normativa tener en cuenta.6 min de lectura](https://one-agency.es/blog/automatizar-facturacion-y-administracion/)[Guía completaChatbot para empresas con WhatsApp: guía completaChatbot para empresas y pymes en WhatsApp: qué hace, tipos, de qué depende el precio, qué exige la ley y cómo ponerlo en marcha paso a paso.10 min de lectura](https://one-agency.es/blog/chatbot-whatsapp-empresas/)[Guía completaChatGPT y agentes de IA para empresas: usos, límites y RGPDCómo usar ChatGPT y agentes de IA en una empresa con criterio: usos con valor real, límites, qué datos no compartir, RGPD y Reglamento europeo de IA.6 min de lectura](https://one-agency.es/blog/chatgpt-y-agentes-de-ia-para-empresas/)[Guía completaCuánto cuesta automatizar una empresa con IA: guía de costesDe qué se compone el coste de automatizar una empresa con IA, qué lo sube o lo baja, cómo comparar presupuestos y cómo calcular en cuánto tiempo se amortiza.6 min de lectura](https://one-agency.es/blog/cuanto-cuesta-automatizar-una-empresa/)
+- [**Automatización con IA para tu empresa**: Qué hacemos, cómo lo hacemos y qué puedes esperar.](https://one-agency.es/servicios/automatizacion-con-ia/)
+- [**Un caso real: la app de una empresa de electricidad**: Cómo pasó de apuntar los partes a mano a registrarlos desde el móvil.](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
+- [**10 errores al automatizar una empresa (y cómo evitarlos)**: Los errores más frecuentes al automatizar procesos con IA en una pyme: desde elegir mal el primer proceso hasta olvidar el mantenimiento. Y cómo evitarlos. · 4 min](https://one-agency.es/blog/errores-al-automatizar-una-empresa/)
+- [**Automatización con IA por sectores: qué automatizar en cada negocio**: Guía de automatización con IA por sectores: obra, comercio, clínicas, despachos, logística, agencias e inmobiliarias. Qué automatizar primero en cada uno. · Guía completa, 5 min](https://one-agency.es/blog/automatizacion-con-ia-por-sectores/)
+- [**Cómo automatizar la facturación y la administración de tu empresa**: Cómo automatizar facturas, cobros, conciliación bancaria e informes con IA: qué se puede hacer, qué controles poner y qué normativa tener en cuenta. · Guía completa, 6 min](https://one-agency.es/blog/automatizar-facturacion-y-administracion/)
+- [**Chatbot para empresas con WhatsApp: guía completa**: Chatbot para empresas y pymes en WhatsApp: qué hace, tipos, de qué depende el precio, qué exige la ley y cómo ponerlo en marcha paso a paso. · Guía completa, 10 min](https://one-agency.es/blog/chatbot-whatsapp-empresas/)

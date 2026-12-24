@@ -7,6 +7,10 @@ cluster: ia-empresas
 type: pillar
 keyword: ChatGPT para empresas
 date: 2026-09-21
+modified: 2026-12-24
+ctaTitle: ¿Tu equipo ya usa ChatGPT por su cuenta?
+ctaText: En 30 minutos vemos para qué lo usáis, qué datos conviene proteger y dónde os ahorraría trabajo de verdad.
+servicio: /servicios/automatizacion-con-ia/
 ---
 
 Es muy probable que alguien de tu equipo ya use ChatGPT o una herramienta parecida para redactar correos, resumir documentos o preparar ofertas. La pregunta ya no es si entra la IA en tu empresa, sino si lo hace **con criterio**: con casos de uso claros, con reglas sobre qué datos se pueden compartir y con supervisión humana donde importa.

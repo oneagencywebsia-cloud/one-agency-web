@@ -8,7 +8,15 @@ type: satellite
 keyword: automatizar logística transporte
 sector: Logística
 date: 2026-09-21
+modified: 2026-12-24
+ctaTitle: ¿Cuántas llamadas son para saber dónde está un envío?
+ctaText: En 30 minutos vemos qué avisos podrían salir solos con los datos que ya tienes.
+servicio: /servicios/automatizacion-con-ia/
 ---
+
+:::tip En 30 segundos
+Avisa al cliente cuando su envío sale, se retrasa o se entrega, y te llamarán menos para preguntar dónde está. Lo siguiente es que el sistema lea albaranes y documentos y ordene las incidencias. La facturación y los paneles vienen después.
+:::
 
 Las empresas de transporte y logística mueven mercancía, pero también muchísima información: pedidos, albaranes, órdenes de carga, incidencias, hojas de ruta, facturas. Buena parte del coste administrativo está en **copiar y cruzar datos entre sistemas y en contestar la misma pregunta**: "¿dónde está mi envío?".
 

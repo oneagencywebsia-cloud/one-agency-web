@@ -7,7 +7,15 @@ cluster: coste-roi
 type: satellite
 keyword: ROI automatización
 date: 2026-09-21
+modified: 2026-12-24
+ctaTitle: ¿Hacemos la cuenta juntos?
+ctaText: En 30 minutos la hacemos con tus horas y tus costes. Si no compensa, te lo decimos.
+servicio: /servicios/automatizacion-con-ia/
 ---
+
+:::tip En 30 segundos
+Mide cuántas horas se van hoy, qué parte se puede automatizar y cuánto cuesta cada hora. A ese ahorro réstale las herramientas y el mantenimiento, y compáralo con lo que inviertes. Si no quieres hacerlo a mano, usa la [calculadora de ahorro](/recursos/calculadora-ahorro-automatizacion/).
+:::
 
 El retorno de la inversión (ROI) es la forma más honesta de decidir si automatizar un proceso compensa. No hace falta un modelo financiero complejo: con cinco datos y una fórmula se obtiene una estimación razonable.
 

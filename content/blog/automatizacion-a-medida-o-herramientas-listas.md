@@ -7,7 +7,15 @@ cluster: coste-roi
 type: satellite
 keyword: automatización a medida
 date: 2026-09-21
+modified: 2026-12-24
+ctaTitle: ¿Programa hecho o sistema a medida?
+ctaText: Cuéntanos qué usas hoy y en 30 minutos te decimos cuál de las tres opciones te conviene, aunque no sea la nuestra.
+servicio: /servicios/automatizacion-con-ia/
 ---
+
+:::tip En 30 segundos
+Si ya existe un programa que hace el 80 % de lo que necesitas, úsalo. Si el problema es que tus herramientas no se hablan entre sí, conéctalas con una plataforma de automatización: es lo más equilibrado para la mayoría de pymes. El desarrollo a medida, solo cuando tu proceso sea de verdad único.
+:::
 
 Antes de contratar una automatización, conviene plantearse si ya existe un producto que resuelve tu problema. Muchas categorías tienen software especializado (facturación, citas, atención al cliente) con automatizaciones incorporadas. Otras necesitan algo a medida porque tu proceso es particular.
 

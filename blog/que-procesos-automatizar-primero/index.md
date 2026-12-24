@@ -2,7 +2,7 @@
 
 > Cómo elegir el primer proceso a automatizar: criterios, matriz de impacto y esfuerzo, ejemplos de buenos candidatos y señales de que todavía no toca.
 
-Fuente: https://one-agency.es/blog\que-procesos-automatizar-primero/
+Fuente: https://one-agency.es/blog/que-procesos-automatizar-primero/
 
 ---
 
@@ -12,7 +12,11 @@ Fuente: https://one-agency.es/blog\que-procesos-automatizar-primero/
 
 El primer proyecto de automatización marca el tono de todos los demás. Esta es la forma de elegirlo con datos: una matriz sencilla y siete candidatos que casi siempre funcionan.
 
-Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/)Actualizado el 7 de diciembre de 20264 min de lectura
+Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/) · Actualizado el 24 de diciembre de 2026 · 4 min de lectura
+
+**En 30 segundos**
+
+Elige una tarea frecuente, con reglas claras, de mucho impacto y poco esfuerzo. Suelen funcionar la respuesta inmediata a cada contacto, los recordatorios de citas y el registro de facturas. Pon en marcha una sola, mídela y luego pasa a la siguiente.
 
 Casi todas las empresas tienen decenas de tareas automatizables y recursos para atacar una o dos. Elegir mal el primer proyecto es la causa más habitual de que la automatización se perciba como "algo que no funciona". Elegir bien crea confianza y financia los siguientes pasos.
 
@@ -24,7 +28,7 @@ Sobre todo las tareas repetitivas con reglas claras: registrar y responder conta
 
 El orden correcto depende de cómo trabaja tu empresa. Más abajo tienes el método para decidirlo; si prefieres hacerlo con ayuda, lo vemos juntos con tus tareas delante.
 
-**¿No tienes claro cuál va primero?** [Reserva tu diagnóstico gratuito →](https://one-agency.es/?fuente=que-procesos-automatizar-primero&utm_source=blog&utm_medium=cta-respuesta&utm_campaign=coste-roi#contacto) En 30 minutos te decimos qué automatizar primero y cuánto tiempo ahorrarías.
+**¿No tienes claro cuál va primero?** [Reserva tu diagnóstico gratuito →](https://one-agency.es/contacto/?fuente=que-procesos-automatizar-primero&utm_source=blog&utm_medium=cta-respuesta&utm_campaign=coste-roi#contacto) En 30 minutos te decimos qué automatizar primero y cuánto tiempo ahorrarías.
 
 ## Paso 1: haz un inventario de tareas repetitivas
 
@@ -110,6 +114,11 @@ Desarrollador full-stack especializado en automatización con IA. Diseña e impl
 
 [Sobre el autor](https://one-agency.es/sobre-nosotros/) · [Casos reales](https://one-agency.es/casos/) · [Contacto](https://one-agency.es/contacto/)
 
-## Sigue leyendo
+## Qué puedes mirar ahora
 
-[Guía completaCuánto cuesta automatizar una empresa con IA: guía de costesDe qué se compone el coste de automatizar una empresa con IA, qué lo sube o lo baja, cómo comparar presupuestos y cómo calcular en cuánto tiempo se amortiza.6 min de lectura](https://one-agency.es/blog/cuanto-cuesta-automatizar-una-empresa/)[Coste y retornoAutomatización a medida o herramientas ya hechas: cuál elegirComparativa entre automatizar con software ya hecho (SaaS) y con flujos a medida. Ventajas, límites, costes y cuándo conviene cada opción en una pyme.3 min de lectura](https://one-agency.es/blog/automatizacion-a-medida-o-herramientas-listas/)[Coste y retornoAutomatizar o contratar a alguien: cómo decidir con números¿Compensa más automatizar una tarea o contratar a una persona? Criterios, comparativa de costes y casos en los que cada opción tiene más sentido en una pyme.4 min de lectura](https://one-agency.es/blog/automatizar-o-contratar-a-alguien/)[Guía completaAutomatización con IA por sectores: qué automatizar en cada negocioGuía de automatización con IA por sectores: obra, comercio, clínicas, despachos, logística, agencias e inmobiliarias. Qué automatizar primero en cada uno.5 min de lectura](https://one-agency.es/blog/automatizacion-con-ia-por-sectores/)[Guía completaAutomatización de procesos con IA para pymes: guía completaQué es la automatización de procesos con IA, qué tareas de una pyme puedes automatizar, cómo implantarla paso a paso y qué errores evitar.9 min de lectura](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/)[Guía completaCómo automatizar la facturación y la administración de tu empresaCómo automatizar facturas, cobros, conciliación bancaria e informes con IA: qué se puede hacer, qué controles poner y qué normativa tener en cuenta.6 min de lectura](https://one-agency.es/blog/automatizar-facturacion-y-administracion/)
+- [**Automatización con IA para tu empresa**: Qué hacemos, cómo lo hacemos y qué puedes esperar.](https://one-agency.es/servicios/automatizacion-con-ia/)
+- [**Un caso real: la app de una empresa de electricidad**: Cómo pasó de apuntar los partes a mano a registrarlos desde el móvil.](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
+- [**Cuánto cuesta automatizar una empresa con IA: guía de costes**: De qué se compone el coste de automatizar una empresa con IA, qué lo sube o lo baja, cómo comparar presupuestos y cómo calcular en cuánto tiempo se amortiza. · Guía completa, 6 min](https://one-agency.es/blog/cuanto-cuesta-automatizar-una-empresa/)
+- [**Automatización a medida o herramientas ya hechas: cuál elegir**: Comparativa entre automatizar con software ya hecho (SaaS) y con flujos a medida. Ventajas, límites, costes y cuándo conviene cada opción en una pyme. · 4 min](https://one-agency.es/blog/automatizacion-a-medida-o-herramientas-listas/)
+- [**Automatizar o contratar a alguien: cómo decidir con números**: ¿Compensa más automatizar una tarea o contratar a una persona? Criterios, comparativa de costes y casos en los que cada opción tiene más sentido en una pyme. · 4 min](https://one-agency.es/blog/automatizar-o-contratar-a-alguien/)
+- [**Automatización con IA por sectores: qué automatizar en cada negocio**: Guía de automatización con IA por sectores: obra, comercio, clínicas, despachos, logística, agencias e inmobiliarias. Qué automatizar primero en cada uno. · Guía completa, 5 min](https://one-agency.es/blog/automatizacion-con-ia-por-sectores/)

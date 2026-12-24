@@ -2,7 +2,7 @@
 
 > Posicionamiento web en Google para empresas: SEO técnico, ficha de Google, contenidos y respuestas de IA, con un informe claro cada mes.
 
-Fuente: https://one-agency.es/servicios\posicionamiento-web/
+Fuente: https://one-agency.es/servicios/posicionamiento-web/
 
 ---
 

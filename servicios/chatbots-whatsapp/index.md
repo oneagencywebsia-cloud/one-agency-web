@@ -2,7 +2,7 @@
 
 > Asistentes de IA para WhatsApp que atienden a tus clientes 24 horas, agendan citas y derivan a tu equipo. Diagnóstico gratuito para ver si encaja.
 
-Fuente: https://one-agency.es/servicios\chatbots-whatsapp/
+Fuente: https://one-agency.es/servicios/chatbots-whatsapp/
 
 ---
 

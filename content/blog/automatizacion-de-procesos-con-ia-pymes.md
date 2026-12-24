@@ -7,7 +7,10 @@ cluster: automatizacion-ia
 type: pillar
 keyword: automatización de procesos con IA
 date: 2026-09-21
-modified: 2026-11-04
+modified: 2026-12-24
+ctaTitle: ¿Qué tarea repites todas las semanas?
+ctaText: Tráenos una. En 30 minutos te decimos si merece la pena automatizarla y qué haría falta.
+servicio: /servicios/automatizacion-con-ia/
 ---
 
 Casi todas las pymes tienen el mismo problema: personas cualificadas dedicando horas a tareas que no requieren su criterio. Copiar datos de un correo a una hoja de cálculo, responder por décima vez la misma pregunta, pasar facturas al programa de contabilidad, recordar a un cliente que tiene una cita. Nada de eso da ventaja competitiva, pero se come la semana.

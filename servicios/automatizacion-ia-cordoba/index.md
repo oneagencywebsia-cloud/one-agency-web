@@ -2,7 +2,7 @@
 
 > Agencia de automatización con IA en Córdoba, con sede en Santaella. Automatizamos tareas, presupuestos y atención al cliente de pymes y oficios. Diagnóstico gratuito.
 
-Fuente: https://one-agency.es/servicios\automatizacion-ia-cordoba/
+Fuente: https://one-agency.es/servicios/automatizacion-ia-cordoba/
 
 ---
 

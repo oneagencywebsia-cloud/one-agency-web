@@ -2,7 +2,7 @@
 
 > Guía de automatización con IA por sectores: obra, comercio, clínicas, despachos, logística, agencias e inmobiliarias. Qué automatizar primero en cada uno.
 
-Fuente: https://one-agency.es/blog\automatizacion-con-ia-por-sectores/
+Fuente: https://one-agency.es/blog/automatizacion-con-ia-por-sectores/
 
 ---
 
@@ -12,15 +12,15 @@ Fuente: https://one-agency.es/blog\automatizacion-con-ia-por-sectores/
 
 Cada tipo de negocio pierde el tiempo en sitios distintos. Este mapa reúne las automatizaciones que más suelen devolver horas en cada sector, con enlaces a guías detalladas.
 
-Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/)Actualizado el 21 de septiembre de 20265 min de lectura
-
-"Automatizar" suena genérico hasta que lo aterrizas a tu negocio. Un constructor pierde tiempo en presupuestos y seguimiento de proveedores; una clínica, en citas y recordatorios; una tienda, en pedidos y consultas de stock; un despacho, en documentación y plazos. Los síntomas cambian, pero el patrón es el mismo: **tareas repetitivas con reglas claras**.
-
-Esta guía te da un mapa por sectores: qué suele automatizarse primero, qué se consigue y dónde profundizar. Si aún no tienes claro el enfoque general, empieza por la [guía de automatización de procesos con IA para pymes](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/).
+Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/) · Actualizado el 24 de diciembre de 2026 · 5 min de lectura
 
 **En 30 segundos**
 
 En casi todos los sectores hay tres frentes con retorno rápido: **captar y responder** a los clientes sin demora, **agendar y recordar** para reducir huecos y olvidos, y **reducir el papeleo** (presupuestos, facturas, informes). Elige el que más te duela hoy y empieza por ahí.
+
+"Automatizar" suena genérico hasta que lo aterrizas a tu negocio. Un constructor pierde tiempo en presupuestos y seguimiento de proveedores; una clínica, en citas y recordatorios; una tienda, en pedidos y consultas de stock; un despacho, en documentación y plazos. Los síntomas cambian, pero el patrón es el mismo: **tareas repetitivas con reglas claras**.
+
+Esta guía te da un mapa por sectores: qué suele automatizarse primero, qué se consigue y dónde profundizar. Si aún no tienes claro el enfoque general, empieza por la [guía de automatización de procesos con IA para pymes](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/).
 
 ## Construcción, reformas y obra
 
@@ -169,6 +169,11 @@ Desarrollador full-stack especializado en automatización con IA. Diseña e impl
 
 [Sobre el autor](https://one-agency.es/sobre-nosotros/) · [Casos reales](https://one-agency.es/casos/) · [Contacto](https://one-agency.es/contacto/)
 
-## Sigue leyendo
+## Qué puedes mirar ahora
 
-[Automatización por sectoresAutomatizar presupuestos y partes de obra paso a pasoCómo automatizar presupuestos y partes de obra en una constructora o empresa de reformas: flujo, datos necesarios, controles y errores a evitar.4 min de lectura](https://one-agency.es/blog/automatizar-presupuestos-y-partes-de-obra/)[Automatización por sectoresCómo automatizar un comercio: pedidos, stock y clientesQué automatizar en una tienda o comercio local: consultas por WhatsApp, pedidos, stock, reposición y fidelización de clientes. Ejemplos y primeros pasos.4 min de lectura](https://one-agency.es/blog/automatizar-un-comercio-pedidos-stock-y-clientes/)[Automatización por sectoresCómo automatizar un despacho de abogados o una gestoríaQué automatizar en un despacho o gestoría: recepción de clientes, documentación, plazos, clasificación de correos y facturación, cuidando la confidencialidad.5 min de lectura](https://one-agency.es/blog/automatizar-un-despacho-de-abogados-o-gestoria/)[Guía completaAutomatización de procesos con IA para pymes: guía completaQué es la automatización de procesos con IA, qué tareas de una pyme puedes automatizar, cómo implantarla paso a paso y qué errores evitar.9 min de lectura](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/)[Guía completaCómo automatizar la facturación y la administración de tu empresaCómo automatizar facturas, cobros, conciliación bancaria e informes con IA: qué se puede hacer, qué controles poner y qué normativa tener en cuenta.6 min de lectura](https://one-agency.es/blog/automatizar-facturacion-y-administracion/)[Guía completaChatbot para empresas con WhatsApp: guía completaChatbot para empresas y pymes en WhatsApp: qué hace, tipos, de qué depende el precio, qué exige la ley y cómo ponerlo en marcha paso a paso.10 min de lectura](https://one-agency.es/blog/chatbot-whatsapp-empresas/)
+- [**Automatización con IA para tu empresa**: Qué hacemos, cómo lo hacemos y qué puedes esperar.](https://one-agency.es/servicios/automatizacion-con-ia/)
+- [**Un caso real: la app de una empresa de electricidad**: Cómo pasó de apuntar los partes a mano a registrarlos desde el móvil.](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
+- [**Automatizar presupuestos y partes de obra paso a paso**: Cómo automatizar presupuestos y partes de obra en una constructora o empresa de reformas: flujo, datos necesarios, controles y errores a evitar. · 5 min](https://one-agency.es/blog/automatizar-presupuestos-y-partes-de-obra/)
+- [**Cómo automatizar un comercio: pedidos, stock y clientes**: Qué automatizar en una tienda o comercio local: consultas por WhatsApp, pedidos, stock, reposición y fidelización de clientes. Ejemplos y primeros pasos. · 4 min](https://one-agency.es/blog/automatizar-un-comercio-pedidos-stock-y-clientes/)
+- [**Cómo automatizar un despacho de abogados o una gestoría**: Qué automatizar en un despacho o gestoría: recepción de clientes, documentación, plazos, clasificación de correos y facturación, cuidando la confidencialidad. · 5 min](https://one-agency.es/blog/automatizar-un-despacho-de-abogados-o-gestoria/)
+- [**Automatización de procesos con IA para pymes: guía completa**: Qué es la automatización de procesos con IA, qué tareas de una pyme puedes automatizar, cómo implantarla paso a paso y qué errores evitar. · Guía completa, 9 min](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/)
