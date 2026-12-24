@@ -98,16 +98,14 @@ IA que lee facturas y calcula la ganancia
 
 [Ver el caso completo →](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
 
-¿TE SUENA ALGUNA DE ESTAS SITUACIONES?
+## ¿Te pasa algo de esto?
 
-- Copias datos a mano todos los días
-- Mandas los mismos emails una y otra vez
-- Pierdes horas en tareas que no aportan valor
-- Tu equipo hace trabajo repetitivo que les quita tiempo
-- No puedes atender a todos tus clientes a tiempo
-- Pagas a personas para hacer cosas que podría hacer una máquina
+- [Te buscan en Google y sale tu competenciaPosicionamiento mes a mes **→**](#web-posicionamiento)
+- [No tienes web, o la que tienes no te trae llamadasWeb profesional en semanas **→**](https://one-agency.es/servicios/webs-para-empresas/)
+- [Te escriben fuera de horario y se van a otroChatbot de WhatsApp **→**](https://one-agency.es/servicios/chatbots-whatsapp/)
+- [Se te van las horas copiando datos a manoAutomatización de tareas **→**](https://one-agency.es/servicios/automatizacion-con-ia/)
 
-Si has dicho sí a alguna de estas, **tenemos la solución.**
+[Cuéntanos tu caso](#contacto)El diagnóstico es gratuito.
 
 TAMBIÉN HACEMOS
 

@@ -4276,6 +4276,21 @@ html body main section:not(.hero):not(.viaje):not(.manifiesto){padding-top:68px;
 }
 @media (min-width:981px) and (max-width:1179px){html body .navbar .btn-nav{display:none}}
 </style>  <link rel="preload" as="image" href="/media/video/hero-v4.webp" fetchpriority="high" />
+<style>
+.social-proof .dolor-h{text-align:center;font-size:clamp(1.6rem,3.4vw,2.4rem);font-weight:800;color:#0F172A;margin:0 0 28px;letter-spacing:-.02em}
+.dolores{list-style:none;margin:0 auto;padding:0;max-width:1180px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.dolor{height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;text-align:left;text-decoration:none;background:#fff;border:1px solid rgba(37,99,235,.16);border-radius:24px;padding:24px 22px;box-shadow:0 24px 44px -30px rgba(37,99,235,.55);transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
+.dolor:hover{transform:translateY(-6px);box-shadow:0 30px 50px -26px rgba(37,99,235,.6)}
+.dolor:focus-visible{outline:3px solid #2563EB;outline-offset:3px}
+.dolor-ic{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#3B82F6,#1D4ED8)}
+.dolor.o .dolor-ic{background:linear-gradient(135deg,#FB923C,#EA580C)}
+.dolor-t{font-size:1.12rem;font-weight:800;line-height:1.3;color:#0F172A}
+.dolor-s{margin-top:auto;font-size:.92rem;font-weight:700;color:#1D4ED8}
+.dolor.o .dolor-s{color:#C2410C}
+.dolor-cta{display:flex;flex-direction:column;align-items:center;gap:10px;margin:30px 0 0;font-size:.9rem;color:#475569}
+@media(max-width:980px){.dolores{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.dolores{grid-template-columns:1fr;gap:12px}.dolor{display:grid;grid-template-columns:48px 1fr;column-gap:14px;row-gap:4px;padding:16px}.dolor-ic{width:48px;height:48px;grid-row:span 2}.dolor-t{font-size:1rem}.dolor-s{margin:0;font-size:.85rem}}
+</style>
 </head>
 
 <body>
@@ -4465,16 +4480,14 @@ html body main section:not(.hero):not(.viaje):not(.manifiesto){padding-top:68px;
   <!-- SOCIAL PROOF -->
   <section class="social-proof" id="social-proof">
     <div class="section-container">
-      <p class="proof-label">¿TE SUENA ALGUNA DE ESTAS SITUACIONES?</p>
-      <ul class="tech-grid" role="list">
-        <li class="tech-item"><span>Copias datos a mano todos los días</span></li>
-        <li class="tech-item"><span>Mandas los mismos emails una y otra vez</span></li>
-        <li class="tech-item"><span>Pierdes horas en tareas que no aportan valor</span></li>
-        <li class="tech-item"><span>Tu equipo hace trabajo repetitivo que les quita tiempo</span></li>
-        <li class="tech-item"><span>No puedes atender a todos tus clientes a tiempo</span></li>
-        <li class="tech-item"><span>Pagas a personas para hacer cosas que podría hacer una máquina</span></li>
+      <h2 class="dolor-h">¿Te pasa algo de esto?</h2>
+      <ul class="dolores">
+        <li><a class="dolor b" href="#web-posicionamiento"><span class="dolor-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span class="dolor-t">Te buscan en Google y sale tu competencia</span><span class="dolor-s">Posicionamiento mes a mes <b aria-hidden="true">→</b></span></a></li>
+        <li><a class="dolor o" href="/servicios/webs-para-empresas/"><span class="dolor-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg></span><span class="dolor-t">No tienes web, o la que tienes no te trae llamadas</span><span class="dolor-s">Web profesional en semanas <b aria-hidden="true">→</b></span></a></li>
+        <li><a class="dolor b" href="/servicios/chatbots-whatsapp/"><span class="dolor-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="dolor-t">Te escriben fuera de horario y se van a otro</span><span class="dolor-s">Chatbot de WhatsApp <b aria-hidden="true">→</b></span></a></li>
+        <li><a class="dolor o" href="/servicios/automatizacion-con-ia/"><span class="dolor-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="dolor-t">Se te van las horas copiando datos a mano</span><span class="dolor-s">Automatización de tareas <b aria-hidden="true">→</b></span></a></li>
       </ul>
-      <p class="proof-bottom">Si has dicho sí a alguna de estas, <strong>tenemos la solución.</strong></p>
+      <p class="dolor-cta"><a href="#contacto" class="btn-primary">Cuéntanos tu caso</a><span>El diagnóstico es gratuito.</span></p>
     </div>
   </section>
 
