@@ -56,7 +56,9 @@ Los cálculos de la calculadora de ahorro se realizan en tu navegador. Los datos
 
 ## 10. ONA, la agente de la web, y las citas
 
-ONA, la agente de la web, es una inteligencia artificial. Lo que le escribes se envía a nuestro sistema de automatización y a OpenAI, que genera la respuesta y puede tratar esos datos fuera del Espacio Económico Europeo. No guardamos las conversaciones en nuestros servidores: quedan en tu navegador hasta que cierras la pestaña. Para evitar abusos, anotamos durante 24 horas una marca derivada de tu conexión. No escribas en él datos sensibles.
+ONA, la agente de la web, es una inteligencia artificial. Las preguntas que le escribes se envían a nuestro sistema de automatización y a OpenAI, que genera la respuesta y puede tratar esos datos fuera del Espacio Económico Europeo. No guardamos las conversaciones en nuestros servidores: quedan en tu navegador hasta que cierras la pestaña. Para evitar abusos, anotamos durante 24 horas una marca derivada de tu conexión. No escribas en él datos sensibles.
+
+ONA también puede reservarte el diagnóstico. Los datos que te pide para ello (nombre, negocio, sector, web, correo y teléfono) no se envían a la inteligencia artificial: van directos a nuestro sistema, igual que los del formulario de contacto, y se usan para organizar la reunión y responderte.
 
 Para ver, cambiar o cancelar una cita te pedimos el correo con el que reservaste y un código de un solo uso que enviamos a ese correo. Los datos de la reserva se usan para organizar la reunión y enviarte los recordatorios.
 

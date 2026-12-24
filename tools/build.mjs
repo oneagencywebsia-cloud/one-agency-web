@@ -924,7 +924,7 @@ writeOut('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="
     link('/como-trabajamos/', 'Cómo trabajamos', 'proceso de diseño web en 4 pasos y qué recibe el cliente en cada uno.'),
     link('/preguntas-frecuentes/', 'Preguntas frecuentes', 'plazos, precios, propiedad de la web y soporte.'),
     link('/contacto/', 'Contacto', 'formulario y reserva del diagnóstico gratuito.'),
-    link('/#ona', 'ONA, agente de IA', 'la inteligencia artificial de O.N.E Agency en la web: responde dudas y deja cambiar o cancelar la cita.'), '',
+    link('/#ona', 'ONA, agente de IA', 'la inteligencia artificial de O.N.E Agency en la web: responde dudas, reserva el diagnóstico y deja cambiar o cancelar la cita.'), '',
     '## Casos reales',
     ...cases.map((c) => link(c.url, c.fm.title, c.fm.description)), '',
     '## Guías (blog)',

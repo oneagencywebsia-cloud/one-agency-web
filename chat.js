@@ -1,4 +1,4 @@
-/* ONA, la agente de IA de one-agency.es: preguntas frecuentes, preguntas libres y gestión de la cita */
+/* ONA, la agente de IA de one-agency.es: preguntas, reserva del diagnóstico y gestión de la cita */
 (function () {
   if (window.__chat || /^\/crm/.test(location.pathname)) return;
   window.__chat = 1;
@@ -6,13 +6,33 @@
   var NOMBRE = 'ONA';
   var API = 'https://angel-n8nprobar.p08ks6.easypanel.host/webhook/';
   var WA = 'https://wa.me/34684787701?text=' + encodeURIComponent('Hola, vengo de one-agency.es y quiero hablar con vosotros.') + '&utm_source=web&utm_medium=whatsapp&utm_campaign=chat';
-  var HOLA = 'Hola, soy ' + NOMBRE + ', la agente de inteligencia artificial de O.N.E Agency. Pregúntame lo que quieras o gestiona tu cita. ¿Qué negocio tienes?';
+  var HOLA = 'Hola, soy ' + NOMBRE + ', la inteligencia artificial de O.N.E Agency. Resuelvo tus dudas y, si quieres, te reservo aquí mismo el diagnóstico gratuito. Para empezar, ¿a qué se dedica tu negocio?';
+  var RESERVAR = 'Reservar mi diagnóstico gratuito';
+  var SECTORES = ['E-commerce', 'Marketing / Publicidad', 'Legal / Consultoría', 'Logística', 'Salud', 'Educación', 'Finanzas', 'Construcción / Obra', 'Comercio', 'Otro'];
+  var QUIEN = { angel: 'Ángel', telmo: 'Telmo' };
+  // los mismos datos que el formulario de contacto
+  var PASOS = ['name', 'empresa', 'sector', 'web', 'email', 'telefono'];
+  var CAMPOS = {
+    name: { di: function () { return 'Apuntado. Para confirmarlo necesito unos datos, es un minuto. ¿Cómo te llamas?'; }, ph: 'Tu nombre', auto: 'name', ficha: 'Nombre',
+      vale: function (v) { v = v.replace(/^(hola[,. ]+)?(me llamo|soy|mi nombre es)\s+/i, ''); return v.length >= 2 ? v : null; }, mal: 'Dime al menos tu nombre.' },
+    empresa: { di: function (d) { return 'Encantada, ' + pila(d.name) + '. ¿Cómo se llama tu negocio?'; }, ph: 'Nombre de tu negocio', auto: 'organization', ficha: 'Negocio',
+      vale: function (v) { v = v.replace(/^(mi negocio )?(se llama)\s+/i, ''); return v.length >= 2 ? v : null; }, mal: 'Escribe el nombre del negocio. Si aún no tiene, pon a qué te dedicas.' },
+    sector: { di: function () { return '¿En qué sector está?'; }, ph: 'O escríbelo aquí', auto: 'off', ficha: 'Sector', opciones: SECTORES,
+      vale: function (v) { return v.length < 2 ? null : SECTORES.indexOf(v) < 0 ? 'Otro: ' + v : v; }, mal: 'Elige uno de la lista o escríbelo.' },
+    web: { di: function () { return '¿Tienes web? Pégala aquí y la miramos antes de vernos.'; }, ph: 'tunegocio.es', auto: 'url', modo: 'url', ficha: 'Web', opciones: ['Todavía no tengo'],
+      vale: function (v) { return /^(no\b|ningun|todav|sin )/i.test(v) ? 'Sin presencia digital' : /^@\S{2,}$|^\S+\.\S{2,}$/.test(v) ? v : null; }, mal: 'Pega la dirección, por ejemplo tunegocio.es, o pulsa «Todavía no tengo».' },
+    email: { di: function () { return '¿A qué correo te envío el enlace de Google Meet?'; }, ph: 'tucorreo@empresa.com', auto: 'email', modo: 'email', ficha: 'Correo',
+      vale: function (v) { return /^[^\s@,;<>"'()\[\]\\]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)*\.[A-Za-z]{2,}$/.test(v) ? v.toLowerCase() : null; }, mal: 'Ese correo no parece completo. ¿Me lo repites?' },
+    telefono: { di: function () { return 'Y por último, un teléfono por si surge algún cambio.'; }, ph: '600 000 000', auto: 'tel', modo: 'tel', ficha: 'Teléfono',
+      vale: function (v) { return /^[+\d\s().-]+$/.test(v) && v.replace(/\D/g, '').length >= 9 ? v : null; }, mal: 'Me faltan cifras. Escribe el número completo.' }
+  };
+  function pila(n) { return String(n || '').split(' ')[0]; }
   var SIN_RED = 'No se ha podido conectar. Inténtalo otra vez o escríbenos por WhatsApp.';
   var FAQ = [
     ['¿Qué incluye el diseño web?', 'Una web a medida, rápida y adaptada a móvil, con el SEO de base ya hecho. Después, trabajo mensual de posicionamiento: ficha de Google, contenidos, reseñas e informe de resultados.'],
     ['¿Cuánto tarda en notarse en Google?', 'Suele tardar meses y depende de tu sector, tu zona y tu competencia. La web la tienes antes, en semanas. Nadie puede garantizar un puesto concreto en Google.'],
     ['¿Cuánto cuesta?', 'Depende de lo que necesites. Primero hacemos el diagnóstico gratuito y ahí te damos un presupuesto claro y sin letra pequeña.'],
-    ['¿Cómo es el diagnóstico gratuito?', 'Una videollamada de 30 minutos por Google Meet, sin compromiso. Revisamos tu web, cómo apareces en Google y qué tareas te quitan tiempo, y te decimos por dónde empezar. Se reserva en one-agency.es/contacto/'],
+    ['¿Cómo es el diagnóstico gratuito?', 'Una videollamada de 30 minutos por Google Meet, sin compromiso. Revisamos tu web, cómo apareces en Google y qué tareas te quitan tiempo, y te decimos por dónde empezar. Te la puedo reservar yo aquí mismo.'],
     ['¿De quién son la web y el dominio?', 'Tuyos. El dominio, la web y la ficha de Google son de tu empresa, también si un día dejas de trabajar con nosotros.'],
     ['¿Trabajáis fuera de Córdoba?', 'Sí. Estamos en Santaella (Córdoba) y trabajamos a distancia con empresas de toda España.']
   ];
@@ -77,6 +97,17 @@
     + '#oa-panel .oa-quien button,#oa-panel .oa-dia button{min-height:44px;padding:8px 12px;border:1px solid rgba(15,23,42,.16);border-radius:12px;background:#fff;font-weight:700}'
     + '#oa-panel .oa-dia{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}#oa-panel .oa-dia b{width:100%;font-size:.84rem;color:#475569}#oa-panel .oa-dia b::first-letter{text-transform:uppercase}'
     + '#oa-panel button[aria-pressed="true"]{border-color:#1D4ED8;background:#1D4ED8;color:#fff}'
+    /* la reserva dentro de la conversación */
+    + '#oa-panel .oa-op.oa-destaca{color:#1D4ED8;font-weight:800}'
+    + '#oa-panel .oa-cta{width:auto;margin:0 0 10px;padding:10px 18px}'
+    + '#oa-panel .oa-elige{margin:0 0 4px}#oa-panel .oa-elige .oa-dia{flex-wrap:nowrap;margin-bottom:8px}#oa-panel .oa-elige .oa-dia b{flex:none;width:90px}#oa-panel .oa-elige .oa-dia button{min-width:74px}'
+    + '#oa-panel .oa-opc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 6px}#oa-panel .oa-opc button{min-height:42px;padding:7px 10px;border:1px solid rgba(37,99,235,.22);border-radius:12px;background:#fff;font-weight:600;font-size:.86rem;line-height:1.25}#oa-panel .oa-opc.oa-una{grid-template-columns:1fr}'
+    + '#oa-panel .oa-salir{display:block;min-height:36px;margin:2px 0 8px;padding:6px 2px;border:0;background:none;color:#64748B;font-size:.8rem;text-decoration:underline;text-underline-offset:3px}'
+    + '#oa-panel .oa-ficha{margin:0 0 4px;padding:2px 14px 14px;border:1px solid rgba(37,99,235,.25);border-radius:16px;background:#fff}'
+    + '#oa-panel .oa-fila{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding:6px 0;border:0;border-bottom:1px solid rgba(15,23,42,.08);border-radius:0;background:none;text-align:left;color:#0F172A}'
+    + '#oa-panel .oa-fila span{display:flex;flex:1;align-items:baseline;gap:8px;min-width:0;overflow-wrap:anywhere;font-weight:600;font-size:.86rem;line-height:1.35}#oa-panel .oa-fila small{flex:none;width:58px;font-weight:400;font-size:.74rem;color:#64748B}#oa-panel .oa-fila em{flex:none;font-style:normal;font-size:.74rem;color:#1D4ED8}'
+    + '#oa-panel label.oa-acepto{display:flex;align-items:flex-start;gap:10px;margin:12px 0 0;font-weight:400;font-size:.8rem;line-height:1.4;color:#334155;cursor:pointer}'
+    + '#oa-panel .oa-acepto input{-webkit-appearance:auto;appearance:auto;flex:none;width:20px;height:20px;margin:1px 0 0;padding:0;accent-color:#1D4ED8}#oa-panel .oa-acepto a{color:#1D4ED8}'
     + '@media(max-width:600px){#oa-fab{left:calc(.75rem - 5px);bottom:calc(1.25rem - 5px + env(safe-area-inset-bottom,0px))}#oa-fab .oa-orbe{--o:52px}'
     + '#oa-saludo{left:.75rem;bottom:calc(5.6rem + env(safe-area-inset-bottom,0px))}'
     + '#oa-panel{left:0;right:0;bottom:auto;top:0;width:100%;height:100vh;height:100dvh;border:0;border-radius:0}#oa-panel .oa-top{padding-top:calc(15px + env(safe-area-inset-top,0px))}}'
@@ -86,7 +117,9 @@
   var FLECHA = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
   var movil = window.matchMedia ? window.matchMedia('(max-width:600px)') : { matches: false };
-  var panel, cuerpo, pie, campo, enviar, btMia, fab, cara, saludo;
+  var panel, cuerpo, pie, campo, enviar, nota, btMia, fab, cara, saludo;
+  // reserva en marcha: sus datos se quedan aquí, no van a la IA ni al historial de la conversación
+  var res = null, sueltos = {};
   var charla = [], vista = 'chat', ocupado = false, cita = { email: '', token: '' };
   try { charla = JSON.parse(sessionStorage.getItem('oa-chat') || '[]').slice(-20); } catch (e) {}
   function guarda() { try { sessionStorage.setItem('oa-chat', JSON.stringify(charla.slice(-20))); } catch (e) {} }
@@ -110,11 +143,11 @@
     if (fuera) { a.target = '_blank'; a.rel = 'noopener'; }
     return a;
   }
-  // el texto se pinta como texto; solo se convierte en enlace nuestra propia página de contacto
+  // el texto se pinta como texto; solo se convierten en enlace nuestras páginas de contacto y de casos
   function burbuja(t, mio) {
     var b = el('div', { 'class': 'oa-m' + (mio ? ' yo' : '') });
-    String(t).split(/(one-agency\.es\/contacto\/?)/g).forEach(function (trozo, i) {
-      b.appendChild(i % 2 && !mio ? enlace(trozo, '', '/contacto/') : document.createTextNode(trozo));
+    String(t).split(/(one-agency\.es\/(?:contacto|casos)\/?)/g).forEach(function (trozo, i) {
+      b.appendChild(i % 2 && !mio ? enlace(trozo, '', trozo.indexOf('casos') > -1 ? '/casos/' : '/contacto/') : document.createTextNode(trozo));
     });
     return b;
   }
@@ -132,10 +165,10 @@
   function lista() {
     var caja = el('div', { 'class': 'oa-lista' });
     FAQ.forEach(function (p) {
-      caja.appendChild(boton(p[0], 'oa-op', function () { anota('u', p[0]); anota('a', p[1]); masPreguntas(); }));
+      caja.appendChild(boton(p[0], 'oa-op', function () { anota('u', p[0]); anota('a', p[1]); if (res) return pintaPaso(); proponReserva(); masPreguntas(); }));
     });
+    caja.insertBefore(boton(RESERVAR, 'oa-op oa-destaca', function () { empezar(); }), caja.firstChild);
     caja.appendChild(boton('Ver, cambiar o cancelar mi cita', 'oa-op', function () { verCita(); }));
-    caja.appendChild(enlace('Reservar el diagnóstico gratuito', 'oa-op', '/contacto/'));
     caja.appendChild(enlace('Hablar por WhatsApp', 'oa-op', WA, true));
     return caja;
   }
@@ -144,8 +177,12 @@
     cuerpo.appendChild(b);
     abajo();
   }
+  function proponReserva() {
+    cuerpo.appendChild(boton(RESERVAR, 'oa-ok oa-cta', function () { empezar(); }));
+    abajo();
+  }
   function limpiaListas() {
-    [].forEach.call(cuerpo.querySelectorAll('.oa-lista, .oa-cuerpo > .oa-op'), function (n) { n.remove(); });
+    [].forEach.call(cuerpo.querySelectorAll('.oa-lista, .oa-cuerpo > .oa-op, .oa-cta, .oa-paso'), function (n) { n.remove(); });
   }
   function anota(quien, texto) {
     limpiaListas();
@@ -157,29 +194,210 @@
   function verChat() {
     vista = 'chat';
     pie.hidden = false; btMia.textContent = 'Mi cita';
+    ajustaCampo();
     cuerpo.textContent = '';
     cuerpo.appendChild(burbuja(HOLA));
     charla.forEach(function (m) { cuerpo.appendChild(burbuja(m.t, m.r === 'u')); });
-    if (charla.length) { masPreguntas(); } else { cuerpo.appendChild(lista()); cuerpo.scrollTop = 0; }
+    if (res) pintaPaso();
+    else if (charla.length) { masPreguntas(); } else { cuerpo.appendChild(lista()); cuerpo.scrollTop = 0; }
   }
   function pregunta() {
     var t = campo.value.trim();
     if (!t || ocupado) return;
+    var pide_dato = res && CAMPOS[res.paso];
+    var duda = /¿/.test(t) || (/\?$/.test(t) && /\s/.test(t)) || /^(cu[aá]nto|cu[aá]ndo|cómo |qué |dónde |por qué)/i.test(t);
+    if (res && /^(salir|cancelar|d[eé]jalo|ahora no|no quiero)\b/i.test(t)) { campo.value = ''; fija(); cuerpo.appendChild(burbuja(t, true)); return dejar(); }
+    if (pide_dato && !duda) { campo.value = ''; return responde(t); }
+    // un correo o un teléfono sueltos no se mandan a la IA: se apuntan para la reserva
+    var correo = t.match(/[^\s@,;]+@[^\s@,;]+\.[A-Za-z]{2,}/), tel = t.match(/(?:\+?\d[\s.-]?){9,}/);
+    if (correo || tel) {
+      if (correo) sueltos.email = correo[0].toLowerCase();
+      if (tel) sueltos.telefono = tel[0].trim();
+      campo.value = '';
+      limpiaListas();
+      cuerpo.appendChild(burbuja(t, true));
+      cuerpo.appendChild(burbuja('Tus datos no tienen que pasar por la IA: los apunto directamente en la reserva. ¿Elegimos hora?'));
+      if (res) { res.datos.email = res.datos.email || sueltos.email; res.datos.telefono = res.datos.telefono || sueltos.telefono; return pintaPaso(); }
+      return proponReserva();
+    }
     ocupado = true; enviar.disabled = true; campo.value = '';
     anota('u', t);
     var pensando = orbe(); pensando.className += ' oa-piensa';
     var esperando = el('div', { 'class': 'oa-m oa-escribe' }, pensando, el('span', { texto: NOMBRE + ' está pensando' }));
     cara.className = 'oa-orbe oa-piensa';
     cuerpo.appendChild(esperando); abajo();
-    var fin = function (texto) {
+    var fin = function (texto, ofrecer) {
       ocupado = false; enviar.disabled = false;
       esperando.remove();
       cara.className = 'oa-orbe';
-      if (vista === 'chat') anota('a', texto); else { charla.push({ r: 'a', t: texto }); guarda(); }
+      if (vista !== 'chat') { charla.push({ r: 'a', t: texto }); guarda(); return; }
+      anota('a', texto);
+      if (res) pintaPaso(); else if (ofrecer) proponReserva();
+      else if (texto.indexOf('«Mi cita»') > -1) { cuerpo.appendChild(boton('Abrir mi cita', 'oa-ok oa-cta', function () { verCita(); })); abajo(); }
     };
-    pide('one-agency-chat', { mensajes: charla.slice(-8) })
-      .then(function (j) { fin(j.texto || SIN_RED); }, function () { fin(SIN_RED); });
+    pide('one-agency-chat', { v: 2, mensajes: charla.slice(-8) })
+      .then(function (j) { fin(j.texto || SIN_RED, j.reservar); }, function () { fin(SIN_RED); });
     mide('chat_pregunta');
+  }
+
+  /* ── reservar el diagnóstico ── */
+  function empezar() {
+    if (vista !== 'chat') verChat();
+    if (!res) {
+      res = { paso: 'hora', quien: 'angel', slot: '', cuando: '', datos: {} };
+      if (sueltos.email) res.datos.email = sueltos.email;
+      if (sueltos.telefono) res.datos.telefono = sueltos.telefono;
+      mide('chat_reserva_inicio');
+    }
+    pintaPaso();
+  }
+  function falta() {
+    for (var i = 0; i < PASOS.length; i++) if (!res.datos[PASOS[i]]) return PASOS[i];
+    return 'fin';
+  }
+  function caja(texto) {
+    var b = burbuja(texto);
+    b.className += ' oa-paso';
+    cuerpo.appendChild(b);
+    return b;
+  }
+  // lo ya contestado se queda en la conversación; los botones del paso desaparecen
+  function fija() {
+    [].forEach.call(cuerpo.querySelectorAll('.oa-paso'), function (n) { if (n.classList.contains('oa-m')) n.classList.remove('oa-paso'); else n.remove(); });
+  }
+  function salida() { cuerpo.appendChild(boton('Dejarlo para luego', 'oa-salir oa-paso', dejar)); }
+  function dejar() {
+    res = null;
+    fija();
+    ajustaCampo();
+    cuerpo.appendChild(burbuja('Sin problema. Cuando quieras lo retomamos, y mientras pregúntame lo que necesites.'));
+    proponReserva();
+  }
+  function ajustaCampo() {
+    var c = res && CAMPOS[res.paso];
+    campo.placeholder = c ? c.ph : 'Escribe tu pregunta';
+    campo.setAttribute('aria-label', campo.placeholder);
+    campo.setAttribute('autocomplete', c ? c.auto : 'off');
+    campo.setAttribute('inputmode', c && c.modo ? c.modo : 'text');
+    nota.firstChild.textContent = res ? 'Tus datos de la reserva no pasan por la IA. ' : NOMBRE + ' es una IA y puede equivocarse. No escribas datos sensibles. ';
+  }
+  function pintaPaso(aviso) {
+    [].forEach.call(cuerpo.querySelectorAll('.oa-lista, .oa-cuerpo > .oa-op, .oa-cta, .oa-paso'), function (n) { n.remove(); });
+    ajustaCampo();
+    if (res.paso === 'hora') return pintaHoras(aviso);
+    if (res.paso === 'fin') return pintaFicha(aviso);
+    var c = CAMPOS[res.paso];
+    caja(c.di(res.datos));
+    botones(c);
+  }
+  function botones(c) {
+    if (c.opciones) {
+      var rejilla = el('div', { 'class': 'oa-opc oa-paso' + (c.opciones.length < 2 ? ' oa-una' : '') });
+      c.opciones.forEach(function (o) { rejilla.appendChild(boton(o, '', function () { responde(o); })); });
+      cuerpo.appendChild(rejilla);
+    }
+    salida();
+    abajo();
+  }
+  function responde(valor) {
+    var c = CAMPOS[res.paso], v = c.vale(valor.trim().slice(0, 160));
+    fija();
+    cuerpo.appendChild(burbuja(valor, true));
+    if (v === null) { cuerpo.appendChild(burbuja(c.mal)); return botones(c); }
+    res.datos[res.paso] = v;
+    res.paso = falta();
+    pintaPaso();
+    if (!movil.matches && res.paso !== 'fin') campo.focus();
+  }
+  function pintaHoras(aviso) {
+    var titulo = caja(aviso || 'Son 30 minutos por Google Meet, sin coste ni compromiso. ¿Qué hora te viene mejor?');
+    var zona = el('div', { 'class': 'oa-elige oa-paso' }), quienes = el('div', { 'class': 'oa-quien' });
+    Object.keys(QUIEN).forEach(function (q) {
+      var b = boton('Con ' + QUIEN[q], '', function () { if (res.quien !== q) { res.quien = q; pintaPaso(); } });
+      b.setAttribute('aria-pressed', res.quien === q);
+      quienes.appendChild(b);
+    });
+    var dias = el('div', {}, p('Buscando huecos...')), quien = res.quien;
+    zona.appendChild(quienes); zona.appendChild(dias);
+    cuerpo.appendChild(zona);
+    salida();
+    cuerpo.scrollTop = titulo.offsetTop - cuerpo.offsetTop - 8;
+    fetch(API + 'one-agency-huecos?quien=' + quien).then(function (r) { return r.json(); }).then(function (j) {
+      if (!res || !dias.isConnected || res.quien !== quien) return;
+      dias.textContent = '';
+      if (!j.ok || !j.dias || !j.dias.length) return dias.appendChild(p('Ahora mismo no veo huecos con ' + QUIEN[quien] + '. Prueba con la otra persona o escríbenos por WhatsApp.'));
+      j.dias.forEach(function (d) {
+        var fila = el('div', { 'class': 'oa-dia' }, el('b', { texto: d.etiqueta }));
+        d.horas.forEach(function (h) {
+          fila.appendChild(boton(h.h, '', function () {
+            res.slot = h.v; res.cuando = d.etiqueta + ' a las ' + h.h;
+            fija();
+            cuerpo.appendChild(burbuja(res.cuando.charAt(0).toUpperCase() + res.cuando.slice(1) + ', con ' + QUIEN[res.quien], true));
+            res.paso = falta();
+            pintaPaso();
+            if (!movil.matches && res.paso !== 'fin') campo.focus();
+          }));
+        });
+        dias.appendChild(fila);
+      });
+      // con las horas ya pintadas, la pregunta sube arriba y se ve todo de una vez
+      cuerpo.scrollTop = titulo.offsetTop - cuerpo.offsetTop - 8;
+    }).catch(function () { if (dias.isConnected) { dias.textContent = ''; dias.appendChild(p(SIN_RED)); } });
+  }
+  function pintaFicha(aviso) {
+    var titulo = caja(aviso || 'Ya está, ' + pila(res.datos.name) + '. Revísalo y confirma la reunión.');
+    var ficha = el('div', { 'class': 'oa-ficha oa-paso' });
+    function fila(paso, etiqueta, valor) {
+      var b = el('button', { type: 'button', 'class': 'oa-fila' }, el('span', {}, el('small', { texto: etiqueta }), el('span', { texto: valor })), el('em', { texto: 'cambiar' }));
+      b.addEventListener('click', function () { res.paso = paso; if (paso !== 'hora') res.datos[paso] = ''; pintaPaso(); });
+      ficha.appendChild(b);
+    }
+    fila('hora', 'Cuándo', res.cuando + ', con ' + QUIEN[res.quien]);
+    PASOS.forEach(function (k) { fila(k, CAMPOS[k].ficha, res.datos[k]); });
+    var casilla = el('input', { type: 'checkbox' });
+    var privacidad = enlace('Política de Privacidad', '', '/privacidad/', true);
+    var acepto = el('label', { 'class': 'oa-acepto' }, casilla, el('span', {}, document.createTextNode('He leído y acepto la '), privacidad, document.createTextNode(' y consiento el tratamiento de mis datos para recibir respuesta.')));
+    var ok = boton('Confirmar la reunión', 'oa-ok', function () { confirma(ok); });
+    ok.disabled = true;
+    casilla.addEventListener('change', function () { ok.disabled = !casilla.checked; });
+    ficha.appendChild(acepto); ficha.appendChild(ok);
+    cuerpo.appendChild(ficha);
+    salida();
+    cuerpo.scrollTop = titulo.offsetTop - cuerpo.offsetTop - 8;
+  }
+  // igual que el formulario de contacto: el contacto entra en el CRM y recibe la misma respuesta
+  function apunta(d) {
+    var origen = {};
+    try { if (window.__leadSrc) origen = window.__leadSrc() || {}; } catch (e) {}
+    origen.fuente = 'chat ONA' + (origen.fuente ? ' · ' + origen.fuente : '');
+    var datos = { name: d.name, empresa: d.empresa, email: d.email, sector: d.sector, telefono: d.telefono, web: d.web, timestamp: new Date().toISOString(), source: 'chat-ona', attribution: origen };
+    Promise.all([pide('one-agency-lead', datos), pide('one-agency-onboarding', datos)]).then(function () {
+      mide('generate_lead', { fuente: origen.fuente, sector: d.sector });
+    }, function () {});
+  }
+  function confirma(bt) {
+    var r = res, d = r.datos;
+    bt.disabled = true; bt.textContent = 'Reservando...';
+    if (!r.apuntado) { r.apuntado = 1; apunta(d); }
+    pide('one-agency-cita', { quien: r.quien, slot: r.slot, name: d.name, empresa: d.empresa, email: d.email, telefono: d.telefono }).then(function (j) {
+      if (res !== r) return;
+      if (!j.ok && j.motivo === 'ocupado') { r.paso = 'hora'; return vista === 'chat' && pintaPaso('Esa hora la acaban de coger. Elige otra, tus datos ya los tengo.'); }
+      res = null;
+      var texto = j.ok ? 'Reunión reservada: ' + j.texto + ', con ' + j.con + ', por Google Meet. Te he enviado el enlace al correo y te lo recordaré antes. Para aprovechar la media hora, piensa qué tipo de cliente te gustaría tener más a menudo.'
+        : j.motivo === 'ya' ? 'Ya tienes una reunión reservada con ese correo o teléfono. Puedes verla o cambiarla con «Mi cita».'
+        : 'Ahora mismo no puedo reservar desde el chat. Tengo tus datos apuntados; si tienes prisa, escríbenos por WhatsApp.';
+      if (j.ok) mide('cita_reservada', { con: r.quien, origen: 'chat' });
+      if (vista !== 'chat') { charla.push({ r: 'a', t: texto }); return guarda(); }
+      ajustaCampo();
+      fija();
+      var ficha = cuerpo.querySelector('.oa-ficha'); if (ficha) ficha.remove();
+      anota('a', texto);
+      masPreguntas();
+    }).catch(function () {
+      if (res !== r) return;
+      bt.disabled = false; bt.textContent = 'Confirmar la reunión';
+      cuerpo.insertBefore(avisoDe(SIN_RED), bt.parentNode);
+    });
   }
 
   /* ── mi cita ── */
@@ -300,7 +518,7 @@
         if (!j.ok) return tarjeta(c, 'No se ha podido cancelar. Inténtalo otra vez.');
         cita.token = ''; cita.ultima = null;
         mide('cita_cancelada');
-        pantalla(h3('Cita cancelada'), p('Te lo hemos confirmado por correo. Cuando quieras, puedes reservar otro día.'), enlace('Reservar otro día', 'oa-ok', '/contacto/'));
+        pantalla(h3('Cita cancelada'), p('Te lo hemos confirmado por correo. Cuando quieras, puedes reservar otro día.'), boton('Reservar otro día', 'oa-ok', function () { verChat(); empezar(); }));
       });
     });
     pantalla(h3('¿Cancelar la cita?'), p('Se anula la del ' + c.cuando + ' con ' + c.con + '.'), si, boton('No, volver', 'oa-ok', function () { tarjeta(c); }));
@@ -324,7 +542,7 @@
     enviar = el('button', { type: 'submit', 'class': 'oa-ir', 'aria-label': 'Enviar', html: FLECHA });
     var form = el('form', { 'class': 'oa-form' }, campo, enviar);
     form.addEventListener('submit', function (e) { e.preventDefault(); pregunta(); });
-    var nota = el('p', { 'class': 'oa-nota', texto: NOMBRE + ' es una IA y puede equivocarse. No escribas datos sensibles. ' }, enlace('Privacidad', '', '/privacidad/'));
+    nota = el('p', { 'class': 'oa-nota', texto: NOMBRE + ' es una IA y puede equivocarse. No escribas datos sensibles. ' }, enlace('Privacidad', '', '/privacidad/', true));
     pie = el('div', { 'class': 'oa-pie' }, form, nota);
     panel = el('div', { id: 'oa-panel', role: 'dialog', 'aria-label': NOMBRE + ', agente de IA de O.N.E Agency' }, top, cuerpo, pie);
     panel.hidden = true;
@@ -371,7 +589,7 @@
 
   function arranca() {
     document.head.appendChild(el('style', { id: 'oa-css', texto: CSS }));
-    fab = el('button', { id: 'oa-fab', type: 'button', 'aria-label': 'Habla con ' + NOMBRE + ', la agente de IA: preguntas y tu cita', click: function () { abre(false); } },
+    fab = el('button', { id: 'oa-fab', type: 'button', 'aria-label': 'Habla con ' + NOMBRE + ', la agente de IA: preguntas, reservar y tu cita', click: function () { abre(false); } },
       orbe(), el('span', { 'class': 'oa-rot', 'aria-hidden': 'true' }, el('b', { texto: NOMBRE }), el('small', { texto: 'Nuestra agente de IA' })));
     document.body.appendChild(fab);
     [].forEach.call(document.querySelectorAll('[data-ona-cara]'), function (hueco) { hueco.appendChild(orbe()); });
