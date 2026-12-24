@@ -4150,7 +4150,7 @@ transform:translateY(calc(100% + 10vh));border-radius:0;will-change:transform}
 @keyframes ntsale{from{opacity:.995}to{opacity:0}}
 @keyframes ntfin{from{opacity:.995}to{visibility:hidden;opacity:0}}
 /* quien pide menos movimiento en su dispositivo ve la misma tarjeta, pero fundida y sin desplazamientos */
-@media (prefers-reduced-motion:reduce){#nt:not(.llega){transform:none;will-change:auto;animation:ntentra .3s ease both!important}#nt:not(.llega)::before{display:none}#nt .nt-v,#nt.llega .nt-v{animation:none!important}@keyframes ntentra{from{opacity:0}to{opacity:1}}#nt.out:not(.llega){animation:ntsale .45s ease both!important}#nt .nt-l{opacity:1!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){#nt:not(.llega){transform:none;will-change:auto;animation:ntentra .3s ease both!important}#nt:not(.llega)::before{display:none}#nt .nt-v,#nt.llega .nt-v{animation:none!important}@keyframes ntentra{from{opacity:.55}to{opacity:1}}#nt.out:not(.llega){animation:ntsale .45s ease both!important}#nt .nt-l{opacity:1!important;transform:none!important}}
 </style><script id="nt-in">/* al llegar desde un acceso del menu: la pagina empieza con el ultimo fotograma de la animacion y se funde con el contenido, sin corte */
 (function(){try{
 var d=JSON.parse(sessionStorage.getItem('acceso')||'null');if(!d)return;sessionStorage.removeItem('acceso');var pts=sessionStorage.getItem('acceso2');sessionStorage.removeItem('acceso2');
@@ -4171,7 +4171,7 @@ addEventListener('load',sal);document.addEventListener('DOMContentLoaded',functi
    (al principio para que ya funcione aunque la pagina no haya terminado de cargar) */
 (function(){
 /* secciones de la misma pagina */
-var M={'web-posicionamiento':'web',servicios:'auto',resultados:'resultados',proceso:'proceso',nosotros:'nosotros',faq:'faq',casos:'casos',contacto:'contacto'};
+var M={hero:'servicios','web-posicionamiento':'web',servicios:'auto',resultados:'resultados',proceso:'proceso',nosotros:'nosotros',faq:'faq',casos:'casos',contacto:'contacto'};
 /* paginas: [video, titulo] */
 var P={'/':['servicios','Inicio'],'/servicios/':['servicios','Servicios'],'/servicios/webs-para-empresas/':['web','Dise\u00F1o web'],'/servicios/posicionamiento-web/':['resultados','Posicionamiento'],'/automatizacion/':['auto','Automatizaci\u00F3n'],'/casos/':['casos','Casos de \u00E9xito'],'/como-trabajamos/':['proceso','C\u00F3mo trabajamos'],'/sobre-nosotros/':['nosotros','Nosotros'],'/preguntas-frecuentes/':['faq','Preguntas'],'/contacto/':['contacto','Hablemos'],
 '/servicios/automatizacion-con-ia/':['auto','Automatizaci\u00F3n con IA'],'/servicios/automatizacion-ia-cordoba/':['auto','Automatizaci\u00F3n en C\u00F3rdoba'],'/servicios/chatbots-whatsapp/':['contacto','Chatbots y WhatsApp'],'/servicios/chatbots-whatsapp-cordoba/':['contacto','Chatbots en C\u00F3rdoba'],'/servicios/apps-para-empresas/':['servicios','Apps para empresas'],'/servicios/diseno-web-cordoba/':['web','Dise\u00F1o web en C\u00F3rdoba'],'/soluciones-para-instaladores/':['servicios','Para instaladores']};
@@ -4190,7 +4190,9 @@ im.classList.remove('quieto');if(!v){sin();return null}
 v.sinVideo=0;v.addEventListener('error',sin,{once:true});if(v.error)sin();try{v.currentTime=0}catch(e){}var p=v.play();if(p&&p.catch)p.catch(sin);return v}
 window.__ntVideo=function(id){var n=M[id];if(!n)return null;var f=document.createDocumentFragment();capas(n,f);return f};
 /* que enlace se ha pulsado: cualquiera que lleve a otra pagina de la agencia (menu, botones, tarjetas y pie) */
-function dest(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||a.hasAttribute('download')||a.origin!==location.origin||(a.hash&&a.pathname===location.pathname))return null;var p=pagina(a.pathname);return p?{a:a,v:p[0],t:p[1]}:null}
+function dest(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||a.hasAttribute('download')||a.origin!==location.origin)return null;
+/* si solo cambia lo de despues de "#" (tambien un "#" suelto, como el logo de la portada) no se abre otra pagina: la capa de cambio de pagina se quedaria puesta */
+if(a.pathname===location.pathname&&a.search===location.search&&a.href.indexOf('#')>-1)return null;var p=pagina(a.pathname);return p?{a:a,v:p[0],t:p[1]}:null}
 function enMenu(e){return e.target.closest&&e.target.closest('#menu-toggle,#nav-links,.navbar,.hd,.mnav')}
 /* al abrir el menu o acercarse a el se piden ya las portadas (unos 20 KB cada una): al pulsar no aparece nada de golpe.
    el video se pide al pasar el raton o al tocar un acceso del menu; en las tarjetas, con el dedo, solo la portada (puede estar bajando la pagina) */
@@ -4219,6 +4221,8 @@ document.body.appendChild(o);void o.offsetWidth;o.classList.add('in','show','sol
 var t0=performance.now();(function mira(){if(mio!==turno)return;var y=performance.now()-t0;if(y>=1000&&(!v||v.sinVideo||v.currentTime>.5||y>2200))ir(d.a,d.v,v,d.t,mio);else setTimeout(mira,y<1000?1000-y:50)})();
 },true);
 addEventListener('pageshow',function(e){if(e.persisted)suelta()});
+/* red de seguridad: si la direccion solo cambia dentro de la misma pagina, fuera capa */
+addEventListener('hashchange',suelta);
 })();
 </script><style id="fl-css">.en-pausa,.en-pausa::before,.en-pausa::after{animation-play-state:paused!important}</style><script id="fluido">/* fluidez: lo que no se ve no gasta. No quita nada: solo cambia cuándo se hace el trabajo. */
 (function () {
@@ -5001,8 +5005,8 @@ if (navbar) {
     var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
     if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     var href = a.getAttribute('href');
-    if (!href || href === '#') return;
-    var t; try { t = document.querySelector(href); } catch(err) { return; }
+    if (!href) return;
+    var t; try { t = document.querySelector(href === '#' ? '#hero' : href); } catch(err) { return; }   // "#" es el logo: volver al principio
     if (!t) return;
     e.preventDefault();
     if (document.querySelector('#nt:not(.llega):not(.out)')) return;   // ya hay una animacion tapando: manda la primera
@@ -5013,6 +5017,7 @@ if (navbar) {
     if (wasOpen && window.__closeMenu) setTimeout(function () { window.__closeMenu(true); }, 420);
     kill();
     var NT = {
+      hero:        ['<svg class="nt-svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>', 'Inicio', 'Volvemos al principio'],
       servicios:   ['<svg class="nt-svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>', 'Qu\u00E9 automatizamos por ti', 'Tareas que dejan de ocuparte'],
       herramientas:['<svg class="nt-svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>', 'Herramientas', 'Lo que usamos para conectarlo todo'],
       resultados:  ['<svg class="nt-svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>', 'Resultados', 'Cifras, no promesas'],
@@ -5028,7 +5033,7 @@ if (navbar) {
     function doScroll() {
       var ref = t.querySelector('.section-container') || t, nav = document.getElementById('navbar'), hueco = (nav ? nav.offsetHeight : 72) + 14;
       var topPos = Math.max(0, ref.getBoundingClientRect().top + window.scrollY - hueco);
-      function jump() { window.scrollTo({top: topPos, behavior: 'instant'}); window.__ajustes = [90, 320, 650].map(function (ms) { return setTimeout(function () { var d = ref.getBoundingClientRect().top - hueco; if (Math.abs(d) > 3) window.scrollBy({top: d, behavior: 'instant'}); }, ms); }); }
+      function jump() { if (t.id === 'hero') { window.scrollTo({top: 0, behavior: 'instant'}); return; } window.scrollTo({top: topPos, behavior: 'instant'}); window.__ajustes = [90, 320, 650].map(function (ms) { return setTimeout(function () { var d = ref.getBoundingClientRect().top - hueco; if (Math.abs(d) > 3) window.scrollBy({top: d, behavior: 'instant'}); }, ms); }); }
       var old = document.getElementById('nt'); if (old) old.remove();
       var m = NT[t.id] || ['<svg class="nt-svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>', (a.textContent || '').replace(/\s+/g, ' ').trim() || 'Ir a la secci\u00F3n', ''];
       var ov = document.createElement('div'); ov.id = 'nt'; ov.setAttribute('aria-hidden', 'true');
@@ -5054,7 +5059,7 @@ if (navbar) {
       /* se baja a la seccion mientras la animacion lo tapa todo: al salir ya esta pintada y no da tirones */
       setTimeout(jump, clip ? 1480 : 700);
       setTimeout(function () {
-        t.classList.remove('anchor-enter'); void t.offsetWidth; t.classList.add('anchor-enter');
+        if (t.id !== 'hero') { t.classList.remove('anchor-enter'); void t.offsetWidth; t.classList.add('anchor-enter'); }
         ov.classList.add('out');
         setTimeout(function () { ov.remove(); show(t); t.classList.remove('anchor-enter'); }, 560);
       }, clip ? 1700 : 900);
@@ -6204,7 +6209,16 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       cintas.push({ caja: c, tira: c.firstChild, dir: i % 2 ? 1 : -1 });
     });
 
+    // el vídeo se agranda para moverse al deslizar: va dentro de un marco que lo recorta, o taparía su propio pie
     var fotos = [].slice.call(document.querySelectorAll('.split-media video'));
+    fotos.forEach(function (v) {
+      var m = document.createElement('span'), s = getComputedStyle(v);
+      m.style.cssText = 'display:block;overflow:hidden;isolation:isolate;transform:translateZ(0);border-radius:' + s.borderRadius + ';box-shadow:' + s.boxShadow;
+      v.parentNode.insertBefore(m, v);
+      m.appendChild(v);
+      v.style.borderRadius = '0';
+      v.style.boxShadow = 'none';
+    });
     var mf = document.getElementById('manifiesto'), palabras = [], encendidas = -1;
     if (mf && innerHeight >= 500) {
       mf.classList.add('on');

@@ -65,7 +65,16 @@
       cintas.push({ caja: c, tira: c.firstChild, dir: i % 2 ? 1 : -1 });
     });
 
+    // el vídeo se agranda para moverse al deslizar: va dentro de un marco que lo recorta, o taparía su propio pie
     var fotos = [].slice.call(document.querySelectorAll('.split-media video'));
+    fotos.forEach(function (v) {
+      var m = document.createElement('span'), s = getComputedStyle(v);
+      m.style.cssText = 'display:block;overflow:hidden;isolation:isolate;transform:translateZ(0);border-radius:' + s.borderRadius + ';box-shadow:' + s.boxShadow;
+      v.parentNode.insertBefore(m, v);
+      m.appendChild(v);
+      v.style.borderRadius = '0';
+      v.style.boxShadow = 'none';
+    });
     var mf = document.getElementById('manifiesto'), palabras = [], encendidas = -1;
     if (mf && innerHeight >= 500) {
       mf.classList.add('on');

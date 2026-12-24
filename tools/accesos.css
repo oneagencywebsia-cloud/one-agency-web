@@ -36,4 +36,4 @@ transform:translateY(calc(100% + 10vh));border-radius:0;will-change:transform}
 @keyframes ntsale{from{opacity:.995}to{opacity:0}}
 @keyframes ntfin{from{opacity:.995}to{visibility:hidden;opacity:0}}
 /* quien pide menos movimiento en su dispositivo ve la misma tarjeta, pero fundida y sin desplazamientos */
-@media (prefers-reduced-motion:reduce){#nt:not(.llega){transform:none;will-change:auto;animation:ntentra .3s ease both!important}#nt:not(.llega)::before{display:none}#nt .nt-v,#nt.llega .nt-v{animation:none!important}@keyframes ntentra{from{opacity:0}to{opacity:1}}#nt.out:not(.llega){animation:ntsale .45s ease both!important}#nt .nt-l{opacity:1!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){#nt:not(.llega){transform:none;will-change:auto;animation:ntentra .3s ease both!important}#nt:not(.llega)::before{display:none}#nt .nt-v,#nt.llega .nt-v{animation:none!important}@keyframes ntentra{from{opacity:.55}to{opacity:1}}#nt.out:not(.llega){animation:ntsale .45s ease both!important}#nt .nt-l{opacity:1!important;transform:none!important}}

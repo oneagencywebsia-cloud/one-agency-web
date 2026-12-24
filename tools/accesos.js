@@ -2,7 +2,7 @@
    (al principio para que ya funcione aunque la pagina no haya terminado de cargar) */
 (function(){
 /* secciones de la misma pagina */
-var M={'web-posicionamiento':'web',servicios:'auto',resultados:'resultados',proceso:'proceso',nosotros:'nosotros',faq:'faq',casos:'casos',contacto:'contacto'};
+var M={hero:'servicios','web-posicionamiento':'web',servicios:'auto',resultados:'resultados',proceso:'proceso',nosotros:'nosotros',faq:'faq',casos:'casos',contacto:'contacto'};
 /* paginas: [video, titulo] */
 var P={'/':['servicios','Inicio'],'/servicios/':['servicios','Servicios'],'/servicios/webs-para-empresas/':['web','Dise\u00F1o web'],'/servicios/posicionamiento-web/':['resultados','Posicionamiento'],'/automatizacion/':['auto','Automatizaci\u00F3n'],'/casos/':['casos','Casos de \u00E9xito'],'/como-trabajamos/':['proceso','C\u00F3mo trabajamos'],'/sobre-nosotros/':['nosotros','Nosotros'],'/preguntas-frecuentes/':['faq','Preguntas'],'/contacto/':['contacto','Hablemos'],
 '/servicios/automatizacion-con-ia/':['auto','Automatizaci\u00F3n con IA'],'/servicios/automatizacion-ia-cordoba/':['auto','Automatizaci\u00F3n en C\u00F3rdoba'],'/servicios/chatbots-whatsapp/':['contacto','Chatbots y WhatsApp'],'/servicios/chatbots-whatsapp-cordoba/':['contacto','Chatbots en C\u00F3rdoba'],'/servicios/apps-para-empresas/':['servicios','Apps para empresas'],'/servicios/diseno-web-cordoba/':['web','Dise\u00F1o web en C\u00F3rdoba'],'/soluciones-para-instaladores/':['servicios','Para instaladores']};
@@ -21,7 +21,9 @@ im.classList.remove('quieto');if(!v){sin();return null}
 v.sinVideo=0;v.addEventListener('error',sin,{once:true});if(v.error)sin();try{v.currentTime=0}catch(e){}var p=v.play();if(p&&p.catch)p.catch(sin);return v}
 window.__ntVideo=function(id){var n=M[id];if(!n)return null;var f=document.createDocumentFragment();capas(n,f);return f};
 /* que enlace se ha pulsado: cualquiera que lleve a otra pagina de la agencia (menu, botones, tarjetas y pie) */
-function dest(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||a.hasAttribute('download')||a.origin!==location.origin||(a.hash&&a.pathname===location.pathname))return null;var p=pagina(a.pathname);return p?{a:a,v:p[0],t:p[1]}:null}
+function dest(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||a.hasAttribute('download')||a.origin!==location.origin)return null;
+/* si solo cambia lo de despues de "#" (tambien un "#" suelto, como el logo de la portada) no se abre otra pagina: la capa de cambio de pagina se quedaria puesta */
+if(a.pathname===location.pathname&&a.search===location.search&&a.href.indexOf('#')>-1)return null;var p=pagina(a.pathname);return p?{a:a,v:p[0],t:p[1]}:null}
 function enMenu(e){return e.target.closest&&e.target.closest('#menu-toggle,#nav-links,.navbar,.hd,.mnav')}
 /* al abrir el menu o acercarse a el se piden ya las portadas (unos 20 KB cada una): al pulsar no aparece nada de golpe.
    el video se pide al pasar el raton o al tocar un acceso del menu; en las tarjetas, con el dedo, solo la portada (puede estar bajando la pagina) */
@@ -50,4 +52,6 @@ document.body.appendChild(o);void o.offsetWidth;o.classList.add('in','show','sol
 var t0=performance.now();(function mira(){if(mio!==turno)return;var y=performance.now()-t0;if(y>=1000&&(!v||v.sinVideo||v.currentTime>.5||y>2200))ir(d.a,d.v,v,d.t,mio);else setTimeout(mira,y<1000?1000-y:50)})();
 },true);
 addEventListener('pageshow',function(e){if(e.persisted)suelta()});
+/* red de seguridad: si la direccion solo cambia dentro de la misma pagina, fuera capa */
+addEventListener('hashchange',suelta);
 })();
