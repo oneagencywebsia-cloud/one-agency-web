@@ -196,6 +196,20 @@ header #b-yo{padding:0;width:44px;height:44px;border-radius:50%;overflow:hidden;
 .telefono{display:grid;grid-template-columns:118px minmax(0,1fr);gap:6px 8px;margin-bottom:12px}
 .telefono span{grid-column:1/-1;font-weight:700;font-size:.85rem}
 .telefono select{font:inherit;font-size:16px;color:inherit;width:100%;border:1px solid rgba(15,23,42,.16);border-radius:12px;padding:11px 8px;background:#fff}
+
+/* cualquier forma de imagen y cualquier pantalla */
+.foto{aspect-ratio:auto;height:clamp(150px,34vh,270px);height:clamp(150px,34dvh,270px);flex:none;transform:translateZ(0)}
+.foto img{object-fit:contain}
+.foto img.fondo{object-fit:cover;transform:scale(1.25);filter:blur(22px) saturate(1.3);opacity:.5}
+.inicial{position:relative;overflow:hidden}
+.inicial img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+dialog{overflow-x:hidden;overscroll-behavior:contain}
+.tablero{min-width:0}
+@media(max-width:860px){.tablero{grid-template-columns:minmax(0,1fr)}}
+.columna,.card,.card>div,.card>div>div{min-width:0}
+.card b,.card small,.card .precio,.dialog h3,dialog h3,dialog .datos{overflow-wrap:anywhere}
+dialog .cab>div{min-width:0}
+@media(max-width:370px){header{gap:6px;padding-inline:10px}header .marca{font-size:.9rem;gap:6px}header .marca .logo{width:30px;height:30px}header #b-yo,header #b-recargar,header #b-nuevo{width:40px;min-width:40px;height:40px;padding:0;flex:none}}
 </style>
 </head>
 <body>
@@ -503,7 +517,7 @@ function abrir(c) {
   function pintarFoto() {
     const hay = esImagen(imagen);
     foto.classList.toggle('llena', hay);
-    foto.replaceChildren(hay ? h('img', { src: imagen, alt: 'Imagen de ' + (c.empresa || c.nombre) }) : h('span', {}, 'Toca para poner una imagen'), archivo);
+    foto.replaceChildren(...(hay ? [h('img', { class: 'fondo', src: imagen, alt: '', 'aria-hidden': 'true' }), h('img', { src: imagen, alt: 'Imagen de ' + (c.empresa || c.nombre), decoding: 'async' })] : [h('span', {}, 'Toca para poner una imagen')]), archivo);
     quitar.hidden = !hay;
   }
   function ponerImagen(nueva) {
