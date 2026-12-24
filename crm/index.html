@@ -175,6 +175,18 @@ textarea.resumen{font-size:1.05rem;font-weight:600;line-height:1.45}
 .dato span{flex:none;color:var(--text3);font-size:.88rem}
 .dato b{min-width:0;font-weight:600;font-size:.94rem;text-align:right;overflow-wrap:anywhere}
 .dato a{color:var(--blue);text-decoration:none}
+
+/* quién entra */
+#quien{display:grid;gap:12px}
+.perfil{display:flex;align-items:center;justify-content:flex-start;gap:14px;width:100%;text-align:left;padding:12px;border-radius:22px;background:#fff}
+.perfil img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.perfil span{display:grid;gap:2px}
+.perfil b{font-size:1.05rem}
+.perfil small{color:var(--text3);font-weight:600;font-size:.86rem}
+#paso-clave:not([hidden]){display:contents}
+.volver{background:none;border:0;color:var(--text3);text-decoration:underline}
+header #b-yo{padding:0;width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none}
+#b-yo img{width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -182,7 +194,13 @@ textarea.resumen{font-size:1.05rem;font-weight:600;line-height:1.45}
   <form id="f-entrada">
     <img class="logo" src="/logo.png" width="96" height="96" alt="O.N.E Agency">
     <div class="marca">O.N.E <span>CRM</span></div>
-    <p>Escribe tu clave de acceso.</p>
+    <div id="quien">
+      <p>¿Quién eres?</p>
+      <button type="button" class="perfil" data-quien="angel"><img src="/media/equipo/angel-carrillo.webp" width="56" height="56" alt=""><span><b>Ángel Carrillo</b><small>CEO &amp; Founder</small></span></button>
+      <button type="button" class="perfil" data-quien="telmo"><img src="/media/equipo/telmo-gutierrez.webp" width="56" height="56" alt=""><span><b>Telmo Gutiérrez</b><small>Co-Founder</small></span></button>
+    </div>
+    <div id="paso-clave" hidden>
+    <p id="saludo"></p>
     <div class="campo-clave">
       <input id="clave" type="password" autocomplete="current-password" aria-label="Clave de acceso" autocapitalize="off" autocorrect="off" spellcheck="false" required>
       <button type="button" id="ojo" aria-label="Mostrar la clave" aria-pressed="false">
@@ -190,6 +208,8 @@ textarea.resumen{font-size:1.05rem;font-weight:600;line-height:1.45}
       </button>
     </div>
     <button class="primary">Entrar</button>
+    <button type="button" class="volver" id="volver">No soy yo</button>
+    </div>
     <div class="error" id="e-entrada" role="alert"></div>
   </form>
 </section>
@@ -198,6 +218,7 @@ textarea.resumen{font-size:1.05rem;font-weight:600;line-height:1.45}
   <header>
     <div class="marca"><img class="logo" src="/logo.png" width="40" height="40" alt="">O.N.E <span>CRM</span></div>
     <input id="buscar" type="search" placeholder="Buscar nombre o negocio" aria-label="Buscar">
+    <button id="b-yo" type="button" title="Cambiar de persona"><img alt="" width="44" height="44"></button>
     <button id="b-recargar" aria-label="Actualizar" title="Actualizar">↻</button>
     <button class="primary" id="b-nuevo" aria-label="Nuevo contacto">+<span class="largo">Contacto</span></button>
   </header>
@@ -258,7 +279,7 @@ async function cargar() {
 function salir() {
   clave = ''; localStorage.removeItem('crm-clave');
   contactos = [];
-  $('ficha').close(); $('app').hidden = true; $('entrada').hidden = false;
+  $('ficha').close(); elegirPerfil();
 }
 
 function diasDesde(texto) {
@@ -565,6 +586,32 @@ function nuevo() {
 }
 
 $('muelle').append(...ETAPAS.map(([id, nombre, color]) => h('div', { 'data-etapa': id, style: '--c:' + color }, nombre)));
+// quién está usando el CRM (solo cambia el nombre y la foto: la clave es la misma)
+const PERFILES = { angel: ['Ángel', '/media/equipo/angel-carrillo.webp'], telmo: ['Telmo', '/media/equipo/telmo-gutierrez.webp'] };
+let yo = '';
+function elegirPerfil() {
+  yo = ''; $('app').hidden = true; $('entrada').hidden = false;
+  $('quien').hidden = false; $('paso-clave').hidden = true; $('e-entrada').textContent = '';
+}
+function pedirClave(mensaje) {
+  $('app').hidden = true; $('entrada').hidden = false;
+  $('quien').hidden = true; $('paso-clave').hidden = false;
+  $('saludo').textContent = 'Hola, ' + PERFILES[yo][0] + '. Escribe la clave.';
+  $('e-entrada').textContent = mensaje || '';
+  $('clave').focus();
+}
+async function entrar(quien) {
+  yo = quien;
+  const b = $('b-yo');
+  b.querySelector('img').src = PERFILES[yo][1];
+  b.setAttribute('aria-label', 'Has entrado como ' + PERFILES[yo][0] + '. Cambiar de persona');
+  if (!clave) return pedirClave();
+  try { await cargar(); aviso('Hola, ' + PERFILES[yo][0]); }
+  catch (e) { pedirClave(e.message); }
+}
+document.querySelectorAll('.perfil').forEach(b => b.addEventListener('click', () => entrar(b.dataset.quien)));
+$('volver').addEventListener('click', elegirPerfil);
+$('b-yo').addEventListener('click', elegirPerfil);
 $('f-entrada').addEventListener('submit', async e => {
   e.preventDefault();
   clave = $('clave').value.trim(); $('e-entrada').textContent = '';
@@ -580,8 +627,7 @@ $('ojo').addEventListener('click', () => verClave($('clave').type === 'password'
 $('b-recargar').addEventListener('click', () => cargar().then(() => aviso('Actualizado'), e => aviso(e.message)));
 $('b-nuevo').addEventListener('click', nuevo);
 $('buscar').addEventListener('input', pintar);
-if (clave) cargar().catch(e => { $('entrada').hidden = false; $('e-entrada').textContent = e.message; });
-else $('entrada').hidden = false;
+elegirPerfil();
 </script>
 </body>
 </html>
