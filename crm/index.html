@@ -210,6 +210,16 @@ dialog{overflow-x:hidden;overscroll-behavior:contain}
 .card b,.card small,.card .precio,.dialog h3,dialog h3,dialog .datos{overflow-wrap:anywhere}
 dialog .cab>div{min-width:0}
 @media(max-width:370px){header{gap:6px;padding-inline:10px}header .marca{font-size:.9rem;gap:6px}header .marca .logo{width:30px;height:30px}header #b-yo,header #b-recargar,header #b-nuevo{width:40px;min-width:40px;height:40px;padding:0;flex:none}}
+.citas{margin:0 0 16px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:22px}
+.citas:empty{display:none}
+.citas h2{font-size:1rem;margin:0 0 8px}
+.ci{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.ci b{font-size:.84rem;color:var(--blue);text-transform:capitalize;white-space:nowrap}
+.ci .ci-quien{background:none;border:0;box-shadow:none;padding:0;min-height:0;justify-self:start;max-width:100%;text-align:left;font:inherit;font-weight:700;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ci a{font-size:.84rem;font-weight:700;color:var(--orange);text-decoration:none;padding:8px 0}
+.ci-nota{margin:6px 0 0;font-size:.84rem;color:var(--text3)}
+.ci-avisos{margin-top:8px;width:100%}
+@media(max-width:420px){.ci{grid-template-columns:1fr auto}.ci b{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -246,6 +256,7 @@ dialog .cab>div{min-width:0}
     <button class="primary" id="b-nuevo" aria-label="Nuevo contacto">+<span class="largo">Contacto</span></button>
   </header>
   <main>
+    <section class="citas" id="citas" aria-label="Tus citas"></section>
     <div class="cifras" id="cifras"></div>
     <div class="pestanas" id="pestanas" role="tablist"></div>
     <p class="pista">Mantén pulsada una tarjeta para moverla</p>
@@ -297,6 +308,7 @@ async function cargar() {
   const primera = $('app').hidden;
   $('entrada').hidden = true; $('app').hidden = false;
   primera ? pintarAnimado() : pintar();
+  verCitas();
 }
 
 function salir() {
@@ -663,6 +675,52 @@ $('ojo').addEventListener('click', () => verClave($('clave').type === 'password'
 $('b-recargar').addEventListener('click', () => cargar().then(() => aviso('Actualizado'), e => aviso(e.message)));
 $('b-nuevo').addEventListener('click', nuevo);
 $('buscar').addEventListener('input', pintar);
+// ── citas reservadas desde la web y avisos: cada persona solo ve y recibe las suyas ──
+const API_CITAS = 'https://angel-n8nprobar.p08ks6.easypanel.host/webhook/one-agency-citas';
+const VAPID = 'BLT-HDGMAVA7L66NrZYFzEHUzwG9yoGxGDMK-aFn1b0XLfdEaTC_0iFVT8Rj95mSmimd1H9AOj__bctvz_OP36w';
+const conAvisos = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+async function apiCitas(datos) {
+  const r = await fetch(API_CITAS, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CRM-Clave': clave }, body: JSON.stringify({ quien: yo, ...datos }) });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || 'No se ha podido');
+  return j;
+}
+async function suscripcion() {
+  if (!conAvisos()) return null;
+  return (await navigator.serviceWorker.ready).pushManager.getSubscription();
+}
+async function activarAvisos() {
+  try {
+    if (await Notification.requestPermission() !== 'granted') return aviso('Permite los avisos en los ajustes del móvil');
+    const reg = await navigator.serviceWorker.ready;
+    const llave = Uint8Array.from(atob(VAPID.replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0));
+    const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: llave });
+    await apiCitas({ accion: 'suscribir', endpoint: sub.endpoint });
+    aviso('Avisos activados'); verCitas();
+  } catch (e) { aviso('No se han podido activar los avisos'); }
+}
+async function verCitas() {
+  const caja = $('citas'), quien = yo;
+  let citas = null;
+  try { citas = (await apiCitas({ accion: 'listar' })).citas; } catch (e) {}
+  if (quien !== yo) return;
+  const sub = await suscripcion().catch(() => null);
+  // este móvil pasa a ser de quien acaba de entrar
+  if (sub && Notification.permission === 'granted') apiCitas({ accion: 'suscribir', endpoint: sub.endpoint }).catch(() => {});
+  let pie;
+  if (!conAvisos()) pie = h('p', { class: 'ci-nota' }, 'Para recibir avisos, instala el CRM en el móvil y ábrelo desde su icono.');
+  else if (!sub || Notification.permission !== 'granted') pie = h('button', { class: 'primary ci-avisos', type: 'button', onclick: activarAvisos }, 'Activar avisos en este móvil');
+  else pie = h('p', { class: 'ci-nota' }, 'Avisos activados: solo de tus citas.');
+  const filas = citas === null ? [h('p', { class: 'ci-nota' }, 'No se han podido cargar tus citas.')]
+    : !citas.length ? [h('p', { class: 'ci-nota' }, 'No tienes citas próximas.')]
+    : citas.map(x => h('div', { class: 'ci' },
+        h('b', {}, x.cuando),
+        h('button', { type: 'button', class: 'ci-quien', onclick: () => { const c = contactos.find(k => (k.email || '').toLowerCase() === x.email); c ? abrir(c) : aviso('Aún no está en la hoja: pulsa actualizar'); } },
+          x.nombre + (x.empresa ? ' · ' + x.empresa : '')),
+        h('a', { href: 'tel:' + x.telefono.replace(/[^+\d]/g, '') }, 'Llamar')));
+  caja.replaceChildren(h('h2', {}, 'Tus citas'), ...filas, pie);
+}
+
 elegirPerfil();
 // para poder instalarlo como app
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/crm/sw.js', { scope: '/crm/' }).catch(() => {});
