@@ -1,5 +1,6 @@
 ---
 title: Diseño web para empresas que quieren clientes, no solo una web
+acento: que quieren clientes
 seoTitle: Diseño web para empresas, a medida y con SEO | O.N.E Agency
 description: Diseño web para empresas con SEO desde el primer día y posicionamiento mensual: ficha de Google, contenidos e informe claro. Diagnóstico gratuito.
 lead: Tu web lista en semanas y trabajada mes a mes para que te encuentre quien busca lo que ofreces. Diseño y posicionamiento, en un mismo servicio.
@@ -99,7 +100,7 @@ La web es un pago por proyecto y el posicionamiento una cuota mensual. Ambos dep
 
 Se puede plantear de forma que puedas editar textos y contenidos básicos, o bien encargarnos los cambios. Lo definimos según tu preferencia.
 
-## Sigue leyendo
+## También te puede servir
 
 - [Caso real: marca y web de FishZone](/casos/marca-y-web-de-pesca-fishzone/)
 - [Cómo elegir una agencia de automatización con IA](/blog/como-elegir-una-agencia-de-automatizacion-con-ia/)

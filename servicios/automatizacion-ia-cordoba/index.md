@@ -14,10 +14,6 @@ Imagen ilustrativa generada con IA
 
 ## Una agencia de automatización cerca de ti
 
-O.N.E Agency nace en Santaella (Córdoba) y trabaja con empresas de la provincia y de toda Andalucía. Conocemos el tejido real de la zona: instaladores y empresas de oficios, comercios, talleres, clínicas, despachos, empresas agroalimentarias y pequeñas industrias, donde el dueño suele ser también quien contesta mensajes, hace presupuestos y revisa facturas.
-
-Ahí es donde más se nota la automatización. Si quieres entender el enfoque general, empieza por la [guía de automatización de procesos con IA para pymes](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/).
-
 Así funciona, paso a paso
 
 Ver los pasos en texto
@@ -28,13 +24,22 @@ Ver los pasos en texto
 4. **Más adelante:** queda anotado.
 5. **No:** no se insiste.
 
+O.N.E Agency nace en Santaella (Córdoba) y trabaja con empresas de la provincia y de toda Andalucía. Conocemos el tejido real de la zona: instaladores y empresas de oficios, comercios, talleres, clínicas, despachos, empresas agroalimentarias y pequeñas industrias, donde el dueño suele ser también quien contesta mensajes, hace presupuestos y revisa facturas.
+
+Ahí es donde más se nota la automatización. Si quieres entender el enfoque general, empieza por la [guía de automatización de procesos con IA para pymes](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/).
+
 ## Qué automatizamos en empresas de Córdoba
 
-- **Presupuestos y partes de obra:** de la petición del cliente al documento listo para revisar. Lo detallamos en [automatizar presupuestos y partes de obra](https://one-agency.es/blog/automatizar-presupuestos-y-partes-de-obra/).
-- **Atención y captación:** cada mensaje de WhatsApp, formulario o llamada perdida se registra y recibe respuesta inmediata.
-- **Facturación y administración:** lectura de facturas, avisos de cobro y envío de documentación a la gestoría. Más en [automatizar facturación y administración](https://one-agency.es/blog/automatizar-facturacion-y-administracion/).
-- **Informes:** resúmenes periódicos que reúnen datos de varias herramientas, listos al empezar la semana.
-- **Tareas internas:** avisos, aprobaciones y seguimiento sin depender de que alguien se acuerde.
+- **Presupuestos y partes de obra**
+  De la petición del cliente al documento listo para revisar. Lo detallamos en [automatizar presupuestos y partes de obra](https://one-agency.es/blog/automatizar-presupuestos-y-partes-de-obra/).
+- **Atención y captación**
+  Cada mensaje de WhatsApp, formulario o llamada perdida se registra y recibe respuesta inmediata.
+- **Facturación y administración**
+  Lectura de facturas, avisos de cobro y envío de documentación a la gestoría. Más en [automatizar facturación y administración](https://one-agency.es/blog/automatizar-facturacion-y-administracion/).
+- **Informes**
+  Resúmenes periódicos que reúnen datos de varias herramientas, listos al empezar la semana.
+- **Tareas internas**
+  Avisos, aprobaciones y seguimiento sin depender de que alguien se acuerde.
 
 ## Un caso real de la zona
 

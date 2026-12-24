@@ -10,8 +10,6 @@ Fuente: https://one-agency.es/soluciones-para-instaladores/
 
 Una web que te presenta como la empresa seria que eres, presupuestos y documentación sin perseguir papeles, y un canal claro para que te lleguen clientes nuevos.
 
-[Pedir diagnóstico gratuito](https://one-agency.es/contacto/?fuente=instaladores&utm_source=web&utm_medium=cta-hero&utm_campaign=instaladores#contacto)[Ver un caso real](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
-
 [![](/media/video/furgoneta.webp)](/media/video/furgoneta.mp4)
 
 Vídeo ilustrativo generado con IA
@@ -69,7 +67,7 @@ No. Partimos de cómo trabajas hoy (WhatsApp, papel, hojas de cálculo) y lo ord
 
 Sí: Instalaciones Eléctricas Carrillo, en Santaella (Córdoba), con una app y un agente en Telegram para registrar partes de obra.
 
-## Sigue leyendo
+## También te puede servir
 
 - [Cómo automatizar presupuestos y partes de obra](https://one-agency.es/blog/automatizar-presupuestos-y-partes-de-obra/)
 - [Automatizar una empresa de construcción y obra](https://one-agency.es/blog/automatizar-una-empresa-de-construccion-y-obra/)

@@ -16,14 +16,6 @@ Vídeo ilustrativo generado con IA
 
 ## Qué es un chatbot de WhatsApp con IA y qué resuelve
 
-Un asistente de IA para WhatsApp responde al instante a los mensajes de tus clientes con información de tu negocio: horarios, servicios, condiciones, disponibilidad, estado de un pedido. Puede recoger los datos de un presupuesto, agendar una cita y avisar a tu equipo cuando una conversación necesita a una persona.
-
-El resultado es **menos mensajes sin responder**, menos tiempo de tu equipo dedicado a preguntas repetitivas y atención también fuera de horario. Si quieres entender cómo funciona por dentro, lee la [guía de chatbots de WhatsApp para empresas](https://one-agency.es/blog/chatbot-whatsapp-empresas/).
-
-Si tu empresa está en Córdoba, mira cómo trabajamos los [chatbots de WhatsApp en Córdoba](https://one-agency.es/servicios/chatbots-whatsapp-cordoba/).
-
-Antes de decidir, puedes leer la guía de [chatbot para empresas](https://one-agency.es/blog/chatbot-whatsapp-empresas/).
-
 Así funciona, paso a paso
 
 Ver los pasos en texto
@@ -32,6 +24,14 @@ Ver los pasos en texto
 2. **La IA responde:** con la información de tu negocio.
 3. **Agenda o recoge los datos:** cita, presupuesto o consulta.
 4. **Avisa a tu equipo:** cuando hace falta una persona.
+
+Un asistente de IA para WhatsApp responde al instante a los mensajes de tus clientes con información de tu negocio: horarios, servicios, condiciones, disponibilidad, estado de un pedido. Puede recoger los datos de un presupuesto, agendar una cita y avisar a tu equipo cuando una conversación necesita a una persona.
+
+El resultado es **menos mensajes sin responder**, menos tiempo de tu equipo dedicado a preguntas repetitivas y atención también fuera de horario. Si quieres entender cómo funciona por dentro, lee la [guía de chatbots de WhatsApp para empresas](https://one-agency.es/blog/chatbot-whatsapp-empresas/).
+
+Si tu empresa está en Córdoba, mira cómo trabajamos los [chatbots de WhatsApp en Córdoba](https://one-agency.es/servicios/chatbots-whatsapp-cordoba/).
+
+Antes de decidir, puedes leer la guía de [chatbot para empresas](https://one-agency.es/blog/chatbot-whatsapp-empresas/).
 
 ## Qué incluye el chatbot que montamos
 
@@ -54,10 +54,14 @@ Ver los pasos en texto
 
 Un asistente mal diseñado da mala imagen. Por eso cuidamos:
 
-- **Que no invente:** solo responde con lo que está en tu base de conocimiento.
-- **Transparencia:** se presenta como asistente automático y ofrece hablar con una persona.
-- **Cumplimiento:** información sobre protección de datos, consentimiento para comunicaciones comerciales y respeto de las políticas de WhatsApp. Más en [ChatGPT y agentes de IA para empresas](https://one-agency.es/blog/chatgpt-y-agentes-de-ia-para-empresas/).
-- **Medición:** conversaciones resueltas sin intervención, tiempo de respuesta, citas o pedidos generados.
+- **Que no invente**
+  Solo responde con lo que está en tu base de conocimiento.
+- **Transparencia**
+  Se presenta como asistente automático y ofrece hablar con una persona.
+- **Cumplimiento**
+  Información sobre protección de datos, consentimiento para comunicaciones comerciales y respeto de las políticas de WhatsApp. Más en [ChatGPT y agentes de IA para empresas](https://one-agency.es/blog/chatgpt-y-agentes-de-ia-para-empresas/).
+- **Medición**
+  Conversaciones resueltas sin intervención, tiempo de respuesta, citas o pedidos generados.
 
 ## Qué necesitas para empezar
 
@@ -87,7 +91,7 @@ Sí, si tu sistema de agenda permite integración. Si no, buscamos una alternati
 
 Un primer caso de uso acotado suele plantearse en semanas. Depende de tu información y de las integraciones. Lo explicamos en cuánto tarda en implantarse una automatización .
 
-## Sigue leyendo
+## También te puede servir
 
 - [Cuánto cuesta un chatbot de WhatsApp para empresas](https://one-agency.es/blog/cuanto-cuesta-un-chatbot-de-whatsapp-para-empresas/)
 - [Chatbot de WhatsApp para empresas: guía completa](https://one-agency.es/blog/chatbot-whatsapp-empresas/)

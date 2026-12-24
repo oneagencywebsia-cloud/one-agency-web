@@ -16,12 +16,6 @@ Vídeo ilustrativo generado con IA
 
 ## Qué es una web profesional que trae clientes
 
-Tener web no es lo mismo que tener una web que trabaje para tu negocio. La diferencia está en tres cosas: **velocidad**, **claridad** y **conexión con tus procesos**. Una web lenta o confusa pierde visitas antes de que lean nada, y una web desconectada te obliga a copiar a mano cada contacto que llega.
-
-Diseñamos webs corporativas y landing pages modernas, rápidas y optimizadas para captar clientes, y las conectamos con el resto de tus sistemas.
-
-Si tu empresa está en Córdoba, mira cómo trabajamos el [diseño web en Córdoba](https://one-agency.es/servicios/diseno-web-cordoba/).
-
 Así funciona, paso a paso
 
 Ver los pasos en texto
@@ -30,6 +24,12 @@ Ver los pasos en texto
 2. **Rellenan el formulario:** o te escriben por WhatsApp.
 3. **Queda registrado:** sin copiar nada a mano.
 4. **Recibes el aviso:** y respondes a tiempo.
+
+Tener web no es lo mismo que tener una web que trabaje para tu negocio. La diferencia está en tres cosas: **velocidad**, **claridad** y **conexión con tus procesos**. Una web lenta o confusa pierde visitas antes de que lean nada, y una web desconectada te obliga a copiar a mano cada contacto que llega.
+
+Diseñamos webs corporativas y landing pages modernas, rápidas y optimizadas para captar clientes, y las conectamos con el resto de tus sistemas.
+
+Si tu empresa está en Córdoba, mira cómo trabajamos el [diseño web en Córdoba](https://one-agency.es/servicios/diseno-web-cordoba/).
 
 ## Qué incluye el diseño web para tu empresa
 
@@ -46,11 +46,16 @@ La web publicada es el principio. Para que Google la enseñe hace falta seguir t
 
 Aquí tienes el servicio de [posicionamiento web en Google](https://one-agency.es/servicios/posicionamiento-web/) explicado a fondo. En resumen:
 
-- **Ficha de Google:** categorías, servicios, fotos y datos coherentes con la web.
-- **Contenidos:** páginas y artículos según lo que buscan tus clientes.
-- **Reseñas:** un sistema sencillo para pedírselas a clientes reales, sin comprarlas ni inventarlas.
-- **Revisión técnica:** indexación, velocidad y errores en Search Console.
-- **Informe mensual:** qué se ha hecho, apariciones, visitas y contactos.
+- **Ficha de Google**
+  Categorías, servicios, fotos y datos coherentes con la web.
+- **Contenidos**
+  Páginas y artículos según lo que buscan tus clientes.
+- **Reseñas**
+  Un sistema sencillo para pedírselas a clientes reales, sin comprarlas ni inventarlas.
+- **Revisión técnica**
+  Indexación, velocidad y errores en Search Console.
+- **Informe mensual**
+  Qué se ha hecho, apariciones, visitas y contactos.
 
 ## Cuánto tarda y qué no podemos prometerte
 
@@ -115,7 +120,7 @@ La web es un pago por proyecto y el posicionamiento una cuota mensual. Ambos dep
 
 Se puede plantear de forma que puedas editar textos y contenidos básicos, o bien encargarnos los cambios. Lo definimos según tu preferencia.
 
-## Sigue leyendo
+## También te puede servir
 
 - [Caso real: marca y web de FishZone](https://one-agency.es/casos/marca-y-web-de-pesca-fishzone/)
 - [Cómo elegir una agencia de automatización con IA](https://one-agency.es/blog/como-elegir-una-agencia-de-automatizacion-con-ia/)

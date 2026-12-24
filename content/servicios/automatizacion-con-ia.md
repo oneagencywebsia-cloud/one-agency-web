@@ -1,5 +1,6 @@
 ---
 title: Automatización con IA para empresas
+acento: con IA
 seoTitle: Automatización con IA para empresas en España | O.N.E Agency
 description: Automatizamos las tareas repetitivas de tu empresa con IA y n8n: captación, atención, facturación e informes. Empieza con un diagnóstico gratuito.
 lead: Conectamos las herramientas que ya usas y ponemos a trabajar a la inteligencia artificial en los procesos repetitivos, para que tu equipo dedique su tiempo a lo que de verdad aporta valor.
@@ -77,7 +78,7 @@ Se tratan con las garantías del RGPD: permisos mínimos, proveedores con acuerd
 
 Sí. Los sistemas necesitan cuidados cuando cambian las herramientas, y lo planteamos desde el principio.
 
-## Sigue leyendo
+## También te puede servir
 
 - [Cuánto cuesta automatizar una empresa con IA](/blog/cuanto-cuesta-automatizar-una-empresa/)
 - [Apps a medida para empresas](/servicios/apps-para-empresas/)

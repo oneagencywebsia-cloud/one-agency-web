@@ -74,7 +74,7 @@ De tu empresa. Lo dejamos definido en la propuesta antes de empezar.
 
 La diseñamos para que se entienda sin manual y la probamos con ellos. Si alguien prefiere escribir un mensaje en vez de abrir la app, también se puede plantear.
 
-## Sigue leyendo
+## También te puede servir
 
 - [Automatizar presupuestos y partes de obra](https://one-agency.es/blog/automatizar-presupuestos-y-partes-de-obra/)
 - [Automatización a medida o herramientas listas](https://one-agency.es/blog/automatizacion-a-medida-o-herramientas-listas/)

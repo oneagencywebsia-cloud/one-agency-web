@@ -1,5 +1,6 @@
 ---
 title: Posicionamiento web en Google para empresas
+acento: en Google
 seoTitle: Posicionamiento web en Google (SEO) | O.N.E Agency
 description: Posicionamiento web en Google para empresas: SEO técnico, ficha de Google, contenidos y respuestas de IA, con un informe claro cada mes.
 lead: Si tu cliente busca lo que haces y sale otro, lo pierdes sin enterarte. Trabajamos tu posicionamiento web mes a mes para que te encuentre a ti.
@@ -83,7 +84,7 @@ Cada mes recibes un informe con lo que se ha hecho y lo que ha cambiado: aparici
 
 Es una cuota mensual que depende de tu competencia y de la cantidad de trabajo. Tras el diagnóstico te damos un presupuesto cerrado.
 
-## Sigue leyendo
+## También te puede servir
 
 - [Cómo trabajamos, paso a paso](/como-trabajamos/)
 - [Diseño web para empresas](/servicios/webs-para-empresas/)

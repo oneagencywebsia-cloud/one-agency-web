@@ -123,15 +123,13 @@ Aquí no hay comerciales ni centralita: hablas con quien hace tu proyecto. Descu
 
 O.N.E Agency es una agencia de soluciones digitales de Santaella (Córdoba). La dirige su CEO y fundador, Ángel Carrillo, junto al cofundador Telmo Gutiérrez. Crea webs profesionales, ordena procesos y desarrolla automatizaciones con IA para pymes y empresas de oficios.
 
-**Ángel Carrillo**, fundador de O.N.E Agency · Actualizado el 23 de diciembre de 2026
-
-## Quién está detrás
-
 **Ángel Carrillo**
 CEO y fundador
 
 **Telmo Gutiérrez**
 Cofundador
+
+## Quién está detrás
 
 Soy Ángel Carrillo. Fundé O.N.E Agency para que los dueños de negocios dejen de perder tiempo en tareas que no necesitan a una persona. Vi de primera mano cómo el trabajo del día a día se comía las horas que hacen crecer una empresa, y esa es la razón de este proyecto.
 
@@ -199,14 +197,6 @@ Vídeo ilustrativo generado con IA
 
 ## En qué consiste la automatización con IA
 
-En O.N.E Agency diseñamos e implantamos **automatizaciones a medida** para empresas de toda España. Analizamos cómo trabajas hoy, detectamos qué tareas te quitan más horas y construimos flujos que las hacen por ti, con control humano donde importa.
-
-No vendemos "IA por la IA". Usamos inteligencia artificial cuando aporta algo (leer documentos, entender mensajes, clasificar, redactar) y reglas sencillas cuando es más fiable y barato. Si quieres entender el enfoque, lee la [guía de automatización de procesos con IA para pymes](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/).
-
-Si tu empresa está en Córdoba, mira cómo trabajamos la [automatización con IA en Córdoba](https://one-agency.es/servicios/automatizacion-ia-cordoba/).
-
-Si estás empezando, aquí explicamos qué es la [automatización con IA](https://one-agency.es/blog/automatizacion-ia/) con ejemplos.
-
 Así funciona, paso a paso
 
 Ver los pasos en texto
@@ -216,14 +206,28 @@ Ver los pasos en texto
 3. **Respuesta al cliente:** confirmación al momento.
 4. **Seguimiento:** recordatorios sin olvidos.
 
+En O.N.E Agency diseñamos e implantamos **automatizaciones a medida** para empresas de toda España. Analizamos cómo trabajas hoy, detectamos qué tareas te quitan más horas y construimos flujos que las hacen por ti, con control humano donde importa.
+
+No vendemos "IA por la IA". Usamos inteligencia artificial cuando aporta algo (leer documentos, entender mensajes, clasificar, redactar) y reglas sencillas cuando es más fiable y barato. Si quieres entender el enfoque, lee la [guía de automatización de procesos con IA para pymes](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/).
+
+Si tu empresa está en Córdoba, mira cómo trabajamos la [automatización con IA en Córdoba](https://one-agency.es/servicios/automatizacion-ia-cordoba/).
+
+Si estás empezando, aquí explicamos qué es la [automatización con IA](https://one-agency.es/blog/automatizacion-ia/) con ejemplos.
+
 ## Qué tareas de tu empresa se pueden automatizar
 
-- **Captación de clientes:** cada contacto (web, WhatsApp, redes) va al CRM con respuesta inmediata y aviso a tu equipo.
-- **Atención al cliente:** asistentes que responden dudas frecuentes y derivan a una persona cuando hace falta.
-- **Administración:** lectura y registro de facturas, recordatorios de cobro y conciliación. Más en [automatizar facturación y administración](https://one-agency.es/blog/automatizar-facturacion-y-administracion/).
-- **Informes:** resúmenes periódicos que reúnen datos de varias herramientas.
-- **Operaciones internas:** avisos, aprobaciones, altas y seguimiento de tareas.
-- **Marketing:** flujos de seguimiento y preparación de borradores para revisión.
+- **Captación de clientes**
+  Cada contacto (web, WhatsApp, redes) va al CRM con respuesta inmediata y aviso a tu equipo.
+- **Atención al cliente**
+  Asistentes que responden dudas frecuentes y derivan a una persona cuando hace falta.
+- **Administración**
+  Lectura y registro de facturas, recordatorios de cobro y conciliación. Más en [automatizar facturación y administración](https://one-agency.es/blog/automatizar-facturacion-y-administracion/).
+- **Informes**
+  Resúmenes periódicos que reúnen datos de varias herramientas.
+- **Operaciones internas**
+  Avisos, aprobaciones, altas y seguimiento de tareas.
+- **Marketing**
+  Flujos de seguimiento y preparación de borradores para revisión.
 
 Cada sector tiene sus tareas típicas. Míralas en la [guía de automatización por sectores](https://one-agency.es/blog/automatizacion-con-ia-por-sectores/).
 
@@ -276,7 +280,7 @@ Se tratan con las garantías del RGPD: permisos mínimos, proveedores con acuerd
 
 Sí. Los sistemas necesitan cuidados cuando cambian las herramientas, y lo planteamos desde el principio.
 
-## Sigue leyendo
+## También te puede servir
 
 - [Cuánto cuesta automatizar una empresa con IA](https://one-agency.es/blog/cuanto-cuesta-automatizar-una-empresa/)
 - [Apps a medida para empresas](https://one-agency.es/servicios/apps-para-empresas/)
@@ -300,14 +304,6 @@ Vídeo ilustrativo generado con IA
 
 ## Qué es un chatbot de WhatsApp con IA y qué resuelve
 
-Un asistente de IA para WhatsApp responde al instante a los mensajes de tus clientes con información de tu negocio: horarios, servicios, condiciones, disponibilidad, estado de un pedido. Puede recoger los datos de un presupuesto, agendar una cita y avisar a tu equipo cuando una conversación necesita a una persona.
-
-El resultado es **menos mensajes sin responder**, menos tiempo de tu equipo dedicado a preguntas repetitivas y atención también fuera de horario. Si quieres entender cómo funciona por dentro, lee la [guía de chatbots de WhatsApp para empresas](https://one-agency.es/blog/chatbot-whatsapp-empresas/).
-
-Si tu empresa está en Córdoba, mira cómo trabajamos los [chatbots de WhatsApp en Córdoba](https://one-agency.es/servicios/chatbots-whatsapp-cordoba/).
-
-Antes de decidir, puedes leer la guía de [chatbot para empresas](https://one-agency.es/blog/chatbot-whatsapp-empresas/).
-
 Así funciona, paso a paso
 
 Ver los pasos en texto
@@ -316,6 +312,14 @@ Ver los pasos en texto
 2. **La IA responde:** con la información de tu negocio.
 3. **Agenda o recoge los datos:** cita, presupuesto o consulta.
 4. **Avisa a tu equipo:** cuando hace falta una persona.
+
+Un asistente de IA para WhatsApp responde al instante a los mensajes de tus clientes con información de tu negocio: horarios, servicios, condiciones, disponibilidad, estado de un pedido. Puede recoger los datos de un presupuesto, agendar una cita y avisar a tu equipo cuando una conversación necesita a una persona.
+
+El resultado es **menos mensajes sin responder**, menos tiempo de tu equipo dedicado a preguntas repetitivas y atención también fuera de horario. Si quieres entender cómo funciona por dentro, lee la [guía de chatbots de WhatsApp para empresas](https://one-agency.es/blog/chatbot-whatsapp-empresas/).
+
+Si tu empresa está en Córdoba, mira cómo trabajamos los [chatbots de WhatsApp en Córdoba](https://one-agency.es/servicios/chatbots-whatsapp-cordoba/).
+
+Antes de decidir, puedes leer la guía de [chatbot para empresas](https://one-agency.es/blog/chatbot-whatsapp-empresas/).
 
 ## Qué incluye el chatbot que montamos
 
@@ -338,10 +342,14 @@ Ver los pasos en texto
 
 Un asistente mal diseñado da mala imagen. Por eso cuidamos:
 
-- **Que no invente:** solo responde con lo que está en tu base de conocimiento.
-- **Transparencia:** se presenta como asistente automático y ofrece hablar con una persona.
-- **Cumplimiento:** información sobre protección de datos, consentimiento para comunicaciones comerciales y respeto de las políticas de WhatsApp. Más en [ChatGPT y agentes de IA para empresas](https://one-agency.es/blog/chatgpt-y-agentes-de-ia-para-empresas/).
-- **Medición:** conversaciones resueltas sin intervención, tiempo de respuesta, citas o pedidos generados.
+- **Que no invente**
+  Solo responde con lo que está en tu base de conocimiento.
+- **Transparencia**
+  Se presenta como asistente automático y ofrece hablar con una persona.
+- **Cumplimiento**
+  Información sobre protección de datos, consentimiento para comunicaciones comerciales y respeto de las políticas de WhatsApp. Más en [ChatGPT y agentes de IA para empresas](https://one-agency.es/blog/chatgpt-y-agentes-de-ia-para-empresas/).
+- **Medición**
+  Conversaciones resueltas sin intervención, tiempo de respuesta, citas o pedidos generados.
 
 ## Qué necesitas para empezar
 
@@ -371,7 +379,7 @@ Sí, si tu sistema de agenda permite integración. Si no, buscamos una alternati
 
 Un primer caso de uso acotado suele plantearse en semanas. Depende de tu información y de las integraciones. Lo explicamos en cuánto tarda en implantarse una automatización .
 
-## Sigue leyendo
+## También te puede servir
 
 - [Cuánto cuesta un chatbot de WhatsApp para empresas](https://one-agency.es/blog/cuanto-cuesta-un-chatbot-de-whatsapp-para-empresas/)
 - [Chatbot de WhatsApp para empresas: guía completa](https://one-agency.es/blog/chatbot-whatsapp-empresas/)
@@ -393,12 +401,6 @@ Vídeo ilustrativo generado con IA
 
 ## Qué es una web profesional que trae clientes
 
-Tener web no es lo mismo que tener una web que trabaje para tu negocio. La diferencia está en tres cosas: **velocidad**, **claridad** y **conexión con tus procesos**. Una web lenta o confusa pierde visitas antes de que lean nada, y una web desconectada te obliga a copiar a mano cada contacto que llega.
-
-Diseñamos webs corporativas y landing pages modernas, rápidas y optimizadas para captar clientes, y las conectamos con el resto de tus sistemas.
-
-Si tu empresa está en Córdoba, mira cómo trabajamos el [diseño web en Córdoba](https://one-agency.es/servicios/diseno-web-cordoba/).
-
 Así funciona, paso a paso
 
 Ver los pasos en texto
@@ -407,6 +409,12 @@ Ver los pasos en texto
 2. **Rellenan el formulario:** o te escriben por WhatsApp.
 3. **Queda registrado:** sin copiar nada a mano.
 4. **Recibes el aviso:** y respondes a tiempo.
+
+Tener web no es lo mismo que tener una web que trabaje para tu negocio. La diferencia está en tres cosas: **velocidad**, **claridad** y **conexión con tus procesos**. Una web lenta o confusa pierde visitas antes de que lean nada, y una web desconectada te obliga a copiar a mano cada contacto que llega.
+
+Diseñamos webs corporativas y landing pages modernas, rápidas y optimizadas para captar clientes, y las conectamos con el resto de tus sistemas.
+
+Si tu empresa está en Córdoba, mira cómo trabajamos el [diseño web en Córdoba](https://one-agency.es/servicios/diseno-web-cordoba/).
 
 ## Qué incluye el diseño web para tu empresa
 
@@ -423,11 +431,16 @@ La web publicada es el principio. Para que Google la enseñe hace falta seguir t
 
 Aquí tienes el servicio de [posicionamiento web en Google](https://one-agency.es/servicios/posicionamiento-web/) explicado a fondo. En resumen:
 
-- **Ficha de Google:** categorías, servicios, fotos y datos coherentes con la web.
-- **Contenidos:** páginas y artículos según lo que buscan tus clientes.
-- **Reseñas:** un sistema sencillo para pedírselas a clientes reales, sin comprarlas ni inventarlas.
-- **Revisión técnica:** indexación, velocidad y errores en Search Console.
-- **Informe mensual:** qué se ha hecho, apariciones, visitas y contactos.
+- **Ficha de Google**
+  Categorías, servicios, fotos y datos coherentes con la web.
+- **Contenidos**
+  Páginas y artículos según lo que buscan tus clientes.
+- **Reseñas**
+  Un sistema sencillo para pedírselas a clientes reales, sin comprarlas ni inventarlas.
+- **Revisión técnica**
+  Indexación, velocidad y errores en Search Console.
+- **Informe mensual**
+  Qué se ha hecho, apariciones, visitas y contactos.
 
 ## Cuánto tarda y qué no podemos prometerte
 
@@ -492,7 +505,7 @@ La web es un pago por proyecto y el posicionamiento una cuota mensual. Ambos dep
 
 Se puede plantear de forma que puedas editar textos y contenidos básicos, o bien encargarnos los cambios. Lo definimos según tu preferencia.
 
-## Sigue leyendo
+## También te puede servir
 
 - [Caso real: marca y web de FishZone](https://one-agency.es/casos/marca-y-web-de-pesca-fishzone/)
 - [Cómo elegir una agencia de automatización con IA](https://one-agency.es/blog/como-elegir-una-agencia-de-automatizacion-con-ia/)
@@ -507,8 +520,6 @@ Se puede plantear de forma que puedas editar textos y contenidos básicos, o bie
 # Web y digitalización para instaladores y empresas de oficios
 
 Una web que te presenta como la empresa seria que eres, presupuestos y documentación sin perseguir papeles, y un canal claro para que te lleguen clientes nuevos.
-
-[Pedir diagnóstico gratuito](https://one-agency.es/contacto/?fuente=instaladores&utm_source=web&utm_medium=cta-hero&utm_campaign=instaladores#contacto)[Ver un caso real](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
 
 [![](/media/video/furgoneta.webp)](/media/video/furgoneta.mp4)
 
@@ -567,7 +578,7 @@ No. Partimos de cómo trabajas hoy (WhatsApp, papel, hojas de cálculo) y lo ord
 
 Sí: Instalaciones Eléctricas Carrillo, en Santaella (Córdoba), con una app y un agente en Telegram para registrar partes de obra.
 
-## Sigue leyendo
+## También te puede servir
 
 - [Cómo automatizar presupuestos y partes de obra](https://one-agency.es/blog/automatizar-presupuestos-y-partes-de-obra/)
 - [Automatizar una empresa de construcción y obra](https://one-agency.es/blog/automatizar-una-empresa-de-construccion-y-obra/)
@@ -5053,25 +5064,29 @@ Proyectos reales que ya funcionan.
 
 <!-- https://one-agency.es/casos/ -->
 
-Casos de éxito
-
 # Casos de éxito en diseño web, marca e IA
 
 Nada de maquetas ni demos: son proyectos que ya funcionan, desde sistemas de automatización con IA hasta marcas y webs completas. Qué necesitaban, qué construimos y qué resultado tienen hoy.
 
-[Caso de éxitoLe construimos una app instalable con IA a una empresa de electricidadApp instalable, agente de IA en Telegram, notificaciones push reales e IA que lee facturas y calcula ganancias, para una empresa de electricidad real.Instalaciones Eléctricas Carrillo (Juan Carrillo Nieto), electricista en Santaella, Córdoba](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)[Caso de éxitoCreamos la marca y la web de FishZone, la guía de pesca de Córdoba y AndalucíaCómo creamos la marca, la web y 22 guías de FishZone, un proyecto de pesca de Córdoba hecho por tres aficionados: SEO técnico y buscador a medida.FishZone, un proyecto de pesca de Córdoba creado por un equipo de 3 aficionados](https://one-agency.es/casos/marca-y-web-de-pesca-fishzone/)
+## Caso de diseño web y posicionamiento
+
+### [Creamos la marca y la web de FishZone, la guía de pesca de Córdoba y Andalucía](https://one-agency.es/casos/marca-y-web-de-pesca-fishzone/)
+
+FishZone empezó sin nombre ni web. Trabajamos la marca, la web y los contenidos a la vez, para que Google entendiera desde el principio de qué trata. Si buscas algo parecido, mira el [diseño web para empresas](https://one-agency.es/servicios/webs-para-empresas/) y el [posicionamiento web en Google](https://one-agency.es/servicios/posicionamiento-web/).
+
+[Ver el caso de FishZone](https://one-agency.es/casos/marca-y-web-de-pesca-fishzone/)
+
+## Caso de app a medida y automatización con IA
+
+### [Le construimos una app instalable con IA a una empresa de electricidad](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
+
+Instalaciones Eléctricas Carrillo apuntaba los partes a mano. Ahora el equipo los registra desde el móvil y el jefe recibe un resumen cada tarde. Es la unión de dos servicios: [apps a medida](https://one-agency.es/servicios/apps-para-empresas/) y [automatización con IA](https://one-agency.es/servicios/automatizacion-con-ia/).
+
+[Ver el caso de Carrillo Electricidad](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
 
 ## Qué encontrarás en cada caso
 
 El punto de partida, lo que construimos y por qué lo hicimos así. También lo que no hicimos. Los dos proyectos son de Córdoba, pero resuelven problemas que tiene cualquier empresa.
-
-## Caso de diseño web y posicionamiento
-
-FishZone empezó sin nombre ni web. Trabajamos la marca, la web y los contenidos a la vez, para que Google entendiera desde el principio de qué trata. Si buscas algo parecido, mira el [diseño web para empresas](https://one-agency.es/servicios/webs-para-empresas/) y el [posicionamiento web en Google](https://one-agency.es/servicios/posicionamiento-web/).
-
-## Caso de app a medida y automatización con IA
-
-Instalaciones Eléctricas Carrillo apuntaba los partes a mano. Ahora el equipo los registra desde el móvil y el jefe recibe un resumen cada tarde. Es la unión de dos servicios: [apps a medida](https://one-agency.es/servicios/apps-para-empresas/) y [automatización con IA](https://one-agency.es/servicios/automatizacion-con-ia/).
 
 
 ---
@@ -5572,7 +5587,7 @@ De tu empresa. Lo dejamos definido en la propuesta antes de empezar.
 
 La diseñamos para que se entienda sin manual y la probamos con ellos. Si alguien prefiere escribir un mensaje en vez de abrir la app, también se puede plantear.
 
-## Sigue leyendo
+## También te puede servir
 
 - [Automatizar presupuestos y partes de obra](https://one-agency.es/blog/automatizar-presupuestos-y-partes-de-obra/)
 - [Automatización a medida o herramientas listas](https://one-agency.es/blog/automatizacion-a-medida-o-herramientas-listas/)
@@ -5592,10 +5607,6 @@ Imagen ilustrativa generada con IA
 
 ## Una agencia de automatización cerca de ti
 
-O.N.E Agency nace en Santaella (Córdoba) y trabaja con empresas de la provincia y de toda Andalucía. Conocemos el tejido real de la zona: instaladores y empresas de oficios, comercios, talleres, clínicas, despachos, empresas agroalimentarias y pequeñas industrias, donde el dueño suele ser también quien contesta mensajes, hace presupuestos y revisa facturas.
-
-Ahí es donde más se nota la automatización. Si quieres entender el enfoque general, empieza por la [guía de automatización de procesos con IA para pymes](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/).
-
 Así funciona, paso a paso
 
 Ver los pasos en texto
@@ -5606,13 +5617,22 @@ Ver los pasos en texto
 4. **Más adelante:** queda anotado.
 5. **No:** no se insiste.
 
+O.N.E Agency nace en Santaella (Córdoba) y trabaja con empresas de la provincia y de toda Andalucía. Conocemos el tejido real de la zona: instaladores y empresas de oficios, comercios, talleres, clínicas, despachos, empresas agroalimentarias y pequeñas industrias, donde el dueño suele ser también quien contesta mensajes, hace presupuestos y revisa facturas.
+
+Ahí es donde más se nota la automatización. Si quieres entender el enfoque general, empieza por la [guía de automatización de procesos con IA para pymes](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/).
+
 ## Qué automatizamos en empresas de Córdoba
 
-- **Presupuestos y partes de obra:** de la petición del cliente al documento listo para revisar. Lo detallamos en [automatizar presupuestos y partes de obra](https://one-agency.es/blog/automatizar-presupuestos-y-partes-de-obra/).
-- **Atención y captación:** cada mensaje de WhatsApp, formulario o llamada perdida se registra y recibe respuesta inmediata.
-- **Facturación y administración:** lectura de facturas, avisos de cobro y envío de documentación a la gestoría. Más en [automatizar facturación y administración](https://one-agency.es/blog/automatizar-facturacion-y-administracion/).
-- **Informes:** resúmenes periódicos que reúnen datos de varias herramientas, listos al empezar la semana.
-- **Tareas internas:** avisos, aprobaciones y seguimiento sin depender de que alguien se acuerde.
+- **Presupuestos y partes de obra**
+  De la petición del cliente al documento listo para revisar. Lo detallamos en [automatizar presupuestos y partes de obra](https://one-agency.es/blog/automatizar-presupuestos-y-partes-de-obra/).
+- **Atención y captación**
+  Cada mensaje de WhatsApp, formulario o llamada perdida se registra y recibe respuesta inmediata.
+- **Facturación y administración**
+  Lectura de facturas, avisos de cobro y envío de documentación a la gestoría. Más en [automatizar facturación y administración](https://one-agency.es/blog/automatizar-facturacion-y-administracion/).
+- **Informes**
+  Resúmenes periódicos que reúnen datos de varias herramientas, listos al empezar la semana.
+- **Tareas internas**
+  Avisos, aprobaciones y seguimiento sin depender de que alguien se acuerde.
 
 ## Un caso real de la zona
 
@@ -5658,10 +5678,6 @@ Imagen ilustrativa generada con IA
 
 ## WhatsApp es donde ya te escriben tus clientes
 
-En Córdoba y en el resto de Andalucía, buena parte de los clientes de una pyme o de una empresa de oficios prefiere escribir por WhatsApp antes que llamar o rellenar un formulario. El problema es que cada mensaje sin contestar a tiempo es un cliente que se va con otro.
-
-Desde Santaella montamos asistentes de IA que atienden esos mensajes de forma automática, con tono cercano y con las respuestas de tu negocio. Para conocer el detalle del servicio, mira [chatbots y WhatsApp para empresas](https://one-agency.es/servicios/chatbots-whatsapp/).
-
 Así funciona, paso a paso
 
 Ver los pasos en texto
@@ -5670,6 +5686,10 @@ Ver los pasos en texto
 2. **La IA responde:** con la información de tu negocio.
 3. **Agenda o recoge los datos:** cita, presupuesto o consulta.
 4. **Avisa a tu equipo:** cuando hace falta una persona.
+
+En Córdoba y en el resto de Andalucía, buena parte de los clientes de una pyme o de una empresa de oficios prefiere escribir por WhatsApp antes que llamar o rellenar un formulario. El problema es que cada mensaje sin contestar a tiempo es un cliente que se va con otro.
+
+Desde Santaella montamos asistentes de IA que atienden esos mensajes de forma automática, con tono cercano y con las respuestas de tu negocio. Para conocer el detalle del servicio, mira [chatbots y WhatsApp para empresas](https://one-agency.es/servicios/chatbots-whatsapp/).
 
 ## Qué puede hacer el asistente
 
@@ -5719,10 +5739,6 @@ Imagen ilustrativa generada con IA
 
 ## Diseño web en Córdoba que se encuentra en Google
 
-Para un negocio de Córdoba, aparecer cuando alguien busca su servicio en su zona es la diferencia entre recibir llamadas o no. Una web bien hecha cuida tres cosas: **velocidad de carga**, **mensaje claro en segundos** y **contacto fácil** (WhatsApp, teléfono, formulario).
-
-Nos encargamos de la parte técnica que casi nadie ve: etiquetas, datos estructurados, mapa del sitio, rendimiento móvil y páginas pensadas para responder las preguntas que hace tu cliente. Si ya tienes web y el problema es que no sale, mira el [posicionamiento web en Google](https://one-agency.es/servicios/posicionamiento-web/). Puedes ver el servicio general en [diseño de webs profesionales para empresas](https://one-agency.es/servicios/webs-para-empresas/).
-
 Así funciona, paso a paso
 
 Ver los pasos en texto
@@ -5731,6 +5747,10 @@ Ver los pasos en texto
 2. **Rellenan el formulario:** o te escriben por WhatsApp.
 3. **Queda registrado:** sin copiar nada a mano.
 4. **Recibes el aviso:** y respondes a tiempo.
+
+Para un negocio de Córdoba, aparecer cuando alguien busca su servicio en su zona es la diferencia entre recibir llamadas o no. Una web bien hecha cuida tres cosas: **velocidad de carga**, **mensaje claro en segundos** y **contacto fácil** (WhatsApp, teléfono, formulario).
+
+Nos encargamos de la parte técnica que casi nadie ve: etiquetas, datos estructurados, mapa del sitio, rendimiento móvil y páginas pensadas para responder las preguntas que hace tu cliente. Si ya tienes web y el problema es que no sale, mira el [posicionamiento web en Google](https://one-agency.es/servicios/posicionamiento-web/). Puedes ver el servicio general en [diseño de webs profesionales para empresas](https://one-agency.es/servicios/webs-para-empresas/).
 
 ## Qué incluye una web nuestra
 
@@ -5779,16 +5799,17 @@ No necesitas saber cómo se llama lo que te hace falta. Busca tu problema y entr
 
 Si el problema es que no te llegan clientes nuevos.
 
-- [**Diseño web para empresas**Una web a medida, rápida y lista en semanas, con el SEO de base ya hecho.](https://one-agency.es/servicios/webs-para-empresas/)
-- [**Posicionamiento web en Google**Trabajo mes a mes para que salgas cuando buscan lo que ofreces.](https://one-agency.es/servicios/posicionamiento-web/)
+[**Diseño web para empresas**Una web a medida, rápida y lista en semanas, con el SEO de base ya hecho.*Ver qué incluye*](https://one-agency.es/servicios/webs-para-empresas/)[**Posicionamiento web en Google**Trabajo mes a mes para que salgas cuando buscan lo que ofreces.*Ver qué incluye*](https://one-agency.es/servicios/posicionamiento-web/)
+
+Imágenes ilustrativas, la foto está generada con IA.
 
 ## Para que nada se quede sin atender
 
 Si los clientes ya llegan, pero no das abasto.
 
-- [**Chatbots de WhatsApp**Responden a cualquier hora, recogen los datos y avisan a una persona.](https://one-agency.es/servicios/chatbots-whatsapp/)
-- [**Automatización con IA**Facturas, presupuestos, avisos e informes que dejan de hacerse a mano.](https://one-agency.es/servicios/automatizacion-con-ia/)
-- [**Apps a medida para empresas**Partes, clientes y avisos en el móvil de tu equipo, con tu marca.](https://one-agency.es/servicios/apps-para-empresas/)
+[**Chatbots de WhatsApp**Responden a cualquier hora, recogen los datos y avisan a una persona.*Ver qué incluye*](https://one-agency.es/servicios/chatbots-whatsapp/)[**Automatización con IA**Facturas, presupuestos, avisos e informes que dejan de hacerse a mano.*Ver qué incluye*](https://one-agency.es/servicios/automatizacion-con-ia/)[**Apps a medida para empresas**Partes, clientes y avisos en el móvil de tu equipo, con tu marca.*Ver qué incluye*](https://one-agency.es/servicios/apps-para-empresas/)
+
+Imágenes ilustrativas generadas con IA.
 
 ## Servicios por zona y sector
 
@@ -5904,7 +5925,7 @@ Cada mes recibes un informe con lo que se ha hecho y lo que ha cambiado: aparici
 
 Es una cuota mensual que depende de tu competencia y de la cantidad de trabajo. Tras el diagnóstico te damos un presupuesto cerrado.
 
-## Sigue leyendo
+## También te puede servir
 
 - [Cómo trabajamos, paso a paso](https://one-agency.es/como-trabajamos/)
 - [Diseño web para empresas](https://one-agency.es/servicios/webs-para-empresas/)

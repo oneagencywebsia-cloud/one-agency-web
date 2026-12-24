@@ -1,5 +1,6 @@
 ---
 title: Chatbots de WhatsApp con IA para empresas
+acento: WhatsApp con IA
 seoTitle: Chatbot de WhatsApp con IA para empresas | O.N.E Agency
 description: Asistentes de IA para WhatsApp que atienden a tus clientes 24 horas, agendan citas y derivan a tu equipo. Diagnóstico gratuito para ver si encaja.
 lead: Atiende a tus clientes por WhatsApp a cualquier hora, con respuestas fiables basadas en la información de tu negocio y con paso a una persona cuando hace falta.
@@ -71,7 +72,7 @@ Sí, si tu sistema de agenda permite integración. Si no, buscamos una alternati
 
 Un primer caso de uso acotado suele plantearse en semanas. Depende de tu información y de las integraciones. Lo explicamos en [cuánto tarda en implantarse una automatización](/blog/cuanto-tarda-en-implantarse-una-automatizacion/).
 
-## Sigue leyendo
+## También te puede servir
 
 - [Cuánto cuesta un chatbot de WhatsApp para empresas](/blog/cuanto-cuesta-un-chatbot-de-whatsapp-para-empresas/)
 - [Chatbot de WhatsApp para empresas: guía completa](/blog/chatbot-whatsapp-empresas/)

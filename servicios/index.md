@@ -14,16 +14,17 @@ No necesitas saber cómo se llama lo que te hace falta. Busca tu problema y entr
 
 Si el problema es que no te llegan clientes nuevos.
 
-- [**Diseño web para empresas**Una web a medida, rápida y lista en semanas, con el SEO de base ya hecho.](https://one-agency.es/servicios/webs-para-empresas/)
-- [**Posicionamiento web en Google**Trabajo mes a mes para que salgas cuando buscan lo que ofreces.](https://one-agency.es/servicios/posicionamiento-web/)
+[**Diseño web para empresas**Una web a medida, rápida y lista en semanas, con el SEO de base ya hecho.*Ver qué incluye*](https://one-agency.es/servicios/webs-para-empresas/)[**Posicionamiento web en Google**Trabajo mes a mes para que salgas cuando buscan lo que ofreces.*Ver qué incluye*](https://one-agency.es/servicios/posicionamiento-web/)
+
+Imágenes ilustrativas, la foto está generada con IA.
 
 ## Para que nada se quede sin atender
 
 Si los clientes ya llegan, pero no das abasto.
 
-- [**Chatbots de WhatsApp**Responden a cualquier hora, recogen los datos y avisan a una persona.](https://one-agency.es/servicios/chatbots-whatsapp/)
-- [**Automatización con IA**Facturas, presupuestos, avisos e informes que dejan de hacerse a mano.](https://one-agency.es/servicios/automatizacion-con-ia/)
-- [**Apps a medida para empresas**Partes, clientes y avisos en el móvil de tu equipo, con tu marca.](https://one-agency.es/servicios/apps-para-empresas/)
+[**Chatbots de WhatsApp**Responden a cualquier hora, recogen los datos y avisan a una persona.*Ver qué incluye*](https://one-agency.es/servicios/chatbots-whatsapp/)[**Automatización con IA**Facturas, presupuestos, avisos e informes que dejan de hacerse a mano.*Ver qué incluye*](https://one-agency.es/servicios/automatizacion-con-ia/)[**Apps a medida para empresas**Partes, clientes y avisos en el móvil de tu equipo, con tu marca.*Ver qué incluye*](https://one-agency.es/servicios/apps-para-empresas/)
+
+Imágenes ilustrativas generadas con IA.
 
 ## Servicios por zona y sector
 

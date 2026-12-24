@@ -86,7 +86,7 @@ Cada mes recibes un informe con lo que se ha hecho y lo que ha cambiado: aparici
 
 Es una cuota mensual que depende de tu competencia y de la cantidad de trabajo. Tras el diagnóstico te damos un presupuesto cerrado.
 
-## Sigue leyendo
+## También te puede servir
 
 - [Cómo trabajamos, paso a paso](https://one-agency.es/como-trabajamos/)
 - [Diseño web para empresas](https://one-agency.es/servicios/webs-para-empresas/)

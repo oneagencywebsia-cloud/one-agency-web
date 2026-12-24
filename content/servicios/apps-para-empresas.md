@@ -1,5 +1,6 @@
 ---
 title: Apps a medida para empresas
+acento: a medida
 seoTitle: Apps a medida para empresas y equipos | O.N.E Agency
 description: Apps a medida para empresas: partes de trabajo, clientes y avisos en el móvil de tu equipo, con tu marca y sin licencias por usuario. Mira un caso real.
 lead: Una app con tu marca para que tu equipo apunte el trabajo donde ocurre, y tú lo veas sin perseguir a nadie. Pensada para empresas que hoy se apañan con papel, WhatsApp y hojas sueltas.
@@ -71,7 +72,7 @@ De tu empresa. Lo dejamos definido en la propuesta antes de empezar.
 
 La diseñamos para que se entienda sin manual y la probamos con ellos. Si alguien prefiere escribir un mensaje en vez de abrir la app, también se puede plantear.
 
-## Sigue leyendo
+## También te puede servir
 
 - [Automatizar presupuestos y partes de obra](/blog/automatizar-presupuestos-y-partes-de-obra/)
 - [Automatización a medida o herramientas listas](/blog/automatizacion-a-medida-o-herramientas-listas/)

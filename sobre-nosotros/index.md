@@ -10,15 +10,13 @@ Fuente: https://one-agency.es/sobre-nosotros/
 
 O.N.E Agency es una agencia de soluciones digitales de Santaella (Córdoba). La dirige su CEO y fundador, Ángel Carrillo, junto al cofundador Telmo Gutiérrez. Crea webs profesionales, ordena procesos y desarrolla automatizaciones con IA para pymes y empresas de oficios.
 
-**Ángel Carrillo**, fundador de O.N.E Agency · Actualizado el 23 de diciembre de 2026
-
-## Quién está detrás
-
 **Ángel Carrillo**
 CEO y fundador
 
 **Telmo Gutiérrez**
 Cofundador
+
+## Quién está detrás
 
 Soy Ángel Carrillo. Fundé O.N.E Agency para que los dueños de negocios dejen de perder tiempo en tareas que no necesitan a una persona. Vi de primera mano cómo el trabajo del día a día se comía las horas que hacen crecer una empresa, y esa es la razón de este proyecto.
 

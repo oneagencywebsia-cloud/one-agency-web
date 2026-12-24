@@ -14,10 +14,6 @@ Imagen ilustrativa generada con IA
 
 ## WhatsApp es donde ya te escriben tus clientes
 
-En Córdoba y en el resto de Andalucía, buena parte de los clientes de una pyme o de una empresa de oficios prefiere escribir por WhatsApp antes que llamar o rellenar un formulario. El problema es que cada mensaje sin contestar a tiempo es un cliente que se va con otro.
-
-Desde Santaella montamos asistentes de IA que atienden esos mensajes de forma automática, con tono cercano y con las respuestas de tu negocio. Para conocer el detalle del servicio, mira [chatbots y WhatsApp para empresas](https://one-agency.es/servicios/chatbots-whatsapp/).
-
 Así funciona, paso a paso
 
 Ver los pasos en texto
@@ -26,6 +22,10 @@ Ver los pasos en texto
 2. **La IA responde:** con la información de tu negocio.
 3. **Agenda o recoge los datos:** cita, presupuesto o consulta.
 4. **Avisa a tu equipo:** cuando hace falta una persona.
+
+En Córdoba y en el resto de Andalucía, buena parte de los clientes de una pyme o de una empresa de oficios prefiere escribir por WhatsApp antes que llamar o rellenar un formulario. El problema es que cada mensaje sin contestar a tiempo es un cliente que se va con otro.
+
+Desde Santaella montamos asistentes de IA que atienden esos mensajes de forma automática, con tono cercano y con las respuestas de tu negocio. Para conocer el detalle del servicio, mira [chatbots y WhatsApp para empresas](https://one-agency.es/servicios/chatbots-whatsapp/).
 
 ## Qué puede hacer el asistente
 

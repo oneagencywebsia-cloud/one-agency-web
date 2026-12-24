@@ -30,7 +30,7 @@ def extract(html):
     for t in root.find_all(class_=re.compile(r'cta|sticky|reveal-io|skip|crumbs|hero-scroll-hint|float|mnav|nt-')):
         if t.name in ('div','span','a') and 'cta' in ' '.join(t.get('class', [])) and t.name == 'div':
             t.decompose()
-    for t in root.find_all(class_=['av', 'toc-m']): t.decompose()
+    for t in root.find_all(class_=['av', 'toc-m', 'lp-b', 'mk']): t.decompose()
     for t in root.select('.lista a > span'): t.insert_before(': ')
     for t in root.select('.lista a > small, .meta > span + span'): t.insert_before(' · ')
     for a in root.find_all('a', href=True):

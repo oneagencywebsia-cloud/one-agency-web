@@ -16,14 +16,6 @@ Vídeo ilustrativo generado con IA
 
 ## En qué consiste la automatización con IA
 
-En O.N.E Agency diseñamos e implantamos **automatizaciones a medida** para empresas de toda España. Analizamos cómo trabajas hoy, detectamos qué tareas te quitan más horas y construimos flujos que las hacen por ti, con control humano donde importa.
-
-No vendemos "IA por la IA". Usamos inteligencia artificial cuando aporta algo (leer documentos, entender mensajes, clasificar, redactar) y reglas sencillas cuando es más fiable y barato. Si quieres entender el enfoque, lee la [guía de automatización de procesos con IA para pymes](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/).
-
-Si tu empresa está en Córdoba, mira cómo trabajamos la [automatización con IA en Córdoba](https://one-agency.es/servicios/automatizacion-ia-cordoba/).
-
-Si estás empezando, aquí explicamos qué es la [automatización con IA](https://one-agency.es/blog/automatizacion-ia/) con ejemplos.
-
 Así funciona, paso a paso
 
 Ver los pasos en texto
@@ -33,14 +25,28 @@ Ver los pasos en texto
 3. **Respuesta al cliente:** confirmación al momento.
 4. **Seguimiento:** recordatorios sin olvidos.
 
+En O.N.E Agency diseñamos e implantamos **automatizaciones a medida** para empresas de toda España. Analizamos cómo trabajas hoy, detectamos qué tareas te quitan más horas y construimos flujos que las hacen por ti, con control humano donde importa.
+
+No vendemos "IA por la IA". Usamos inteligencia artificial cuando aporta algo (leer documentos, entender mensajes, clasificar, redactar) y reglas sencillas cuando es más fiable y barato. Si quieres entender el enfoque, lee la [guía de automatización de procesos con IA para pymes](https://one-agency.es/blog/automatizacion-de-procesos-con-ia-pymes/).
+
+Si tu empresa está en Córdoba, mira cómo trabajamos la [automatización con IA en Córdoba](https://one-agency.es/servicios/automatizacion-ia-cordoba/).
+
+Si estás empezando, aquí explicamos qué es la [automatización con IA](https://one-agency.es/blog/automatizacion-ia/) con ejemplos.
+
 ## Qué tareas de tu empresa se pueden automatizar
 
-- **Captación de clientes:** cada contacto (web, WhatsApp, redes) va al CRM con respuesta inmediata y aviso a tu equipo.
-- **Atención al cliente:** asistentes que responden dudas frecuentes y derivan a una persona cuando hace falta.
-- **Administración:** lectura y registro de facturas, recordatorios de cobro y conciliación. Más en [automatizar facturación y administración](https://one-agency.es/blog/automatizar-facturacion-y-administracion/).
-- **Informes:** resúmenes periódicos que reúnen datos de varias herramientas.
-- **Operaciones internas:** avisos, aprobaciones, altas y seguimiento de tareas.
-- **Marketing:** flujos de seguimiento y preparación de borradores para revisión.
+- **Captación de clientes**
+  Cada contacto (web, WhatsApp, redes) va al CRM con respuesta inmediata y aviso a tu equipo.
+- **Atención al cliente**
+  Asistentes que responden dudas frecuentes y derivan a una persona cuando hace falta.
+- **Administración**
+  Lectura y registro de facturas, recordatorios de cobro y conciliación. Más en [automatizar facturación y administración](https://one-agency.es/blog/automatizar-facturacion-y-administracion/).
+- **Informes**
+  Resúmenes periódicos que reúnen datos de varias herramientas.
+- **Operaciones internas**
+  Avisos, aprobaciones, altas y seguimiento de tareas.
+- **Marketing**
+  Flujos de seguimiento y preparación de borradores para revisión.
 
 Cada sector tiene sus tareas típicas. Míralas en la [guía de automatización por sectores](https://one-agency.es/blog/automatizacion-con-ia-por-sectores/).
 
@@ -93,7 +99,7 @@ Se tratan con las garantías del RGPD: permisos mínimos, proveedores con acuerd
 
 Sí. Los sistemas necesitan cuidados cuando cambian las herramientas, y lo planteamos desde el principio.
 
-## Sigue leyendo
+## También te puede servir
 
 - [Cuánto cuesta automatizar una empresa con IA](https://one-agency.es/blog/cuanto-cuesta-automatizar-una-empresa/)
 - [Apps a medida para empresas](https://one-agency.es/servicios/apps-para-empresas/)
