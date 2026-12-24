@@ -215,11 +215,12 @@ dialog .cab>div{min-width:0}
 .citas h2{font-size:1rem;margin:0 0 8px}
 .ci{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .ci b{font-size:.84rem;color:var(--blue);text-transform:capitalize;white-space:nowrap}
-.ci .ci-quien{background:none;border:0;box-shadow:none;padding:0;min-height:0;justify-self:start;max-width:100%;text-align:left;font:inherit;font-weight:700;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ci .ci-quien{display:block;background:none;border:0;box-shadow:none;padding:0;min-height:0;justify-self:start;max-width:100%;text-align:left;font:inherit;font-weight:700;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ci-acc{display:flex;gap:14px;justify-self:end}
 .ci a{font-size:.84rem;font-weight:700;color:var(--orange);text-decoration:none;padding:8px 0}
 .ci-nota{margin:6px 0 0;font-size:.84rem;color:var(--text3)}
 .ci-avisos{margin-top:8px;width:100%}
-@media(max-width:420px){.ci{grid-template-columns:1fr auto}.ci b{grid-column:1/-1}}
+@media(max-width:420px){.ci{grid-template-columns:minmax(0,1fr)}.ci-acc{justify-self:start}}
 </style>
 </head>
 <body>
@@ -717,7 +718,8 @@ async function verCitas() {
         h('b', {}, x.cuando),
         h('button', { type: 'button', class: 'ci-quien', onclick: () => { const c = contactos.find(k => (k.email || '').toLowerCase() === x.email); c ? abrir(c) : aviso('Aún no está en la hoja: pulsa actualizar'); } },
           x.nombre + (x.empresa ? ' · ' + x.empresa : '')),
-        h('a', { href: 'tel:' + x.telefono.replace(/[^+\d]/g, '') }, 'Llamar')));
+        h('span', { class: 'ci-acc' }, ...(x.meet ? [h('a', { href: x.meet, target: '_blank', rel: 'noopener' }, 'Entrar al Meet')] : []),
+          h('a', { href: 'tel:' + x.telefono.replace(/[^+\d]/g, '') }, 'Llamar'))));
   caja.replaceChildren(h('h2', {}, 'Tus citas'), ...filas, pie);
 }
 

@@ -34,7 +34,7 @@ Incluimos soporte y monitorización. Si algo falla, lo revisamos y lo solucionam
 
 ## Antes de contratar
 
-Sí, y sin compromiso. En 30 minutos revisamos tu web, cómo apareces en Google y qué tareas te quitan tiempo, y te decimos por dónde empezar.
+Sí, y sin compromiso. En una videollamada de 30 minutos por Google Meet revisamos tu web, cómo apareces en Google y qué tareas te quitan tiempo, y te decimos por dónde empezar.
 
 Depende del alcance: una automatización sencilla puede estar lista en pocos días, mientras que un proyecto completo lleva varias semanas. Siempre te damos un plazo cerrado antes de empezar.
 

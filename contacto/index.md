@@ -14,9 +14,9 @@ Rellena el formulario, elige con quién quieres hablar y quédate con la hora qu
 
 ## Qué pasa después de escribirnos
 
-1. **Eliges la hora.** Al enviar el formulario te salen los huecos libres de Ángel o de Telmo.
-2. **Miramos tu caso antes de llamar.** Revisamos tu web, si la tienes, y cómo apareces en Google.
-3. **Hablamos 30 minutos.** Te decimos por dónde empezar. Si no te encaja, no pasa nada.
+1. **Eliges la hora.** Al enviar el formulario te salen los huecos libres de Ángel o de Telmo. La reunión es por Google Meet.
+2. **Miramos tu caso antes de la reunión.** Revisamos tu web, si la tienes, y cómo apareces en Google.
+3. **Nos vemos 30 minutos por Google Meet.** Te decimos por dónde empezar. Si no te encaja, no pasa nada.
 
 ## Otras formas de contacto
 

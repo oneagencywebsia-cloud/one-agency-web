@@ -9,7 +9,7 @@ keyword: presupuesto automatización
 date: 2026-09-21
 modified: 2026-12-24
 ctaTitle: ¿Tienes un presupuesto y no sabes si es bueno?
-ctaText: Tráelo a una llamada de 30 minutos y te decimos qué le falta, aunque no lo hagas con nosotros.
+ctaText: Tráelo a una videollamada de 30 minutos por Google Meet y te decimos qué le falta, aunque no lo hagas con nosotros.
 servicio: /servicios/automatizacion-con-ia/
 ---
 

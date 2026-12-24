@@ -4343,7 +4343,7 @@ addEventListener('hashchange',suelta);
       <div class="cta-content reveal">
         <span class="section-tag">EMPIEZA HOY</span>
         <h2 class="cta-title">¿Quieres que tus clientes <span class="gradient-text">te encuentren?</span></h2>
-        <p class="cta-subtitle">Reserva una sesión de diagnóstico gratuita. En 30 minutos revisamos tu web y cómo
+        <p class="cta-subtitle">Reserva una sesión de diagnóstico gratuita. En una videollamada de 30 minutos por Google Meet revisamos tu web y cómo
           apareces en Google, y te decimos por dónde empezar.</p>
         <div class="cta-badges">
           <span class="badge"><svg class="ico ico-ck" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg> Sin compromiso</span>
@@ -4422,7 +4422,7 @@ addEventListener('hashchange',suelta);
         <button type="submit" class="btn-primary btn-glow btn-full btn-cta-mega" id="form-submit">
           <span id="btn-text">
             <span class="btn-cta-main">Enviar y elegir hora</span>
-            <span class="btn-cta-sub">Diagnóstico gratuito de 30 minutos</span>
+            <span class="btn-cta-sub">Diagnóstico gratuito de 30 min por Google Meet</span>
           </span>
           <span id="btn-loading" style="display:none">Enviando tu solicitud...</span>
         </button>
@@ -4436,9 +4436,9 @@ addEventListener('hashchange',suelta);
   <section class="pg">
     <h2>Qué pasa después de escribirnos</h2>
     <ol>
-      <li><strong>Eliges la hora.</strong> Al enviar el formulario te salen los huecos libres de Ángel o de Telmo.</li>
-      <li><strong>Miramos tu caso antes de llamar.</strong> Revisamos tu web, si la tienes, y cómo apareces en Google.</li>
-      <li><strong>Hablamos 30 minutos.</strong> Te decimos por dónde empezar. Si no te encaja, no pasa nada.</li>
+      <li><strong>Eliges la hora.</strong> Al enviar el formulario te salen los huecos libres de Ángel o de Telmo. La reunión es por Google Meet.</li>
+      <li><strong>Miramos tu caso antes de la reunión.</strong> Revisamos tu web, si la tienes, y cómo apareces en Google.</li>
+      <li><strong>Nos vemos 30 minutos por Google Meet.</strong> Te decimos por dónde empezar. Si no te encaja, no pasa nada.</li>
     </ol>
   </section>
   <section class="pg">
@@ -5824,7 +5824,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       ft.insertAdjacentElement('afterend', o);
       var tt = document.querySelector('.cta-title'), st = document.querySelector('.cta-subtitle');
       if (tt) tt.innerHTML = 'Vemos <span class="gradient-text">tu caso</span> en 30 minutos';
-      if (st) st.textContent = 'Reserva una sesión de diagnóstico gratuita. Nos cuentas cómo trabajas hoy y te decimos qué se puede automatizar, qué no y por dónde empezar.';
+      if (st) st.textContent = 'Reserva un diagnóstico gratuito por Google Meet. Nos cuentas cómo trabajas hoy y te decimos qué se puede automatizar, qué no y por dónde empezar.';
     }
   } catch (e) {}
   window.__leadSrc = function () {
@@ -6014,7 +6014,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     }
     function pinta(aviso){
       caja.textContent='';
-      caja.appendChild(el('p',aviso||'Recibido. Ahora elige cuándo hablamos: son 30 minutos.'));
+      caja.appendChild(el('p',aviso||'Recibido. Elige cuándo nos vemos: 30 minutos por Google Meet.'));
       var q=el('div','','ag-q');
       [['angel','Ángel','Fundador'],['telmo','Telmo','Cofundador']].forEach(function(p){
         var b=boton(p[1],function(){if(quien!==p[0]){quien=p[0];carga()}});
@@ -6037,9 +6037,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       .then(function(r){return r.json()}).then(function(j){
         if(j.ok){
           caja.textContent='';caja.appendChild(el('h4','Cita reservada'));
-          caja.appendChild(el('p',j.texto.charAt(0).toUpperCase()+j.texto.slice(1)+' con '+j.con+'. Te hemos enviado la invitación al correo y te llamaremos a esa hora.'));
+          caja.appendChild(el('p',j.texto.charAt(0).toUpperCase()+j.texto.slice(1)+' con '+j.con+', por Google Meet. '+(j.meet?'El enlace está en tu correo y te lo recordaremos antes.':'Te enviaremos el enlace antes de la cita.')));
           try{if(typeof gtag==='function')gtag('event','cita_reservada',{con:quien})}catch(x){}
-        }else if(j.motivo==='ya'){caja.textContent='';caja.appendChild(el('p','Ya tienes una cita reservada con este correo. Mira tu bandeja de entrada.'))}
+        }else if(j.motivo==='ya'){caja.textContent='';caja.appendChild(el('p','Ya tienes una cita reservada. Mira tu bandeja de entrada.'))}
+        else if(j.motivo==='lleno'){pinta('Ahora mismo no podemos reservar desde la web. Escríbenos por WhatsApp.')}
         else{slot=null;carga()}
       }).catch(function(){pinta('No se ha podido reservar. Inténtalo otra vez o escríbenos por WhatsApp.')});
     }

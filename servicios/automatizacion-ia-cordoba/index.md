@@ -47,7 +47,7 @@ Hemos construido una app y un agente de IA en Telegram para una empresa de insta
 
 ## Cómo trabajamos con empresas de Córdoba
 
-1. **Diagnóstico gratuito de 30 minutos**, por videollamada o en persona si estás por la zona.
+1. **Diagnóstico gratuito de 30 minutos**, por videollamada en Google Meet.
 2. **Propuesta con alcance cerrado:** qué se hace, qué incluye y qué no, con costes puntuales y recurrentes por separado.
 3. **Implantación y piloto supervisado** con tus datos reales.
 4. **Medición y mantenimiento**, comparando con cómo trabajabas antes.
@@ -66,7 +66,7 @@ No. La mayoría de nuestros clientes son pymes, autónomos y empresas de oficios
 
 ¿Puedo reunirme con vosotros en persona?
 
-Sí, si estás en Córdoba o alrededores podemos hacer el diagnóstico en persona. Si prefieres, también se hace por videollamada o WhatsApp.
+El diagnóstico gratuito es por Google Meet, estés donde estés. Si tu negocio está en Córdoba o alrededores, somos de Santaella y podemos vernos en persona más adelante.
 
 ¿Qué incluye el diagnóstico gratuito?
 

@@ -6327,7 +6327,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     }
     function pinta(aviso){
       caja.textContent='';
-      caja.appendChild(el('p',aviso||'Recibido. Ahora elige cuándo hablamos: son 30 minutos.'));
+      caja.appendChild(el('p',aviso||'Recibido. Elige cuándo nos vemos: 30 minutos por Google Meet.'));
       var q=el('div','','ag-q');
       [['angel','Ángel','Fundador'],['telmo','Telmo','Cofundador']].forEach(function(p){
         var b=boton(p[1],function(){if(quien!==p[0]){quien=p[0];carga()}});
@@ -6350,9 +6350,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       .then(function(r){return r.json()}).then(function(j){
         if(j.ok){
           caja.textContent='';caja.appendChild(el('h4','Cita reservada'));
-          caja.appendChild(el('p',j.texto.charAt(0).toUpperCase()+j.texto.slice(1)+' con '+j.con+'. Te hemos enviado la invitación al correo y te llamaremos a esa hora.'));
+          caja.appendChild(el('p',j.texto.charAt(0).toUpperCase()+j.texto.slice(1)+' con '+j.con+', por Google Meet. '+(j.meet?'El enlace está en tu correo y te lo recordaremos antes.':'Te enviaremos el enlace antes de la cita.')));
           try{if(typeof gtag==='function')gtag('event','cita_reservada',{con:quien})}catch(x){}
-        }else if(j.motivo==='ya'){caja.textContent='';caja.appendChild(el('p','Ya tienes una cita reservada con este correo. Mira tu bandeja de entrada.'))}
+        }else if(j.motivo==='ya'){caja.textContent='';caja.appendChild(el('p','Ya tienes una cita reservada. Mira tu bandeja de entrada.'))}
+        else if(j.motivo==='lleno'){pinta('Ahora mismo no podemos reservar desde la web. Escríbenos por WhatsApp.')}
         else{slot=null;carga()}
       }).catch(function(){pinta('No se ha podido reservar. Inténtalo otra vez o escríbenos por WhatsApp.')});
     }

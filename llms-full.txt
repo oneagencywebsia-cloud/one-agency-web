@@ -5142,7 +5142,7 @@ y de lo que ha cambiado.
 ## Qué recibes en cada paso del diseño web
 
 1. Diagnóstico gratuito
-:   Una llamada de 30 minutos. Sales sabiendo cómo apareces hoy en Google y por dónde conviene empezar, contrates o no.
+:   Una videollamada de 30 minutos por Google Meet. Sales sabiendo cómo apareces hoy en Google y por dónde conviene empezar, contrates o no.
 
 2. Propuesta
 :   Un documento con la estructura de la web, el alcance, el plazo y el precio cerrados. Nada empieza hasta que tú dices que sí.
@@ -5183,9 +5183,9 @@ Rellena el formulario, elige con quién quieres hablar y quédate con la hora qu
 
 ## Qué pasa después de escribirnos
 
-1. **Eliges la hora.** Al enviar el formulario te salen los huecos libres de Ángel o de Telmo.
-2. **Miramos tu caso antes de llamar.** Revisamos tu web, si la tienes, y cómo apareces en Google.
-3. **Hablamos 30 minutos.** Te decimos por dónde empezar. Si no te encaja, no pasa nada.
+1. **Eliges la hora.** Al enviar el formulario te salen los huecos libres de Ángel o de Telmo. La reunión es por Google Meet.
+2. **Miramos tu caso antes de la reunión.** Revisamos tu web, si la tienes, y cómo apareces en Google.
+3. **Nos vemos 30 minutos por Google Meet.** Te decimos por dónde empezar. Si no te encaja, no pasa nada.
 
 ## Otras formas de contacto
 
@@ -5234,7 +5234,7 @@ Incluimos soporte y monitorización. Si algo falla, lo revisamos y lo solucionam
 
 ## Antes de contratar
 
-Sí, y sin compromiso. En 30 minutos revisamos tu web, cómo apareces en Google y qué tareas te quitan tiempo, y te decimos por dónde empezar.
+Sí, y sin compromiso. En una videollamada de 30 minutos por Google Meet revisamos tu web, cómo apareces en Google y qué tareas te quitan tiempo, y te decimos por dónde empezar.
 
 Depende del alcance: una automatización sencilla puede estar lista en pocos días, mientras que un proyecto completo lleva varias semanas. Siempre te damos un plazo cerrado antes de empezar.
 
@@ -5642,7 +5642,7 @@ Hemos construido una app y un agente de IA en Telegram para una empresa de insta
 
 ## Cómo trabajamos con empresas de Córdoba
 
-1. **Diagnóstico gratuito de 30 minutos**, por videollamada o en persona si estás por la zona.
+1. **Diagnóstico gratuito de 30 minutos**, por videollamada en Google Meet.
 2. **Propuesta con alcance cerrado:** qué se hace, qué incluye y qué no, con costes puntuales y recurrentes por separado.
 3. **Implantación y piloto supervisado** con tus datos reales.
 4. **Medición y mantenimiento**, comparando con cómo trabajabas antes.
@@ -5661,7 +5661,7 @@ No. La mayoría de nuestros clientes son pymes, autónomos y empresas de oficios
 
 ¿Puedo reunirme con vosotros en persona?
 
-Sí, si estás en Córdoba o alrededores podemos hacer el diagnóstico en persona. Si prefieres, también se hace por videollamada o WhatsApp.
+El diagnóstico gratuito es por Google Meet, estés donde estés. Si tu negocio está en Córdoba o alrededores, somos de Santaella y podemos vernos en persona más adelante.
 
 ¿Qué incluye el diagnóstico gratuito?
 

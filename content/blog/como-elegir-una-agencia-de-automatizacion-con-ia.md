@@ -9,7 +9,7 @@ keyword: agencia automatización IA
 date: 2026-09-21
 modified: 2026-12-24
 ctaTitle: ¿Estás comparando agencias?
-ctaText: Haznos las preguntas de esta guía en una llamada de 30 minutos y compara las respuestas.
+ctaText: Haznos las preguntas de esta guía en una videollamada de 30 minutos por Google Meet y compara las respuestas.
 servicio: /servicios/automatizacion-con-ia/
 ---
 

@@ -53,7 +53,7 @@ y de lo que ha cambiado.
 ## Qué recibes en cada paso del diseño web
 
 1. Diagnóstico gratuito
-:   Una llamada de 30 minutos. Sales sabiendo cómo apareces hoy en Google y por dónde conviene empezar, contrates o no.
+:   Una videollamada de 30 minutos por Google Meet. Sales sabiendo cómo apareces hoy en Google y por dónde conviene empezar, contrates o no.
 
 2. Propuesta
 :   Un documento con la estructura de la web, el alcance, el plazo y el precio cerrados. Nada empieza hasta que tú dices que sí.
