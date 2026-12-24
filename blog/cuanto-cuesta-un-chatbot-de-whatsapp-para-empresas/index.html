@@ -332,7 +332,152 @@ html body main section.manifiesto.on{padding-top:0;padding-bottom:0}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cuánto cuesta un chatbot de WhatsApp para empresas","description":"Qué costes tiene un chatbot de WhatsApp con IA: implantación, mensajes de Meta, modelo de IA, herramientas y mantenimiento, y cómo saber si compensa.","image":["https://one-agency.es/blog/cuanto-cuesta-un-chatbot-de-whatsapp-para-empresas/og.jpg"],"datePublished":"2026-09-21","dateModified":"2026-12-24","inLanguage":"es-ES","mainEntityOfPage":{"@type":"WebPage","@id":"https://one-agency.es/blog/cuanto-cuesta-un-chatbot-de-whatsapp-para-empresas/"},"author":{"@type":"Person","@id":"https://one-agency.es/sobre-nosotros/#angel","name":"Ángel Carrillo","url":"https://one-agency.es/sobre-nosotros/","jobTitle":"Fundador de O.N.E Agency","sameAs":["https://angelcarrillo.es","https://www.linkedin.com/in/angelcarrillo-ia/","https://www.instagram.com/an.carrilloo"],"worksFor":{"@id":"https://one-agency.es/#organization"}},"publisher":{"@type":"Organization","name":"O.N.E Agency","@id":"https://one-agency.es/#organization","logo":{"@type":"ImageObject","url":"https://one-agency.es/logo.png"}},"articleSection":"Coste y retorno","wordCount":913}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://one-agency.es/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://one-agency.es/blog/"},{"@type":"ListItem","position":3,"name":"Coste y retorno","item":"https://one-agency.es/blog/coste-roi/"},{"@type":"ListItem","position":4,"name":"Cuánto cuesta un chatbot de WhatsApp para empresas","item":"https://one-agency.es/blog/cuanto-cuesta-un-chatbot-de-whatsapp-para-empresas/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Es más barato usar solo la app de WhatsApp Business?","acceptedAnswer":{"@type":"Answer","text":"La app no tiene coste de uso, pero permite muy poca automatización: mensajes de bienvenida, ausencia y respuestas rápidas. Para atención conversacional con IA e integraciones necesitas la API."}},{"@type":"Question","name":"¿Cuánto cuestan los mensajes de WhatsApp?","acceptedAnswer":{"@type":"Answer","text":"Depende del tipo de mensaje y del país, y Meta modifica las tarifas con cierta frecuencia. Consulta la información oficial vigente antes de calcular."}},{"@type":"Question","name":"¿El chatbot tiene costes aunque casi no lo use nadie?","acceptedAnswer":{"@type":"Answer","text":"Sí, los fijos: plataforma y mantenimiento. Los variables (mensajes e IA) serán bajos si el tráfico es bajo."}},{"@type":"Question","name":"¿Puedo empezar con un piloto?","acceptedAnswer":{"@type":"Answer","text":"Es lo recomendable: un caso de uso acotado, como preguntas frecuentes y citas, para medir resultados antes de ampliar."}}]}</script><link rel="alternate" type="text/markdown" href="/blog/cuanto-cuesta-un-chatbot-de-whatsapp-para-empresas/index.md">
-</head><body><a class="skip" href="#main">Saltar al contenido</a>
+</head><body><style id="nt-css">#nt{position:fixed;inset:0;z-index:100020;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;--tapa:#151d38;background:var(--tapa);
+transform:translateY(calc(100% + 10vh));border-radius:0;will-change:transform}
+#nt.in{transform:translateY(0);border-radius:0;transition:transform .36s cubic-bezier(.7,0,.2,1)}
+/* mientras tapa la pantalla no deja pulsar lo de debajo (toques rapidos) */
+#nt.in{pointer-events:auto}#nt.in.out{pointer-events:none}
+/* la curva es una pieza aparte encima del video: asi no hay que recortarlo mientras sube y no asoma por las esquinas */
+#nt.in.out{transform:translateY(calc(-100% - 10vh));transition:transform .46s cubic-bezier(.7,0,.2,1)}
+#nt::before{content:"";display:block;position:absolute;inset:auto 0 calc(100% - 1px);height:9vh;background:var(--tapa);border-radius:50% 50% 0 0/100% 100% 0 0;opacity:1}
+#nt::after{content:"";display:block;position:absolute;inset:0 0 auto;height:24vh;background:linear-gradient(var(--tapa),transparent);opacity:1}
+#nt.out::before{inset:calc(100% - 1px) 0 auto;border-radius:0 0 50% 50%/0 0 100% 100%}
+/* secciones sin video: su fondo de siempre */
+#nt:not(:has(.nt-v)){--tapa:#0B1224;align-items:center;background:radial-gradient(60% 55% at 22% 18%,rgba(59,130,246,.55),transparent 70%),radial-gradient(55% 55% at 80% 85%,rgba(249,115,22,.5),transparent 70%),#0B1224}
+#nt .nt-card{position:relative;text-align:center;color:#fff;padding:0 24px;max-width:92vw}
+#nt .nt-t{font-weight:800;letter-spacing:-.02em;line-height:1.05;font-size:clamp(34px,7.5vw,73.6px);margin:0;display:flex;flex-wrap:wrap;justify-content:center;column-gap:.28em;overflow:hidden;padding:.08em 0}
+#nt .nt-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:ntv .95s cubic-bezier(.2,.7,.2,1) both}
+/* .999: el video se pinta siempre como una imagen mas y no cambia de capa (ni de tono) al terminar de moverse */
+#nt .nt-v{opacity:.999}
+#nt .nt-v.espera{opacity:0;transition:opacity .24s ease}#nt .nt-v.espera.ya{opacity:.999}
+@keyframes ntv{from{scale:1.04}to{scale:1}}
+/* sin video (ahorro de bateria o de datos): la portada se mueve sola */
+#nt .nt-v.quieto{animation:ntq 1.05s cubic-bezier(.3,.6,.3,1) both}@keyframes ntq{from{scale:1.2}to{scale:1}}
+#nt .nt-v~.nt-card{margin-bottom:5vh;text-shadow:0 2px 18px rgba(5,10,30,.9)}
+#nt .nt-v~.nt-card .nt-ic{display:none}
+@media (min-aspect-ratio:1/1) and (max-aspect-ratio:8/5){#nt .nt-v{inset:50% 0 auto;translate:0 -58%;height:auto;aspect-ratio:16/9;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}#nt .nt-v~.nt-card{margin-bottom:9vh}}
+@media (max-aspect-ratio:1/1){#nt .nt-v{inset:14% 0 auto;height:auto;aspect-ratio:4/3;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 82%,transparent)}#nt .nt-v~.nt-card{margin-bottom:22vh}}
+#nt .nt-ia{position:absolute;right:14px;bottom:12px;color:#fff;font-size:.7rem;opacity:.75;text-shadow:0 1px 3px #000}
+#nt.solo .nt-l,#nt.solo .nt-t{opacity:1;transform:none}
+/* .995 y no 1: asi el navegador pinta ya la pagina que hay debajo y el fundido no se atasca */
+#nt.llega::before{display:none}
+#nt.llega{opacity:.995;transform:none;border-radius:0;will-change:opacity;animation:ntfin .6s ease 3s forwards}
+#nt.llega .nt-v{animation:ntsigue 2.4s cubic-bezier(.2,.6,.3,1) both}
+#nt.llega .nt-t{opacity:1;transform:none;transition:opacity .3s ease}
+#nt.llega.fuera{animation:ntsale .7s cubic-bezier(.45,0,.35,1) both}
+#nt.llega.fuera .nt-t{opacity:0}
+@keyframes ntsigue{from{scale:1}to{scale:1.07}}
+@keyframes ntsale{from{opacity:.995}to{opacity:0}}
+@keyframes ntfin{from{opacity:.995}to{visibility:hidden;opacity:0}}
+/* quien pide menos movimiento en su dispositivo ve la misma tarjeta, pero fundida y sin desplazamientos */
+@media (prefers-reduced-motion:reduce){#nt:not(.llega){transform:none;will-change:auto;animation:ntentra .3s ease both!important}#nt:not(.llega)::before{display:none}#nt .nt-v,#nt.llega .nt-v{animation:none!important}@keyframes ntentra{from{opacity:0}to{opacity:1}}#nt.out:not(.llega){animation:ntsale .45s ease both!important}#nt .nt-l{opacity:1!important;transform:none!important}}
+</style><script id="nt-in">/* al llegar desde un acceso del menu: la pagina empieza con el ultimo fotograma de la animacion y se funde con el contenido, sin corte */
+(function(){try{
+var d=JSON.parse(sessionStorage.getItem('acceso')||'null');if(!d)return;sessionStorage.removeItem('acceso');var pts=sessionStorage.getItem('acceso2');sessionStorage.removeItem('acceso2');
+if(Date.now()-d.t>8000||d.u!==location.pathname)return;
+var o=document.createElement('div');o.id='nt';o.className='llega';o.setAttribute('aria-hidden','true');
+/* primero punto a punto, que se ve ya en el primer pintado; encima, el jpg nitido en cuanto se abre */
+try{if(pts){var h=pts.slice(0,20).split('|')[0],wh=h.split('x'),k=document.createElement('canvas');k.width=+wh[0];k.height=+wh[1];k.className='nt-v';var x=k.getContext('2d'),m=x.createImageData(k.width,k.height),q=m.data,j=h.length+1;for(var y=0;y<q.length;y+=4){var a=pts.charCodeAt(j++)-256,b=pts.charCodeAt(j++)-256;q[y]=a>>4;q[y+1]=(a&15)<<4|b>>8;q[y+2]=b&255;q[y+3]=255}x.putImageData(m,0,0);o.appendChild(k)}}catch(e){}
+var i=new Image();i.className='nt-v';i.alt='';i.decoding='sync';i.src=d.f;o.appendChild(i);
+var c=document.createElement('div');c.className='nt-card';var t=document.createElement('div');t.className='nt-t';t.textContent=d.n;c.appendChild(t);o.appendChild(c);
+var s=document.createElement('small');s.className='nt-ia';s.textContent='V\u00EDdeo generado con IA';o.appendChild(s);
+document.body.appendChild(o);
+/* el fundido empieza cuando la pagina ya esta pintada: seis fotogramas seguidos sin tirones (o 0,8 s como mucho) */
+var ya=0;function va(){o.classList.add('fuera');setTimeout(function(){o.remove()},800)}
+function sal(){if(ya)return;ya=1;var t0=performance.now(),a=t0,n=0;requestAnimationFrame(function f(){var b=performance.now();n=b-a<34?n+1:0;a=b;(n>5&&b-t0>90)||b-t0>800?va():requestAnimationFrame(f)})}
+addEventListener('load',sal);document.addEventListener('DOMContentLoaded',function(){setTimeout(sal,350)});setTimeout(sal,2200);
+}catch(e){}})();
+</script><script id="ntv">/* animacion al pulsar un acceso: una sola version, build.mjs la pone al principio del body de todas las paginas de la agencia
+   (al principio para que ya funcione aunque la pagina no haya terminado de cargar) */
+(function(){
+/* secciones de la misma pagina */
+var M={'web-posicionamiento':'web',servicios:'auto',resultados:'resultados',proceso:'proceso',nosotros:'nosotros',faq:'faq',casos:'casos',contacto:'contacto'};
+/* paginas: [video, titulo] */
+var P={'/':['servicios','Inicio'],'/servicios/':['servicios','Servicios'],'/servicios/webs-para-empresas/':['web','Dise\u00F1o web'],'/servicios/posicionamiento-web/':['resultados','Posicionamiento'],'/automatizacion/':['auto','Automatizaci\u00F3n'],'/casos/':['casos','Casos de \u00E9xito'],'/como-trabajamos/':['proceso','C\u00F3mo trabajamos'],'/sobre-nosotros/':['nosotros','Nosotros'],'/preguntas-frecuentes/':['faq','Preguntas'],'/contacto/':['contacto','Hablemos'],
+'/servicios/automatizacion-con-ia/':['auto','Automatizaci\u00F3n con IA'],'/servicios/automatizacion-ia-cordoba/':['auto','Automatizaci\u00F3n en C\u00F3rdoba'],'/servicios/chatbots-whatsapp/':['contacto','Chatbots y WhatsApp'],'/servicios/chatbots-whatsapp-cordoba/':['contacto','Chatbots en C\u00F3rdoba'],'/servicios/apps-para-empresas/':['servicios','Apps para empresas'],'/servicios/diseno-web-cordoba/':['web','Dise\u00F1o web en C\u00F3rdoba'],'/soluciones-para-instaladores/':['servicios','Para instaladores']};
+function pagina(r){return P[r]||(/^\/servicios\/./.test(r)?P['/servicios/']:/^\/casos\/./.test(r)?['casos','Caso de \u00E9xito']:/^\/recursos\/./.test(r)?['resultados','Calculadora']:null)}
+var cache={},fotos={},calma=matchMedia('(prefers-reduced-motion: reduce)').matches,ahorro=!!(navigator.connection&&navigator.connection.saveData),quieto=calma||ahorro;
+function ruta(n){return '/media/nav/'+n+(matchMedia('(max-width:900px)').matches?'-m':'')}
+function foto(n){if(!fotos[n]){fotos[n]=new Image();fotos[n].alt='';fotos[n].className='nt-v';fotos[n].src=ruta(n)+'.webp?v=2'}return fotos[n]}
+function get(n){if(cache[n])return cache[n];foto(n);var v=document.createElement('video');v.className='nt-v';v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.src=ruta(n)+'.mp4?v=2';return cache[n]=v}
+/* portada debajo y video encima: mientras el video arranca (o si el movil no lo deja arrancar) se ve la portada, nunca un hueco.
+   si la portada aun no ha llegado, entra fundiendose en vez de aparecer de golpe.
+   sin video (ahorro de datos o de bateria) la portada se mueve sola: clase quieto */
+function capas(n,o){var im=foto(n),v=quieto?null:get(n),d=v?[im,v]:[im],lista=im.complete&&im.naturalWidth;d.forEach(function(x){x.classList.remove('espera','ya');if(!lista)x.classList.add('espera');o.appendChild(x)});
+if(!lista){var ver=function(){d.forEach(function(x){x.classList.add('ya')})};im.addEventListener('load',ver,{once:true});if(v)v.addEventListener('loadeddata',ver,{once:true})}
+function sin(){im.classList.add('quieto');if(v)v.sinVideo=1}
+im.classList.remove('quieto');if(!v){sin();return null}
+v.sinVideo=0;v.addEventListener('error',sin,{once:true});if(v.error)sin();try{v.currentTime=0}catch(e){}var p=v.play();if(p&&p.catch)p.catch(sin);return v}
+window.__ntVideo=function(id){var n=M[id];if(!n)return null;var f=document.createDocumentFragment();capas(n,f);return f};
+/* que enlace se ha pulsado: cualquiera que lleve a otra pagina de la agencia (menu, botones, tarjetas y pie) */
+function dest(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||a.hasAttribute('download')||a.origin!==location.origin||(a.hash&&a.pathname===location.pathname))return null;var p=pagina(a.pathname);return p?{a:a,v:p[0],t:p[1]}:null}
+function enMenu(e){return e.target.closest&&e.target.closest('#menu-toggle,#nav-links,.navbar,.hd,.mnav')}
+/* al abrir el menu o acercarse a el se piden ya las portadas (unos 20 KB cada una): al pulsar no aparece nada de golpe.
+   el video se pide al pasar el raton o al tocar un acceso del menu; en las tarjetas, con el dedo, solo la portada (puede estar bajando la pagina) */
+var espera;function pide(n,e){if(e.type==='pointerover'&&e.pointerType==='mouse'){espera=setTimeout(function(){get(n)},90)}else get(n)}
+function antes(e){clearTimeout(espera);var m=enMenu(e),d=dest(e),a;if(m&&!antes.ya){antes.ya=1;for(var k in P)foto(P[k][0])}
+if(d){if(quieto||(!m&&(e.type==='touchstart'||e.pointerType==='touch')))foto(d.v);else pide(d.v,e)}
+else if(!quieto&&window.__closeMenu&&(a=e.target.closest&&e.target.closest('a[href^="#"]'))&&M[a.getAttribute('href').slice(1)])pide(M[a.getAttribute('href').slice(1)],e)}
+document.addEventListener('pointerover',antes,{passive:true});document.addEventListener('touchstart',antes,{passive:true});
+/* guarda el fotograma en el que se queda el video: la pagina nueva empieza por el (tools/entrada.js).
+   va dos veces: en jpg (nitido) y punto a punto, que se pinta al instante; safari tarda unos fotogramas en abrir el jpg y el dibujo pestaneaba */
+function lienzo(q,w){var k=document.createElement('canvas'),a=q.videoWidth||q.naturalWidth||q.width,b=q.videoHeight||q.naturalHeight||q.height;k.width=Math.min(a,w);k.height=Math.round(k.width*b/a);k.getContext('2d').drawImage(q,0,0,k.width,k.height);return k}
+function ir(a,n,v,t,mio){try{if(v)v.pause();var q=v&&v.readyState>1&&!v.sinVideo?v:foto(n),k=lienzo(q,1280);
+try{var p=lienzo(k,600),d=p.getContext('2d').getImageData(0,0,p.width,p.height).data,c=new Uint16Array(d.length/2),z=0,s='';for(var i=0;i<d.length;i+=4){c[z++]=256+(d[i]<<4|d[i+1]>>4);c[z++]=256+((d[i+1]&15)<<8|d[i+2])}for(i=0;i<c.length;i+=8192)s+=String.fromCharCode.apply(null,c.subarray(i,i+8192));sessionStorage.setItem('acceso2',p.width+'x'+p.height+'|'+s)}catch(e){}
+sessionStorage.setItem('acceso',JSON.stringify({u:a.pathname,n:t,f:k.toDataURL('image/jpeg',.86),t:Date.now()}))}catch(e){}location.href=a.href;setTimeout(function(){if(mio===turno)suelta()},9000)}
+function suelta(){enMarcha=0;turno++;var o=document.getElementById('nt');if(o)o.remove();if(window.__closeMenu)window.__closeMenu(true)}
+var enMarcha=0,turno=0;
+document.addEventListener('click',function(e){var d=dest(e);if(!d||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+/* solo preventDefault: el menu del movil lo mira y se queda abierto debajo (si se cierra, asoma la pagina blanca), y la medicion de clics sigue funcionando */
+e.preventDefault();if(enMarcha)return;enMarcha=1;var mio=++turno;/* doble clic: el segundo no corta la animacion */
+/* si queda la capa de haber llegado hace un momento, se quita y empieza la nueva */
+var vieja=document.getElementById('nt');if(vieja)vieja.remove();
+var o=document.createElement('div');o.id='nt';var v=capas(d.v,o),c=document.createElement('div'),t=document.createElement('div'),s=document.createElement('small'),pre=document.createElement('link');
+c.className='nt-card';t.className='nt-t';t.textContent=d.t;c.appendChild(t);o.appendChild(c);s.className='nt-ia';s.textContent=(v?'V\u00EDdeo':'Imagen')+' generad'+(v?'o':'a')+' con IA';o.appendChild(s);
+document.body.appendChild(o);void o.offsetWidth;o.classList.add('in','show','solo');pre.rel='prefetch';pre.href=d.a.href;document.head.appendChild(pre);
+/* se cambia de pagina cuando el video ya se ha visto moverse; con conexion lenta se le espera un poco mas */
+var t0=performance.now();(function mira(){if(mio!==turno)return;var y=performance.now()-t0;if(y>=1000&&(!v||v.sinVideo||v.currentTime>.5||y>2200))ir(d.a,d.v,v,d.t,mio);else setTimeout(mira,y<1000?1000-y:50)})();
+},true);
+addEventListener('pageshow',function(e){if(e.persisted)suelta()});
+})();
+</script><style id="fl-css">.en-pausa,.en-pausa::before,.en-pausa::after{animation-play-state:paused!important}</style><script id="fluido">/* fluidez: lo que no se ve no gasta. No quita nada: solo cambia cuándo se hace el trabajo. */
+(function () {
+  if (!window.IntersectionObserver || !document.getAnimations) return;
+  // 1) las animaciones que no paran se detienen fuera de pantalla y siguen donde iban al volver
+  var hijos = new Map(), vistos = new WeakSet(), reloj;
+  var ojo = new IntersectionObserver(function (l) {
+    l.forEach(function (e) { (hijos.get(e.target) || []).forEach(function (t) { t.classList.toggle('en-pausa', !e.isIntersecting); }); });
+  }, { rootMargin: '120px' });
+  function mira() {
+    document.getAnimations().forEach(function (a) {
+      var f = a.effect, t = f && f.target;
+      if (!t || !t.classList || vistos.has(t) || f.getTiming().iterations !== Infinity || t.closest('#nt')) return;
+      // se vigila el hueco donde está, no la pieza: algo que entra desde fuera no se queda parado para siempre
+      var m = f.pseudoElement ? t : (t.parentElement || t);
+      if (!m.offsetWidth || !m.offsetHeight) return;
+      vistos.add(t);
+      if (hijos.has(m)) { hijos.get(m).push(t); ojo.unobserve(m); } else hijos.set(m, [t]);
+      ojo.observe(m);
+    });
+  }
+  // 2) las secciones de más abajo se dibujan en los ratos libres: al deslizar deprisa ya están hechas
+  function prepara() {
+    var l = [].slice.call(document.querySelectorAll('main>section,.footer')), i = 0;
+    var libre = window.requestIdleCallback || function (f) { setTimeout(f, 200); };
+    (function sigue() {
+      var s = l[i++];
+      if (!s) { mira(); return; }
+      libre(function () {
+        // solo las que quedan por debajo: tocar las de arriba movería la página
+        if (s.getBoundingClientRect().top > innerHeight) s.style.contentVisibility = 'visible';
+        setTimeout(sigue, 90);
+      }, { timeout: 900 });
+    })();
+  }
+  addEventListener('load', function () { setTimeout(mira, 400); setTimeout(prepara, 1000); });
+  addEventListener('scroll', function () { clearTimeout(reloj); reloj = setTimeout(mira, 350); }, { passive: true });
+})();
+</script><a class="skip" href="#main">Saltar al contenido</a>
 <header class="hd hd-blog"><div class="hd-in">
 <span class="brand"><a class="brand" href="/" aria-label="O.N.E Agency, inicio"><img src="/logo.png" width="38" height="38" alt="Logo de O.N.E Agency" decoding="async"><span class="w">O.N.E <b>Agency</b></span></a><a class="b-blog" href="/blog/">Blog</a></span>
 <nav class="nav" aria-label="Temas del blog">

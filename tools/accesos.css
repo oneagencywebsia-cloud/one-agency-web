@@ -1,6 +1,8 @@
 #nt{position:fixed;inset:0;z-index:100020;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;--tapa:#151d38;background:var(--tapa);
 transform:translateY(calc(100% + 10vh));border-radius:0;will-change:transform}
 #nt.in{transform:translateY(0);border-radius:0;transition:transform .36s cubic-bezier(.7,0,.2,1)}
+/* mientras tapa la pantalla no deja pulsar lo de debajo (toques rapidos) */
+#nt.in{pointer-events:auto}#nt.in.out{pointer-events:none}
 /* la curva es una pieza aparte encima del video: asi no hay que recortarlo mientras sube y no asoma por las esquinas */
 #nt.in.out{transform:translateY(calc(-100% - 10vh));transition:transform .46s cubic-bezier(.7,0,.2,1)}
 #nt::before{content:"";display:block;position:absolute;inset:auto 0 calc(100% - 1px);height:9vh;background:var(--tapa);border-radius:50% 50% 0 0/100% 100% 0 0;opacity:1}
@@ -15,6 +17,8 @@ transform:translateY(calc(100% + 10vh));border-radius:0;will-change:transform}
 #nt .nt-v{opacity:.999}
 #nt .nt-v.espera{opacity:0;transition:opacity .24s ease}#nt .nt-v.espera.ya{opacity:.999}
 @keyframes ntv{from{scale:1.04}to{scale:1}}
+/* sin video (ahorro de bateria o de datos): la portada se mueve sola */
+#nt .nt-v.quieto{animation:ntq 1.05s cubic-bezier(.3,.6,.3,1) both}@keyframes ntq{from{scale:1.2}to{scale:1}}
 #nt .nt-v~.nt-card{margin-bottom:5vh;text-shadow:0 2px 18px rgba(5,10,30,.9)}
 #nt .nt-v~.nt-card .nt-ic{display:none}
 @media (min-aspect-ratio:1/1) and (max-aspect-ratio:8/5){#nt .nt-v{inset:50% 0 auto;translate:0 -58%;height:auto;aspect-ratio:16/9;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}#nt .nt-v~.nt-card{margin-bottom:9vh}}
@@ -31,3 +35,5 @@ transform:translateY(calc(100% + 10vh));border-radius:0;will-change:transform}
 @keyframes ntsigue{from{scale:1}to{scale:1.07}}
 @keyframes ntsale{from{opacity:.995}to{opacity:0}}
 @keyframes ntfin{from{opacity:.995}to{visibility:hidden;opacity:0}}
+/* quien pide menos movimiento en su dispositivo ve la misma tarjeta, pero fundida y sin desplazamientos */
+@media (prefers-reduced-motion:reduce){#nt:not(.llega){transform:none;will-change:auto;animation:ntentra .3s ease both!important}#nt:not(.llega)::before{display:none}#nt .nt-v,#nt.llega .nt-v{animation:none!important}@keyframes ntentra{from{opacity:0}to{opacity:1}}#nt.out:not(.llega){animation:ntsale .45s ease both!important}#nt .nt-l{opacity:1!important;transform:none!important}}

@@ -9,6 +9,6 @@ if(si&&!antes)setTimeout(function(){x.focus({preventScroll:true})},60);if(!si&&a
 window.__closeMenu=function(ya){abrir(false,ya)};
 b.addEventListener('click',function(){abrir(true)});x.addEventListener('click',function(){abrir(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))abrir(false)});
-m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))abrir(false,true)});
+m.addEventListener('click',function(e){if(!e.defaultPrevented&&e.target.closest&&e.target.closest('a'))abrir(false,true)});
 addEventListener('resize',function(){if(innerWidth>1180&&m.classList.contains('open'))abrir(false,true)});
 })();

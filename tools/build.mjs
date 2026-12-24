@@ -26,7 +26,8 @@ const writeOut = (rel, content) => {
   const f = path.join(ROOT, rel);
   fs.mkdirSync(path.dirname(f), { recursive: true });
   // ctaUrl marca utm_source=blog: fuera del blog el contacto viene de la web, no de una guía
-  fs.writeFileSync(f, rel.startsWith('blog/') ? content : content.replaceAll('utm_source=blog', 'utm_source=web'), 'utf8');
+  // las guías no pasan por header(): la animación de los accesos se les pone aquí, para que también salga al irse desde ellas
+  fs.writeFileSync(f, rel.startsWith('blog/') ? (rel.endsWith('.html') ? ponEntrada(content) : content) : content.replaceAll('utm_source=blog', 'utm_source=web'), 'utf8');
 };
 
 // ───────────────────────── markdown (subconjunto propio) ─────────────────────────
@@ -437,8 +438,8 @@ ${temas}
 // animación al pulsar un acceso del menú: misma versión en todas las páginas de la agencia
 const accesosJs = `<script id="ntv">${fs.readFileSync(path.join(ROOT, 'tools/accesos.js'), 'utf8')}</script>`;
 // va al principio del body: si se llega desde el menú, tapa la página desde el primer pintado y se funde
-const ENTRADA = `<style id="nt-css">${fs.readFileSync(path.join(ROOT, 'tools/accesos.css'), 'utf8')}</style><script id="nt-in">${fs.readFileSync(path.join(ROOT, 'tools/entrada.js'), 'utf8')}</script>`;
-const ponEntrada = (t) => t.replace(/<style id="nt-css">[\s\S]*?<\/style>(?:<script id="nt-in">[\s\S]*?<\/script>)?/g, '').replace('<body>', () => `<body>${ENTRADA}`);
+const ENTRADA = `<style id="nt-css">${fs.readFileSync(path.join(ROOT, 'tools/accesos.css'), 'utf8')}</style><script id="nt-in">${fs.readFileSync(path.join(ROOT, 'tools/entrada.js'), 'utf8')}</script>${accesosJs}<style id="fl-css">.en-pausa,.en-pausa::before,.en-pausa::after{animation-play-state:paused!important}</style><script id="fluido">${fs.readFileSync(path.join(ROOT, 'tools/fluido.js'), 'utf8')}</script>`;
+const ponEntrada = (t) => t.replace(/<style id="nt-css">[\s\S]*?<\/style>(?:<script id="nt-in">[\s\S]*?<\/script>)?|<script id="ntv">[\s\S]*?<\/script>|<style id="fl-css">[\s\S]*?<\/style>|<script id="fluido">[\s\S]*?<\/script>/g, '').replace('<body>', () => `<body>${ENTRADA}`);
 // las guías solo salen en el pie del blog; en las páginas de la agencia hay un único enlace
 const footer = (blog = false) => `<footer class="ft"><div class="ft-in${blog ? '' : ' sin-guias'}">
 <div><a class="brand" href="/"><img src="/logo.png" width="38" height="38" alt="Logo de O.N.E Agency" loading="lazy"><span>O.N.E <b>Agency</b></span></a><p>Diseño web, posicionamiento y automatización para empresas de toda España.</p></div>
@@ -449,7 +450,7 @@ ${blog ? `<div><h3>Guías</h3>${site.clusters.map((c) => `<a href="/blog/${c.id}
 </div><div class="ft-b"><span>© ${new Date().getFullYear()} O.N.E Agency. Todos los derechos reservados.</span><span><a href="/privacidad/">Política de privacidad y cookies</a> · <a href="/blog/feed.xml">RSS</a></span></div></footer>
 <div id="ck" role="dialog" aria-label="Aviso de cookies"><b>Cookies</b><br>Usamos cookies para mejorar la web, solo si las aceptas. <a href="/privacidad/">Política de privacidad y cookies</a>
 <div class="r"><button class="ok" id="ck-ok" type="button">Aceptar</button><button class="no" id="ck-no" type="button">Rechazar</button></div></div>
-<script>${SCRIPT}</script>${blog ? '' : accesosJs}</body></html>`;
+<script>${SCRIPT}</script></body></html>`;
 
 const orgRef = { '@id': SITE + '/#organization' };
 const orgLd = () => ({ '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE + '/#organization', name: site.name, url: SITE + '/', logo: SITE + '/logo.png', email: 'oneagencywebsia@gmail.com', telephone: '+34684787701', address: { '@type': 'PostalAddress', addressLocality: 'Santaella', addressRegion: 'Córdoba', postalCode: '14546', addressCountry: 'ES' }, founder: [{ '@type': 'Person', name: site.author.name, url: site.author.url }, { '@type': 'Person', name: 'Telmo Gutiérrez', jobTitle: 'Cofundador' }], sameAs: [...site.author.sameAs.filter((u) => u.includes('linkedin')), 'https://www.instagram.com/one.agency.es'] });
@@ -889,8 +890,6 @@ for (const f of ['sobre-nosotros', 'soluciones-para-instaladores', 'recursos/cal
   t = t.replace(/<header class="hd[^"]*">[\s\S]*?<\/header>(?:\s*<!--mnav-->[\s\S]*?<!--\/mnav-->)?/, () => cabecera(`/${f}/`))
     .replace(/<footer class="ft">[\s\S]*?<\/footer>/, () => footer().slice(0, footer().indexOf('</footer>') + 9))
     .replace(/\n?<style id="menu-css">[\s\S]*?<\/style>/, '')
-    .replace(/\n?<script id="ntv">[\s\S]*?<\/script>/, '')
-    .replace('</body>', () => `${accesosJs}</body>`)
     .replace('@media(max-width:780px){.nav a:not(.btn){display:none}.nav{gap:10px}.hd-in{gap:12px}.brand span.w{display:none}}', '')
     .replace(/\n?<style id="lp-css">[\s\S]*?<\/style>/, '')
     .replace('</head>', () => `<style id="menu-css">${menuCss}${CAB_CSS}</style>${t.includes('class="lp"') ? `<style id="lp-css">${LP_CSS}</style>` : ''}</head>`);
@@ -901,8 +900,7 @@ for (const f of ['sobre-nosotros', 'soluciones-para-instaladores', 'recursos/cal
 for (const f of ['.', 'automatizacion', 'contacto', 'como-trabajamos', 'preguntas-frecuentes', 'sobre-nosotros', 'soluciones-para-instaladores']) {
   const p = path.join(ROOT, f, 'index.html');
   const js = fs.readFileSync(path.join(ROOT, 'tools/scroll.js'), 'utf8');
-  fs.writeFileSync(p, ponEntrada(fs.readFileSync(p, 'utf8').replace(/<script id="sxjs">[\s\S]*?<\/script>/, () => `<script id="sxjs">${js}</script>`)
-    .replace(/<script id="ntv">[\s\S]*?<\/script>/, () => accesosJs)));
+  fs.writeFileSync(p, ponEntrada(fs.readFileSync(p, 'utf8').replace(/<script id="sxjs">[\s\S]*?<\/script>/, () => `<script id="sxjs">${js}</script>`)));
 }
 
 // sitemap
