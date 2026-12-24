@@ -121,8 +121,8 @@
   // reserva en marcha: sus datos se quedan aquí, no van a la IA ni al historial de la conversación
   var res = null, sueltos = {};
   var charla = [], vista = 'chat', ocupado = false, cita = { email: '', token: '' };
-  try { charla = JSON.parse(sessionStorage.getItem('oa-chat') || '[]').slice(-20); } catch (e) {}
-  function guarda() { try { sessionStorage.setItem('oa-chat', JSON.stringify(charla.slice(-20))); } catch (e) {} }
+  try { charla = JSON.parse(sessionStorage.getItem('oa-chat') || '[]').slice(-30); } catch (e) {}
+  function guarda() { try { sessionStorage.setItem('oa-chat', JSON.stringify(charla.slice(-30))); } catch (e) {} }
   function mide(n, extra) { try { if (window.gtag) window.gtag('event', n, extra || {}); } catch (e) {} }
 
   function el(tag, props) {
@@ -235,7 +235,7 @@
       if (res) pintaPaso(); else if (ofrecer) proponReserva();
       else if (texto.indexOf('«Mi cita»') > -1) { cuerpo.appendChild(boton('Abrir mi cita', 'oa-ok oa-cta', function () { verCita(); })); abajo(); }
     };
-    pide('one-agency-chat', { v: 2, mensajes: charla.slice(-12) })
+    pide('one-agency-chat', { v: 2, mensajes: charla.slice(-24) })
       .then(function (j) { fin(j.texto || SIN_RED, j.reservar); }, function () { fin(SIN_RED); });
     mide('chat_pregunta');
   }
