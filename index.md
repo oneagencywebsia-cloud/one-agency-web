@@ -6,8 +6,6 @@ Fuente: https://one-agency.es/
 
 ---
 
-DISPONIBLE Aceptando nuevos proyectos
-
 # Que te elijan a ti. Una sola agencia para todo lo digital Diseño web y posicionamiento en todo internet · Santaella, Córdoba
 
 Creamos tu **web profesional** en semanas y trabajamos tu **posicionamiento** mes a mes, para que quien busca lo que haces llegue hasta ti. También **automatizamos** tareas y creamos chatbots y apps.
@@ -20,20 +18,18 @@ Creamos tu **web profesional** en semanas y trabajamos tu **posicionamiento** me
 
 [![](/media/video/hero-v4.webp)](/media/video/hero-v4-m.mp4)
 
-Descubre cómo
+Animación de ejemplo
 
 ## ¿Te pasa algo de esto?
 
-- [Te buscan en Google y sale tu competenciaPosicionamiento mes a mes **→**](https://one-agency.es/servicios/posicionamiento-web/)
-- [No tienes web, o la que tienes no te trae llamadasWeb profesional en semanas **→**](https://one-agency.es/servicios/webs-para-empresas/)
-- [Te escriben fuera de horario y se van a otroChatbot de WhatsApp **→**](https://one-agency.es/servicios/chatbots-whatsapp/)
-- [Se te van las horas copiando datos a manoAutomatización de tareas **→**](https://one-agency.es/servicios/automatizacion-con-ia/)
+- [No tienes web, o la que tienes no te trae llamadasWeb profesional en semanas](https://one-agency.es/servicios/webs-para-empresas/)
+- [Te buscan en Google y sale tu competenciaPosicionamiento mes a mes](https://one-agency.es/servicios/posicionamiento-web/)
+- [Te escriben fuera de horario y se van a otroChatbot de WhatsApp](https://one-agency.es/servicios/chatbots-whatsapp/)
+- [Se te van las horas copiando datos a manoAutomatización de tareas](https://one-agency.es/servicios/automatizacion-con-ia/)
 
 [Cuéntanos tu caso](#contacto)El diagnóstico es gratuito.
 
 Ahora mismo alguien está buscando lo que tú vendes. Si no te encuentra, elegirá a otro. Haz que te elija a ti.
-
-NUESTRO SERVICIO PRINCIPAL
 
 ## Diseño web que se ve bien y que se encuentra
 
@@ -63,16 +59,12 @@ Lo que hace que te sigan encontrando.
 
 El posicionamiento no es de un día para otro: suele tardar meses y nadie puede garantizar un puesto en Google. Te enseñamos cada mes qué se ha hecho y qué ha cambiado.
 
-CASOS DE ÉXITO
-
 ## Esto no es una maqueta. Ya funciona cada día
 
-Proyectos reales que hemos construido para clientes reales — sin humo, con su marca.
+Casos de éxito: dos proyectos que hemos construido y que siguen en marcha, cada uno con su marca.
 
 **FishZone**
 Córdoba · fishzone.es
-
-Marca + web + SEO
 
 ### De tres aficionados a una marca de pesca que aparece unas 8.000 veces al mes en Google
 
@@ -83,12 +75,10 @@ Móvil, tableta y escritorio
 Buscador de embalses a medida
 SEO técnico y 22 guías
 
-[Ver el caso completo →](https://one-agency.es/casos/marca-y-web-de-pesca-fishzone/)
+[Ver el caso completo](https://one-agency.es/casos/marca-y-web-de-pesca-fishzone/)
 
 **Carrillo Electricidad**
 Santaella, Córdoba
-
-Construcción / Obra
 
 ### Le quitamos el papeleo a una empresa de electricidad
 
@@ -99,9 +89,9 @@ Agente de IA en Telegram
 Notificaciones push reales
 IA que lee facturas y calcula la ganancia
 
-[Ver el caso completo →](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
+[Ver el caso completo](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
 
-[Ver todos los casos de éxito →](https://one-agency.es/casos/)
+[Ver todos los casos de éxito](https://one-agency.es/casos/)
 
 ## Conoce a ONA, nuestra agente especial
 

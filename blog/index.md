@@ -8,7 +8,7 @@ Fuente: https://one-agency.es/blog/
 
 Blog
 
-# Automatización con IA para empresas, explicada sin humo
+# Automatización con IA para empresas, explicada con ejemplos
 
 Guías prácticas para pymes y negocios de toda España: qué automatizar, cómo hacerlo, cuánto cuesta y qué resultados esperar. Escritas por quien construye estos sistemas cada semana.
 

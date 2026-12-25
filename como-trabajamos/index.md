@@ -12,11 +12,9 @@ Fuente: https://one-agency.es/como-trabajamos/
 
 Sabes en todo momento qué toca, qué te cuesta y cuándo está. Sin tecnicismos y sin sorpresas a mitad de camino.
 
-PROCESO
-
 ## Tu web en marcha en 4 pasos
 
-Sin complicaciones. Sin tecnicismos. Nosotros nos encargamos de todo.
+Nosotros nos encargamos de todo, desde la primera llamada hasta publicarla.
 
 [![](/media/video/oficina.webp)](/media/video/oficina-m.mp4)
 

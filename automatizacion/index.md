@@ -14,8 +14,6 @@ Chatbots, tareas repetitivas e informes. Primero que te encuentren; después, qu
 
 [Reservar diagnóstico gratuito](https://one-agency.es/contacto/)
 
-TAMBIÉN HACEMOS
-
 ## Cuando tu web ya trae contactos, automatizamos el resto
 
 Automatización y chatbots para que ningún contacto se quede sin respuesta
@@ -91,37 +89,17 @@ Todo conectado
 Sin duplicados
 Ahorro de tiempo
 
-POTENCIAL DE MEJORA
+## Tu negocio sigue mientras tú atiendes
 
-## Lo que la automatización puede hacer por ti
-
-Estimaciones basadas en datos del sector de automatización empresarial (McKinsey, Zapier State of Business Automation 2024)
+Los mensajes se contestan, las citas se apuntan y los datos se copian solos mientras tú sigues con tu trabajo.
 
 [![](/media/video/panaderia.webp)](/media/video/panaderia-m.mp4)
 
 Vídeo ilustrativo generado con IA
 
-0%
+## Qué hace la IA en tu día a día
 
-reducción de tareas manuales
-
-0%
-
-ahorro en costes operativos
-
-0x
-
-más productividad del equipo
-
-0h
-
-primera automatización sencilla (los proyectos completos, según alcance)
-
-INTELIGENCIA ARTIFICIAL
-
-## Cómo la IA potencia tu negocio
-
-No es magia. Es tecnología bien aplicada. Aquí te explicamos cómo usamos inteligencia artificial e integraciones en tus automatizaciones.
+Lee correos, saca los datos de las facturas y avisa a tiempo. Así la usamos en tus automatizaciones.
 
 [![](/media/video/mensaje-de-noche.webp)](/media/video/mensaje-de-noche-m.mp4)
 
@@ -145,9 +123,7 @@ Un mensaje a las once de la noche: un [asistente de WhatsApp](https://one-agency
 
 **Ejemplo:** Identifica qué clientes van a abandonar. Automáticamente les envía una oferta personalizada.
 
-La IA no reemplaza a tu equipo. **Lo empodera.** Eliminamos lo repetitivo, dejamos lo creativo para humanos.
-
-CON QUÉ TRABAJAMOS
+La IA no sustituye a tu equipo: **le quita las tareas repetidas.**
 
 ## Las herramientas que ponemos a trabajar para ti
 
@@ -165,8 +141,6 @@ Aqui montamos tus flujos: «entra un cliente → se guarda, te avisa y le manda 
 
 ¿Usas otra herramienta que no está aquí (tu ERP, tu TPV, tu CRM…)? **También la integramos.** Si tiene una conexión (API), la conectamos: no te pedimos que cambies de programa, hacemos que lo que ya tienes trabaje junto.
 
-EL CAMBIO
-
 ## Antes vs Después
 
 Esto es lo que cambia cuando automatizas tu negocio.
@@ -175,21 +149,21 @@ Esto es lo que cambia cuando automatizas tu negocio.
 
 Vídeo ilustrativo generado con IA
 
-### ANTES
+### Antes
 
-**Entrada de datos manual** — 3 horas/día en Excel
+**Entrada de datos manual** — Horas cada día pasando datos a Excel
 
 **Errores humanos** — Duplicados, datos incompletos, inconsistencias
 
-**Respuestas lentas** — 24-48h para contestar clientes
+**Respuestas lentas** — El cliente espera hasta el día siguiente o más
 
-**Equipo quemado** — Trabajo repetitivo mata la motivación
+**Equipo quemado** — El trabajo repetitivo cansa a cualquiera
 
 **Informes manuales** — Horas de compilar datos cada semana
 
 **Costes operativos altos** — Pagas más horas de trabajo
 
-### DESPUÉS
+### Después
 
 **Datos automáticos** — Se sincroniza en tiempo real sin intervención
 
@@ -199,12 +173,12 @@ Vídeo ilustrativo generado con IA
 
 **Equipo enfocado** — Tu gente trabaja en estrategia, no en tareas
 
-**Reportes en 1 click** — Dashboards actualizados automáticamente
+**Informes al día** — Sin montarlos a mano
 
-**Costes optimizados** — 30-40% menos en operaciones
+**Costes optimizados** — Menos horas pagadas en tareas repetidas
 
 ### Y si tu negocio necesita más, también lo hacemos
 
-[[![](/media/video/acc-auto.webp)](/media/video/acc-auto.mp4)**Automatización de procesos**Facturas, presupuestos, informes y tareas repetidas hechas solas.*Ver más →*](https://one-agency.es/servicios/automatizacion-con-ia/)[[![](/media/video/acc-chat.webp)](/media/video/acc-chat.mp4)**Chatbots de WhatsApp**Respuesta a tus clientes a cualquier hora, con paso a una persona.*Ver más →*](https://one-agency.es/servicios/chatbots-whatsapp/)[[![](/media/video/acc-app.webp)](/media/video/acc-app.mp4)**Apps para tu equipo**Partes de trabajo desde el móvil, con la marca de tu empresa.*Ver más →*](https://one-agency.es/servicios/apps-para-empresas/)[[![](/media/video/acc-inst.webp)](/media/video/acc-inst.mp4)**Soluciones para instaladores**Web, presupuestos y documentación para empresas de oficios.*Ver más →*](https://one-agency.es/soluciones-para-instaladores/)
+[[![](/media/video/acc-auto.webp)](/media/video/acc-auto.mp4)**Automatización de procesos**Facturas, presupuestos, informes y tareas repetidas hechas solas.*Ver qué hace*](https://one-agency.es/servicios/automatizacion-con-ia/)[[![](/media/video/acc-chat.webp)](/media/video/acc-chat.mp4)**Chatbots de WhatsApp**Respuesta a tus clientes a cualquier hora, con paso a una persona.*Ver qué hace*](https://one-agency.es/servicios/chatbots-whatsapp/)[[![](/media/video/acc-app.webp)](/media/video/acc-app.mp4)**Apps para tu equipo**Partes de trabajo desde el móvil, con la marca de tu empresa.*Ver qué hace*](https://one-agency.es/servicios/apps-para-empresas/)[[![](/media/video/acc-inst.webp)](/media/video/acc-inst.mp4)**Soluciones para instaladores**Web, presupuestos y documentación para empresas de oficios.*Ver qué hace*](https://one-agency.es/soluciones-para-instaladores/)
 
 Vídeos ilustrativos generados con IA.

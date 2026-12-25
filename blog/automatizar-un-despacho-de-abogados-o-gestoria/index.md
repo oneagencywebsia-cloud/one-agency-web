@@ -32,7 +32,7 @@ Se pueden automatizar la recepción de consultas, la petición y el archivo de d
 
 Sí, en las tareas que rodean al expediente: archivar en su carpeta lo que envía el cliente, avisar cuando la documentación está completa, registrar los plazos en un calendario central y rellenar modelos con sus datos. No decide la estrategia ni sustituye la revisión del profesional.
 
-**¿Cuál de estas tareas le quita más horas a tu despacho?** [Cuéntanoslo en un diagnóstico gratuito →](https://one-agency.es/contacto/?sector=Legal+%2F+Consultor%C3%ADa&fuente=automatizar-un-despacho-de-abogados-o-gestoria&utm_source=blog&utm_medium=cta-respuesta&utm_campaign=sectores#contacto) En 30 minutos te proponemos por dónde empezar, sin compromiso.
+**¿Cuál de estas tareas le quita más horas a tu despacho?** [Cuéntanoslo en un diagnóstico gratuito](https://one-agency.es/contacto/?sector=Legal+%2F+Consultor%C3%ADa&fuente=automatizar-un-despacho-de-abogados-o-gestoria&utm_source=blog&utm_medium=cta-respuesta&utm_campaign=sectores#contacto) En 30 minutos te proponemos por dónde empezar, sin compromiso.
 
 ## 1. Recepción y primer filtro de consultas
 

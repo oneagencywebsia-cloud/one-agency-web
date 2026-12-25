@@ -27,7 +27,7 @@ En ese diagnóstico, de 30 minutos, ponemos números a tu caso:
 - Cuántas horas se podrían liberar.
 - Qué costaría el proyecto y en qué plazo se amortizaría.
 
-<p><strong>¿Quieres saber cuánto costaría en tu empresa y si compensa?</strong> <a data-cta="respuesta" href="/contacto/?fuente=cuanto-cuesta-automatizar-una-empresa&amp;utm_source=blog&amp;utm_medium=cta-respuesta&amp;utm_campaign=coste-roi#contacto">Reserva tu diagnóstico gratuito →</a> Sin compromiso.</p>
+<p><strong>¿Quieres saber cuánto costaría en tu empresa y si compensa?</strong> <a data-cta="respuesta" href="/contacto/?fuente=cuanto-cuesta-automatizar-una-empresa&amp;utm_source=blog&amp;utm_medium=cta-respuesta&amp;utm_campaign=coste-roi#contacto">Reserva tu diagnóstico gratuito</a> Sin compromiso.</p>
 
 :::tip En 30 segundos
 El coste de automatizar se compone de una parte de implantación (única) y otra recurrente (herramientas, uso de IA, canales y mantenimiento). Se decide comparándolo con el tiempo y los errores que evitas. Un buen proyecto se plantea con un piloto acotado y un retorno estimado antes de empezar.

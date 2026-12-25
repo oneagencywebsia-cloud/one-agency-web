@@ -32,7 +32,7 @@ En ese diagnóstico, de 30 minutos, ponemos números a tu caso:
 - Cuántas horas se podrían liberar.
 - Qué costaría el proyecto y en qué plazo se amortizaría.
 
-**¿Quieres saber cuánto costaría en tu empresa y si compensa?** [Reserva tu diagnóstico gratuito →](https://one-agency.es/contacto/?fuente=cuanto-cuesta-automatizar-una-empresa&utm_source=blog&utm_medium=cta-respuesta&utm_campaign=coste-roi#contacto) Sin compromiso.
+**¿Quieres saber cuánto costaría en tu empresa y si compensa?** [Reserva tu diagnóstico gratuito](https://one-agency.es/contacto/?fuente=cuanto-cuesta-automatizar-una-empresa&utm_source=blog&utm_medium=cta-respuesta&utm_campaign=coste-roi#contacto) Sin compromiso.
 
 ## De qué se compone el coste
 

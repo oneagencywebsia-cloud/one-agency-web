@@ -27,7 +27,7 @@ Se paga en dos bloques: una implantación puntual, que depende de lo que deba ha
 
 Lo que más cambia el resultado es si solo responde preguntas frecuentes o también agenda citas y actualiza tu CRM, cuántas conversaciones recibes y lo ordenada que esté tu información. En el diagnóstico revisamos tu caso y te decimos qué puede responder solo un asistente de IA y qué debe seguir en manos de tu equipo.
 
-<p><strong>¿Quieres un presupuesto pensado para tus conversaciones reales?</strong> <a data-cta="respuesta" href="/contacto/?fuente=cuanto-cuesta-un-chatbot-de-whatsapp-para-empresas&amp;utm_source=blog&amp;utm_medium=cta-respuesta&amp;utm_campaign=chatbots-whatsapp#contacto">Reserva tu diagnóstico gratuito →</a> Son 30 minutos, sin compromiso.</p>
+<p><strong>¿Quieres un presupuesto pensado para tus conversaciones reales?</strong> <a data-cta="respuesta" href="/contacto/?fuente=cuanto-cuesta-un-chatbot-de-whatsapp-para-empresas&amp;utm_source=blog&amp;utm_medium=cta-respuesta&amp;utm_campaign=chatbots-whatsapp#contacto">Reserva tu diagnóstico gratuito</a> Son 30 minutos, sin compromiso.</p>
 
 ## Las cinco partes del coste
 

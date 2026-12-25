@@ -28,7 +28,7 @@ Sobre todo las tareas repetitivas con reglas claras: registrar y responder conta
 
 El orden correcto depende de cómo trabaja tu empresa. Más abajo tienes el método para decidirlo; si prefieres hacerlo con ayuda, lo vemos juntos con tus tareas delante.
 
-**¿No tienes claro cuál va primero?** [Reserva tu diagnóstico gratuito →](https://one-agency.es/contacto/?fuente=que-procesos-automatizar-primero&utm_source=blog&utm_medium=cta-respuesta&utm_campaign=coste-roi#contacto) En 30 minutos te decimos qué automatizar primero y cuánto tiempo ahorrarías.
+**¿No tienes claro cuál va primero?** [Reserva tu diagnóstico gratuito](https://one-agency.es/contacto/?fuente=que-procesos-automatizar-primero&utm_source=blog&utm_medium=cta-respuesta&utm_campaign=coste-roi#contacto) En 30 minutos te decimos qué automatizar primero y cuánto tiempo ahorrarías.
 
 ## Paso 1: haz un inventario de tareas repetitivas
 

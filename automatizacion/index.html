@@ -4158,6 +4158,50 @@ html body .proceso .steps-grid>.step-card{width:100%!important;max-width:none!im
 html body .proceso .step-card:nth-of-type(even){grid-template-columns:160px minmax(0,1fr);grid-template-areas:"a n" "a t" "a p"}
 }
 </style>
+<style id="limpio">
+/* 06/07/11: nada que parezca un botón si no lo es, ni rótulos en mayúsculas */
+.case-features{display:grid;gap:8px}
+.case-feature,.cta-badges .badge{background:none;border:0;border-radius:0;box-shadow:none;padding:0;color:var(--text2)}
+.case-feature{display:flex;gap:10px;align-items:baseline;text-align:left}
+.case-feature::before{content:"✓";color:var(--orange);font-weight:800}
+.prod-when,.footer-col h3,.comparison-col-title{text-transform:none!important;letter-spacing:0!important}
+/* 04: el subrayado de los títulos parecía un enlace */
+.section-title .gradient-text,#mapa-t .gradient-text{text-decoration:none!important}
+/* 19: sin flechas; lo que se pulsa va subrayado */
+.dolor-s,.otro-card em{text-decoration:underline;text-underline-offset:4px;font-style:normal}
+.mapa li a strong{text-decoration:underline;text-decoration-color:rgba(37,99,235,.35);text-underline-offset:4px}
+/* 13: sin cristal en las tarjetas (además cuesta menos pintar) */
+.glass-card,.ia-card,.step-card{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.glass-card{background:#fff!important}
+/* 09: una tarjeta manda */
+@media(min-width:981px){
+.dolores{grid-template-columns:1.25fr 1fr 1fr}
+.dolores li:first-child{grid-row:span 2}
+.dolores li:last-child{grid-column:span 2}
+}
+@media(min-width:621px) and (max-width:980px){.dolores li:first-child{grid-column:span 2}.dolores li:last-child{grid-column:span 2}}
+.dolor.main{background:#1D4ED8;border-color:#1D4ED8}
+.dolor.main .dolor-ic{background:#fff;color:#1D4ED8}
+.dolor.main .dolor-t,.dolor.main .dolor-s{color:#fff}
+@media(min-width:621px){.dolor.main{justify-content:center}.dolor.main .dolor-t{font-size:1.6rem;line-height:1.22}.dolor.main .dolor-s{margin-top:8px;font-size:1.05rem}}
+/* 05: portada más baja para que se vea que sigue, y un solo botón fuerte */
+.hero{min-height:auto;padding-top:96px;padding-bottom:6px}
+.hero .hero-subtitle{margin-bottom:20px}
+.hero .hero-ctas{margin-bottom:0}
+.hero .hero-points{margin-top:14px!important}
+.social-proof{padding-top:16px}
+.hero-ej{align-self:stretch}
+.hero-visual{flex-direction:column}
+.hero-visual .hm{width:100%}
+@media(min-width:901px) and (max-height:860px){.hero .hero-title{font-size:2.85rem}.hero .hero-tagline{font-size:1.4rem;margin-top:12px}}
+@media(max-width:900px){.hero{padding-top:100px;padding-bottom:16px}.social-proof{padding-top:20px}
+/* en móvil, primero el titular y el botón; la animación justo debajo */
+.hero .hero-content{order:0}.hero .hero-visual{order:1;margin-top:0}}
+.navbar:not(.scrolled) #nav-cta.btn-primary{background:transparent!important;color:#1D4ED8!important;border:1.5px solid rgba(37,99,235,.4);box-shadow:none!important;animation:none!important}
+.hero-ej{margin:8px 0 0;text-align:center;font-size:.8rem;color:var(--text3)}
+/* el botón flotante nunca tapa el aviso de cookies */
+body.banner-visible #diag-float{bottom:calc(var(--banner-h,100px) + 1rem + env(safe-area-inset-bottom,0px))!important}
+</style>
 </head>
 
 <body><style id="nt-css">#nt{position:fixed;inset:0;z-index:100020;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;--tapa:#151d38;background:var(--tapa);
@@ -4366,7 +4410,6 @@ addEventListener('hashchange',suelta);
     <div class="section-container">
       <div class="split">
       <div class="section-header reveal">
-        <span class="section-tag">TAMBIÉN HACEMOS</span>
         <h2 class="section-title">Cuando tu web ya trae contactos, <span class="gradient-text">automatizamos el resto</span></h2>
         <p class="section-subtitle">Automatización y chatbots para que ningún contacto se quede sin respuesta
           y tu equipo pierda menos tiempo en tareas repetidas.</p>
@@ -4515,45 +4558,10 @@ addEventListener('hashchange',suelta);
     <div class="section-container">
       <div class="split split-flip">
       <div class="section-header reveal">
-        <span class="section-tag">POTENCIAL DE MEJORA</span>
-        <h2 class="section-title">Lo que la automatización <span class="gradient-text">puede hacer por ti</span></h2>
-        <p class="section-subtitle" style="margin-top:8px;font-size:0.85rem;color:var(--text4)">Estimaciones basadas en datos del sector de automatización empresarial (McKinsey, Zapier State of Business Automation 2024)</p>
+        <h2 class="section-title">Tu negocio sigue <span class="gradient-text">mientras tú atiendes</span></h2>
+        <p class="section-subtitle">Los mensajes se contestan, las citas se apuntan y los datos se copian solos mientras tú sigues con tu trabajo.</p>
       </div>
       <figure class="split-media reveal"><video data-auto muted loop playsinline preload="auto" width="1280" height="704" poster="/media/video/panaderia.webp" aria-label="Panadera atendiendo su horno mientras el negocio sigue funcionando"><source src="/media/video/panaderia-m.mp4" type="video/mp4" media="(max-width: 700px)"><source src="/media/video/panaderia.mp4" type="video/mp4"></video><figcaption>Vídeo ilustrativo generado con IA</figcaption></figure>
-      </div>
-      <div class="results-grid">
-        <div class="result-card glass-card reveal">
-          <div class="result-icon" aria-hidden="true"></div>
-          <div class="result-num"><span class="counter" data-target="80" aria-live="polite" aria-label="80 por ciento">0</span>%</div>
-          <div class="result-label">reducción de tareas manuales</div>
-          <div class="result-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="80%">
-            <div class="result-bar-fill" style="width:80%"></div>
-          </div>
-        </div>
-        <div class="result-card glass-card reveal reveal-delay-1">
-          <div class="result-icon" aria-hidden="true"></div>
-          <div class="result-num"><span class="counter" data-target="40" aria-live="polite" aria-label="40 por ciento">0</span>%</div>
-          <div class="result-label">ahorro en costes operativos</div>
-          <div class="result-bar" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" aria-label="40%">
-            <div class="result-bar-fill" style="width:40%"></div>
-          </div>
-        </div>
-        <div class="result-card glass-card reveal reveal-delay-2">
-          <div class="result-icon" aria-hidden="true"></div>
-          <div class="result-num"><span class="counter" data-target="3" aria-live="polite" aria-label="3 veces más">0</span>x</div>
-          <div class="result-label">más productividad del equipo</div>
-          <div class="result-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="75%">
-            <div class="result-bar-fill" style="width:75%"></div>
-          </div>
-        </div>
-        <div class="result-card glass-card reveal reveal-delay-3">
-          <div class="result-icon" aria-hidden="true"></div>
-          <div class="result-num"><span class="counter" data-target="72" aria-live="polite" aria-label="72 horas">0</span>h</div>
-          <div class="result-label">primera automatización sencilla (los proyectos completos, según alcance)</div>
-          <div class="result-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="60%">
-            <div class="result-bar-fill" style="width:60%"></div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -4561,9 +4569,8 @@ addEventListener('hashchange',suelta);
     <div class="section-container">
       <div class="split">
       <div class="section-header reveal">
-        <span class="section-tag">INTELIGENCIA ARTIFICIAL</span>
-        <h2 class="section-title">Cómo la IA <span class="gradient-text">potencia tu negocio</span></h2>
-        <p class="section-subtitle">No es magia. Es tecnología bien aplicada. Aquí te explicamos cómo usamos inteligencia artificial e integraciones en tus automatizaciones.</p>
+        <h2 class="section-title">Qué hace la IA <span class="gradient-text">en tu día a día</span></h2>
+        <p class="section-subtitle">Lee correos, saca los datos de las facturas y avisa a tiempo. Así la usamos en tus automatizaciones.</p>
       </div>
       <figure class="split-media reveal"><video id="v-noche" data-auto muted loop playsinline preload="auto" width="1280" height="704" poster="/media/video/mensaje-de-noche.webp" aria-label="Un móvil recibe un mensaje en el mostrador de una clínica cerrada por la noche: el momento en que un asistente de WhatsApp puede responder por ti."><source src="/media/video/mensaje-de-noche-m.mp4" type="video/mp4" media="(max-width: 700px)"><source src="/media/video/mensaje-de-noche.mp4" type="video/mp4"></video><figcaption>Un mensaje a las once de la noche: un <a href="/servicios/chatbots-whatsapp/">asistente de WhatsApp</a> puede contestarlo. Vídeo generado con IA.</figcaption></figure>
       </div>
@@ -4586,14 +4593,13 @@ addEventListener('hashchange',suelta);
         </div>
       </div>
       <div class="ia-bottom-banner">
-        <p>La IA no reemplaza a tu equipo. <strong>Lo empodera.</strong> Eliminamos lo repetitivo, dejamos lo creativo para humanos.</p>
+        <p>La IA no sustituye a tu equipo: <strong>le quita las tareas repetidas.</strong></p>
       </div>
     </div>
   </section>
   <section class="tools-section" id="herramientas" aria-label="Herramientas que usamos para automatizar tu negocio">
     <div class="section-container">
       <div class="section-header reveal">
-        <span class="section-tag">CON QUÉ TRABAJAMOS</span>
         <h2 class="section-title">Las herramientas que ponemos <span class="gradient-text">a trabajar para ti</span></h2>
         <p class="section-subtitle">No necesitas saber qué es cada una: nosotros las montamos, las conectamos y las mantenemos. Toca cualquiera para ver, sin tecnicismos, qué hace y qué ganas tú con ella.</p>
       </div>
@@ -4751,7 +4757,6 @@ addEventListener('hashchange',suelta);
     <div class="section-container">
       <div class="split split-flip">
       <div class="section-header reveal">
-        <span class="section-tag">EL CAMBIO</span>
         <h2 class="section-title">Antes vs <span class="gradient-text">Después</span></h2>
         <p class="section-subtitle">Esto es lo que cambia cuando automatizas tu negocio.</p>
       </div>
@@ -4760,19 +4765,19 @@ addEventListener('hashchange',suelta);
       <div class="comparison-grid">
         <!-- ANTES -->
         <div class="reveal">
-          <h3 class="comparison-col-title comparison-col-title-before">ANTES</h3>
+          <h3 class="comparison-col-title comparison-col-title-before">Antes</h3>
           <div class="comparison-list">
             <div class="comparison-item comparison-item-before">
-              <p><strong>Entrada de datos manual</strong> — 3 horas/día en Excel</p>
+              <p><strong>Entrada de datos manual</strong> — Horas cada día pasando datos a Excel</p>
             </div>
             <div class="comparison-item comparison-item-before">
               <p><strong>Errores humanos</strong> — Duplicados, datos incompletos, inconsistencias</p>
             </div>
             <div class="comparison-item comparison-item-before">
-              <p><strong>Respuestas lentas</strong> — 24-48h para contestar clientes</p>
+              <p><strong>Respuestas lentas</strong> — El cliente espera hasta el día siguiente o más</p>
             </div>
             <div class="comparison-item comparison-item-before">
-              <p><strong>Equipo quemado</strong> — Trabajo repetitivo mata la motivación</p>
+              <p><strong>Equipo quemado</strong> — El trabajo repetitivo cansa a cualquiera</p>
             </div>
             <div class="comparison-item comparison-item-before">
               <p><strong>Informes manuales</strong> — Horas de compilar datos cada semana</p>
@@ -4785,7 +4790,7 @@ addEventListener('hashchange',suelta);
 
         <!-- DESPUÉS -->
         <div class="reveal reveal-delay-1">
-          <h3 class="comparison-col-title comparison-col-title-after">DESPUÉS</h3>
+          <h3 class="comparison-col-title comparison-col-title-after">Después</h3>
           <div class="comparison-list">
             <div class="comparison-item comparison-item-after">
               <p><strong>Datos automáticos</strong> — Se sincroniza en tiempo real sin intervención</p>
@@ -4800,10 +4805,10 @@ addEventListener('hashchange',suelta);
               <p><strong>Equipo enfocado</strong> — Tu gente trabaja en estrategia, no en tareas</p>
             </div>
             <div class="comparison-item comparison-item-after">
-              <p><strong>Reportes en 1 click</strong> — Dashboards actualizados automáticamente</p>
+              <p><strong>Informes al día</strong> — Sin montarlos a mano</p>
             </div>
             <div class="comparison-item comparison-item-after">
-              <p><strong>Costes optimizados</strong> — 30-40% menos en operaciones</p>
+              <p><strong>Costes optimizados</strong> — Menos horas pagadas en tareas repetidas</p>
             </div>
           </div>
         </div>
@@ -4815,7 +4820,7 @@ addEventListener('hashchange',suelta);
       <div class="otros reveal">
         <style>.otros{margin-top:64px}.otros h3{text-align:center;font-size:1.45rem;margin-bottom:22px}.otros-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.otro-card{display:flex;flex-direction:column;gap:8px;padding:22px 20px;text-decoration:none;color:var(--text)}.otro-card span{color:var(--text3);font-size:.94rem;flex:1}.otro-card em{font-style:normal;font-weight:700;color:#1d4ed8;font-size:.9rem}.otro-card:hover{border-color:#3B82F6}@media(max-width:900px){.otros-grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.otros-grid{grid-template-columns:1fr}}</style>
         <h3>Y si tu negocio necesita más, también lo hacemos</h3>
-        <div class="otros-grid"><a class="otro-card glass-card" href="/servicios/automatizacion-con-ia/"><video data-auto muted loop playsinline preload="auto" width="560" height="308" poster="/media/video/acc-auto.webp" aria-hidden="true"><source src="/media/video/acc-auto.mp4" type="video/mp4"></video><strong>Automatización de procesos</strong><span>Facturas, presupuestos, informes y tareas repetidas hechas solas.</span><em>Ver más →</em></a><a class="otro-card glass-card" href="/servicios/chatbots-whatsapp/"><video data-auto muted loop playsinline preload="auto" width="560" height="308" poster="/media/video/acc-chat.webp" aria-hidden="true"><source src="/media/video/acc-chat.mp4" type="video/mp4"></video><strong>Chatbots de WhatsApp</strong><span>Respuesta a tus clientes a cualquier hora, con paso a una persona.</span><em>Ver más →</em></a><a class="otro-card glass-card" href="/servicios/apps-para-empresas/"><video data-auto muted loop playsinline preload="auto" width="560" height="308" poster="/media/video/acc-app.webp" aria-hidden="true"><source src="/media/video/acc-app.mp4" type="video/mp4"></video><strong>Apps para tu equipo</strong><span>Partes de trabajo desde el móvil, con la marca de tu empresa.</span><em>Ver más →</em></a><a class="otro-card glass-card" href="/soluciones-para-instaladores/"><video data-auto muted loop playsinline preload="auto" width="560" height="308" poster="/media/video/acc-inst.webp" aria-hidden="true"><source src="/media/video/acc-inst.mp4" type="video/mp4"></video><strong>Soluciones para instaladores</strong><span>Web, presupuestos y documentación para empresas de oficios.</span><em>Ver más →</em></a></div><p class="acc-nota">Vídeos ilustrativos generados con IA.</p>
+        <div class="otros-grid"><a class="otro-card glass-card" href="/servicios/automatizacion-con-ia/"><video data-auto muted loop playsinline preload="auto" width="560" height="308" poster="/media/video/acc-auto.webp" aria-hidden="true"><source src="/media/video/acc-auto.mp4" type="video/mp4"></video><strong>Automatización de procesos</strong><span>Facturas, presupuestos, informes y tareas repetidas hechas solas.</span><em>Ver qué hace</em></a><a class="otro-card glass-card" href="/servicios/chatbots-whatsapp/"><video data-auto muted loop playsinline preload="auto" width="560" height="308" poster="/media/video/acc-chat.webp" aria-hidden="true"><source src="/media/video/acc-chat.mp4" type="video/mp4"></video><strong>Chatbots de WhatsApp</strong><span>Respuesta a tus clientes a cualquier hora, con paso a una persona.</span><em>Ver qué hace</em></a><a class="otro-card glass-card" href="/servicios/apps-para-empresas/"><video data-auto muted loop playsinline preload="auto" width="560" height="308" poster="/media/video/acc-app.webp" aria-hidden="true"><source src="/media/video/acc-app.mp4" type="video/mp4"></video><strong>Apps para tu equipo</strong><span>Partes de trabajo desde el móvil, con la marca de tu empresa.</span><em>Ver qué hace</em></a><a class="otro-card glass-card" href="/soluciones-para-instaladores/"><video data-auto muted loop playsinline preload="auto" width="560" height="308" poster="/media/video/acc-inst.webp" aria-hidden="true"><source src="/media/video/acc-inst.mp4" type="video/mp4"></video><strong>Soluciones para instaladores</strong><span>Web, presupuestos y documentación para empresas de oficios.</span><em>Ver qué hace</em></a></div><p class="acc-nota">Vídeos ilustrativos generados con IA.</p>
       </div>
     </div>
   </section>
@@ -4826,7 +4831,7 @@ addEventListener('hashchange',suelta);
         <a href="/" class="nav-logo">
           <img width="48" height="48" loading="lazy" decoding="async" src="/logo.png" alt="O.N.E Agency Logo" class="logo-img logo-img-footer" />
         </a>
-        <p class="footer-tagline">Automatización con IA para empresas que quieren crecer sin fricción.</p>
+        <p class="footer-tagline">Diseño web, posicionamiento y automatización desde Santaella, Córdoba.</p>
         <div class="footer-socials">
           <a href="https://www.linkedin.com/in/angelcarrillo-ia/" target="_blank" rel="noopener noreferrer" class="social-link social-link-in" aria-label="LinkedIn">in</a>
           <a href="https://www.instagram.com/one.agency.es" target="_blank" rel="noopener noreferrer" class="social-link social-link-ig" aria-label="Instagram">ig</a>
@@ -4862,7 +4867,6 @@ addEventListener('hashchange',suelta);
         <h3>Contacto</h3>
         <address><a href="mailto:oneagencywebsia@gmail.com">oneagencywebsia@gmail.com</a></address>
         <a href="/contacto/">Diagnóstico gratuito</a>
-        <span class="footer-badge"><i class="live-dot" aria-hidden="true"></i>Disponible ahora</span>
       </div>
     </div>
     <div class="footer-bottom">
@@ -5653,6 +5657,13 @@ if (window.innerWidth > 900) {
   window.addEventListener('load', function(){
     var diagFloat = document.getElementById('diag-float');
     if (diagFloat) { diagFloat.style.display = 'flex'; diagFloat.style.animation = 'wa-pop-in 0.6s cubic-bezier(0.34,1.4,0.64,1) both'; }
+    // con la portada o el formulario a la vista ya hay un botón: el flotante sobra
+    var formu = document.getElementById('contact-form'), cab = document.querySelector('main section, section.hero, section'), tapa = {};
+    if (diagFloat && 'IntersectionObserver' in window) {
+      var mira = function(el, k, min){ if (!el) return; tapa[k] = true; new IntersectionObserver(function(es){ tapa[k] = es[es.length-1].intersectionRatio > min; diagFloat.style.visibility = (tapa.c || tapa.f) ? 'hidden' : 'visible'; }, { threshold: [0, .2, .35] }).observe(el); };
+      diagFloat.style.visibility = 'hidden';
+      mira(cab, 'c', .2); mira(formu, 'f', 0);
+    }
   });
 </script>
 

@@ -7,8 +7,6 @@
 
 <!-- https://one-agency.es/ -->
 
-DISPONIBLE Aceptando nuevos proyectos
-
 # Que te elijan a ti. Una sola agencia para todo lo digital Diseño web y posicionamiento en todo internet · Santaella, Córdoba
 
 Creamos tu **web profesional** en semanas y trabajamos tu **posicionamiento** mes a mes, para que quien busca lo que haces llegue hasta ti. También **automatizamos** tareas y creamos chatbots y apps.
@@ -21,20 +19,18 @@ Creamos tu **web profesional** en semanas y trabajamos tu **posicionamiento** me
 
 [![](/media/video/hero-v4.webp)](/media/video/hero-v4-m.mp4)
 
-Descubre cómo
+Animación de ejemplo
 
 ## ¿Te pasa algo de esto?
 
-- [Te buscan en Google y sale tu competenciaPosicionamiento mes a mes **→**](https://one-agency.es/servicios/posicionamiento-web/)
-- [No tienes web, o la que tienes no te trae llamadasWeb profesional en semanas **→**](https://one-agency.es/servicios/webs-para-empresas/)
-- [Te escriben fuera de horario y se van a otroChatbot de WhatsApp **→**](https://one-agency.es/servicios/chatbots-whatsapp/)
-- [Se te van las horas copiando datos a manoAutomatización de tareas **→**](https://one-agency.es/servicios/automatizacion-con-ia/)
+- [No tienes web, o la que tienes no te trae llamadasWeb profesional en semanas](https://one-agency.es/servicios/webs-para-empresas/)
+- [Te buscan en Google y sale tu competenciaPosicionamiento mes a mes](https://one-agency.es/servicios/posicionamiento-web/)
+- [Te escriben fuera de horario y se van a otroChatbot de WhatsApp](https://one-agency.es/servicios/chatbots-whatsapp/)
+- [Se te van las horas copiando datos a manoAutomatización de tareas](https://one-agency.es/servicios/automatizacion-con-ia/)
 
 [Cuéntanos tu caso](#contacto)El diagnóstico es gratuito.
 
 Ahora mismo alguien está buscando lo que tú vendes. Si no te encuentra, elegirá a otro. Haz que te elija a ti.
-
-NUESTRO SERVICIO PRINCIPAL
 
 ## Diseño web que se ve bien y que se encuentra
 
@@ -64,16 +60,12 @@ Lo que hace que te sigan encontrando.
 
 El posicionamiento no es de un día para otro: suele tardar meses y nadie puede garantizar un puesto en Google. Te enseñamos cada mes qué se ha hecho y qué ha cambiado.
 
-CASOS DE ÉXITO
-
 ## Esto no es una maqueta. Ya funciona cada día
 
-Proyectos reales que hemos construido para clientes reales — sin humo, con su marca.
+Casos de éxito: dos proyectos que hemos construido y que siguen en marcha, cada uno con su marca.
 
 **FishZone**
 Córdoba · fishzone.es
-
-Marca + web + SEO
 
 ### De tres aficionados a una marca de pesca que aparece unas 8.000 veces al mes en Google
 
@@ -84,12 +76,10 @@ Móvil, tableta y escritorio
 Buscador de embalses a medida
 SEO técnico y 22 guías
 
-[Ver el caso completo →](https://one-agency.es/casos/marca-y-web-de-pesca-fishzone/)
+[Ver el caso completo](https://one-agency.es/casos/marca-y-web-de-pesca-fishzone/)
 
 **Carrillo Electricidad**
 Santaella, Córdoba
-
-Construcción / Obra
 
 ### Le quitamos el papeleo a una empresa de electricidad
 
@@ -100,9 +90,9 @@ Agente de IA en Telegram
 Notificaciones push reales
 IA que lee facturas y calcula la ganancia
 
-[Ver el caso completo →](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
+[Ver el caso completo](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
 
-[Ver todos los casos de éxito →](https://one-agency.es/casos/)
+[Ver todos los casos de éxito](https://one-agency.es/casos/)
 
 ## Conoce a ONA, nuestra agente especial
 
@@ -815,8 +805,6 @@ Chatbots, tareas repetitivas e informes. Primero que te encuentren; después, qu
 
 [Reservar diagnóstico gratuito](https://one-agency.es/contacto/)
 
-TAMBIÉN HACEMOS
-
 ## Cuando tu web ya trae contactos, automatizamos el resto
 
 Automatización y chatbots para que ningún contacto se quede sin respuesta
@@ -892,37 +880,17 @@ Todo conectado
 Sin duplicados
 Ahorro de tiempo
 
-POTENCIAL DE MEJORA
+## Tu negocio sigue mientras tú atiendes
 
-## Lo que la automatización puede hacer por ti
-
-Estimaciones basadas en datos del sector de automatización empresarial (McKinsey, Zapier State of Business Automation 2024)
+Los mensajes se contestan, las citas se apuntan y los datos se copian solos mientras tú sigues con tu trabajo.
 
 [![](/media/video/panaderia.webp)](/media/video/panaderia-m.mp4)
 
 Vídeo ilustrativo generado con IA
 
-0%
+## Qué hace la IA en tu día a día
 
-reducción de tareas manuales
-
-0%
-
-ahorro en costes operativos
-
-0x
-
-más productividad del equipo
-
-0h
-
-primera automatización sencilla (los proyectos completos, según alcance)
-
-INTELIGENCIA ARTIFICIAL
-
-## Cómo la IA potencia tu negocio
-
-No es magia. Es tecnología bien aplicada. Aquí te explicamos cómo usamos inteligencia artificial e integraciones en tus automatizaciones.
+Lee correos, saca los datos de las facturas y avisa a tiempo. Así la usamos en tus automatizaciones.
 
 [![](/media/video/mensaje-de-noche.webp)](/media/video/mensaje-de-noche-m.mp4)
 
@@ -946,9 +914,7 @@ Un mensaje a las once de la noche: un [asistente de WhatsApp](https://one-agency
 
 **Ejemplo:** Identifica qué clientes van a abandonar. Automáticamente les envía una oferta personalizada.
 
-La IA no reemplaza a tu equipo. **Lo empodera.** Eliminamos lo repetitivo, dejamos lo creativo para humanos.
-
-CON QUÉ TRABAJAMOS
+La IA no sustituye a tu equipo: **le quita las tareas repetidas.**
 
 ## Las herramientas que ponemos a trabajar para ti
 
@@ -966,8 +932,6 @@ Aqui montamos tus flujos: «entra un cliente → se guarda, te avisa y le manda 
 
 ¿Usas otra herramienta que no está aquí (tu ERP, tu TPV, tu CRM…)? **También la integramos.** Si tiene una conexión (API), la conectamos: no te pedimos que cambies de programa, hacemos que lo que ya tienes trabaje junto.
 
-EL CAMBIO
-
 ## Antes vs Después
 
 Esto es lo que cambia cuando automatizas tu negocio.
@@ -976,21 +940,21 @@ Esto es lo que cambia cuando automatizas tu negocio.
 
 Vídeo ilustrativo generado con IA
 
-### ANTES
+### Antes
 
-**Entrada de datos manual** — 3 horas/día en Excel
+**Entrada de datos manual** — Horas cada día pasando datos a Excel
 
 **Errores humanos** — Duplicados, datos incompletos, inconsistencias
 
-**Respuestas lentas** — 24-48h para contestar clientes
+**Respuestas lentas** — El cliente espera hasta el día siguiente o más
 
-**Equipo quemado** — Trabajo repetitivo mata la motivación
+**Equipo quemado** — El trabajo repetitivo cansa a cualquiera
 
 **Informes manuales** — Horas de compilar datos cada semana
 
 **Costes operativos altos** — Pagas más horas de trabajo
 
-### DESPUÉS
+### Después
 
 **Datos automáticos** — Se sincroniza en tiempo real sin intervención
 
@@ -1000,13 +964,13 @@ Vídeo ilustrativo generado con IA
 
 **Equipo enfocado** — Tu gente trabaja en estrategia, no en tareas
 
-**Reportes en 1 click** — Dashboards actualizados automáticamente
+**Informes al día** — Sin montarlos a mano
 
-**Costes optimizados** — 30-40% menos en operaciones
+**Costes optimizados** — Menos horas pagadas en tareas repetidas
 
 ### Y si tu negocio necesita más, también lo hacemos
 
-[[![](/media/video/acc-auto.webp)](/media/video/acc-auto.mp4)**Automatización de procesos**Facturas, presupuestos, informes y tareas repetidas hechas solas.*Ver más →*](https://one-agency.es/servicios/automatizacion-con-ia/)[[![](/media/video/acc-chat.webp)](/media/video/acc-chat.mp4)**Chatbots de WhatsApp**Respuesta a tus clientes a cualquier hora, con paso a una persona.*Ver más →*](https://one-agency.es/servicios/chatbots-whatsapp/)[[![](/media/video/acc-app.webp)](/media/video/acc-app.mp4)**Apps para tu equipo**Partes de trabajo desde el móvil, con la marca de tu empresa.*Ver más →*](https://one-agency.es/servicios/apps-para-empresas/)[[![](/media/video/acc-inst.webp)](/media/video/acc-inst.mp4)**Soluciones para instaladores**Web, presupuestos y documentación para empresas de oficios.*Ver más →*](https://one-agency.es/soluciones-para-instaladores/)
+[[![](/media/video/acc-auto.webp)](/media/video/acc-auto.mp4)**Automatización de procesos**Facturas, presupuestos, informes y tareas repetidas hechas solas.*Ver qué hace*](https://one-agency.es/servicios/automatizacion-con-ia/)[[![](/media/video/acc-chat.webp)](/media/video/acc-chat.mp4)**Chatbots de WhatsApp**Respuesta a tus clientes a cualquier hora, con paso a una persona.*Ver qué hace*](https://one-agency.es/servicios/chatbots-whatsapp/)[[![](/media/video/acc-app.webp)](/media/video/acc-app.mp4)**Apps para tu equipo**Partes de trabajo desde el móvil, con la marca de tu empresa.*Ver qué hace*](https://one-agency.es/servicios/apps-para-empresas/)[[![](/media/video/acc-inst.webp)](/media/video/acc-inst.mp4)**Soluciones para instaladores**Web, presupuestos y documentación para empresas de oficios.*Ver qué hace*](https://one-agency.es/soluciones-para-instaladores/)
 
 Vídeos ilustrativos generados con IA.
 
@@ -2192,7 +2156,7 @@ Se pueden automatizar la recepción de consultas, la petición y el archivo de d
 
 Sí, en las tareas que rodean al expediente: archivar en su carpeta lo que envía el cliente, avisar cuando la documentación está completa, registrar los plazos en un calendario central y rellenar modelos con sus datos. No decide la estrategia ni sustituye la revisión del profesional.
 
-**¿Cuál de estas tareas le quita más horas a tu despacho?** [Cuéntanoslo en un diagnóstico gratuito →](https://one-agency.es/contacto/?sector=Legal+%2F+Consultor%C3%ADa&fuente=automatizar-un-despacho-de-abogados-o-gestoria&utm_source=blog&utm_medium=cta-respuesta&utm_campaign=sectores#contacto) En 30 minutos te proponemos por dónde empezar, sin compromiso.
+**¿Cuál de estas tareas le quita más horas a tu despacho?** [Cuéntanoslo en un diagnóstico gratuito](https://one-agency.es/contacto/?sector=Legal+%2F+Consultor%C3%ADa&fuente=automatizar-un-despacho-de-abogados-o-gestoria&utm_source=blog&utm_medium=cta-respuesta&utm_campaign=sectores#contacto) En 30 minutos te proponemos por dónde empezar, sin compromiso.
 
 ## 1. Recepción y primer filtro de consultas
 
@@ -3909,7 +3873,7 @@ En ese diagnóstico, de 30 minutos, ponemos números a tu caso:
 - Cuántas horas se podrían liberar.
 - Qué costaría el proyecto y en qué plazo se amortizaría.
 
-**¿Quieres saber cuánto costaría en tu empresa y si compensa?** [Reserva tu diagnóstico gratuito →](https://one-agency.es/contacto/?fuente=cuanto-cuesta-automatizar-una-empresa&utm_source=blog&utm_medium=cta-respuesta&utm_campaign=coste-roi#contacto) Sin compromiso.
+**¿Quieres saber cuánto costaría en tu empresa y si compensa?** [Reserva tu diagnóstico gratuito](https://one-agency.es/contacto/?fuente=cuanto-cuesta-automatizar-una-empresa&utm_source=blog&utm_medium=cta-respuesta&utm_campaign=coste-roi#contacto) Sin compromiso.
 
 ## De qué se compone el coste
 
@@ -4061,7 +4025,7 @@ Se paga en dos bloques: una implantación puntual, que depende de lo que deba ha
 
 Lo que más cambia el resultado es si solo responde preguntas frecuentes o también agenda citas y actualiza tu CRM, cuántas conversaciones recibes y lo ordenada que esté tu información. En el diagnóstico revisamos tu caso y te decimos qué puede responder solo un asistente de IA y qué debe seguir en manos de tu equipo.
 
-**¿Quieres un presupuesto pensado para tus conversaciones reales?** [Reserva tu diagnóstico gratuito →](https://one-agency.es/contacto/?fuente=cuanto-cuesta-un-chatbot-de-whatsapp-para-empresas&utm_source=blog&utm_medium=cta-respuesta&utm_campaign=chatbots-whatsapp#contacto) Son 30 minutos, sin compromiso.
+**¿Quieres un presupuesto pensado para tus conversaciones reales?** [Reserva tu diagnóstico gratuito](https://one-agency.es/contacto/?fuente=cuanto-cuesta-un-chatbot-de-whatsapp-para-empresas&utm_source=blog&utm_medium=cta-respuesta&utm_campaign=chatbots-whatsapp#contacto) Son 30 minutos, sin compromiso.
 
 ## Las cinco partes del coste
 
@@ -4400,7 +4364,7 @@ Usar ChatGPT y agentes de IA en una empresa exige criterio: qué datos compartir
 
 Blog
 
-# Automatización con IA para empresas, explicada sin humo
+# Automatización con IA para empresas, explicada con ejemplos
 
 Guías prácticas para pymes y negocios de toda España: qué automatizar, cómo hacerlo, cuánto cuesta y qué resultados esperar. Escritas por quien construye estos sistemas cada semana.
 
@@ -4809,7 +4773,7 @@ Sobre todo las tareas repetitivas con reglas claras: registrar y responder conta
 
 El orden correcto depende de cómo trabaja tu empresa. Más abajo tienes el método para decidirlo; si prefieres hacerlo con ayuda, lo vemos juntos con tus tareas delante.
 
-**¿No tienes claro cuál va primero?** [Reserva tu diagnóstico gratuito →](https://one-agency.es/contacto/?fuente=que-procesos-automatizar-primero&utm_source=blog&utm_medium=cta-respuesta&utm_campaign=coste-roi#contacto) En 30 minutos te decimos qué automatizar primero y cuánto tiempo ahorrarías.
+**¿No tienes claro cuál va primero?** [Reserva tu diagnóstico gratuito](https://one-agency.es/contacto/?fuente=que-procesos-automatizar-primero&utm_source=blog&utm_medium=cta-respuesta&utm_campaign=coste-roi#contacto) En 30 minutos te decimos qué automatizar primero y cuánto tiempo ahorrarías.
 
 ## Paso 1: haz un inventario de tareas repetitivas
 
@@ -5105,11 +5069,9 @@ El punto de partida, lo que construimos y por qué lo hicimos así. También lo 
 
 Sabes en todo momento qué toca, qué te cuesta y cuándo está. Sin tecnicismos y sin sorpresas a mitad de camino.
 
-PROCESO
-
 ## Tu web en marcha en 4 pasos
 
-Sin complicaciones. Sin tecnicismos. Nosotros nos encargamos de todo.
+Nosotros nos encargamos de todo, desde la primera llamada hasta publicarla.
 
 [![](/media/video/oficina.webp)](/media/video/oficina-m.mp4)
 
