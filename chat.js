@@ -162,20 +162,50 @@
   }
 
   /* ── conversación ── */
-  function lista() {
+  function lista(sinReservar) {
     var caja = el('div', { 'class': 'oa-lista' });
     FAQ.forEach(function (p) {
-      caja.appendChild(boton(p[0], 'oa-op', function () { anota('u', p[0]); anota('a', p[1]); if (res) return pintaPaso(); if (/cuesta|diagnóstico/.test(p[0])) proponReserva(); masPreguntas(); }));
+      caja.appendChild(boton(p[0], 'oa-op', function () { if (ocupado) return; anota('u', p[0]); contesta(p[1], /cuesta|diagnóstico/.test(p[0])); }));
     });
-    caja.appendChild(boton(RESERVAR, 'oa-op oa-reservar', function () { empezar(); }));
+    if (!sinReservar) caja.appendChild(boton(RESERVAR, 'oa-op oa-reservar', function () { empezar(); }));
     caja.appendChild(boton('Ver, cambiar o cancelar mi cita', 'oa-op', function () { verCita(); }));
     caja.appendChild(enlace('Hablar por WhatsApp', 'oa-op', WA, true));
     return caja;
   }
+  // las preguntas frecuentes se quedan siempre debajo de la última respuesta
   function masPreguntas() {
-    var b = boton('Ver las preguntas frecuentes', 'oa-op', function () { b.remove(); cuerpo.appendChild(lista()); abajo(); });
-    cuerpo.appendChild(b);
-    abajo();
+    cuerpo.appendChild(lista(!!cuerpo.querySelector('.oa-cta')));
+    enfoca();
+  }
+  // la última pregunta queda arriba: se lee la respuesta sin que la lista la empuje fuera
+  function enfoca() {
+    var mias = cuerpo.querySelectorAll('.oa-m.yo'), m = mias[mias.length - 1];
+    if (m) cuerpo.scrollTop = m.offsetTop - cuerpo.offsetTop - 8; else cuerpo.scrollTop = 0;
+  }
+  // «pensando…» un momento antes de cada mensaje: una respuesta instantánea se siente rara
+  function escribiendo() {
+    var pensando = orbe(); pensando.className += ' oa-piensa';
+    var n = el('div', { 'class': 'oa-m oa-escribe' }, pensando, el('span', { texto: NOMBRE + ' está pensando' }));
+    ocupado = true; enviar.disabled = true; cara.className = 'oa-orbe oa-piensa';
+    cuerpo.appendChild(n); abajo();
+    return function () { ocupado = false; enviar.disabled = false; n.remove(); cara.className = 'oa-orbe'; };
+  }
+  function pausa() { return 1100 + Math.round(Math.random() * 600); }
+  function piensa(despues) {
+    var listo = escribiendo();
+    setTimeout(function () { listo(); if (vista === 'chat') despues(); }, pausa());
+  }
+  function contesta(texto, ofrecer) {
+    var listo = escribiendo();
+    setTimeout(function () { listo(); dice(texto, ofrecer); }, pausa());
+  }
+  function dice(texto, ofrecer) {
+    if (vista !== 'chat') { charla.push({ r: 'a', t: texto }); guarda(); return; }
+    anota('a', texto);
+    if (res) return pintaPaso();
+    if (ofrecer) proponReserva();
+    else if (texto.indexOf('«Mi cita»') > -1) cuerpo.appendChild(boton('Abrir mi cita', 'oa-ok oa-cta', function () { verCita(); }));
+    masPreguntas();
   }
   function proponReserva() {
     cuerpo.appendChild(boton(RESERVAR, 'oa-ok oa-cta', function () { empezar(); }));
@@ -199,7 +229,7 @@
     cuerpo.appendChild(burbuja(HOLA));
     charla.forEach(function (m) { cuerpo.appendChild(burbuja(m.t, m.r === 'u')); });
     if (res) pintaPaso();
-    else if (charla.length) { masPreguntas(); } else { cuerpo.appendChild(lista()); cuerpo.scrollTop = 0; }
+    else masPreguntas();
   }
   function pregunta() {
     var t = campo.value.trim();
@@ -216,24 +246,18 @@
       campo.value = '';
       limpiaListas();
       cuerpo.appendChild(burbuja(t, true));
-      cuerpo.appendChild(burbuja('Tus datos personales no se los paso a la IA. Si quieres que hablemos, se apuntan directamente al reservar.'));
-      if (res) { res.datos.email = res.datos.email || sueltos.email; res.datos.telefono = res.datos.telefono || sueltos.telefono; return pintaPaso(); }
-      return proponReserva();
+      if (res) { res.datos.email = res.datos.email || sueltos.email; res.datos.telefono = res.datos.telefono || sueltos.telefono; }
+      return piensa(function () {
+        cuerpo.appendChild(burbuja('Tus datos personales no se los paso a la IA. Si quieres que hablemos, se apuntan directamente al reservar.'));
+        if (res) return pintaPaso();
+        proponReserva(); masPreguntas();
+      });
     }
-    ocupado = true; enviar.disabled = true; campo.value = '';
+    campo.value = '';
     anota('u', t);
-    var pensando = orbe(); pensando.className += ' oa-piensa';
-    var esperando = el('div', { 'class': 'oa-m oa-escribe' }, pensando, el('span', { texto: NOMBRE + ' está pensando' }));
-    cara.className = 'oa-orbe oa-piensa';
-    cuerpo.appendChild(esperando); abajo();
+    var listo = escribiendo(), desde = Date.now(), minimo = pausa();
     var fin = function (texto, ofrecer) {
-      ocupado = false; enviar.disabled = false;
-      esperando.remove();
-      cara.className = 'oa-orbe';
-      if (vista !== 'chat') { charla.push({ r: 'a', t: texto }); guarda(); return; }
-      anota('a', texto);
-      if (res) pintaPaso(); else if (ofrecer) proponReserva();
-      else if (texto.indexOf('«Mi cita»') > -1) { cuerpo.appendChild(boton('Abrir mi cita', 'oa-ok oa-cta', function () { verCita(); })); abajo(); }
+      setTimeout(function () { listo(); dice(texto, ofrecer); }, Math.max(0, minimo - (Date.now() - desde)));
     };
     pide('one-agency-chat', { v: 2, mensajes: charla.slice(-24) })
       .then(function (j) { fin(j.texto || SIN_RED, j.reservar); }, function () { fin(SIN_RED); });
@@ -242,6 +266,7 @@
 
   /* ── reservar el diagnóstico ── */
   function empezar() {
+    if (ocupado) return;
     if (vista !== 'chat') verChat();
     if (!res) {
       res = { paso: 'hora', quien: 'angel', slot: '', cuando: '', datos: {} };
@@ -249,7 +274,8 @@
       if (sueltos.telefono) res.datos.telefono = sueltos.telefono;
       mide('chat_reserva_inicio');
     }
-    pintaPaso();
+    limpiaListas();
+    piensa(pintaPaso);
   }
   function falta() {
     for (var i = 0; i < PASOS.length; i++) if (!res.datos[PASOS[i]]) return PASOS[i];
@@ -270,8 +296,10 @@
     res = null;
     fija();
     ajustaCampo();
-    cuerpo.appendChild(burbuja('Sin problema. Cuando quieras lo retomamos, y mientras pregúntame lo que necesites.'));
-    abajo();
+    piensa(function () {
+      cuerpo.appendChild(burbuja('Sin problema. Cuando quieras lo retomamos, y mientras pregúntame lo que necesites.'));
+      masPreguntas();
+    });
   }
   function ajustaCampo() {
     var c = res && CAMPOS[res.paso];
@@ -300,12 +328,17 @@
     abajo();
   }
   function responde(valor) {
+    if (ocupado) return;
     var c = CAMPOS[res.paso], v = c.vale(valor.trim().slice(0, 160));
     fija();
     cuerpo.appendChild(burbuja(valor, true));
-    if (v === null) { cuerpo.appendChild(burbuja(c.mal)); return botones(c); }
+    if (v === null) return piensa(function () { cuerpo.appendChild(burbuja(c.mal)); botones(c); });
     res.datos[res.paso] = v;
     res.paso = falta();
+    ajustaCampo();
+    piensa(siguiente);
+  }
+  function siguiente() {
     pintaPaso();
     if (!movil.matches && res.paso !== 'fin') campo.focus();
   }
@@ -334,8 +367,8 @@
             fija();
             cuerpo.appendChild(burbuja(res.cuando.charAt(0).toUpperCase() + res.cuando.slice(1) + ', con ' + QUIEN[res.quien], true));
             res.paso = falta();
-            pintaPaso();
-            if (!movil.matches && res.paso !== 'fin') campo.focus();
+            ajustaCampo();
+            piensa(siguiente);
           }));
         });
         dias.appendChild(fila);
@@ -559,6 +592,7 @@
     if (movil.matches) document.documentElement.style.overflow = 'hidden';
     if (enCita) verCita(); else if (!movil.matches && vista === 'chat') campo.focus();
     ajusta();
+    if (!estaba && vista === 'chat' && !res && charla.length) enfoca();
     if (!estaba) mide('chat_abierto');
   }
   function cierra() {
