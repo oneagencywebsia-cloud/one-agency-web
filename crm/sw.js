@@ -1,6 +1,6 @@
 // Siempre se pide la última versión a la red; la copia solo sirve para abrir sin conexión.
 // Los datos de los contactos no se guardan: van por POST a otro dominio y aquí no se tocan.
-const CAJA = 'crm-5';
+const CAJA = 'crm-6';
 const BASE = ['/crm/', '/crm/manifest.json', '/crm/icon-192.png', '/fonts/archivo-latin-v2.woff2'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CAJA).then(c => c.addAll(BASE))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));

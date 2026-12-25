@@ -128,7 +128,7 @@ dialog.cerrando::backdrop{animation:vela .2s ease reverse forwards}
 
 @media(max-width:860px){
  header .largo{display:none}
- #b-nuevo,#b-recargar{width:44px;padding:0;font-size:1.25rem}
+ #b-nuevo,#b-recargar,#b-guia{width:44px;padding:0;font-size:1.25rem}
  /* control segmentado con indicador que se desliza */
  .pestanas{position:relative;gap:0;padding:4px;background:rgba(118,118,128,.12);border-radius:18px}
  .pestanas::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:14px;background:#fff;box-shadow:0 4px 14px -6px rgba(15,23,42,.35);transform:translateX(calc(var(--i,0)*100%));transition:transform .45s var(--muelle)}
@@ -209,7 +209,8 @@ dialog{overflow-x:hidden;overscroll-behavior:contain}
 .columna,.card,.card>div,.card>div>div{min-width:0}
 .card b,.card small,.card .precio,.dialog h3,dialog h3,dialog .datos{overflow-wrap:anywhere}
 dialog .cab>div{min-width:0}
-@media(max-width:370px){header{gap:6px;padding-inline:10px}header .marca{font-size:.9rem;gap:6px}header .marca .logo{width:30px;height:30px}header #b-yo,header #b-recargar,header #b-nuevo{width:40px;min-width:40px;height:40px;padding:0;flex:none}}
+@media(max-width:430px){header{gap:6px;padding-inline:10px}header .marca{font-size:.9rem;gap:6px}header .marca .logo{width:30px;height:30px}header #b-yo,header #b-guia,header #b-recargar,header #b-nuevo{width:40px;min-width:40px;height:40px;min-height:40px;padding:0;flex:none}}
+@media(max-width:340px){header #b-yo,header #b-guia,header #b-recargar,header #b-nuevo{width:36px;min-width:36px;height:36px;min-height:36px}}
 .citas{margin:0 0 16px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:22px}
 .citas:empty{display:none}
 .citas h2{font-size:1rem;margin:0 0 8px}
@@ -224,6 +225,21 @@ dialog .cab>div{min-width:0}
 .ci-nota{margin:6px 0 0;font-size:.84rem;color:var(--text3)}
 .ci-avisos{margin-top:8px;width:100%}
 @media(max-width:420px){.ci{grid-template-columns:minmax(0,1fr)}.ci-acc{justify-self:start}}
+
+/* guía «Cómo trabajamos» */
+#guia{width:min(720px,calc(100vw - 24px));line-height:1.45}
+#guia h4{font-size:1.02rem;font-stretch:112%;margin:22px 0 8px}
+#guia p,#guia li,#guia dd{font-size:.92rem}
+#guia .lema{font-weight:700;font-size:1.05rem;background:linear-gradient(135deg,rgba(37,99,235,.09),rgba(139,92,246,.09) 55%,rgba(249,115,22,.11));border-radius:18px;padding:14px 16px}
+#guia ul{padding-left:18px;display:grid;gap:4px}
+.pasos{list-style:none;display:grid;gap:8px;counter-reset:paso}
+.pasos>li{counter-increment:paso;position:relative;border:1px solid var(--line);border-radius:16px;padding:12px 14px 12px 54px}
+.pasos>li::before{content:counter(paso);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(135deg,#1D4ED8,#3B82F6)}
+.pasos b{display:block}
+.pasos small{display:block;margin-top:4px;color:var(--text3);font-weight:600;font-size:.8rem}
+#guia details{border-bottom:1px solid var(--line)}
+#guia summary{cursor:pointer;font-weight:700;font-size:.92rem;padding:12px 2px;min-height:44px}
+#guia details p{padding:0 2px 12px;color:var(--text3)}
 </style>
 </head>
 <body>
@@ -256,6 +272,7 @@ dialog .cab>div{min-width:0}
     <div class="marca"><img class="logo" src="/logo.png" width="40" height="40" alt="">O.N.E <span>CRM</span></div>
     <input id="buscar" type="search" placeholder="Buscar nombre o negocio" aria-label="Buscar">
     <button id="b-yo" type="button" title="Cambiar de persona"><img alt="" width="44" height="44"></button>
+    <button id="b-guia" type="button" aria-label="Cómo trabajamos" title="Cómo trabajamos"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C10 4.5 7 4 3 4.5v14C7 18 10 18.500 12 20c2-1.500 5-2 9-1.500v-14C17 4 14 4.500 12 6zM12 6v14"/></svg><span class="largo">Guía</span></button>
     <button id="b-recargar" aria-label="Actualizar" title="Actualizar">↻</button>
     <button class="primary" id="b-nuevo" aria-label="Nuevo contacto">+<span class="largo">Contacto</span></button>
   </header>
@@ -270,6 +287,64 @@ dialog .cab>div{min-width:0}
 
 <div id="muelle" hidden></div>
 <dialog id="ficha"></dialog>
+<dialog id="guia" aria-labelledby="t-guia">
+  <div class="cab"><h3 id="t-guia">Cómo trabajamos</h3><button type="button" id="c-guia">Cerrar</button></div>
+  <p class="lema">Hablas con quien hace tu proyecto, y sabes qué toca, cuánto cuesta y cuándo está antes de empezar.</p>
+
+  <h4>Qué nos hace distintos</h4>
+  <ul>
+    <li>Trato directo: Ángel o Telmo, sin comerciales ni centralita.</li>
+    <li>Plazo y precio cerrados antes de empezar.</li>
+    <li>El cliente ve y prueba su web antes de publicarla.</li>
+    <li>Dominio, web y ficha de Google son suyos.</li>
+    <li>Informe cada mes, y no prometemos puestos en Google.</li>
+    <li>Proyectos reales que enseñar: FishZone y Carrillo Electricidad.</li>
+  </ul>
+
+  <h4>Paso a paso</h4>
+  <ol class="pasos">
+    <li><b>Nos contacta</b><p>Por el formulario de la web, por ONA o por WhatsApp. Lo que llega por el formulario aparece solo aquí; lo demás lo apuntamos con «+ Contacto».</p><small>Respondemos en menos de 24 h · CRM: Nuevos</small></li>
+    <li><b>Diagnóstico gratuito</b><p>Videollamada de 30 min por Google Meet, con Ángel o Telmo (el cliente elige). Vemos qué vende, a quién y cómo aparece hoy en Google, y le decimos por dónde empezar. Aquí no se da precio.</p><small>Si reserva hora, recibe avisos 24 h, 1 h y 30 min antes · CRM: Hablando</small></li>
+    <li><b>Propuesta</b><p>Un documento con la estructura, el alcance, el plazo y el precio cerrados. Nada empieza hasta que dice que sí.</p><small>CRM: Propuesta (apunta implementación y cuota)</small></li>
+    <li><b>Diseño</b><p>Construimos la web con su logo y sus fotos. La ve antes de que sea pública.</p><small>Semanas · CRM: Clientes</small></li>
+    <li><b>Revisión y publicación</b><p>La prueba en su móvil. Publicamos cuando velocidad, formularios y textos están probados.</p><small>En el plazo acordado · CRM: Clientes</small></li>
+    <li><b>Cada mes</b><p>Ficha de Google, contenidos y reseñas, con informe de apariciones, visitas y contactos.</p><small>Mensual · CRM: Clientes</small></li>
+  </ol>
+  <p style="margin-top:10px"><b>Si quiere automatizar:</b> mismos pasos, pero buscamos las tareas que se repiten cada semana. Primero la que más tiempo le quita; cuando funciona, la siguiente.</p>
+
+  <h4>Qué hay que saber de cada cliente</h4>
+  <ul>
+    <li>Qué vende, a quién, en qué zona y qué quiere que le pidan más.</li>
+    <li>Su problema: no le llaman, sale antes la competencia, no contesta a tiempo o copia datos a mano.</li>
+    <li>Qué tiene ya: web, dominio, ficha de Google y reseñas.</li>
+    <li>Logo y fotos reales. Si no hay, vemos juntos cómo resolverlo.</li>
+    <li>Una sola persona que decida.</li>
+    <li>Acceso a su dominio y su ficha de Google, si existen.</li>
+    <li>Si no le compensa, se le dice.</li>
+  </ul>
+
+  <h4>Si te preguntan</h4>
+  <details><summary>¿Cuánto cuesta?</summary><p>Depende del alcance. Web, apps y automatizaciones: precio cerrado por proyecto. Posicionamiento: cuota mensual. Lo sabe antes de empezar.</p></details>
+  <details><summary>¿Cuánto tarda?</summary><p>La web, semanas. Una automatización sencilla, pocos días; un proyecto completo, varias semanas. Plazo cerrado antes de empezar.</p></details>
+  <details><summary>¿Cuándo salgo en Google?</summary><p>Suele tardar meses. Nadie puede garantizar un puesto.</p></details>
+  <details><summary>¿De quién es la web?</summary><p>Suya, igual que el dominio y la ficha de Google, también si deja de trabajar con nosotros.</p></details>
+  <details><summary>Ya tengo web</summary><p>La revisamos. Si la base es buena la mejoramos; si le frena, le explicamos por qué y decide.</p></details>
+  <details><summary>No sé de tecnología</summary><p>No hace falta: lo montamos, lo probamos y lo ponemos en marcha nosotros.</p></details>
+  <details><summary>¿Y si algo falla?</summary><p>Hay soporte y monitorización, y una persona a la que escribir.</p></details>
+  <details><summary>¿Puedo contratar solo una cosa?</summary><p>Sí, cada servicio funciona por separado.</p></details>
+  <details><summary>¿Trabajáis fuera de Córdoba?</summary><p>Sí, a distancia con empresas de toda España.</p></details>
+  <p style="margin-top:10px">Lo único gratuito es el diagnóstico.</p>
+
+  <h4>Por decidir (todavía no prometer nada)</h4>
+  <ul>
+    <li>Forma de cobro y precios de partida.</li>
+    <li>Cuántos cambios entran en el precio.</li>
+    <li>Plazos en semanas y días para enviar la propuesta.</li>
+    <li>Permanencia de la cuota mensual y alcance del soporte.</li>
+    <li>Reparto de tareas entre Ángel y Telmo.</li>
+    <li>Quién firma y factura.</li>
+  </ul>
+</dialog>
 <div id="aviso" role="status" hidden></div>
 
 <script>
@@ -637,6 +712,8 @@ function nuevo() {
   d.showModal();
 }
 
+$('b-guia').onclick = () => { $('guia').showModal(); $('guia').scrollTop = 0; };
+$('c-guia').onclick = () => cerrar($('guia'));
 $('muelle').append(...ETAPAS.map(([id, nombre, color]) => h('div', { 'data-etapa': id, style: '--c:' + color }, nombre)));
 // quién está usando el CRM (solo cambia el nombre y la foto: la clave es la misma)
 const PERFILES = { angel: ['Ángel'], telmo: ['Telmo'] };
