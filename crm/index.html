@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0B1F52">
 <title>CRM · O.N.E Agency</title>
 <link rel="icon" href="/crm/icon-192.png">
 <link rel="apple-touch-icon" href="/crm/apple-touch-icon.png">
@@ -252,6 +252,38 @@ dialog .cab>div{min-width:0}
 .menu-lista>button,.menu-lista>a{display:block;width:100%;min-height:52px;text-align:left;text-decoration:none;color:var(--text);background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;font:inherit;font-weight:700}
 .menu-lista small{display:block;font-weight:500;font-size:.8rem;color:var(--text3)}
 .menu-lista h4{margin:12px 0 0;font-size:.9rem}
+
+/* cabecera con la marca */
+header{background:radial-gradient(70% 180% at 100% 0,rgba(249,115,22,.55),transparent 60%),radial-gradient(60% 160% at 55% 120%,rgba(139,92,246,.45),transparent 65%),linear-gradient(135deg,#07102B,#0B1F52 52%,#1E40AF);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0;padding-top:calc(14px + env(safe-area-inset-top,0px));box-shadow:0 16px 36px -24px rgba(11,31,82,.8)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#2563EB,#8B5CF6,#F97316)}
+header .marca{color:#fff}header .marca .logo{border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+header .marca span{background-image:linear-gradient(90deg,#93C5FD,#FDBA74)}
+header button:not(.primary){background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.24);color:#fff}
+header .primary{background:linear-gradient(135deg,#F97316,#EA580C);box-shadow:0 14px 30px -14px rgba(249,115,22,.9)}
+header button:focus-visible,header a:focus-visible{outline-color:#FDBA74}
+#b-menu{display:none!important}
+#barra{order:9;flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px}
+#barra>*{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 14px 4px 5px;border-radius:99px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);color:#fff;font:inherit;font-size:.86rem;text-decoration:none;cursor:pointer;transition:background-color .25s,transform .35s var(--muelle)}
+#barra>*:hover{background:rgba(255,255,255,.22);transform:translateY(-1px)}
+#barra small{display:none}
+.menu-lista>button,.menu-lista>a,#barra>*{--c:#2563EB}
+.menu-lista i,#barra i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff}
+.menu-lista>button,.menu-lista>a{display:flex;justify-content:flex-start;align-items:center;gap:12px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 11%,#fff),#fff 62%);border-color:color-mix(in srgb,var(--c) 26%,#fff)}
+.menu-lista i{width:36px;height:36px;border-radius:12px}
+.menu-lista span{display:grid;min-width:0}
+.menu-lista h4{background:linear-gradient(90deg,#1D4ED8,#8B5CF6,#EA580C);-webkit-background-clip:text;background-clip:text;color:transparent}
+#menu .cab{margin:-4px 0 14px;padding:14px 16px;border-radius:18px;align-items:center;color:#fff;background:radial-gradient(80% 160% at 100% 0,rgba(249,115,22,.6),transparent 62%),linear-gradient(135deg,#07102B,#0B1F52 52%,#1E40AF)}
+#menu .cab button{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.28);color:#fff}
+.citas,.tablero{scroll-margin-top:150px}
+@media(max-width:860px){#barra{display:none}#b-menu{display:inline-flex!important}}
+.partes{display:flex;gap:4px;margin:0 0 14px;padding:4px;border-radius:16px;background:rgba(118,118,128,.12)}
+.partes button{flex:1;min-height:40px;padding:0 8px;border:0;border-radius:12px;background:transparent;font-size:.86rem}
+.partes button[aria-pressed="true"]{background:linear-gradient(135deg,#1D4ED8,#8B5CF6);color:#fff}
+.equipo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.equipo figure{margin:0;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.equipo img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.equipo figcaption{padding:8px 10px;font-size:.8rem;color:var(--text3)}.equipo figcaption b{display:block;font-size:.92rem;color:var(--text)}
+#barra>a:first-of-type{margin-left:0}
 </style>
 </head>
 <body>
@@ -287,6 +319,7 @@ dialog .cab>div{min-width:0}
     <button id="b-menu" type="button" aria-label="Menú" title="Menú"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="largo">Menú</span></button>
     <button id="b-recargar" aria-label="Actualizar" title="Actualizar">↻</button>
     <button class="primary" id="b-nuevo" aria-label="Nuevo contacto">+<span class="largo">Contacto</span></button>
+    <nav id="barra" aria-label="Accesos directos"></nav>
   </header>
   <main>
     <section class="citas" id="citas" aria-label="Tus citas"></section>
@@ -302,20 +335,13 @@ dialog .cab>div{min-width:0}
 <dialog id="menu" aria-labelledby="t-menu">
   <div class="cab"><h3 id="t-menu">Menú</h3><button type="button" id="c-menu">Cerrar</button></div>
   <nav class="menu-lista">
-    <button type="button" data-ir="citas">Mis citas<small>Lo que tienes reservado</small></button>
-    <button type="button" data-ir="tablero">Contactos<small>El tablero de clientes</small></button>
-    <button type="button" data-ir="nuevo">Nuevo contacto<small>Apuntar a alguien a mano</small></button>
-    <button type="button" data-ir="guia">Cómo trabajamos<small>El paso a paso con un cliente</small></button>
-    <button type="button" data-ir="conex">Conectar a n8n<small>Qué pedir al cliente y cómo montarlo</small></button>
-    <h4>Accesos directos</h4>
-    <a href="https://angel-n8nprobar.p08ks6.easypanel.host/" target="_blank" rel="noopener">n8n<small>Los flujos</small></a>
-    <a href="https://calendar.google.com/" target="_blank" rel="noopener">Google Calendar</a>
-    <a href="https://mail.google.com/" target="_blank" rel="noopener">Gmail</a>
-    <a href="https://one-agency.es/" target="_blank" rel="noopener">La web<small>one-agency.es</small></a>
+    <button type="button" data-ir="guia" style="--c:#F97316"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C10 4.500 7 4 3 4.500v14c4-.5 7 0 9 1.500 2-1.500 5-2 9-1.500v-14C17 4 14 4.500 12 6zM12 6v14"/></svg></i><span><b>Guía</b><small>Cómo trabajamos y cómo conectar a n8n</small></span></button>
+    <button type="button" data-ir="nosotros" style="--c:#8B5CF6"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.500 2.700-6 6-6s6 2.500 6 6M16 5a3.5 3.5 0 0 1 0 6.500M18 15c2 .8 3 2.700 3 5"/></svg></i><span><b>Sobre nosotros</b><small>Quiénes somos y qué hacemos</small></span></button>
   </nav>
 </dialog>
 <dialog id="conex" class="doc" aria-labelledby="t-conex">
-  <div class="cab"><h3 id="t-conex">Conectar a n8n</h3><button type="button" id="c-conex">Cerrar</button></div>
+  <div class="cab"><h3 id="t-conex">Guía</h3><button type="button" id="c-conex">Cerrar</button></div>
+  <div class="partes"><button type="button" data-parte="guia" aria-pressed="false">Cómo trabajamos</button><button type="button" data-parte="conex" aria-pressed="true">Conectar a n8n</button></div>
   <p class="lema">No pedimos contraseñas. El cliente comparte, invita o inicia sesión él, y puede quitarnos el acceso cuando quiera.</p>
   <h4>Siempre igual</h4>
   <ul>
@@ -351,8 +377,29 @@ dialog .cab>div{min-width:0}
   </ul>
   <p style="margin-top:10px;font-size:.8rem;color:var(--text3)">Revisado el 26 de diciembre de 2026. Meta y Google cambian cosas a menudo: si algo no cuadra, comprobarlo antes.</p>
 </dialog>
+<dialog id="nosotros" class="doc" aria-labelledby="t-nosotros">
+  <div class="cab"><h3 id="t-nosotros">Sobre nosotros</h3><button type="button" id="c-nosotros">Cerrar</button></div>
+  <p class="lema">Somos una agencia de soluciones digitales de Santaella (Córdoba). Creamos webs, ordenamos procesos y automatizamos con IA para pymes y empresas de oficios.</p>
+  <div class="equipo"><figure><img src="/media/equipo/angel-carrillo.webp" alt="Ángel Carrillo" loading="lazy"><figcaption><b>Ángel Carrillo</b>CEO y fundador</figcaption></figure><figure><img src="/media/equipo/telmo-gutierrez.webp" alt="Telmo Gutiérrez" loading="lazy"><figcaption><b>Telmo Gutiérrez</b>Cofundador</figcaption></figure></div>
+  <h4>Por qué existe</h4>
+  <p>Para que los dueños de negocios dejen de perder tiempo en tareas que no necesitan a una persona. Hablamos sin jerga y solo proponemos lo que puede funcionar para su negocio.</p>
+  <h4>Qué hacemos</h4>
+  <ul>
+    <li>Webs profesionales y posicionamiento en Google.</li>
+    <li>Automatización con IA, incluidos los chatbots de WhatsApp.</li>
+    <li>Apps a medida para empresas y equipos.</li>
+  </ul>
+  <h4>Proyectos reales</h4>
+  <ul>
+    <li><b>Instalaciones Eléctricas Carrillo:</b> partes de obra por Telegram, app con su marca y lectura de facturas con IA.</li>
+    <li><b>FishZone:</b> marca desde cero, web, buscador de embalses y guías de SEO.</li>
+  </ul>
+  <h4>Contacto</h4>
+  <p>oneagencywebsia@gmail.com<br>WhatsApp: +34 684 78 77 01<br><a href="https://one-agency.es/sobre-nosotros/" target="_blank" rel="noopener">Ver la página en la web</a></p>
+</dialog>
 <dialog id="guia" class="doc" aria-labelledby="t-guia">
-  <div class="cab"><h3 id="t-guia">Cómo trabajamos</h3><button type="button" id="c-guia">Cerrar</button></div>
+  <div class="cab"><h3 id="t-guia">Guía</h3><button type="button" id="c-guia">Cerrar</button></div>
+  <div class="partes"><button type="button" data-parte="guia" aria-pressed="true">Cómo trabajamos</button><button type="button" data-parte="conex" aria-pressed="false">Conectar a n8n</button></div>
   <p class="lema">Hablas con quien hace tu proyecto, y sabes qué toca, cuánto cuesta y cuándo está antes de empezar.</p>
 
   <h4>Qué nos hace distintos</h4>
@@ -779,13 +826,17 @@ function nuevo() {
 // menú: abre cada apartado o lleva a esa parte de la pantalla
 const abrirHoja = id => { $(id).showModal(); $(id).scrollTop = 0; };
 $('b-menu').onclick = () => abrirHoja('menu');
-['menu', 'guia', 'conex'].forEach(id => $('c-' + id).onclick = () => cerrar($(id)));
-document.querySelectorAll('#menu [data-ir]').forEach(b => b.onclick = () => {
-  const ir = b.dataset.ir;
-  $('menu').close();
-  if (ir === 'guia' || ir === 'conex') abrirHoja(ir);
-  else if (ir === 'nuevo') nuevo();
-  else $(ir).scrollIntoView({ behavior: quieto.matches ? 'auto' : 'smooth', block: 'start' });
+['menu', 'guia', 'conex', 'nosotros'].forEach(id => $('c-' + id).onclick = () => cerrar($(id)));
+// en ordenador los mismos accesos van arriba, a la vista
+document.querySelectorAll('.menu-lista > :not(h4)').forEach(n => $('barra').append(n.cloneNode(true)));
+document.querySelectorAll('#menu [data-ir], #barra [data-ir]').forEach(b => b.onclick = () => {
+  if ($('menu').open) $('menu').close();
+  abrirHoja(b.dataset.ir);
+});
+document.querySelectorAll('[data-parte]').forEach(b => b.onclick = () => {
+  const hoja = b.closest('dialog');
+  if (b.dataset.parte === hoja.id) return;
+  hoja.close(); abrirHoja(b.dataset.parte);
 });
 $('muelle').append(...ETAPAS.map(([id, nombre, color]) => h('div', { 'data-etapa': id, style: '--c:' + color }, nombre)));
 // quién está usando el CRM (solo cambia el nombre y la foto: la clave es la misma)
