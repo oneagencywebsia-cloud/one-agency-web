@@ -128,7 +128,7 @@ dialog.cerrando::backdrop{animation:vela .2s ease reverse forwards}
 
 @media(max-width:860px){
  header .largo{display:none}
- #b-nuevo,#b-recargar,#b-guia{width:44px;padding:0;font-size:1.25rem}
+ #b-nuevo,#b-recargar,#b-menu{width:44px;padding:0;font-size:1.25rem}
  /* control segmentado con indicador que se desliza */
  .pestanas{position:relative;gap:0;padding:4px;background:rgba(118,118,128,.12);border-radius:18px}
  .pestanas::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:14px;background:#fff;box-shadow:0 4px 14px -6px rgba(15,23,42,.35);transform:translateX(calc(var(--i,0)*100%));transition:transform .45s var(--muelle)}
@@ -209,8 +209,8 @@ dialog{overflow-x:hidden;overscroll-behavior:contain}
 .columna,.card,.card>div,.card>div>div{min-width:0}
 .card b,.card small,.card .precio,.dialog h3,dialog h3,dialog .datos{overflow-wrap:anywhere}
 dialog .cab>div{min-width:0}
-@media(max-width:430px){header{gap:6px;padding-inline:10px}header .marca{font-size:.9rem;gap:6px}header .marca .logo{width:30px;height:30px}header #b-yo,header #b-guia,header #b-recargar,header #b-nuevo{width:40px;min-width:40px;height:40px;min-height:40px;padding:0;flex:none}}
-@media(max-width:340px){header #b-yo,header #b-guia,header #b-recargar,header #b-nuevo{width:36px;min-width:36px;height:36px;min-height:36px}}
+@media(max-width:430px){header{gap:6px;padding-inline:10px}header .marca{font-size:.9rem;gap:6px}header .marca .logo{width:30px;height:30px}header #b-yo,header #b-menu,header #b-recargar,header #b-nuevo{width:40px;min-width:40px;height:40px;min-height:40px;padding:0;flex:none}}
+@media(max-width:340px){header #b-yo,header #b-menu,header #b-recargar,header #b-nuevo{width:36px;min-width:36px;height:36px;min-height:36px}}
 .citas{margin:0 0 16px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:22px}
 .citas:empty{display:none}
 .citas h2{font-size:1rem;margin:0 0 8px}
@@ -227,19 +227,31 @@ dialog .cab>div{min-width:0}
 @media(max-width:420px){.ci{grid-template-columns:minmax(0,1fr)}.ci-acc{justify-self:start}}
 
 /* guía «Cómo trabajamos» */
-#guia{width:min(720px,calc(100vw - 24px));line-height:1.45}
-#guia h4{font-size:1.02rem;font-stretch:112%;margin:22px 0 8px}
-#guia p,#guia li,#guia dd{font-size:.92rem}
-#guia .lema{font-weight:700;font-size:1.05rem;background:linear-gradient(135deg,rgba(37,99,235,.09),rgba(139,92,246,.09) 55%,rgba(249,115,22,.11));border-radius:18px;padding:14px 16px}
-#guia ul{padding-left:18px;display:grid;gap:4px}
+.doc{width:min(720px,calc(100vw - 24px));line-height:1.45}
+.doc h4{font-size:1.02rem;font-stretch:112%;margin:22px 0 8px}
+.doc p,.doc li,.doc dd{font-size:.92rem}
+.doc .lema{font-weight:700;font-size:1.05rem;background:linear-gradient(135deg,rgba(37,99,235,.09),rgba(139,92,246,.09) 55%,rgba(249,115,22,.11));border-radius:18px;padding:14px 16px}
+.doc ul{padding-left:18px;display:grid;gap:4px}
 .pasos{list-style:none;display:grid;gap:8px;counter-reset:paso}
 .pasos>li{counter-increment:paso;position:relative;border:1px solid var(--line);border-radius:16px;padding:12px 14px 12px 54px}
 .pasos>li::before{content:counter(paso);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(135deg,#1D4ED8,#3B82F6)}
 .pasos b{display:block}
 .pasos small{display:block;margin-top:4px;color:var(--text3);font-weight:600;font-size:.8rem}
-#guia details{border-bottom:1px solid var(--line)}
-#guia summary{cursor:pointer;font-weight:700;font-size:.92rem;padding:12px 2px;min-height:44px}
-#guia details p{padding:0 2px 12px;color:var(--text3)}
+.doc details{border-bottom:1px solid var(--line)}
+.doc summary{cursor:pointer;font-weight:700;font-size:.92rem;padding:12px 2px;min-height:44px}
+.doc details p{padding:0 2px 12px;color:var(--text3)}
+.doc ol{padding-left:20px;display:grid;gap:5px;margin:6px 0}
+.doc details ul,.doc details ol{padding-right:2px}
+.doc details>:last-child{padding-bottom:12px}
+.doc details p{color:var(--text);padding:6px 2px 0}
+.doc details p.ojo{background:#FFF7ED;color:#9A3412;border-radius:12px;padding:9px 12px;margin:8px 0}
+.doc details>p.ojo:last-child{padding-bottom:9px;margin-bottom:12px}
+.doc code{font-size:.84em;overflow-wrap:anywhere}
+#menu{width:min(420px,calc(100vw - 24px))}
+.menu-lista{display:grid;gap:8px}
+.menu-lista>button,.menu-lista>a{display:block;width:100%;min-height:52px;text-align:left;text-decoration:none;color:var(--text);background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;font:inherit;font-weight:700}
+.menu-lista small{display:block;font-weight:500;font-size:.8rem;color:var(--text3)}
+.menu-lista h4{margin:12px 0 0;font-size:.9rem}
 </style>
 </head>
 <body>
@@ -272,7 +284,7 @@ dialog .cab>div{min-width:0}
     <div class="marca"><img class="logo" src="/logo.png" width="40" height="40" alt="">O.N.E <span>CRM</span></div>
     <input id="buscar" type="search" placeholder="Buscar nombre o negocio" aria-label="Buscar">
     <button id="b-yo" type="button" title="Cambiar de persona"><img alt="" width="44" height="44"></button>
-    <button id="b-guia" type="button" aria-label="Cómo trabajamos" title="Cómo trabajamos"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C10 4.5 7 4 3 4.5v14C7 18 10 18.500 12 20c2-1.500 5-2 9-1.500v-14C17 4 14 4.500 12 6zM12 6v14"/></svg><span class="largo">Guía</span></button>
+    <button id="b-menu" type="button" aria-label="Menú" title="Menú"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="largo">Menú</span></button>
     <button id="b-recargar" aria-label="Actualizar" title="Actualizar">↻</button>
     <button class="primary" id="b-nuevo" aria-label="Nuevo contacto">+<span class="largo">Contacto</span></button>
   </header>
@@ -287,7 +299,59 @@ dialog .cab>div{min-width:0}
 
 <div id="muelle" hidden></div>
 <dialog id="ficha"></dialog>
-<dialog id="guia" aria-labelledby="t-guia">
+<dialog id="menu" aria-labelledby="t-menu">
+  <div class="cab"><h3 id="t-menu">Menú</h3><button type="button" id="c-menu">Cerrar</button></div>
+  <nav class="menu-lista">
+    <button type="button" data-ir="citas">Mis citas<small>Lo que tienes reservado</small></button>
+    <button type="button" data-ir="tablero">Contactos<small>El tablero de clientes</small></button>
+    <button type="button" data-ir="nuevo">Nuevo contacto<small>Apuntar a alguien a mano</small></button>
+    <button type="button" data-ir="guia">Cómo trabajamos<small>El paso a paso con un cliente</small></button>
+    <button type="button" data-ir="conex">Conectar a n8n<small>Qué pedir al cliente y cómo montarlo</small></button>
+    <h4>Accesos directos</h4>
+    <a href="https://angel-n8nprobar.p08ks6.easypanel.host/" target="_blank" rel="noopener">n8n<small>Los flujos</small></a>
+    <a href="https://calendar.google.com/" target="_blank" rel="noopener">Google Calendar</a>
+    <a href="https://mail.google.com/" target="_blank" rel="noopener">Gmail</a>
+    <a href="https://one-agency.es/" target="_blank" rel="noopener">La web<small>one-agency.es</small></a>
+  </nav>
+</dialog>
+<dialog id="conex" class="doc" aria-labelledby="t-conex">
+  <div class="cab"><h3 id="t-conex">Conectar a n8n</h3><button type="button" id="c-conex">Cerrar</button></div>
+  <p class="lema">No pedimos contraseñas. El cliente comparte, invita o inicia sesión él, y puede quitarnos el acceso cuando quiera.</p>
+  <h4>Siempre igual</h4>
+  <ul>
+    <li>Las cuentas y los números, a nombre del cliente.</li>
+    <li>Solo los permisos que hacen falta.</li>
+    <li>En n8n, cada credencial se llama «Cliente · Herramienta».</li>
+    <li>Las claves no se mandan por WhatsApp ni por correo: se pegan directamente en n8n, con el cliente delante o por videollamada.</li>
+    <li>Antes de entregar, una prueba de verdad que el cliente confirme.</li>
+    <li>Cada flujo, con aviso cuando falle.</li>
+    <li>Si tocamos datos de sus clientes: acuerdo de protección de datos firmado por un adulto. Las cuentas de pago, también a nombre de un adulto.</li>
+  </ul>
+  <h4>Herramienta por herramienta</h4>
+  <details><summary>Google Calendar</summary><p><b>El cliente:</b> en su calendario → Configuración y uso compartido → añade oneagencywebsia@gmail.com con «Hacer cambios en los eventos».</p><ol><li>Acepta la invitación en el correo de la agencia.</li><li>En n8n usa nuestra credencial «Google Calendar OAuth2».</li><li>En el nodo, elige <b>su</b> calendario (o pega su ID, «By ID»).</li><li>Crea una cita de prueba y que confirme que la ve.</li></ol><p class="ojo">Si eliges nuestro calendario, la cita se queda con nosotros y el cliente no la ve.</p></details>
+  <details><summary>Google Sheets y Drive</summary><p><b>El cliente:</b> comparte solo la hoja o la carpeta necesaria con oneagencywebsia@gmail.com, como «Editor».</p><ol><li>En n8n usa nuestra credencial de Google Sheets o Drive.</li><li>En el nodo, elige el archivo por su enlace o ID.</li><li>Escribe una fila de prueba.</li></ol><p class="ojo">No le pidas que comparta todo su Drive.</p></details>
+  <details><summary>Gmail (enviar o leer su correo)</summary><p><b>El cliente:</b> inicia sesión él con Google desde la credencial, en su ordenador o en videollamada. Nosotros no vemos la contraseña.</p><p><b>Preparación (una vez), en Google Cloud:</b></p><ol><li>Crea un proyecto y activa las API que vayas a usar (Gmail, Calendar…).</li><li>Configura la pantalla de consentimiento como «Externa» y ponla <b>En producción</b>.</li><li>Crea un cliente OAuth de tipo «Aplicación web» y pega la URL de redirección que muestra la credencial de n8n.</li><li>Copia el Client ID y el Client Secret en n8n y que el cliente pulse «Sign in with Google».</li></ol><p class="ojo">En modo «Prueba» la conexión se cae cada 7 días. Sin verificar la app, Google muestra un aviso al entrar y limita a 100 usuarios; antes de crecer hay que mirar la verificación.</p></details>
+  <details><summary>WhatsApp Business</summary><p><b>El cliente:</b> tiene su propia cuenta de Meta Business y su cuenta de WhatsApp Business, con un método de pago suyo, y nos añade como socio. Necesita un número que se pueda usar en la API.</p><ol><li>Crea en Meta una app para ese cliente y añade WhatsApp.</li><li>En Configuración del negocio crea un «usuario del sistema», asígnale la app y la cuenta de WhatsApp, y genera un token permanente con whatsapp_business_messaging y whatsapp_business_management.</li><li>En n8n, para enviar: credencial «WhatsApp Business Cloud» con ese token y el ID de la cuenta.</li><li>Para recibir: credencial del disparador con el App ID y el App Secret.</li><li>Prueba enviando y recibiendo con un móvil real.</li></ol><p class="ojo">El token de la página de pruebas caduca en 24 h: no sirve. Fuera de las 24 h desde que escribe su cliente solo se puede mandar una plantilla aprobada. Desde el 1 de octubre de 2026 las respuestas también se cobran, con 1.000 gratis al mes por número: díselo en la propuesta. Meta no admite asistentes de uso general; el bot atiende cosas de ese negocio.</p></details>
+  <details><summary>Telegram</summary><p><b>El cliente:</b> abre @BotFather, escribe /newbot y elige nombre. El bot queda suyo.</p><ol><li>Pega el token en una credencial «Telegram».</li><li>Usa el disparador de Telegram y escríbele al bot para probar.</li></ol><p class="ojo">Un bot, un solo flujo que reciba: si activas otro, el primero deja de enterarse. El token es como una contraseña.</p></details>
+  <details><summary>OpenAI (ChatGPT)</summary><p><b>Lo recomendable:</b> un proyecto por cliente, para saber lo que gasta cada uno. Si el cliente quiere la cuenta a su nombre, la crea él y nos invita.</p><ol><li>En la plataforma de OpenAI crea el proyecto y ponle un límite de gasto y avisos.</li><li>Crea una clave de cuenta de servicio y pégala en la credencial «OpenAI» (solo se ve una vez).</li><li>Haz una prueba y mira que el gasto aparece en ese proyecto.</li></ol><p class="ojo">Nunca la misma clave para dos clientes.</p></details>
+  <details><summary>Gemini (Google AI)</summary><ol><li>En Google AI Studio crea un proyecto para el cliente y genera una clave nueva.</li><li>Pégala en la credencial «Google Gemini».</li><li>Haz una prueba.</li></ol><p class="ojo">Las claves antiguas («Standard») dejaron de admitirse en septiembre de 2026. Si un flujo da error de clave, crea una nueva.</p></details>
+  <details><summary>Supabase (base de datos)</summary><p><b>El cliente:</b> crea el proyecto a su nombre y nos invita.</p><ol><li>En Project Settings → API Keys crea una clave secreta (<code>sb_secret_…</code>).</li><li>En la credencial «Supabase» de n8n pega la URL del proyecto y esa clave.</li><li>Lee y escribe una fila de prueba.</li></ol><p class="ojo">La clave secreta lo puede todo: nunca en una web ni en una app. Las claves antiguas (anon y service_role) se retiran en 2027.</p></details>
+  <details><summary>El formulario de su web</summary><ol><li>Crea un nodo «Webhook» con método POST.</li><li>Usa la «Production URL» y activa el flujo (la de prueba solo funciona mientras miras).</li><li>Comprueba los datos que llegan y frena el envío repetido.</li><li>Manda el formulario de verdad y mira que llega.</li></ol><p class="ojo">Una URL que está en una web la puede ver cualquiera: no pongas claves en el formulario.</p></details>
+  <details><summary>Otro programa (facturas, reservas, tienda…)</summary><ol><li>Pregunta cómo se llama y busca si n8n tiene su nodo.</li><li>Si no lo tiene, mira si ofrece API: se usa el nodo «HTTP Request».</li><li>El cliente crea una clave o un usuario solo para nosotros, con lo justo.</li><li>Si no hay API, dilo antes de prometer nada.</li></ol></details>
+  <h4>Muchos clientes sin follón</h4>
+  <ul>
+    <li>Una tabla con una fila por cliente: nombre, ID de su calendario u hoja y si está activo.</li>
+    <li>Un solo flujo que busca la fila. Si no la encuentra, se para y avisa; nunca usa una por defecto.</li>
+    <li>Si un cliente pide algo muy distinto, flujo aparte.</li>
+  </ul>
+  <h4>Cuando un cliente se va</h4>
+  <ul>
+    <li>Se desactivan sus flujos y se borran sus credenciales.</li>
+    <li>Él quita nuestro acceso y cambia las claves que nos dio.</li>
+  </ul>
+  <p style="margin-top:10px;font-size:.8rem;color:var(--text3)">Revisado el 26 de diciembre de 2026. Meta y Google cambian cosas a menudo: si algo no cuadra, comprobarlo antes.</p>
+</dialog>
+<dialog id="guia" class="doc" aria-labelledby="t-guia">
   <div class="cab"><h3 id="t-guia">Cómo trabajamos</h3><button type="button" id="c-guia">Cerrar</button></div>
   <p class="lema">Hablas con quien hace tu proyecto, y sabes qué toca, cuánto cuesta y cuándo está antes de empezar.</p>
 
@@ -712,8 +776,17 @@ function nuevo() {
   d.showModal();
 }
 
-$('b-guia').onclick = () => { $('guia').showModal(); $('guia').scrollTop = 0; };
-$('c-guia').onclick = () => cerrar($('guia'));
+// menú: abre cada apartado o lleva a esa parte de la pantalla
+const abrirHoja = id => { $(id).showModal(); $(id).scrollTop = 0; };
+$('b-menu').onclick = () => abrirHoja('menu');
+['menu', 'guia', 'conex'].forEach(id => $('c-' + id).onclick = () => cerrar($(id)));
+document.querySelectorAll('#menu [data-ir]').forEach(b => b.onclick = () => {
+  const ir = b.dataset.ir;
+  $('menu').close();
+  if (ir === 'guia' || ir === 'conex') abrirHoja(ir);
+  else if (ir === 'nuevo') nuevo();
+  else $(ir).scrollIntoView({ behavior: quieto.matches ? 'auto' : 'smooth', block: 'start' });
+});
 $('muelle').append(...ETAPAS.map(([id, nombre, color]) => h('div', { 'data-etapa': id, style: '--c:' + color }, nombre)));
 // quién está usando el CRM (solo cambia el nombre y la foto: la clave es la misma)
 const PERFILES = { angel: ['Ángel'], telmo: ['Telmo'] };
