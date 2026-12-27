@@ -988,6 +988,8 @@ if (!og) {
 
 // fotos y videos de content/media.json (tambien en paginas manuales)
 { const r = spawnSync(process.platform === 'win32' ? 'python' : 'python3', [path.join(ROOT, 'tools/apply_media.py')], { stdio: 'inherit' }); if (r.status !== 0) { console.error('ERROR: apply_media.py fallo'); process.exit(1); } }
+// Menu unico con Blog e introducciones de temas (tools/cambios_telmo.py)
+{ const r = spawnSync(process.platform === 'win32' ? 'python' : 'python3', [path.join(ROOT, 'tools/cambios_telmo.py')], { stdio: 'inherit' }); if (r.status !== 0) { console.error('ERROR: cambios_telmo.py fallo'); process.exit(1); } }
 // Versiones Markdown para agentes de IA (index.md por página y llms-full.txt). Necesita: pip install beautifulsoup4 markdownify
 {
   let md = null;
