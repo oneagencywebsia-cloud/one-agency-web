@@ -303,3 +303,16 @@ html body .quien-fila+.quien-fila .foto img{animation-delay:-4s}
 @keyframes duo-luz{0%,38%{transform:translate3d(-160%,0,0) skewX(-16deg)}72%,100%{transform:translate3d(330%,0,0) skewX(-16deg)}}
 @keyframes duo-halo{from{transform:translate3d(-2.5%,2%,0) scale(.96)}to{transform:translate3d(2.5%,-2%,0) scale(1.05)}}
 @media(prefers-reduced-motion:reduce){.foto:before,.foto figure,.foto figure:before,html body .quien-fila .foto img,.foto .f:after{animation:none}.foto .f:after{display:none}}
+
+/* al desplegar el menú solo se ve su logo: el de la cabecera se quita para que no salga doble */
+html body header.hd .brand img,html body .navbar .nav-logo img{transition:opacity .2s ease .45s}
+html body:has(#mnav.open) header.hd .brand img,html body:has(#mnav.open) .navbar .nav-logo img{opacity:0;transition:opacity .08s ease}
+
+/* la frase de «Nosotros»: clara, dentro de la órbita de la marca */
+:root{--orbita:1}
+html body .lema{position:relative;overflow:hidden;background:transparent;padding:clamp(130px,11vw,170px) clamp(24px,8vw,120px)}
+.lema-orbita{position:absolute;inset:0;pointer-events:none}
+.lema-orbita svg{display:block}
+html body .lema p{position:relative;max-width:1100px;color:#0B1F52;font-size:clamp(1.55rem,3.3vw,3.2rem);line-height:1.28;text-shadow:0 0 18px #fff,0 0 8px #fff,0 0 3px #fff}
+html body .lema p span{margin-top:.8em;color:#0B1F52}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){html body .lema p span{background:linear-gradient(90deg,#2563EB,#7C3AED 50%,#C2410C);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}}

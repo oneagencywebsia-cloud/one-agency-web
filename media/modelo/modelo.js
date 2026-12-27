@@ -194,6 +194,24 @@
     img.parentNode.insertBefore(caja, img); caja.appendChild(marco); marco.appendChild(f); f.appendChild(img);
   });
 
+  /* la frase de «Nosotros» va dentro de una órbita como la del logo, con su estrella dando vueltas */
+  var lema = document.querySelector('.lema');
+  if (lema && getComputedStyle(document.documentElement).getPropertyValue('--orbita')) {
+    var sv = document.createElement('div'), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, ancho = 0, alto = 0;
+    sv.className = 'lema-orbita'; sv.setAttribute('aria-hidden', 'true'); lema.prepend(sv);
+    var orbita = function () {
+      var w = lema.clientWidth, h = lema.clientHeight;
+      if (w === ancho && h === alto) return;
+      ancho = w; alto = h;
+      var rx = Math.round(w < 700 ? w * .62 : w * .46), ry = Math.round(h / 2 - 30), cx = w / 2, cy = h / 2;
+      var d = 'M' + (cx - rx) + ',' + cy + 'a' + rx + ',' + ry + ' 0 1,0 ' + 2 * rx + ',0a' + rx + ',' + ry + ' 0 1,0 ' + -2 * rx + ',0';
+      var estrella = '<path fill="#F97316" d="M0-17C2-6 6-2 17 0 6 2 2 6 0 17-2 6-6 2-17 0-6-2-2-6 0-17Z">' + (quieto ? '' : '<animateMotion dur="14s" repeatCount="indefinite" path="' + d + '"/>') + '</path>';
+      sv.innerHTML = '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '"><defs><linearGradient id="lema-g" x1="0" x2="1"><stop stop-color="#3B82F6"/><stop offset=".55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs><g transform="rotate(-4 ' + cx + ' ' + cy + ')"><path d="' + d + '" fill="none" stroke="url(#lema-g)" stroke-width="3" stroke-linecap="round"/>' + (quieto ? '<g transform="translate(' + (cx + rx * .7) + ' ' + (cy - ry * .72) + ')">' + estrella + '</g>' : estrella) + '</g></svg>';
+    };
+    orbita(); addEventListener('resize', orbita);
+    if (document.fonts) document.fonts.ready.then(orbita);
+  }
+
   /* maqueta animada junto al texto en las páginas de servicio */
   function maq(x) { return '<div class="maq" aria-hidden="true">' + x + '<small>Ejemplo ilustrativo</small></div>'; }
   var barra = '<div class="m-barra"><i></i><i></i><i></i></div>', MAQ = {
