@@ -1,6 +1,10 @@
 /* Página modelo: cintas líquidas, viaje de planetas y cielo del menú */
 (function () {
   var calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* en teléfonos: menos resolución y 30 imágenes por segundo */
+  var movil = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+  function toca30(ms, antes) { return movil && ms - antes < 30; }
+
   /* motor de seda líquida: un solo lienzo de fondo, sin cortes entre secciones; también pinta el cielo del menú */
   var VS = 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
   var FS = [
@@ -65,7 +69,7 @@
       },
       pinta: function (t, sc, abre, pl) {
         reloj = t;
-        var d = Math.min(1.25, devicePixelRatio || 1), W = Math.round(c.clientWidth * d), H = Math.round(c.clientHeight * d);
+        var d = movil ? .85 : Math.min(1.25, devicePixelRatio || 1), W = Math.round(c.clientWidth * d), H = Math.round(c.clientHeight * d);
         if (!W || !H) return;
         if (c.width !== W || c.height !== H) { c.width = W; c.height = H; gl.viewport(0, 0, W, H); }
         m[0] += (meta[0] - m[0]) * .08; m[1] += (meta[1] - m[1]) * .08;
@@ -82,7 +86,9 @@
   else {
     var carga = function () { cinta.textura(img); lista = true; cab.classList.add('gl'); };
     if (img) { if (img.complete && img.naturalWidth) carga(); else img.addEventListener('load', carga); }
-    var cuadro = function (ms) {
+    var antes = 0, cuadro = function (ms) {
+      if (!calma && (toca30(ms, antes) || document.querySelector('#mnav.open, .mm[open]'))) return requestAnimationFrame(cuadro);
+      antes = ms;
       var t = calma ? 4 : ms / 1000, pl = null;
       if (lista) { var f = fig.getBoundingClientRect(); if (f.bottom > 0) pl = [f.left / fondo.clientWidth, (f.top + Math.sin(t * .7) * 9) / fondo.clientHeight, f.width / fondo.clientWidth, f.height / fondo.clientHeight]; }
       cinta.pinta(t, scrollY / innerHeight + (cab && cab.querySelector('h1') ? 0 : 1.1), 1, pl);
@@ -126,7 +132,7 @@
       },
       pinta: function (t, sc, abre) {
         reloj = t;
-        var d = Math.min(2, devicePixelRatio || 1), W = c.clientWidth, H = c.clientHeight;
+        var d = Math.min(movil ? 1.5 : 2, devicePixelRatio || 1), W = c.clientWidth, H = c.clientHeight;
         if (!W || !H) return;
         if (c.width !== Math.round(W * d) || c.height !== Math.round(H * d)) { c.width = Math.round(W * d); c.height = Math.round(H * d); }
         x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H);
@@ -184,7 +190,7 @@
   if (mm) {
     var panel = mm.querySelector('nav'), lz = document.createElement('canvas'), cm = null, rf = 0, ini = 0;
     lz.setAttribute('aria-hidden', 'true'); panel.prepend(lz);
-    var gira = function (ms) { var t = ms / 1000; if (!ini) ini = t; var k = Math.min(1, (t - ini) / 1.4); cm.pinta(calma ? 4 : t, .2, calma ? 1 : 1 - Math.pow(1 - k, 3), null); rf = mm.open && !calma ? requestAnimationFrame(gira) : 0; };
+    var antes = 0, gira = function (ms) { if (toca30(ms, antes) && mm.open) { rf = requestAnimationFrame(gira); return; } antes = ms; var t = ms / 1000; if (!ini) ini = t; var k = Math.min(1, (t - ini) / 1.4); cm.pinta(calma ? 4 : t, .2, calma ? 1 : 1 - Math.pow(1 - k, 3), null); rf = mm.open && !calma ? requestAnimationFrame(gira) : 0; };
     mm.addEventListener('toggle', function () { if (!mm.open) { ini = 0; return; } cm = cm || orbitas(lz); if (cm && !rf) rf = requestAnimationFrame(gira); });
     ['pointerdown', 'pointermove'].forEach(function (ev) { panel.addEventListener(ev, function (e) { if (cm) cm.toca(e.clientX, e.clientY); }, { passive: true }); });
   }
@@ -214,7 +220,9 @@
   if (caja && menu) {
     var lienzo = document.createElement('canvas'), cielo = null, raf = 0, desde = 0;
     caja.appendChild(lienzo);
-    var anima = function (ms) {
+    var antes = 0, anima = function (ms) {
+      if (toca30(ms, antes) && menu.classList.contains('open')) { raf = requestAnimationFrame(anima); return; }
+      antes = ms;
       var t = ms / 1000; if (!desde) desde = t;
       var k = Math.min(1, (t - desde) / 1.4); cielo.pinta(calma ? 4 : t, .2, calma ? 1 : 1 - Math.pow(1 - k, 3), null);
       raf = menu.classList.contains('open') && !calma ? requestAnimationFrame(anima) : 0;
