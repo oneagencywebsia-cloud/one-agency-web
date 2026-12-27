@@ -514,7 +514,7 @@
     pantalla(avisoDe(aviso), h3('Tu cita'), p('Escribe el correo con el que reservaste. Te mandamos un código para que solo tú puedas verla o cambiarla.'),
       formulario('Correo', entrada, 'Enviarme el código', function (bt) {
         var v = entrada.value.trim().toLowerCase();
-        if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(v)) { entrada.focus(); return; }
+        if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(v)) { cita.email = v; return verCita('Ese correo no parece completo. Revísalo.'); }
         cita.email = v; cita.token = ''; cita.ultima = null;
         gestiona('codigo', {}, bt, function () { verCodigo(); });
       }));
@@ -525,7 +525,7 @@
     pantalla(avisoDe(aviso), h3('Mira tu correo'), p('Si hay una cita con ' + cita.email + ', te acaba de llegar un código de 6 cifras. Mira también en spam.'),
       formulario('Código', entrada, 'Ver mi cita', function (bt) {
         var v = entrada.value.replace(/\D/g, '');
-        if (v.length !== 6) { entrada.focus(); return; }
+        if (v.length !== 6) return verCodigo('El código tiene 6 cifras.');
         gestiona('entrar', { codigo: v }, bt, function (j) {
           if (!j.ok) return verCodigo('Ese código no es correcto o ha caducado.');
           cita.token = j.token; tarjeta(j.cita);
