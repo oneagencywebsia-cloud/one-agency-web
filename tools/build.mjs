@@ -414,7 +414,7 @@ const cabecera = (url = '') => {
   const menu = MNAV.replace('href="#hero"', 'href="/"').replace('href="#contacto"', `data-cta="menu" href="${ctaUrl('menu', '', '', 'menu')}"`);
   if (/href="#/.test(menu)) throw new Error('el menú de la landing tiene anclas que no existen en otras páginas');
   return `<header class="hd hd-ag"><div class="hd-in">
-<a class="brand" href="/" aria-label="O.N.E Agency, inicio"><img src="/logo-one-blanco.png" width="172" height="30" alt="O.N.E Agency" decoding="async" style="width:clamp(128px,40vw,172px);height:auto;border-radius:0;max-width:100%"></a>
+<a class="brand" href="/" aria-label="O.N.E Agency, inicio"><img src="/logo-one2-blanco.png" width="172" height="30" alt="O.N.E Agency" decoding="async" style="width:clamp(128px,40vw,172px);height:auto;border-radius:0;max-width:100%"></a>
 <nav class="nav" aria-label="Principal">
 ${aqui(ACCESOS.map(([u, n]) => `<a href="${u}"${u === '/casos/' ? ' class="n-g2"' : ''}>${n}</a>`).join(''))}
 <a class="btn" data-cta="header" href="${ctaUrl('header', '', '', 'header')}">Hablar con un experto</a>
@@ -430,7 +430,7 @@ const blogHeader = (actual = '') => {
   const temas = Object.entries(TEMAS).map(([id, n]) => { if (!site.clusters.some((c) => c.id === id)) throw new Error('tema desconocido: ' + id); return `<a href="/blog/${id}/"${id === actual ? ' class="n-on" aria-current="true"' : ''}>${n}</a>`; }).join('');
   return `<a class="skip" href="#main">Saltar al contenido</a>
 <header class="hd hd-blog"><div class="hd-in">
-<span class="brand"><a class="brand" href="/" aria-label="O.N.E Agency, inicio"><picture><source media="(max-width:600px)" srcset="/logo.png"><img src="/logo-one-blanco.png" width="172" height="30" alt="O.N.E Agency" decoding="async" style="width:clamp(128px,40vw,172px);height:auto;border-radius:0;max-width:100%"></picture></a><a class="b-blog" href="/blog/">Blog</a></span>
+<span class="brand"><a class="brand" href="/" aria-label="O.N.E Agency, inicio"><picture><source media="(max-width:600px)" srcset="/logo.png"><img src="/logo-one2-blanco.png" width="172" height="30" alt="O.N.E Agency" decoding="async" style="width:clamp(128px,40vw,172px);height:auto;border-radius:0;max-width:100%"></picture></a><a class="b-blog" href="/blog/">Blog</a></span>
 <nav class="nav" aria-label="Temas del blog">
 ${temas}
 <a class="btn btn-sm" data-cta="header" href="${ctaUrl('header', '', '', 'header')}">Diagnóstico gratuito</a>
@@ -446,7 +446,7 @@ const ponChat = (t) => t.replace(/<script src="\/chat\.js" defer><\/script>/g, '
 const ponEntrada = (t) => t.replace(/<style id="nt-css">[\s\S]*?<\/style>(?:<script id="nt-in">[\s\S]*?<\/script>)?|<script id="ntv">[\s\S]*?<\/script>|<style id="fl-css">[\s\S]*?<\/style>|<script id="fluido">[\s\S]*?<\/script>/g, '').replace('<body>', () => `<body>${ENTRADA}`);
 // las guías solo salen en el pie del blog; en las páginas de la agencia hay un único enlace
 const footer = (blog = false) => `<footer class="ft"><div class="ft-in${blog ? '' : ' sin-guias'}">
-<div><a class="brand" href="/"><img src="/logo-one-blanco.png" width="172" height="30" alt="O.N.E Agency" loading="lazy" style="width:clamp(128px,40vw,172px);height:auto;border-radius:0;max-width:100%"></a><p>Diseño web, posicionamiento y automatización para empresas de toda España.</p></div>
+<div><a class="brand" href="/"><img src="/logo-one2-blanco.png" width="172" height="30" alt="O.N.E Agency" loading="lazy" style="width:clamp(128px,40vw,172px);height:auto;border-radius:0;max-width:100%"></a><p>Diseño web, posicionamiento y automatización para empresas de toda España.</p></div>
 ${blog ? `<div><h3>Guías</h3>${site.clusters.map((c) => `<a href="/blog/${c.id}/">${esc(c.name)}</a>`).join('')}<a href="/blog/">Todas las guías</a></div>` : ''}
 <div><h3>Servicios</h3><a href="/servicios/">Todos los servicios</a><a href="/servicios/webs-para-empresas/">Diseño web para empresas</a><a href="/servicios/posicionamiento-web/">Posicionamiento web</a><a href="/servicios/automatizacion-con-ia/">Automatización con IA</a><a href="/servicios/chatbots-whatsapp/">Chatbots y WhatsApp</a><a href="/servicios/apps-para-empresas/">Apps para empresas</a><a href="/soluciones-para-instaladores/">Para instaladores</a><a href="/servicios/automatizacion-ia-cordoba/">Automatización IA en Córdoba</a><a href="/servicios/chatbots-whatsapp-cordoba/">Chatbots WhatsApp en Córdoba</a><a href="/servicios/diseno-web-cordoba/">Diseño web en Córdoba</a><a href="/recursos/calculadora-ahorro-automatizacion/">Calculadora de ahorro</a><a href="/recursos/calculadora-coste-herramientas-ia/">Calculadora de costes de IA</a>
         <a href="https://coverlyst.com/" target="_blank" rel="noopener">Coverlyst: guías de precios de IA</a></div>
