@@ -76,6 +76,10 @@
     + '#oa-panel .oa-m.yo{margin-left:auto;border-radius:17px 17px 5px 17px;background:linear-gradient(135deg,#2563EB,#1E40AF);box-shadow:none;color:#fff}'
     + '#oa-panel .oa-m a{color:#1D4ED8;font-weight:700}'
     + '#oa-panel .oa-escribe{display:flex;align-items:center;gap:9px;width:fit-content;padding:8px 13px 8px 9px;color:#475569;font-size:.86rem;white-space:normal}#oa-panel .oa-escribe .oa-orbe{--o:28px}'
+    + '.oa-puntos{display:inline-flex;gap:3px;margin-left:-4px}.oa-puntos i{width:5px;height:5px;border-radius:50%;background:#2563EB;animation:oa-punto 1s ease-in-out infinite}.oa-puntos i:nth-child(2){animation-delay:.16s}.oa-puntos i:nth-child(3){animation-delay:.32s;background:#F97316}'
+    + '@keyframes oa-punto{0%,70%,100%{opacity:.35;transform:none}35%{opacity:1;transform:translateY(-4px)}}'
+    + '.oa-tecla::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-.14em;background:#2563EB;animation:oa-cursor .7s steps(1) infinite}@keyframes oa-cursor{50%{opacity:0}}'
+    + '#oa-panel .oa-cuerpo>*{transition:opacity .25s}#oa-panel .oa-m.oa-tecla~*:not(.yo):not(.oa-escribe){opacity:0;pointer-events:none}'
     + '#oa-panel .oa-lista{margin:6px 0 4px;padding:0 13px;border-radius:17px;background:#fff;box-shadow:inset 0 0 0 1px rgba(37,99,235,.13)}'
     + '#oa-panel .oa-op{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:8px 0;border:0;border-bottom:1px solid rgba(15,23,42,.08);border-radius:0;background:none;text-align:left;text-decoration:none;color:#0F172A;font-size:.89rem;font-weight:600}'
     + '#oa-panel .oa-lista .oa-op:last-child{border-bottom:0}'
@@ -119,7 +123,7 @@
   var movil = window.matchMedia ? window.matchMedia('(max-width:600px)') : { matches: false };
   var panel, cuerpo, pie, campo, enviar, nota, btMia, fab, cara, saludo;
   // reserva en marcha: sus datos se quedan aquí, no van a la IA ni al historial de la conversación
-  var res = null, sueltos = {};
+  var res = null, sueltos = {}, saludado = false;
   var charla = [], vista = 'chat', ocupado = false, cita = { email: '', token: '' };
   try { charla = JSON.parse(sessionStorage.getItem('oa-chat') || '[]').slice(-30); } catch (e) {}
   function guarda() { try { sessionStorage.setItem('oa-chat', JSON.stringify(charla.slice(-30))); } catch (e) {} }
@@ -152,6 +156,32 @@
     return b;
   }
   function abajo() { cuerpo.scrollTop = cuerpo.scrollHeight; }
+  // ONA escribe letra a letra; el hueco se reserva antes para que la conversación no salte
+  function teclea(b) {
+    var alto = b.offsetHeight;
+    if (!alto) return;
+    var arbol = document.createTreeWalker(b, NodeFilter.SHOW_TEXT), trozos = [], total = 0, t;
+    while ((t = arbol.nextNode())) { trozos.push([t, t.nodeValue]); total += t.nodeValue.length; }
+    var dura = Math.min(2600, Math.max(450, total * 18)), desde = 0;
+    b.style.minHeight = alto + 'px';
+    b.classList.add('oa-tecla'); b.setAttribute('aria-busy', 'true');
+    trozos.forEach(function (x) { x[0].nodeValue = ''; });
+    function paso(ahora) {
+      if (!desde) desde = ahora;
+      var quedan = Math.ceil(total * Math.min(1, (ahora - desde) / dura));
+      trozos.forEach(function (x) { var n = Math.min(quedan, x[1].length); x[0].nodeValue = x[1].slice(0, n); quedan -= n; });
+      if (ahora - desde < dura && b.isConnected) return requestAnimationFrame(paso);
+      b.style.minHeight = '';
+      b.classList.remove('oa-tecla'); b.removeAttribute('aria-busy');
+    }
+    requestAnimationFrame(paso);
+  }
+  function dil(texto) {
+    var b = burbuja(texto);
+    cuerpo.appendChild(b);
+    teclea(b);
+    return b;
+  }
 
   function pide(ruta, datos) {
     var corta = window.AbortController ? new AbortController() : null;
@@ -185,7 +215,7 @@
   // «pensando…» un momento antes de cada mensaje: una respuesta instantánea se siente rara
   function escribiendo() {
     var pensando = orbe(); pensando.className += ' oa-piensa';
-    var n = el('div', { 'class': 'oa-m oa-escribe' }, pensando, el('span', { texto: NOMBRE + ' está pensando' }));
+    var n = el('div', { 'class': 'oa-m oa-escribe' }, pensando, el('span', { texto: NOMBRE + ' está escribiendo' }), el('span', { 'class': 'oa-puntos', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')));
     ocupado = true; enviar.disabled = true; cara.className = 'oa-orbe oa-piensa';
     cuerpo.appendChild(n); abajo();
     return function () { ocupado = false; enviar.disabled = false; n.remove(); cara.className = 'oa-orbe'; };
@@ -218,14 +248,17 @@
     limpiaListas();
     charla.push({ r: quien, t: texto });
     guarda();
-    cuerpo.appendChild(burbuja(texto, quien === 'u'));
+    var b = burbuja(texto, quien === 'u');
+    cuerpo.appendChild(b);
     abajo();
+    if (quien !== 'u') teclea(b);
   }
   function verChat() {
     vista = 'chat';
     pie.hidden = false; btMia.textContent = 'Mi cita';
     ajustaCampo();
     cuerpo.textContent = '';
+    if (!saludado && !charla.length && !res) return piensa(function () { saludado = true; dil(HOLA); masPreguntas(); });
     cuerpo.appendChild(burbuja(HOLA));
     charla.forEach(function (m) { cuerpo.appendChild(burbuja(m.t, m.r === 'u')); });
     if (res) pintaPaso();
@@ -248,7 +281,7 @@
       cuerpo.appendChild(burbuja(t, true));
       if (res) { res.datos.email = res.datos.email || sueltos.email; res.datos.telefono = res.datos.telefono || sueltos.telefono; }
       return piensa(function () {
-        cuerpo.appendChild(burbuja('Tus datos personales no se los paso a la IA. Si quieres que hablemos, se apuntan directamente al reservar.'));
+        dil('Tus datos personales no se los paso a la IA. Si quieres que hablemos, se apuntan directamente al reservar.');
         if (res) return pintaPaso();
         proponReserva(); masPreguntas();
       });
@@ -267,6 +300,7 @@
   /* ── reservar el diagnóstico ── */
   function empezar() {
     if (ocupado) return;
+    saludado = true;
     if (vista !== 'chat') verChat();
     if (!res) {
       res = { paso: 'hora', quien: 'angel', slot: '', cuando: '', datos: {} };
@@ -282,9 +316,8 @@
     return 'fin';
   }
   function caja(texto) {
-    var b = burbuja(texto);
+    var b = dil(texto);
     b.className += ' oa-paso';
-    cuerpo.appendChild(b);
     return b;
   }
   // lo ya contestado se queda en la conversación; los botones del paso desaparecen
@@ -297,7 +330,7 @@
     fija();
     ajustaCampo();
     piensa(function () {
-      cuerpo.appendChild(burbuja('Sin problema. Cuando quieras lo retomamos, y mientras pregúntame lo que necesites.'));
+      dil('Sin problema. Cuando quieras lo retomamos, y mientras pregúntame lo que necesites.');
       masPreguntas();
     });
   }
@@ -332,7 +365,7 @@
     var c = CAMPOS[res.paso], v = c.vale(valor.trim().slice(0, 160));
     fija();
     cuerpo.appendChild(burbuja(valor, true));
-    if (v === null) return piensa(function () { cuerpo.appendChild(burbuja(c.mal)); botones(c); });
+    if (v === null) return piensa(function () { dil(c.mal); botones(c); });
     res.datos[res.paso] = v;
     res.paso = falta();
     ajustaCampo();
@@ -617,6 +650,7 @@
     di.addEventListener('click', function () { abre(false); });
     saludo = el('div', { id: 'oa-saludo' }, di, no);
     document.body.appendChild(saludo);
+    teclea(di.lastChild);
     visto();
     setTimeout(quitaSaludo, 11000);
   }
