@@ -1,4 +1,4 @@
-# Posicionamiento web en Google (SEO) | O.N.E Agency
+# Posicionamiento SEO y GEO para empresas en España | O.N.E Agency
 
 > Posicionamiento web en Google para empresas: SEO técnico, ficha de Google, contenidos y GEO para las respuestas de IA, con informe cada mes.
 

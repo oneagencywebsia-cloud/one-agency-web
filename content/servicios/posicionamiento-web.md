@@ -1,7 +1,7 @@
 ---
 title: Posicionamiento web en Google para empresas
 acento: en Google
-seoTitle: Posicionamiento web en Google (SEO) | O.N.E Agency
+seoTitle: Posicionamiento SEO y GEO para empresas en España | O.N.E Agency
 description: Posicionamiento web en Google para empresas: SEO técnico, ficha de Google, contenidos y GEO para las respuestas de IA, con informe cada mes.
 lead: Si tu cliente busca lo que haces y sale otro, lo pierdes sin enterarte. Trabajamos tu posicionamiento web mes a mes para que te encuentre a ti.
 cluster: web-seo
