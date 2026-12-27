@@ -241,3 +241,10 @@ html body .lp-in.con-pasos>.lp-c>p{margin-left:auto;margin-right:auto;text-shado
  .pasos-linea li:before{left:-22px;top:50%;margin:-22px 0 0}
  .pasos-linea li:not(:last-child):after{left:-1px;width:2px;top:calc(50% + 28px);height:calc(100% - 42px);background:linear-gradient(#3B82F6,#8B5CF6)}
 }
+
+/* con el botón fijo de abajo a la vista, ONA se coloca encima */
+#oa-fab,#oa-saludo{transition:bottom .3s ease,transform .25s ease}
+@media(max-width:1020px){
+ html body:has(.sticky.on) #oa-fab{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+ html body:has(.sticky.on) #oa-saludo{bottom:calc(166px + env(safe-area-inset-bottom,0px))}
+}
