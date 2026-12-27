@@ -26,4 +26,4 @@ Tres preguntas bastan casi siempre. ¿Cuántas ejecuciones vas a tener al mes? S
 
 ## El coste real no es la licencia
 
-La suscripción es la parte barata y predecible. Lo que cuesta de verdad es el mantenimiento: las APIs cambian, los proveedores rompen cosas sin avisar y un flujo que falla en silencio puede estar perdiendo trabajo durante semanas. Antes de elegir herramienta, decide quién va a vigilar que siga funcionando.
+La suscripción es la parte barata y predecible. Lo que cuesta de verdad es el mantenimiento: las APIs cambian, los proveedores rompen cosas sin avisar y un flujo que falla en silencio puede estar perdiendo trabajo sin que nadie se entere. Antes de elegir herramienta, decide quién va a vigilar que siga funcionando.

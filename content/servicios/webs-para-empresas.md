@@ -3,7 +3,7 @@ title: Diseño web para empresas que quieren clientes, no solo una web
 acento: que quieren clientes
 seoTitle: Diseño web para empresas, a medida y con SEO | O.N.E Agency
 description: Diseño web para empresas con SEO desde el primer día y posicionamiento mensual: ficha de Google, contenidos e informe claro. Diagnóstico gratuito.
-lead: Tu web lista en semanas y trabajada mes a mes para que te encuentre quien busca lo que ofreces. Diseño y posicionamiento, en un mismo servicio.
+lead: Tu web a medida, trabajada mes a mes para que te encuentre quien busca lo que ofreces. Diseño y posicionamiento, en un mismo servicio.
 cluster: web-seo
 serviceType: Diseño web y posicionamiento en buscadores
 ---
@@ -39,7 +39,7 @@ Aquí tienes el servicio de [posicionamiento web en Google](/servicios/posiciona
 
 ## Cuánto tarda y qué no podemos prometerte
 
-La web está lista en semanas; el posicionamiento **suele tardar meses** y depende del sector, la zona y la competencia. Nadie puede garantizar un puesto concreto en Google, y desconfía de quien lo haga. El dominio, la web y la ficha de Google son tuyos, también si dejas el servicio.
+La web la tienes antes; el posicionamiento **lleva tiempo** y depende del sector, la zona y la competencia. Nadie puede garantizar un puesto concreto en Google, y desconfía de quien lo haga. El dominio, la web y la ficha de Google son tuyos, también si dejas el servicio.
 
 ## Web y automatización, juntas
 

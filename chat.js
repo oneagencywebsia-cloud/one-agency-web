@@ -30,7 +30,7 @@
   var SIN_RED = 'No se ha podido conectar. Inténtalo otra vez o escríbenos por WhatsApp.';
   var FAQ = [
     ['¿Qué incluye el diseño web?', 'Una web a medida, rápida y adaptada a móvil, con el SEO de base ya hecho. Después, trabajo mensual de posicionamiento: ficha de Google, contenidos, reseñas e informe de resultados.'],
-    ['¿Cuánto tarda en notarse en Google?', 'Suele tardar meses y depende de tu sector, tu zona y tu competencia. La web la tienes antes, en semanas. Nadie puede garantizar un puesto concreto en Google.'],
+    ['¿Cuánto tarda en notarse en Google?', 'Lleva tiempo y depende de tu sector, tu zona y tu competencia. La web la tienes antes. Nadie puede garantizar un puesto concreto en Google.'],
     ['¿Cuánto cuesta?', 'Depende de lo que necesites. Primero hacemos el diagnóstico gratuito y ahí te damos un presupuesto claro y sin letra pequeña.'],
     ['¿Cómo es el diagnóstico gratuito?', 'Una videollamada de 30 minutos por Google Meet, sin compromiso. Revisamos tu web, cómo apareces en Google y qué tareas te quitan tiempo, y te decimos por dónde empezar. Te la puedo reservar yo aquí mismo.'],
     ['¿De quién son la web y el dominio?', 'Tuyos. El dominio, la web y la ficha de Google son de tu empresa, también si un día dejas de trabajar con nosotros.'],

@@ -41,7 +41,7 @@ Tienes la visión de conjunto en [automatización con IA por sectores](/blog/aut
 
 ## Por dónde empezar
 
-1. **Apunta las tareas repetitivas** de una semana normal y cuánto tiempo ocupa cada una.
+1. **Apunta las tareas repetitivas** de unos días normales y cuánto tiempo ocupa cada una.
 2. **Elige una sola**, frecuente, con pasos claros y en la que un error sea fácil de corregir. Te ayuda la guía sobre [qué procesos automatizar primero](/blog/que-procesos-automatizar-primero/).
 3. **Define el proceso** antes de construir: quién hace qué, qué excepciones hay y quién revisa.
 4. **Haz un piloto supervisado** con casos reales.
@@ -51,7 +51,7 @@ Tienes la visión de conjunto en [automatización con IA por sectores](/blog/aut
 
 No hay una tarifa única. El coste combina una implantación puntual con gastos recurrentes de herramientas, uso de IA, canales y mantenimiento, y depende de los procesos, las integraciones y el volumen. Lo desglosamos en [cuánto cuesta automatizar una empresa con IA](/blog/cuanto-cuesta-automatizar-una-empresa/), y puedes estimar el retorno con tus cifras en la [calculadora de ahorro](/recursos/calculadora-ahorro-automatizacion/).
 
-En plazos, un proyecto acotado suele moverse en semanas. Definir el proceso, preparar los datos y validar suele llevar más que la parte técnica. Consulta las fases en [cuánto tarda en implantarse una automatización](/blog/cuanto-tarda-en-implantarse-una-automatizacion/).
+El plazo depende del alcance del proyecto. Definir el proceso, preparar los datos y validar suele llevar más que la parte técnica. Consulta las fases en [cuánto tarda en implantarse una automatización](/blog/cuanto-tarda-en-implantarse-una-automatizacion/).
 
 ## Preguntas frecuentes
 
@@ -77,7 +77,7 @@ Es encadenar las tareas de un proceso de tu empresa para que se ejecuten solas, 
 
 ### ¿Cómo puedo automatizar procesos en mi empresa con inteligencia artificial?
 
-Apunta las tareas repetitivas de una semana, elige una frecuente y fácil de corregir, define sus pasos, haz un piloto con casos reales y mide el tiempo que ahorra antes de ampliar.
+Apunta las tareas repetitivas de unos días, elige una frecuente y fácil de corregir, define sus pasos, haz un piloto con casos reales y mide el tiempo que ahorra antes de ampliar.
 
 ### ¿Quién puede automatizar los procesos de mi pyme?
 

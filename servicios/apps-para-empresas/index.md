@@ -64,7 +64,7 @@ Depende de cuántas funciones y tipos de usuario tenga. Por eso empezamos por un
 
 ¿Cuánto tarda en estar lista?
 
-Una primera versión acotada suele plantearse en semanas. Una app completa, con permisos, avisos y lectura de facturas, se hace por fases.
+El plazo depende del alcance y va en la propuesta. Una app completa, con permisos, avisos y lectura de facturas, se hace por fases.
 
 ¿De quién son la app y los datos?
 

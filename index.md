@@ -8,7 +8,7 @@ Fuente: https://one-agency.es/
 
 # Que te elijan a ti. Una sola agencia para todo lo digital Diseño web y posicionamiento en todo internet · Santaella, Córdoba
 
-Creamos tu **web profesional** en semanas y trabajamos tu **posicionamiento**, para que quien busca lo que haces llegue hasta ti. También **automatizamos** tareas y creamos chatbots y apps.
+Creamos tu **web profesional** y trabajamos tu **posicionamiento**, para que quien busca lo que haces llegue hasta ti. También **automatizamos** tareas y creamos chatbots y apps.
 
 ¿Prefieres hablar ya? [Escríbeme por WhatsApp](https://wa.me/34684787701?text=Hola%20%C3%81ngel%2C%20he%20visto%20one-agency.es%20y%20me%20gustar%C3%ADa%20un%20diagn%C3%B3stico%20gratuito.%20Mi%20negocio%20es%3A%20&utm_source=web&utm_medium=whatsapp&utm_campaign=hero) · Ángel, fundador, te responde en persona.
 
@@ -20,12 +20,12 @@ Animación de ejemplo
 
 Diseño web y posicionamiento van juntos: primero la web y después la trabajamos para que Google la enseñe a quien busca lo que ofreces.
 
-- [No tienes web, o la que tienes no te trae llamadasWeb profesional en semanas](https://one-agency.es/servicios/webs-para-empresas/)
+- [No tienes web, o la que tienes no te trae llamadasWeb profesional a medida](https://one-agency.es/servicios/webs-para-empresas/)
 - [Te buscan en Google y sale tu competenciaPosicionamiento mes a mes](https://one-agency.es/servicios/posicionamiento-web/)
 - [Te escriben fuera de horario y se van a otroChatbot de WhatsApp](https://one-agency.es/servicios/chatbots-whatsapp/)
 - [Se te van las horas copiando datos a manoAutomatización de tareas](https://one-agency.es/servicios/automatizacion-con-ia/)
 
-El posicionamiento no es de un día para otro: suele tardar meses y nadie puede garantizar un puesto en Google. Te enseñamos qué se ha hecho y qué ha cambiado.
+El posicionamiento no es de un día para otro: lleva tiempo y nadie puede garantizar un puesto en Google. Te enseñamos qué se ha hecho y qué ha cambiado.
 
 ## Método Órbita
 

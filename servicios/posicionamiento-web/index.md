@@ -59,9 +59,9 @@ Si trabajas en una ciudad o comarca, compites con los negocios de alrededor, no 
 
 ## Cuánto tarda el posicionamiento web
 
-**Suele tardar meses.** Depende de tu sector, tu zona, tu competencia y de cómo esté la web hoy. Nadie puede garantizarte un puesto en Google, y quien lo haga no te está contando la verdad.
+**Lleva tiempo.** Depende de tu sector, tu zona, tu competencia y de cómo esté la web hoy. Nadie puede garantizarte un puesto en Google, y quien lo haga no te está contando la verdad.
 
-Por eso lo unimos al [diseño web para empresas](https://one-agency.es/servicios/webs-para-empresas/): la web la tienes en semanas y empieza a servirte mientras el posicionamiento madura.
+Por eso lo unimos al [diseño web para empresas](https://one-agency.es/servicios/webs-para-empresas/): la web la tienes antes y empieza a servirte mientras el posicionamiento madura.
 
 ## Un ejemplo real: FishZone
 

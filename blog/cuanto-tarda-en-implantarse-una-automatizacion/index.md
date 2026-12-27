@@ -10,13 +10,13 @@ Fuente: https://one-agency.es/blog/cuanto-tarda-en-implantarse-una-automatizacio
 
 # Cuánto tarda en implantarse una automatización
 
-Un primer proceso automatizado puede estar funcionando en pocas semanas, pero el plazo depende más de tus datos y de la rapidez de decisión que de la tecnología. Estas son las fases y lo que las alarga.
+El plazo de un primer proceso automatizado depende más de tus datos y de la rapidez de decisión que de la tecnología. Estas son las fases y lo que las alarga.
 
 Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/) · Actualizado el 24 de diciembre de 2026 · 3 min de lectura
 
 **En 30 segundos**
 
-Un primer proceso acotado puede estar funcionando en pocas semanas. Lo que más tiempo lleva no es la tecnología: es definir bien el proceso, ordenar los datos y decidir rápido. Y el piloto no se salta.
+Conviene empezar por un proceso acotado. Lo que más tiempo lleva no es la tecnología: es definir bien el proceso, ordenar los datos y decidir rápido. Y el piloto no se salta.
 
 "¿Cuánto tardáis?" es la segunda pregunta después del precio. Y la respuesta sincera es que **la parte técnica suele ser la más corta**. Lo que más tiempo consume es definir bien el proceso, preparar los datos y validar que el sistema hace lo que debe.
 
@@ -30,10 +30,10 @@ Aquí tienes las fases típicas y los factores que aceleran o retrasan un proyec
 | Diseño | Definir el flujo, los datos, los controles y dónde entra la IA | Corta-media |
 | Construcción | Montar el flujo y las integraciones | Media |
 | Pruebas | Verificar con casos reales y corregir | Media, suele subestimarse |
-| Piloto supervisado | Funcionar con volumen real y revisión humana | Varias semanas |
+| Piloto supervisado | Funcionar con volumen real y revisión humana | Media |
 | Puesta en producción y medición | Retirar la supervisión intensiva y medir | Continuo |
 
-No damos cifras universales de días porque dependen del caso, pero el orden de magnitud de un proyecto acotado es de **semanas, no de meses**. Los proyectos que se alargan a meses suelen ser conjuntos de varios procesos o asistentes conversacionales complejos.
+No damos cifras universales porque dependen del caso. Los proyectos que más se alargan suelen ser conjuntos de varios procesos o asistentes conversacionales complejos.
 
 ## Qué acelera un proyecto
 
@@ -70,13 +70,13 @@ Si dudas sobre por dónde empezar, tienes [qué procesos automatizar primero](ht
 
 ## Cuánto tiempo hasta ver el retorno
 
-El retorno empieza cuando el sistema entra en funcionamiento, pero la evaluación seria requiere unas semanas para comparar con la situación anterior. Con esos datos puedes calcular el retorno real con la [calculadora de ahorro](https://one-agency.es/recursos/calculadora-ahorro-automatizacion/) y la guía de [ROI de la automatización](https://one-agency.es/blog/roi-de-la-automatizacion-como-calcularlo/).
+El retorno empieza cuando el sistema entra en funcionamiento, pero la evaluación seria requiere tiempo de uso para comparar con la situación anterior. Con esos datos puedes calcular el retorno real con la [calculadora de ahorro](https://one-agency.es/recursos/calculadora-ahorro-automatizacion/) y la guía de [ROI de la automatización](https://one-agency.es/blog/roi-de-la-automatizacion-como-calcularlo/).
 
 ## Preguntas frecuentes
 
-¿Se puede tener algo funcionando en una semana?
+¿Se puede tener algo funcionando enseguida?
 
-Una automatización muy sencilla, con accesos preparados y un proceso claro, puede estar lista en muy poco tiempo. Lo habitual es hablar de semanas para un primer proyecto real, incluidas pruebas.
+Una automatización muy sencilla, con accesos preparados y un proceso claro, puede estar lista en muy poco tiempo. Un primer proyecto real necesita además sus pruebas, y el plazo va en la propuesta.
 
 ¿Por qué se tarda más de lo que parece?
 

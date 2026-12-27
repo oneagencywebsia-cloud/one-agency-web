@@ -1,6 +1,6 @@
 # Proceso de diseño web en 4 pasos | O.N.E Agency
 
-> Así es nuestro proceso de diseño web: hablamos, te proponemos, publicamos en semanas y posicionamos cada mes. Qué hacemos nosotros y qué necesitamos de ti.
+> Así es nuestro proceso de diseño web: hablamos, te proponemos, publicamos tu web y posicionamos cada mes. Qué hacemos nosotros y qué necesitamos de ti.
 
 Fuente: https://one-agency.es/como-trabajamos/
 

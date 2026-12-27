@@ -12,7 +12,7 @@ Introduce cuánto tiempo se va hoy en tareas repetitivas y obtén una estimació
 
 ## Calcula tu ahorro estimado
 
-Rellena los datos con cifras lo más realistas posible. Si no las conoces con precisión, anota durante una semana cuánto tiempo se va en esas tareas.
+Rellena los datos con cifras lo más realistas posible. Si no las conoces con precisión, anota durante unos días cuánto tiempo se va en esas tareas.
 
 Horas por semana en tareas repetitivasPor persona: copiar datos, responder lo mismo, informes, facturas…
 

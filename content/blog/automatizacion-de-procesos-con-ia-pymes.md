@@ -126,11 +126,11 @@ Un proyecto sensato de automatización sigue estas seis fases:
 1. **Mapear.** Se documenta cómo se hace hoy el proceso, quién interviene, con qué herramientas y cuánto tiempo lleva. Sin este paso se automatizan suposiciones.
 2. **Priorizar.** Se elige un proceso con alto impacto y bajo riesgo para empezar.
 3. **Diseñar.** Se define el flujo, los datos, dónde entra la IA y dónde queda control humano.
-4. **Pilotar.** Se pone en marcha con volumen real pero limitado, y se revisan los resultados a mano las primeras semanas.
+4. **Pilotar.** Se pone en marcha con volumen real pero limitado, y se revisan los resultados a mano al principio.
 5. **Medir.** Se compara con la situación anterior: tiempo, errores, satisfacción. Esto es lo que justifica seguir.
 6. **Escalar y mantener.** Se extiende a otros procesos y se vigila que siga funcionando cuando cambian herramientas o formatos.
 
-Un primer proyecto bien acotado puede estar funcionando en pocas semanas. Depende sobre todo de la calidad de los datos y de la rapidez con la que tu equipo valide las decisiones; lo vemos en [cuánto tarda en implantarse una automatización](/blog/cuanto-tarda-en-implantarse-una-automatizacion/).
+Conviene empezar por un primer proyecto bien acotado. Depende sobre todo de la calidad de los datos y de la rapidez con la que tu equipo valide las decisiones; lo vemos en [cuánto tarda en implantarse una automatización](/blog/cuanto-tarda-en-implantarse-una-automatizacion/).
 
 ## Errores frecuentes que conviene evitar
 
@@ -175,7 +175,7 @@ En la práctica lo habitual es que absorba las tareas repetitivas y libere tiemp
 
 ### ¿Cuánto tarda en verse el resultado?
 
-Un primer proceso bien elegido suele notarse en cuanto entra en producción. La medición seria se hace a las pocas semanas, comparando con la situación anterior.
+Un primer proceso bien elegido suele notarse en cuanto entra en producción. La medición seria se hace con el sistema ya en uso, comparando con la situación anterior.
 
 ### ¿Vale la pena si mi empresa es pequeña?
 

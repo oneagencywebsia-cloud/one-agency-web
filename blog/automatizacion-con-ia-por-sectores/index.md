@@ -136,7 +136,7 @@ En estos casos pesa mucho la parte regulatoria: conviene diseñar el flujo con c
 
 ## Cómo elegir qué automatizar en tu sector
 
-1. **Anota dónde se va el tiempo durante una semana.** Sin datos, la intuición engaña.
+1. **Anota dónde se va el tiempo durante unos días.** Sin datos, la intuición engaña.
 2. **Marca las tareas repetitivas** y estima cuánto tiempo suman.
 3. **Prioriza las de mayor tiempo y menor riesgo.** Lo detallamos en [qué procesos automatizar primero](https://one-agency.es/blog/que-procesos-automatizar-primero/).
 4. **Empieza con un piloto** y mide. Con la [calculadora de ahorro](https://one-agency.es/recursos/calculadora-ahorro-automatizacion/) puedes estimar el retorno antes de invertir.

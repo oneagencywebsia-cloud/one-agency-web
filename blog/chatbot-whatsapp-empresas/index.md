@@ -128,7 +128,7 @@ El coste se compone de varias partes: la implantación (diseño, base de conocim
 3. **Configura la API y el número.** Suele requerir verificar el negocio con Meta y un número dedicado.
 4. **Diseña los flujos y la derivación** a una persona.
 5. **Conecta tus sistemas** (agenda, CRM) si el bot debe actuar y no solo informar.
-6. **Pilota con supervisión.** Revisa las conversaciones las primeras semanas y corrige respuestas.
+6. **Pilota con supervisión.** Revisa las conversaciones al principio y corrige respuestas.
 7. **Mide y ajusta.**
 
 ## Qué medir

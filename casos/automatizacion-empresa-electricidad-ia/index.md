@@ -80,7 +80,7 @@ Con el protocolo estándar de notificaciones push del propio navegador (el mismo
 
 ¿Cuánto se tarda en tener un sistema así?
 
-Depende del alcance. Un agente de Telegram que registre un solo tipo de parte puede estar funcionando en pocas semanas; una app completa como esta, con roles, notificaciones y análisis de facturas, es un proyecto por fases. En el diagnóstico gratuito te decimos qué alcance tendría en tu caso.
+Depende del alcance. Un agente de Telegram que registre un solo tipo de parte es un buen primer paso; una app completa como esta, con roles, notificaciones y análisis de facturas, es un proyecto por fases. En el diagnóstico gratuito te decimos qué alcance tendría en tu caso.
 
 ## Sigue leyendo
 

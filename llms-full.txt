@@ -9,7 +9,7 @@
 
 # Que te elijan a ti. Una sola agencia para todo lo digital Diseño web y posicionamiento en todo internet · Santaella, Córdoba
 
-Creamos tu **web profesional** en semanas y trabajamos tu **posicionamiento**, para que quien busca lo que haces llegue hasta ti. También **automatizamos** tareas y creamos chatbots y apps.
+Creamos tu **web profesional** y trabajamos tu **posicionamiento**, para que quien busca lo que haces llegue hasta ti. También **automatizamos** tareas y creamos chatbots y apps.
 
 ¿Prefieres hablar ya? [Escríbeme por WhatsApp](https://wa.me/34684787701?text=Hola%20%C3%81ngel%2C%20he%20visto%20one-agency.es%20y%20me%20gustar%C3%ADa%20un%20diagn%C3%B3stico%20gratuito.%20Mi%20negocio%20es%3A%20&utm_source=web&utm_medium=whatsapp&utm_campaign=hero) · Ángel, fundador, te responde en persona.
 
@@ -21,12 +21,12 @@ Animación de ejemplo
 
 Diseño web y posicionamiento van juntos: primero la web y después la trabajamos para que Google la enseñe a quien busca lo que ofreces.
 
-- [No tienes web, o la que tienes no te trae llamadasWeb profesional en semanas](https://one-agency.es/servicios/webs-para-empresas/)
+- [No tienes web, o la que tienes no te trae llamadasWeb profesional a medida](https://one-agency.es/servicios/webs-para-empresas/)
 - [Te buscan en Google y sale tu competenciaPosicionamiento mes a mes](https://one-agency.es/servicios/posicionamiento-web/)
 - [Te escriben fuera de horario y se van a otroChatbot de WhatsApp](https://one-agency.es/servicios/chatbots-whatsapp/)
 - [Se te van las horas copiando datos a manoAutomatización de tareas](https://one-agency.es/servicios/automatizacion-con-ia/)
 
-El posicionamiento no es de un día para otro: suele tardar meses y nadie puede garantizar un puesto en Google. Te enseñamos qué se ha hecho y qué ha cambiado.
+El posicionamiento no es de un día para otro: lleva tiempo y nadie puede garantizar un puesto en Google. Te enseñamos qué se ha hecho y qué ha cambiado.
 
 ## Método Órbita
 
@@ -206,7 +206,7 @@ Cada sector tiene sus tareas típicas. Míralas en la [guía de automatización 
 1. **Diagnóstico gratuito (30 minutos).** Entendemos tu proceso, estimamos el tiempo que se te va y te decimos qué tiene sentido automatizar primero y con qué retorno.
 2. **Propuesta con alcance definido.** Tras el diagnóstico acordamos qué se construye, qué incluye y qué no, con costes puntuales y recurrentes explicados por separado.
 3. **Diseño e implantación.** Construimos los flujos y las integraciones, con gestión de errores, alertas y puntos de aprobación humana.
-4. **Piloto supervisado.** Funciona con volumen real y revisión durante las primeras semanas.
+4. **Piloto supervisado.** Funciona con volumen real y revisión al principio.
 5. **Medición y mantenimiento.** Comparamos con la situación anterior y mantenemos el sistema al día.
 
 ## Herramientas que utilizamos
@@ -347,7 +347,7 @@ Sí, si tu sistema de agenda permite integración. Si no, buscamos una alternati
 
 ¿Cuánto tarda en estar listo?
 
-Un primer caso de uso acotado suele plantearse en semanas. Depende de tu información y de las integraciones. Lo explicamos en cuánto tarda en implantarse una automatización .
+El plazo va en la propuesta, según el alcance. Depende de tu información y de las integraciones. Lo explicamos en cuánto tarda en implantarse una automatización .
 
 ## También te puede servir
 
@@ -363,7 +363,7 @@ Un primer caso de uso acotado suele plantearse en semanas. Depende de tu informa
 
 # Diseño web para empresas que quieren clientes, no solo una web
 
-Tu web lista en semanas y trabajada mes a mes para que te encuentre quien busca lo que ofreces. Diseño y posicionamiento, en un mismo servicio.
+Tu web a medida, trabajada mes a mes para que te encuentre quien busca lo que ofreces. Diseño y posicionamiento, en un mismo servicio.
 
 [![](/media/servicios/panaderia.webp)](/media/video/panaderia.mp4)
 
@@ -414,7 +414,7 @@ Aquí tienes el servicio de [posicionamiento web en Google](https://one-agency.e
 
 ## Cuánto tarda y qué no podemos prometerte
 
-La web está lista en semanas; el posicionamiento **suele tardar meses** y depende del sector, la zona y la competencia. Nadie puede garantizar un puesto concreto en Google, y desconfía de quien lo haga. El dominio, la web y la ficha de Google son tuyos, también si dejas el servicio.
+La web la tienes antes; el posicionamiento **lleva tiempo** y depende del sector, la zona y la competencia. Nadie puede garantizar un puesto concreto en Google, y desconfía de quien lo haga. El dominio, la web y la ficha de Google son tuyos, también si dejas el servicio.
 
 ## Web y automatización, juntas
 
@@ -538,7 +538,7 @@ Electricistas, fontaneros, instaladores de climatización, energía solar, telec
 
 ¿Cuánto se tarda?
 
-Depende del alcance. Una web profesional suele estar en pocas semanas; la documentación y los presupuestos conectados se plantean por fases. Te damos plazos cerrados en la propuesta, antes de empezar.
+Depende del alcance. Primero va la web profesional; la documentación y los presupuestos conectados se plantean por fases. Te damos plazos cerrados en la propuesta, antes de empezar.
 
 ¿Tengo que cambiar mi forma de trabajar?
 
@@ -634,7 +634,7 @@ Con el protocolo estándar de notificaciones push del propio navegador (el mismo
 
 ¿Cuánto se tarda en tener un sistema así?
 
-Depende del alcance. Un agente de Telegram que registre un solo tipo de parte puede estar funcionando en pocas semanas; una app completa como esta, con roles, notificaciones y análisis de facturas, es un proyecto por fases. En el diagnóstico gratuito te decimos qué alcance tendría en tu caso.
+Depende del alcance. Un agente de Telegram que registre un solo tipo de parte es un buen primer paso; una app completa como esta, con roles, notificaciones y análisis de facturas, es un proyecto por fases. En el diagnóstico gratuito te decimos qué alcance tendría en tu caso.
 
 ## Sigue leyendo
 
@@ -1226,7 +1226,7 @@ En estos casos pesa mucho la parte regulatoria: conviene diseñar el flujo con c
 
 ## Cómo elegir qué automatizar en tu sector
 
-1. **Anota dónde se va el tiempo durante una semana.** Sin datos, la intuición engaña.
+1. **Anota dónde se va el tiempo durante unos días.** Sin datos, la intuición engaña.
 2. **Marca las tareas repetitivas** y estima cuánto tiempo suman.
 3. **Prioriza las de mayor tiempo y menor riesgo.** Lo detallamos en [qué procesos automatizar primero](https://one-agency.es/blog/que-procesos-automatizar-primero/).
 4. **Empieza con un piloto** y mide. Con la [calculadora de ahorro](https://one-agency.es/recursos/calculadora-ahorro-automatizacion/) puedes estimar el retorno antes de invertir.
@@ -1398,11 +1398,11 @@ Un proyecto sensato de automatización sigue estas seis fases:
 1. **Mapear.** Se documenta cómo se hace hoy el proceso, quién interviene, con qué herramientas y cuánto tiempo lleva. Sin este paso se automatizan suposiciones.
 2. **Priorizar.** Se elige un proceso con alto impacto y bajo riesgo para empezar.
 3. **Diseñar.** Se define el flujo, los datos, dónde entra la IA y dónde queda control humano.
-4. **Pilotar.** Se pone en marcha con volumen real pero limitado, y se revisan los resultados a mano las primeras semanas.
+4. **Pilotar.** Se pone en marcha con volumen real pero limitado, y se revisan los resultados a mano al principio.
 5. **Medir.** Se compara con la situación anterior: tiempo, errores, satisfacción. Esto es lo que justifica seguir.
 6. **Escalar y mantener.** Se extiende a otros procesos y se vigila que siga funcionando cuando cambian herramientas o formatos.
 
-Un primer proyecto bien acotado puede estar funcionando en pocas semanas. Depende sobre todo de la calidad de los datos y de la rapidez con la que tu equipo valide las decisiones; lo vemos en [cuánto tarda en implantarse una automatización](https://one-agency.es/blog/cuanto-tarda-en-implantarse-una-automatizacion/).
+Conviene empezar por un primer proyecto bien acotado. Depende sobre todo de la calidad de los datos y de la rapidez con la que tu equipo valide las decisiones; lo vemos en [cuánto tarda en implantarse una automatización](https://one-agency.es/blog/cuanto-tarda-en-implantarse-una-automatizacion/).
 
 ## Errores frecuentes que conviene evitar
 
@@ -1447,7 +1447,7 @@ En la práctica lo habitual es que absorba las tareas repetitivas y libere tiemp
 
 ¿Cuánto tarda en verse el resultado?
 
-Un primer proceso bien elegido suele notarse en cuanto entra en producción. La medición seria se hace a las pocas semanas, comparando con la situación anterior.
+Un primer proceso bien elegido suele notarse en cuanto entra en producción. La medición seria se hace con el sistema ya en uso, comparando con la situación anterior.
 
 ¿Vale la pena si mi empresa es pequeña?
 
@@ -1524,7 +1524,7 @@ Tienes la visión de conjunto en [automatización con IA por sectores](https://o
 
 ## Por dónde empezar
 
-1. **Apunta las tareas repetitivas** de una semana normal y cuánto tiempo ocupa cada una.
+1. **Apunta las tareas repetitivas** de unos días normales y cuánto tiempo ocupa cada una.
 2. **Elige una sola**, frecuente, con pasos claros y en la que un error sea fácil de corregir. Te ayuda la guía sobre [qué procesos automatizar primero](https://one-agency.es/blog/que-procesos-automatizar-primero/).
 3. **Define el proceso** antes de construir: quién hace qué, qué excepciones hay y quién revisa.
 4. **Haz un piloto supervisado** con casos reales.
@@ -1534,7 +1534,7 @@ Tienes la visión de conjunto en [automatización con IA por sectores](https://o
 
 No hay una tarifa única. El coste combina una implantación puntual con gastos recurrentes de herramientas, uso de IA, canales y mantenimiento, y depende de los procesos, las integraciones y el volumen. Lo desglosamos en [cuánto cuesta automatizar una empresa con IA](https://one-agency.es/blog/cuanto-cuesta-automatizar-una-empresa/), y puedes estimar el retorno con tus cifras en la [calculadora de ahorro](https://one-agency.es/recursos/calculadora-ahorro-automatizacion/).
 
-En plazos, un proyecto acotado suele moverse en semanas. Definir el proceso, preparar los datos y validar suele llevar más que la parte técnica. Consulta las fases en [cuánto tarda en implantarse una automatización](https://one-agency.es/blog/cuanto-tarda-en-implantarse-una-automatizacion/).
+El plazo depende del alcance del proyecto. Definir el proceso, preparar los datos y validar suele llevar más que la parte técnica. Consulta las fases en [cuánto tarda en implantarse una automatización](https://one-agency.es/blog/cuanto-tarda-en-implantarse-una-automatizacion/).
 
 ## Preguntas frecuentes
 
@@ -1560,7 +1560,7 @@ Es encadenar las tareas de un proceso de tu empresa para que se ejecuten solas, 
 
 ¿Cómo puedo automatizar procesos en mi empresa con inteligencia artificial?
 
-Apunta las tareas repetitivas de una semana, elige una frecuente y fácil de corregir, define sus pasos, haz un piloto con casos reales y mide el tiempo que ahorra antes de ampliar.
+Apunta las tareas repetitivas de unos días, elige una frecuente y fácil de corregir, define sus pasos, haz un piloto con casos reales y mide el tiempo que ahorra antes de ampliar.
 
 ¿Quién puede automatizar los procesos de mi pyme?
 
@@ -1634,7 +1634,7 @@ Perseguir cobros es incómodo y se pospone, y por eso los cobros se retrasan. Un
 
 - Avisar unos días antes del vencimiento.
 - Enviar un recordatorio amable el día siguiente al vencimiento.
-- Escalar el tono y avisar a una persona si pasan varias semanas.
+- Escalar el tono y avisar a una persona si no hay respuesta.
 - Marcar la factura como cobrada cuando detecta el pago en el banco.
 
 Con un tono correcto, estos recordatorios mejoran la puntualidad de pago sin dañar la relación con el cliente.
@@ -1676,7 +1676,7 @@ La consecuencia práctica: elige un programa de facturación adecuado y **conect
 
 1. **Empieza por facturas de proveedores** o por recordatorios de cobro: alto volumen, riesgo controlable.
 2. **Documenta el proceso actual**, incluidas las excepciones.
-3. **Piloto con supervisión:** durante las primeras semanas, una persona revisa todo lo que hace el sistema.
+3. **Piloto con supervisión:** al principio, una persona revisa todo lo que hace el sistema.
 4. **Mide** horas ahorradas y errores detectados.
 5. **Amplía** a facturación a clientes, conciliación e informes.
 
@@ -1958,7 +1958,7 @@ No obligatoriamente. Se puede partir de hojas de cálculo bien estructuradas o d
 
 ¿Funciona con partes hechos por audio?
 
-Sí, se pueden transcribir y estructurar, aunque conviene revisar los términos técnicos y los nombres de obra las primeras semanas.
+Sí, se pueden transcribir y estructurar, aunque conviene revisar los términos técnicos y los nombres de obra al principio.
 
 ¿Y si mi equipo en obra no usa apps?
 
@@ -3448,7 +3448,7 @@ El coste se compone de varias partes: la implantación (diseño, base de conocim
 3. **Configura la API y el número.** Suele requerir verificar el negocio con Meta y un número dedicado.
 4. **Diseña los flujos y la derivación** a una persona.
 5. **Conecta tus sistemas** (agenda, CRM) si el bot debe actuar y no solo informar.
-6. **Pilota con supervisión.** Revisa las conversaciones las primeras semanas y corrige respuestas.
+6. **Pilota con supervisión.** Revisa las conversaciones al principio y corrige respuestas.
 7. **Mide y ajusta.**
 
 ## Qué medir
@@ -3831,7 +3831,7 @@ Antes de automatizar conviene saber cuánto cuesta, qué incluye un presupuesto 
 
 **En 30 segundos**
 
-La cuenta es más simple de lo que parece: horas que ahorras al mes x lo que te cuesta esa hora x 12, frente al coste del proyecto más su mantenimiento anual. Si no se recupera en 12-18 meses, casi siempre conviene replantear el alcance antes que descartar la idea.
+La cuenta es más simple de lo que parece: horas que ahorras al mes x lo que te cuesta esa hora x 12, frente al coste del proyecto más su mantenimiento anual. Si tarda demasiado en recuperarse, casi siempre conviene replantear el alcance antes que descartar la idea.
 
 - [**Cuánto cuesta automatizar una empresa con IA: guía de costes**: De qué se compone el coste de automatizar una empresa con IA, qué lo sube o lo baja, cómo comparar presupuestos y cómo calcular en cuánto tiempo se amortiza. · Guía completa, 6 min](https://one-agency.es/blog/cuanto-cuesta-automatizar-una-empresa/)
 - [**Automatización a medida o herramientas ya hechas: cuál elegir**: Comparativa entre automatizar con software ya hecho (SaaS) y con flujos a medida. Ventajas, límites, costes y cuándo conviene cada opción en una pyme. · 4 min](https://one-agency.es/blog/automatizacion-a-medida-o-herramientas-listas/)
@@ -3846,7 +3846,7 @@ La cuenta es más simple de lo que parece: horas que ahorras al mes x lo que te 
 
 ## Cómo calcularlo sin montarte una hoja de cálculo
 
-Coge un solo proceso y cronométralo una semana real, no de memoria. Multiplica por las veces que se repite al mes y por el coste de la hora de quien lo hace (salario bruto más cotización, dividido entre las horas trabajadas). Eso es el ahorro bruto. Réstale el tiempo que seguirá necesitando supervisión, porque casi nunca es cero. Si prefieres no hacerlo a mano, puedes usar la [calculadora de ahorro por automatizar](https://one-agency.es/recursos/calculadora-ahorro-automatizacion/) con tus propias cifras.
+Coge un solo proceso y cronométralo en días de trabajo reales, no de memoria. Multiplica por las veces que se repite al mes y por el coste de la hora de quien lo hace (salario bruto más cotización, dividido entre las horas trabajadas). Eso es el ahorro bruto. Réstale el tiempo que seguirá necesitando supervisión, porque casi nunca es cero. Si prefieres no hacerlo a mano, puedes usar la [calculadora de ahorro por automatizar](https://one-agency.es/recursos/calculadora-ahorro-automatizacion/) con tus propias cifras.
 
 ## Lo que suele faltar en los presupuestos
 
@@ -3898,7 +3898,7 @@ En ese diagnóstico, de 30 minutos, ponemos números a tu caso:
 | Mantenimiento y mejoras | Vigilancia, correcciones y cambios cuando algo se actualiza | Recurrente |
 | Formación y gestión del cambio | Enseñar al equipo a trabajar con el sistema | Puntual |
 
-Un error frecuente es comparar solo la primera línea. Un proyecto barato de implantar con un mantenimiento inexistente suele acabar roto a los pocos meses.
+Un error frecuente es comparar solo la primera línea. Un proyecto barato de implantar con un mantenimiento inexistente suele acabar roto pronto.
 
 ## Qué hace que suba o baje el precio
 
@@ -3983,7 +3983,7 @@ Casi siempre: herramientas, uso de IA y canales, más mantenimiento. Es normal, 
 
 ¿En cuánto tiempo se amortiza?
 
-Depende del ahorro y del coste. Con procesos de mucho volumen puede ser cuestión de meses. Lo razonable es estimarlo con tus datos antes de empezar.
+Depende del ahorro y del coste. Con procesos de mucho volumen se recupera antes. Lo razonable es estimarlo con tus datos antes de empezar.
 
 ¿Es mejor pagar una cuota mensual o un pago único?
 
@@ -4134,13 +4134,13 @@ Desarrollador full-stack especializado en automatización con IA. Diseña e impl
 
 # Cuánto tarda en implantarse una automatización
 
-Un primer proceso automatizado puede estar funcionando en pocas semanas, pero el plazo depende más de tus datos y de la rapidez de decisión que de la tecnología. Estas son las fases y lo que las alarga.
+El plazo de un primer proceso automatizado depende más de tus datos y de la rapidez de decisión que de la tecnología. Estas son las fases y lo que las alarga.
 
 Por [Ángel Carrillo](https://one-agency.es/sobre-nosotros/) · Actualizado el 24 de diciembre de 2026 · 3 min de lectura
 
 **En 30 segundos**
 
-Un primer proceso acotado puede estar funcionando en pocas semanas. Lo que más tiempo lleva no es la tecnología: es definir bien el proceso, ordenar los datos y decidir rápido. Y el piloto no se salta.
+Conviene empezar por un proceso acotado. Lo que más tiempo lleva no es la tecnología: es definir bien el proceso, ordenar los datos y decidir rápido. Y el piloto no se salta.
 
 "¿Cuánto tardáis?" es la segunda pregunta después del precio. Y la respuesta sincera es que **la parte técnica suele ser la más corta**. Lo que más tiempo consume es definir bien el proceso, preparar los datos y validar que el sistema hace lo que debe.
 
@@ -4154,10 +4154,10 @@ Aquí tienes las fases típicas y los factores que aceleran o retrasan un proyec
 | Diseño | Definir el flujo, los datos, los controles y dónde entra la IA | Corta-media |
 | Construcción | Montar el flujo y las integraciones | Media |
 | Pruebas | Verificar con casos reales y corregir | Media, suele subestimarse |
-| Piloto supervisado | Funcionar con volumen real y revisión humana | Varias semanas |
+| Piloto supervisado | Funcionar con volumen real y revisión humana | Media |
 | Puesta en producción y medición | Retirar la supervisión intensiva y medir | Continuo |
 
-No damos cifras universales de días porque dependen del caso, pero el orden de magnitud de un proyecto acotado es de **semanas, no de meses**. Los proyectos que se alargan a meses suelen ser conjuntos de varios procesos o asistentes conversacionales complejos.
+No damos cifras universales porque dependen del caso. Los proyectos que más se alargan suelen ser conjuntos de varios procesos o asistentes conversacionales complejos.
 
 ## Qué acelera un proyecto
 
@@ -4194,13 +4194,13 @@ Si dudas sobre por dónde empezar, tienes [qué procesos automatizar primero](ht
 
 ## Cuánto tiempo hasta ver el retorno
 
-El retorno empieza cuando el sistema entra en funcionamiento, pero la evaluación seria requiere unas semanas para comparar con la situación anterior. Con esos datos puedes calcular el retorno real con la [calculadora de ahorro](https://one-agency.es/recursos/calculadora-ahorro-automatizacion/) y la guía de [ROI de la automatización](https://one-agency.es/blog/roi-de-la-automatizacion-como-calcularlo/).
+El retorno empieza cuando el sistema entra en funcionamiento, pero la evaluación seria requiere tiempo de uso para comparar con la situación anterior. Con esos datos puedes calcular el retorno real con la [calculadora de ahorro](https://one-agency.es/recursos/calculadora-ahorro-automatizacion/) y la guía de [ROI de la automatización](https://one-agency.es/blog/roi-de-la-automatizacion-como-calcularlo/).
 
 ## Preguntas frecuentes
 
-¿Se puede tener algo funcionando en una semana?
+¿Se puede tener algo funcionando enseguida?
 
-Una automatización muy sencilla, con accesos preparados y un proceso claro, puede estar lista en muy poco tiempo. Lo habitual es hablar de semanas para un primer proyecto real, incluidas pruebas.
+Una automatización muy sencilla, con accesos preparados y un proceso claro, puede estar lista en muy poco tiempo. Un primer proyecto real necesita además sus pruebas, y el plazo va en la propuesta.
 
 ¿Por qué se tarda más de lo que parece?
 
@@ -4252,7 +4252,7 @@ Si aún estás empezando, la [guía de automatización de procesos con IA](https
 
 ## 1. Empezar por lo más complejo
 
-Se elige el proceso más pesado o más llamativo, y el proyecto se alarga meses sin resultados. **Solución:** empieza por un proceso de alto impacto y poco esfuerzo. Te ayuda [qué procesos automatizar primero](https://one-agency.es/blog/que-procesos-automatizar-primero/).
+Se elige el proceso más pesado o más llamativo, y el proyecto se alarga sin resultados. **Solución:** empieza por un proceso de alto impacto y poco esfuerzo. Te ayuda [qué procesos automatizar primero](https://one-agency.es/blog/que-procesos-automatizar-primero/).
 
 ## 2. Automatizar algo que nadie tiene claro
 
@@ -4268,7 +4268,7 @@ La IA puede equivocarse con seguridad. En tareas que llegan a un cliente o afect
 
 ## 5. No medir el antes y el después
 
-Sin datos previos no puedes saber si mejoró algo. **Solución:** mide tiempo, errores y satisfacción antes de empezar y a las pocas semanas.
+Sin datos previos no puedes saber si mejoró algo. **Solución:** mide tiempo, errores y satisfacción antes de empezar y después de ponerlo en marcha.
 
 ## 6. Ignorar la calidad de los datos
 
@@ -4362,7 +4362,7 @@ Tres preguntas bastan casi siempre. ¿Cuántas ejecuciones vas a tener al mes? S
 
 ## El coste real no es la licencia
 
-La suscripción es la parte barata y predecible. Lo que cuesta de verdad es el mantenimiento: las APIs cambian, los proveedores rompen cosas sin avisar y un flujo que falla en silencio puede estar perdiendo trabajo durante semanas. Antes de elegir herramienta, decide quién va a vigilar que siga funcionando.
+La suscripción es la parte barata y predecible. Lo que cuesta de verdad es el mantenimiento: las APIs cambian, los proveedores rompen cosas sin avisar y un flujo que falla en silencio puede estar perdiendo trabajo sin que nadie se entere. Antes de elegir herramienta, decide quién va a vigilar que siga funcionando.
 
 
 ---
@@ -4811,7 +4811,7 @@ El orden correcto depende de cómo trabaja tu empresa. Más abajo tienes el mét
 
 ## Paso 1: haz un inventario de tareas repetitivas
 
-Durante una semana, pide a cada persona que anote las tareas que le parecen repetitivas, cuánto tiempo le llevan y con qué frecuencia. No hace falta precisión científica; hace falta salir de la intuición. Suele sorprender ver cuántas horas se van en cosas pequeñas.
+Durante unos días, pide a cada persona que anote las tareas que le parecen repetitivas, cuánto tiempo le llevan y con qué frecuencia. No hace falta precisión científica; hace falta salir de la intuición. Suele sorprender ver cuántas horas se van en cosas pequeñas.
 
 ## Paso 2: puntúa cada tarea en dos ejes
 
@@ -4881,7 +4881,7 @@ Empieza por uno más simple para ganar experiencia y datos. El complejo se abord
 
 ¿Cómo sé cuántas horas se van realmente?
 
-Anótalo durante una o dos semanas. Las estimaciones de memoria suelen quedarse cortas en las tareas pequeñas y frecuentes.
+Anótalo durante unos días. Las estimaciones de memoria suelen quedarse cortas en las tareas pequeñas y frecuentes.
 
 ¿Puedo pedir ayuda para priorizar?
 
@@ -4935,7 +4935,7 @@ Donde el **ahorro neto** es el ahorro bruto menos los costes recurrentes (herram
 
 ## Paso 1: mide el tiempo que se va hoy
 
-Anota, durante una o dos semanas, cuánto tarda de verdad la tarea y cuántas veces se repite. Las estimaciones de memoria suelen ser optimistas: la gente infravalora el tiempo de las tareas repetitivas pequeñas porque están repartidas durante el día.
+Anota, durante unos días, cuánto tarda de verdad la tarea y cuántas veces se repite. Las estimaciones de memoria suelen ser optimistas: la gente infravalora el tiempo de las tareas repetitivas pequeñas porque están repartidas durante el día.
 
 Datos que necesitas:
 
@@ -4990,12 +4990,12 @@ Una empresa dedica 12 horas semanales, entre dos personas, a registrar pedidos y
 - **Contar el 100 % de las horas como ahorradas.** Las tareas rara vez desaparecen del todo.
 - **Olvidar los costes recurrentes.** Sobre todo el mantenimiento.
 - **Contar como ahorro horas que nadie va a convertir en nada.** Si el tiempo liberado no se usa en algo valioso, el ahorro es teórico.
-- **Ignorar el tiempo de puesta en marcha** y las semanas de supervisión inicial.
+- **Ignorar el tiempo de puesta en marcha** y la supervisión inicial.
 - **No medir después.** Si no compruebas los resultados reales, no aprendes para el siguiente proyecto.
 
 ## Cómo medir el resultado real
 
-Compara, con el mismo método, la situación anterior con la de tres meses después de poner en marcha la automatización: horas dedicadas, errores, tiempo de respuesta y satisfacción. Los proyectos se mejoran con datos, no con impresiones.
+Compara, con el mismo método, la situación anterior con la de después de poner en marcha la automatización: horas dedicadas, errores, tiempo de respuesta y satisfacción. Los proyectos se mejoran con datos, no con impresiones.
 
 Si aún no sabes qué proceso atacar primero, mira [qué procesos automatizar primero](https://one-agency.es/blog/que-procesos-automatizar-primero/).
 
@@ -5205,7 +5205,7 @@ Lo que nos preguntan antes de empezar, contestado sin rodeos: plazos, precios y 
 
 Una web a medida, rápida y adaptada a móvil, con el SEO de base ya hecho. Después, trabajo mensual de posicionamiento: ficha de Google, contenidos, reseñas e informe de resultados.
 
-Suele tardar meses y depende de tu sector, tu zona y tu competencia. La web la tienes antes, en semanas. Nadie puede garantizar un puesto concreto en Google.
+Lleva tiempo y depende de tu sector, tu zona y tu competencia. La web la tienes antes. Nadie puede garantizar un puesto concreto en Google.
 
 Tuyos. El dominio, la web y la ficha de Google son de tu empresa, también si un día dejas de trabajar con nosotros.
 
@@ -5225,7 +5225,7 @@ Incluimos soporte y monitorización. Si algo falla, lo revisamos y lo solucionam
 
 Sí, y sin compromiso. En una videollamada de 30 minutos por Google Meet revisamos tu web, cómo apareces en Google y qué tareas te quitan tiempo, y te decimos por dónde empezar.
 
-Depende del alcance: una automatización sencilla puede estar lista en pocos días, mientras que un proyecto completo lleva varias semanas. Siempre te damos un plazo cerrado antes de empezar.
+Depende del alcance: no es lo mismo una automatización sencilla que un proyecto completo. Siempre te damos un plazo cerrado antes de empezar.
 
 Sí. Estamos en Santaella (Córdoba) y trabajamos a distancia con empresas de toda España.
 
@@ -5316,7 +5316,7 @@ Introduce cuánto tiempo se va hoy en tareas repetitivas y obtén una estimació
 
 ## Calcula tu ahorro estimado
 
-Rellena los datos con cifras lo más realistas posible. Si no las conoces con precisión, anota durante una semana cuánto tiempo se va en esas tareas.
+Rellena los datos con cifras lo más realistas posible. Si no las conoces con precisión, anota durante unos días cuánto tiempo se va en esas tareas.
 
 Horas por semana en tareas repetitivasPor persona: copiar datos, responder lo mismo, informes, facturas…
 
@@ -5576,7 +5576,7 @@ Depende de cuántas funciones y tipos de usuario tenga. Por eso empezamos por un
 
 ¿Cuánto tarda en estar lista?
 
-Una primera versión acotada suele plantearse en semanas. Una app completa, con permisos, avisos y lectura de facturas, se hace por fases.
+El plazo depende del alcance y va en la propuesta. Una app completa, con permisos, avisos y lectura de facturas, se hace por fases.
 
 ¿De quién son la app y los datos?
 
@@ -5719,7 +5719,7 @@ No. Se encarga de las preguntas repetitivas y de recoger datos; cuando la conver
 
 ¿Cuánto tarda en estar funcionando?
 
-Un primer caso de uso acotado suele plantearse en semanas, según tu información y las integraciones necesarias. Más detalle en cuánto tarda en implantarse una automatización .
+El plazo depende de tu información y de las integraciones necesarias, y va en la propuesta. Más detalle en cuánto tarda en implantarse una automatización .
 
 ¿Es gratuito el diagnóstico?
 
@@ -5798,7 +5798,7 @@ No necesitas saber cómo se llama lo que te hace falta. Busca tu problema y entr
 
 Si el problema es que no te llegan clientes nuevos.
 
-[**Diseño web para empresas**Una web a medida, rápida y lista en semanas, con el SEO de base ya hecho.*Ver qué incluye*](https://one-agency.es/servicios/webs-para-empresas/)[**Posicionamiento web en Google**Trabajo mes a mes para que salgas cuando buscan lo que ofreces.*Ver qué incluye*](https://one-agency.es/servicios/posicionamiento-web/)
+[**Diseño web para empresas**Una web a medida, y rápida, con el SEO de base ya hecho.*Ver qué incluye*](https://one-agency.es/servicios/webs-para-empresas/)[**Posicionamiento web en Google**Trabajo mes a mes para que salgas cuando buscan lo que ofreces.*Ver qué incluye*](https://one-agency.es/servicios/posicionamiento-web/)
 
 Imágenes ilustrativas, la foto está generada con IA.
 
@@ -5897,9 +5897,9 @@ Si trabajas en una ciudad o comarca, compites con los negocios de alrededor, no 
 
 ## Cuánto tarda el posicionamiento web
 
-**Suele tardar meses.** Depende de tu sector, tu zona, tu competencia y de cómo esté la web hoy. Nadie puede garantizarte un puesto en Google, y quien lo haga no te está contando la verdad.
+**Lleva tiempo.** Depende de tu sector, tu zona, tu competencia y de cómo esté la web hoy. Nadie puede garantizarte un puesto en Google, y quien lo haga no te está contando la verdad.
 
-Por eso lo unimos al [diseño web para empresas](https://one-agency.es/servicios/webs-para-empresas/): la web la tienes en semanas y empieza a servirte mientras el posicionamiento madura.
+Por eso lo unimos al [diseño web para empresas](https://one-agency.es/servicios/webs-para-empresas/): la web la tienes antes y empieza a servirte mientras el posicionamiento madura.
 
 ## Un ejemplo real: FishZone
 

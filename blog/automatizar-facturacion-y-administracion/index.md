@@ -64,7 +64,7 @@ Perseguir cobros es incómodo y se pospone, y por eso los cobros se retrasan. Un
 
 - Avisar unos días antes del vencimiento.
 - Enviar un recordatorio amable el día siguiente al vencimiento.
-- Escalar el tono y avisar a una persona si pasan varias semanas.
+- Escalar el tono y avisar a una persona si no hay respuesta.
 - Marcar la factura como cobrada cuando detecta el pago en el banco.
 
 Con un tono correcto, estos recordatorios mejoran la puntualidad de pago sin dañar la relación con el cliente.
@@ -106,7 +106,7 @@ La consecuencia práctica: elige un programa de facturación adecuado y **conect
 
 1. **Empieza por facturas de proveedores** o por recordatorios de cobro: alto volumen, riesgo controlable.
 2. **Documenta el proceso actual**, incluidas las excepciones.
-3. **Piloto con supervisión:** durante las primeras semanas, una persona revisa todo lo que hace el sistema.
+3. **Piloto con supervisión:** al principio, una persona revisa todo lo que hace el sistema.
 4. **Mide** horas ahorradas y errores detectados.
 5. **Amplía** a facturación a clientes, conciliación e informes.
 

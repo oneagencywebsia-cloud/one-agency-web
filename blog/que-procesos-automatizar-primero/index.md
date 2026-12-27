@@ -32,7 +32,7 @@ El orden correcto depende de cómo trabaja tu empresa. Más abajo tienes el mét
 
 ## Paso 1: haz un inventario de tareas repetitivas
 
-Durante una semana, pide a cada persona que anote las tareas que le parecen repetitivas, cuánto tiempo le llevan y con qué frecuencia. No hace falta precisión científica; hace falta salir de la intuición. Suele sorprender ver cuántas horas se van en cosas pequeñas.
+Durante unos días, pide a cada persona que anote las tareas que le parecen repetitivas, cuánto tiempo le llevan y con qué frecuencia. No hace falta precisión científica; hace falta salir de la intuición. Suele sorprender ver cuántas horas se van en cosas pequeñas.
 
 ## Paso 2: puntúa cada tarea en dos ejes
 
@@ -102,7 +102,7 @@ Empieza por uno más simple para ganar experiencia y datos. El complejo se abord
 
 ¿Cómo sé cuántas horas se van realmente?
 
-Anótalo durante una o dos semanas. Las estimaciones de memoria suelen quedarse cortas en las tareas pequeñas y frecuentes.
+Anótalo durante unos días. Las estimaciones de memoria suelen quedarse cortas en las tareas pequeñas y frecuentes.
 
 ¿Puedo pedir ayuda para priorizar?
 

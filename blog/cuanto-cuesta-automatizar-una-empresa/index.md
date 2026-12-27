@@ -47,7 +47,7 @@ En ese diagnóstico, de 30 minutos, ponemos números a tu caso:
 | Mantenimiento y mejoras | Vigilancia, correcciones y cambios cuando algo se actualiza | Recurrente |
 | Formación y gestión del cambio | Enseñar al equipo a trabajar con el sistema | Puntual |
 
-Un error frecuente es comparar solo la primera línea. Un proyecto barato de implantar con un mantenimiento inexistente suele acabar roto a los pocos meses.
+Un error frecuente es comparar solo la primera línea. Un proyecto barato de implantar con un mantenimiento inexistente suele acabar roto pronto.
 
 ## Qué hace que suba o baje el precio
 
@@ -132,7 +132,7 @@ Casi siempre: herramientas, uso de IA y canales, más mantenimiento. Es normal, 
 
 ¿En cuánto tiempo se amortiza?
 
-Depende del ahorro y del coste. Con procesos de mucho volumen puede ser cuestión de meses. Lo razonable es estimarlo con tus datos antes de empezar.
+Depende del ahorro y del coste. Con procesos de mucho volumen se recupera antes. Lo razonable es estimarlo con tus datos antes de empezar.
 
 ¿Es mejor pagar una cuota mensual o un pago único?
 

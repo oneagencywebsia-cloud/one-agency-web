@@ -89,7 +89,7 @@ Sí, si tu sistema de agenda permite integración. Si no, buscamos una alternati
 
 ¿Cuánto tarda en estar listo?
 
-Un primer caso de uso acotado suele plantearse en semanas. Depende de tu información y de las integraciones. Lo explicamos en cuánto tarda en implantarse una automatización .
+El plazo va en la propuesta, según el alcance. Depende de tu información y de las integraciones. Lo explicamos en cuánto tarda en implantarse una automatización .
 
 ## También te puede servir
 

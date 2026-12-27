@@ -8,7 +8,7 @@ Fuente: https://one-agency.es/servicios/webs-para-empresas/
 
 # Diseño web para empresas que quieren clientes, no solo una web
 
-Tu web lista en semanas y trabajada mes a mes para que te encuentre quien busca lo que ofreces. Diseño y posicionamiento, en un mismo servicio.
+Tu web a medida, trabajada mes a mes para que te encuentre quien busca lo que ofreces. Diseño y posicionamiento, en un mismo servicio.
 
 [![](/media/servicios/panaderia.webp)](/media/video/panaderia.mp4)
 
@@ -59,7 +59,7 @@ Aquí tienes el servicio de [posicionamiento web en Google](https://one-agency.e
 
 ## Cuánto tarda y qué no podemos prometerte
 
-La web está lista en semanas; el posicionamiento **suele tardar meses** y depende del sector, la zona y la competencia. Nadie puede garantizar un puesto concreto en Google, y desconfía de quien lo haga. El dominio, la web y la ficha de Google son tuyos, también si dejas el servicio.
+La web la tienes antes; el posicionamiento **lleva tiempo** y depende del sector, la zona y la competencia. Nadie puede garantizar un puesto concreto en Google, y desconfía de quien lo haga. El dominio, la web y la ficha de Google son tuyos, también si dejas el servicio.
 
 ## Web y automatización, juntas
 

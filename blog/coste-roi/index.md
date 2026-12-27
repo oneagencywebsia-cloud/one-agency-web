@@ -16,7 +16,7 @@ Antes de automatizar conviene saber cuánto cuesta, qué incluye un presupuesto 
 
 **En 30 segundos**
 
-La cuenta es más simple de lo que parece: horas que ahorras al mes x lo que te cuesta esa hora x 12, frente al coste del proyecto más su mantenimiento anual. Si no se recupera en 12-18 meses, casi siempre conviene replantear el alcance antes que descartar la idea.
+La cuenta es más simple de lo que parece: horas que ahorras al mes x lo que te cuesta esa hora x 12, frente al coste del proyecto más su mantenimiento anual. Si tarda demasiado en recuperarse, casi siempre conviene replantear el alcance antes que descartar la idea.
 
 - [**Cuánto cuesta automatizar una empresa con IA: guía de costes**: De qué se compone el coste de automatizar una empresa con IA, qué lo sube o lo baja, cómo comparar presupuestos y cómo calcular en cuánto tiempo se amortiza. · Guía completa, 6 min](https://one-agency.es/blog/cuanto-cuesta-automatizar-una-empresa/)
 - [**Automatización a medida o herramientas ya hechas: cuál elegir**: Comparativa entre automatizar con software ya hecho (SaaS) y con flujos a medida. Ventajas, límites, costes y cuándo conviene cada opción en una pyme. · 4 min](https://one-agency.es/blog/automatizacion-a-medida-o-herramientas-listas/)
@@ -31,7 +31,7 @@ La cuenta es más simple de lo que parece: horas que ahorras al mes x lo que te 
 
 ## Cómo calcularlo sin montarte una hoja de cálculo
 
-Coge un solo proceso y cronométralo una semana real, no de memoria. Multiplica por las veces que se repite al mes y por el coste de la hora de quien lo hace (salario bruto más cotización, dividido entre las horas trabajadas). Eso es el ahorro bruto. Réstale el tiempo que seguirá necesitando supervisión, porque casi nunca es cero. Si prefieres no hacerlo a mano, puedes usar la [calculadora de ahorro por automatizar](https://one-agency.es/recursos/calculadora-ahorro-automatizacion/) con tus propias cifras.
+Coge un solo proceso y cronométralo en días de trabajo reales, no de memoria. Multiplica por las veces que se repite al mes y por el coste de la hora de quien lo hace (salario bruto más cotización, dividido entre las horas trabajadas). Eso es el ahorro bruto. Réstale el tiempo que seguirá necesitando supervisión, porque casi nunca es cero. Si prefieres no hacerlo a mano, puedes usar la [calculadora de ahorro por automatizar](https://one-agency.es/recursos/calculadora-ahorro-automatizacion/) con tus propias cifras.
 
 ## Lo que suele faltar en los presupuestos
 

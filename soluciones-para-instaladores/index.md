@@ -57,7 +57,7 @@ Electricistas, fontaneros, instaladores de climatización, energía solar, telec
 
 ¿Cuánto se tarda?
 
-Depende del alcance. Una web profesional suele estar en pocas semanas; la documentación y los presupuestos conectados se plantean por fases. Te damos plazos cerrados en la propuesta, antes de empezar.
+Depende del alcance. Primero va la web profesional; la documentación y los presupuestos conectados se plantean por fases. Te damos plazos cerrados en la propuesta, antes de empezar.
 
 ¿Tengo que cambiar mi forma de trabajar?
 

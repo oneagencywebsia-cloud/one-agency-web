@@ -717,7 +717,7 @@ function servicesHubPage() {
   const url = '/servicios/';
   const grupos = [
     ['Para que te encuentren', 'Si el problema es que no te llegan clientes nuevos.', [
-      ['/servicios/webs-para-empresas/', 'Diseño web para empresas', 'Una web a medida, rápida y lista en semanas, con el SEO de base ya hecho.'],
+      ['/servicios/webs-para-empresas/', 'Diseño web para empresas', 'Una web a medida, y rápida, con el SEO de base ya hecho.'],
       ['/servicios/posicionamiento-web/', 'Posicionamiento web en Google', 'Trabajo mes a mes para que salgas cuando buscan lo que ofreces.']]],
     ['Para que nada se quede sin atender', 'Si los clientes ya llegan, pero no das abasto.', [
       ['/servicios/chatbots-whatsapp/', 'Chatbots de WhatsApp', 'Responden a cualquier hora, recogen los datos y avisan a una persona.'],

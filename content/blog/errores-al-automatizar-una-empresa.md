@@ -23,7 +23,7 @@ Si aún estás empezando, la [guía de automatización de procesos con IA](/blog
 
 ## 1. Empezar por lo más complejo
 
-Se elige el proceso más pesado o más llamativo, y el proyecto se alarga meses sin resultados. **Solución:** empieza por un proceso de alto impacto y poco esfuerzo. Te ayuda [qué procesos automatizar primero](/blog/que-procesos-automatizar-primero/).
+Se elige el proceso más pesado o más llamativo, y el proyecto se alarga sin resultados. **Solución:** empieza por un proceso de alto impacto y poco esfuerzo. Te ayuda [qué procesos automatizar primero](/blog/que-procesos-automatizar-primero/).
 
 ## 2. Automatizar algo que nadie tiene claro
 
@@ -39,7 +39,7 @@ La IA puede equivocarse con seguridad. En tareas que llegan a un cliente o afect
 
 ## 5. No medir el antes y el después
 
-Sin datos previos no puedes saber si mejoró algo. **Solución:** mide tiempo, errores y satisfacción antes de empezar y a las pocas semanas.
+Sin datos previos no puedes saber si mejoró algo. **Solución:** mide tiempo, errores y satisfacción antes de empezar y después de ponerlo en marcha.
 
 ## 6. Ignorar la calidad de los datos
 

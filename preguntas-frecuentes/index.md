@@ -16,7 +16,7 @@ Lo que nos preguntan antes de empezar, contestado sin rodeos: plazos, precios y 
 
 Una web a medida, rápida y adaptada a móvil, con el SEO de base ya hecho. Después, trabajo mensual de posicionamiento: ficha de Google, contenidos, reseñas e informe de resultados.
 
-Suele tardar meses y depende de tu sector, tu zona y tu competencia. La web la tienes antes, en semanas. Nadie puede garantizar un puesto concreto en Google.
+Lleva tiempo y depende de tu sector, tu zona y tu competencia. La web la tienes antes. Nadie puede garantizar un puesto concreto en Google.
 
 Tuyos. El dominio, la web y la ficha de Google son de tu empresa, también si un día dejas de trabajar con nosotros.
 
@@ -36,7 +36,7 @@ Incluimos soporte y monitorización. Si algo falla, lo revisamos y lo solucionam
 
 Sí, y sin compromiso. En una videollamada de 30 minutos por Google Meet revisamos tu web, cómo apareces en Google y qué tareas te quitan tiempo, y te decimos por dónde empezar.
 
-Depende del alcance: una automatización sencilla puede estar lista en pocos días, mientras que un proyecto completo lleva varias semanas. Siempre te damos un plazo cerrado antes de empezar.
+Depende del alcance: no es lo mismo una automatización sencilla que un proyecto completo. Siempre te damos un plazo cerrado antes de empezar.
 
 Sí. Estamos en Santaella (Córdoba) y trabajamos a distancia con empresas de toda España.
 

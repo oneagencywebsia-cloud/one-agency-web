@@ -44,7 +44,7 @@ No. Se encarga de las preguntas repetitivas y de recoger datos; cuando la conver
 
 ### ¿Cuánto tarda en estar funcionando?
 
-Un primer caso de uso acotado suele plantearse en semanas, según tu información y las integraciones necesarias. Más detalle en [cuánto tarda en implantarse una automatización](/blog/cuanto-tarda-en-implantarse-una-automatizacion/).
+El plazo depende de tu información y de las integraciones necesarias, y va en la propuesta. Más detalle en [cuánto tarda en implantarse una automatización](/blog/cuanto-tarda-en-implantarse-una-automatizacion/).
 
 ### ¿Es gratuito el diagnóstico?
 

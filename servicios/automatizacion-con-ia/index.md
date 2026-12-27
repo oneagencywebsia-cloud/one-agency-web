@@ -55,7 +55,7 @@ Cada sector tiene sus tareas típicas. Míralas en la [guía de automatización 
 1. **Diagnóstico gratuito (30 minutos).** Entendemos tu proceso, estimamos el tiempo que se te va y te decimos qué tiene sentido automatizar primero y con qué retorno.
 2. **Propuesta con alcance definido.** Tras el diagnóstico acordamos qué se construye, qué incluye y qué no, con costes puntuales y recurrentes explicados por separado.
 3. **Diseño e implantación.** Construimos los flujos y las integraciones, con gestión de errores, alertas y puntos de aprobación humana.
-4. **Piloto supervisado.** Funciona con volumen real y revisión durante las primeras semanas.
+4. **Piloto supervisado.** Funciona con volumen real y revisión al principio.
 5. **Medición y mantenimiento.** Comparamos con la situación anterior y mantenemos el sistema al día.
 
 ## Herramientas que utilizamos

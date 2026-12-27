@@ -121,7 +121,7 @@ No obligatoriamente. Se puede partir de hojas de cálculo bien estructuradas o d
 
 ### ¿Funciona con partes hechos por audio?
 
-Sí, se pueden transcribir y estructurar, aunque conviene revisar los términos técnicos y los nombres de obra las primeras semanas.
+Sí, se pueden transcribir y estructurar, aunque conviene revisar los términos técnicos y los nombres de obra al principio.
 
 ### ¿Y si mi equipo en obra no usa apps?
 
