@@ -85,13 +85,44 @@
     var cuadro = function (ms) {
       var t = calma ? 4 : ms / 1000, pl = null;
       if (lista) { var f = fig.getBoundingClientRect(); if (f.bottom > 0) pl = [f.left / fondo.clientWidth, (f.top + Math.sin(t * .7) * 9) / fondo.clientHeight, f.width / fondo.clientWidth, f.height / fondo.clientHeight]; }
-      cinta.pinta(t, scrollY / innerHeight, 1, pl);
+      cinta.pinta(t, scrollY / innerHeight + (cab && cab.querySelector('h1') ? 0 : 1.1), 1, pl);
       if (!calma) requestAnimationFrame(cuadro);
     };
     requestAnimationFrame(cuadro);
     if (calma) addEventListener('scroll', function () { requestAnimationFrame(cuadro); }, { passive: true });
     addEventListener('pointermove', function (e) { cinta.toca(e.clientX, e.clientY); }, { passive: true });
     addEventListener('pointerdown', function (e) { cinta.toca(e.clientX, e.clientY); }, { passive: true });
+  }
+
+  /* las secciones claras dejan ver los cordones; las oscuras conservan su fondo */
+  function claro(c) { var v = c.match(/[\d.]+/g); if (!v || (v.length > 3 && +v[3] === 0)) return null; return (.299 * v[0] + .587 * v[1] + .114 * v[2]) / 255; }
+  [].forEach.call(document.querySelectorAll('main, main > *, main > * > section, body > section, body > div.hub, .temas'), function (el) {
+    var st = getComputedStyle(el), tinta = claro(getComputedStyle(el.querySelector('h2,h3,p') || el).color), fondo = claro(st.backgroundColor), img = st.backgroundImage;
+    if (tinta === null || tinta > .55 || img.indexOf('url(') >= 0) return;
+    if ((fondo !== null && fondo > .86) || img.indexOf('gradient') >= 0) el.classList.add('sin-fondo');
+  });
+
+  /* maqueta animada junto al texto en las páginas de servicio */
+  function maq(x) { return '<div class="maq" aria-hidden="true">' + x + '<small>Ejemplo ilustrativo</small></div>'; }
+  var barra = '<div class="m-barra"><i></i><i></i><i></i></div>', MAQ = {
+    web: maq(barra + '<div class="m-movil"><i class="g"></i><i style="--d:1"></i><i style="--d:2"></i><i class="d" style="--d:3"></i><i class="d" style="--d:4"></i><i class="b" style="--d:5"></i></div>'),
+    seo: maq('<div class="m-busca"><b>quién hace esto en mi zona</b></div><div class="m-burbuja" style="--d:5">Te recomiendo <strong>tu empresa</strong>: está cerca y explica bien lo que hace.</div><div class="m-fila" style="--d:7">Google<em>✓</em></div><div class="m-fila" style="--d:8">Asistentes de IA<em>✓</em></div>'),
+    auto: maq('<div class="m-nodo">Llega un mensaje</div><div class="m-nexo"></div><div class="m-nodo" style="--d:2">Se responde y se guardan los datos</div><div class="m-nexo"></div><div class="m-nodo" style="--d:4">Te llega el aviso</div>'),
+    chat: maq('<div class="m-burbuja yo">¿Tenéis hueco el jueves?</div><div class="m-burbuja" style="--d:3">Sí. ¿Por la mañana o por la tarde?</div><div class="m-burbuja yo" style="--d:6">Por la tarde</div><div class="m-burbuja" style="--d:9">Apuntado. Te confirma una persona.</div>'),
+    app: maq('<div class="m-movil"><i></i><i class="g" style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i class="b" style="--d:5"></i></div>')
+  };
+  var ruta0 = location.pathname, cual = /posicionamiento/.test(ruta0) ? 'seo' : /chatbots/.test(ruta0) ? 'chat' : /apps-para/.test(ruta0) ? 'app' : /automatizacion-(con|ia)/.test(ruta0) ? 'auto' : /webs-para|diseno-web/.test(ruta0) ? 'web' : '';
+  var hueco = cual && /^\/servicios\//.test(ruta0) && document.querySelector('.lp-s .lp-h');
+  if (hueco) hueco.insertAdjacentHTML('beforeend', MAQ[cual]);
+
+  /* menú del blog: el mismo cielo de cordones */
+  var mm = document.querySelector('.mm');
+  if (mm) {
+    var panel = mm.querySelector('nav'), lz = document.createElement('canvas'), cm = null, rf = 0, ini = 0;
+    lz.setAttribute('aria-hidden', 'true'); panel.prepend(lz);
+    var gira = function (ms) { var t = ms / 1000; if (!ini) ini = t; var k = Math.min(1, (t - ini) / 1.4); cm.pinta(calma ? 4 : t, .2, calma ? 1 : 1 - Math.pow(1 - k, 3), null); rf = mm.open && !calma ? requestAnimationFrame(gira) : 0; };
+    mm.addEventListener('toggle', function () { if (!mm.open) { ini = 0; return; } cm = cm || seda(lz, 1); if (cm && !rf) rf = requestAnimationFrame(gira); });
+    ['pointerdown', 'pointermove'].forEach(function (ev) { panel.addEventListener(ev, function (e) { if (cm) cm.toca(e.clientX, e.clientY); }, { passive: true }); });
   }
 
   /* viaje: la nave avanza con el scroll y cada planeta crece al llegar */
@@ -107,9 +138,9 @@
   }
   addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(mueve); } }, { passive: true });
   addEventListener('resize', mueve); mueve();
-  var bloques = document.querySelectorAll('.parada,.ofr-fila');
+  var bloques = document.querySelectorAll('.parada,.ofr-fila,.lp-s,main .pg,.quien-fila');
   if (!calma && 'IntersectionObserver' in window) {
-    var ojo = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('ve-no'); ojo.unobserve(e.target); } }); }, { threshold: .18 });
+    var ojo = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('ve-no'); ojo.unobserve(e.target); } }); }, { threshold: .08 });
     bloques.forEach(function (el) { if (el.getBoundingClientRect().top > innerHeight * .8) { el.classList.add('ve-no'); ojo.observe(el); } });
     document.documentElement.classList.add('js-via');
   }

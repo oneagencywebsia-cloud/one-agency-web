@@ -89,12 +89,6 @@ def poner_titulo(s, t):
     return (s[:m.start()] + h1_nuevo(*t, largo) + s[m.end():]).replace('</head>', TITULO_CSS, 1)
 
 # Cabecera unica de marca (misma medida en todos los apartados) y desplegable legible
-ORBITA = ('<svg class="cab-orb" viewBox="0 0 600 360" aria-hidden="true" focusable="false"><defs><linearGradient id="cab-g" x1="0" x2="1">'
-  '<stop offset="0" stop-color="#3B82F6"/><stop offset=".55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs>'
-  '<g transform="rotate(-17 300 180)" fill="none" stroke="url(#cab-g)"><ellipse cx="300" cy="180" rx="270" ry="96" stroke-width="3"/>'
-  '<ellipse cx="300" cy="180" rx="196" ry="66" stroke-width="1.5" opacity=".55"/></g>'
-  '<circle cx="300" cy="180" r="58" fill="url(#cab-g)"/><circle cx="62" cy="232" r="11" fill="#F97316"/><circle cx="470" cy="84" r="7" fill="#93C5FD"/>'
-  '<path transform="translate(532 112) scale(2.2)" fill="#fff" d="M12 0c1.300 7 5 10.700 12 12-7 1.300-10.700 5-12 12-1.300-7-5-10.700-12-12C7 10.700 10.700 7 12 0z"/></svg>')
 CAB_MARCA = '''<style id="marca-cab">
 html body .cab{position:relative;overflow:hidden;display:flex;align-items:center;height:400px;padding:84px clamp(16px,2.2vw,44px) 0;box-sizing:border-box;color:#fff;background:radial-gradient(55% 90% at 0% 0%,rgba(139,92,246,.34),transparent 70%),radial-gradient(45% 90% at 100% 100%,rgba(249,115,22,.28),transparent 70%),#0B1F52}
 html body .cab:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#3B82F6,#8B5CF6,#F97316)}
@@ -124,26 +118,17 @@ def cabecera_marca(s):
     s = s[:m.start()] + s[m.end():]
     i = s.find('<nav class="temas"')
     if i < 0: i = re.search(r'<main\b', s).start()
-    return s[:i] + '<div class="cab">' + m.group(0) + ORBITA + '</div>' + s[i:]
+    return s[:i] + '<div class="cab cab-liq">' + m.group(0) + '</div>' + s[i:]
 
-# Planeta de cada apartado (planeta, composicion) y sistema solar del Metodo Orbita
-PLANETAS = {'servicios': ('gigante', 'v1'), 'servicios/webs-para-empresas': ('oceano', 'v2'), 'servicios/diseno-web-cordoba': ('oceano', 'v3'),
-  'servicios/posicionamiento-web': ('azul', 'v3'), 'servicios/automatizacion-con-ia': ('violeta', 'v4'), 'automatizacion': ('violeta', 'v2'),
-  'servicios/chatbots-whatsapp': ('luna', 'v1'), 'servicios/apps-para-empresas': ('rojo', 'v4'), 'casos': ('lava', 'v1'),
-  'como-trabajamos': ('anillos', 'v3'), 'sobre-nosotros': ('oceano', 'v2'), 'contacto': ('luna', 'v2'), 'preguntas-frecuentes': ('azul', 'v4'),
-  'blog': ('gigante', 'v2'), 'soluciones-para-instaladores': ('rojo', 'v1')}
-
-def planetas(s, url):
-    if 'class="cab"' not in s and 'id="metodo-orbita"' not in s: return s
-    ruta = url.strip('/')
-    n = sum(map(ord, ruta))
-    nombre, v = PLANETAS.get(ruta) or (['oceano', 'gigante', 'anillos', 'violeta', 'rojo', 'luna', 'azul', 'lava'][n % 8], 'v%d' % (1 + n % 4))
-    fig = '<figure class="cab-pl" aria-hidden="true"><img src="/media/planetas/%s.webp?v=1" width="800" height="800" alt="" decoding="async"></figure>' % nombre
-    s = re.sub(r'<div class="cab">(<h1.*?</h1>)<svg class="cab-orb".*?</svg></div>',
-               lambda m: '<div class="cab %s" data-planeta="%s">%s%s</div>' % (v, nombre, m.group(1), fig), s, count=1, flags=re.S)
-    if '/media/planetas/planetas.css' not in s:
-        s = s.replace('</head>', '<link rel="stylesheet" href="/media/planetas/planetas.css?v=1">\n<script src="/media/planetas/planetas.js?v=1" defer></script>\n</head>', 1)
-    return s
+# Estilo de toda la web: cordones de fondo, cabecera clara y menú de cielo (media/modelo)
+V = '7'
+def estilo(s):
+    s = re.sub(r'<link rel="stylesheet" href="/media/(planetas/planetas|modelo/modelo)\.css[^"]*">\n?', '', s)
+    s = re.sub(r'<script src="/media/(planetas/planetas|modelo/modelo)\.js[^"]*" defer></script>\n?', '', s)
+    s = re.sub(r'<div class="cab v\d" data-planeta="\w+">(<h1.*?</h1>)<figure class="cab-pl".*?</figure></div>', r'<div class="cab cab-liq">\1</div>', s, flags=re.S)
+    if 'id="mnav"' not in s and 'class="hd hd-' not in s: return s
+    i = s.rfind('</head>')
+    return s[:i] + '<link rel="stylesheet" href="/media/modelo/modelo.css?v=%s">\n<script src="/media/modelo/modelo.js?v=%s" defer></script>\n' % (V, V) + s[i:]
 
 intros = json.load(open('content/intros.json', encoding='utf-8'))
 for p in glob.glob('**/*.html', recursive=True):
@@ -186,7 +171,7 @@ for p in glob.glob('**/*.html', recursive=True):
     clave = p[:-len('/index.html')]
     if clave in TITULOS: s = poner_titulo(s, TITULOS[clave])
     s = cabecera_marca(s)
-    s = planetas(s, url)
+    s = estilo(s)
     if s != o:
         out = s.encode('utf-8')
         if b'\r\n' in raw: out = out.replace(b'\n', b'\r\n')
