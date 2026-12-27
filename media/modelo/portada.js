@@ -22,11 +22,11 @@
   }
   /* bucle que solo dibuja con la portada a la vista */
   function bucle(zona, pinta) {
-    var ve = true, raf = 0, antes = 0, ini = 0;
+    var ve = true, raf = 0, antes = 0, previo = 0, tiempo = 0;
     function cuadro(ms) {
       raf = 0;
       if (!ve) return;
-      if (!(movil && ms - antes < 30) && !document.querySelector('#mnav.open')) { antes = ms; if (!ini) ini = ms; if (pinta((ms - ini) / 1000) === false) return; }
+      if (!(movil && ms - antes < 30) && !document.querySelector('#mnav.open')) { antes = ms; tiempo += previo ? Math.min(.05, (ms - previo) / 1000) : 0; previo = ms; if (pinta(tiempo) === false) return; }
       raf = requestAnimationFrame(cuadro);
     }
     var sigue = function () { if (!raf && ve) raf = requestAnimationFrame(cuadro); };
@@ -40,16 +40,17 @@
   if (portada) {
     var atras = portada.querySelector('.anillo-atras'), delante = portada.querySelector('.anillo-delante');
     var xa = atras.getContext('2d'), xd = delante.getContext('2d');
-    var meta = [0, 0], mira = [0, 0];
+    var meta = [0, 0], mira = [0, 0], hundido = 0;
     addEventListener('pointermove', function (e) { meta = [e.clientX / innerWidth - .5, e.clientY / innerHeight - .5]; }, { passive: true });
-    var N = movil ? 150 : 240, L = [-.35, -.75, .56];
+    var N = movil ? 260 : 420, L = [-.35, -.75, .56];
 
     var anillo = function (t) {
       var m = medida(atras, movil ? 1.5 : 2); medida(delante, movil ? 1.5 : 2);
       var W = m[0], H = m[1], d = m[2];
       [xa, xd].forEach(function (x) { x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H); });
       mira[0] += (meta[0] - mira[0]) * .05; mira[1] += (meta[1] - mira[1]) * .05;
-      var baja = Math.min(1, Math.max(0, scrollY / (H || 1)));
+      hundido += (Math.min(1, Math.max(0, scrollY / (H || 1))) - hundido) * .08;
+      var baja = hundido;
       var nace = calma ? 1 : suave(t / 2.2);
       var R = Math.min(W * (W < 700 ? .56 : .42), H * .62) * (.7 + .3 * nace) * (1 + baja * .25);
       var cx = W / 2, cy = H * .5;
@@ -76,7 +77,7 @@
       caras.sort(function (p, q) { return p.z - q.z; });
       caras.forEach(function (k) {
         var x = k.z < 0 ? xa : xd, lejos = .55 + .45 * (k.z / R + 1) / 2;
-        x.fillStyle = rgb(k.c, Math.min(.85, k.brillo * .9 + (k.luz - .55) * .5), .92 * lejos);
+        x.fillStyle = rgb(k.c, Math.min(.85, k.brillo * .9 + (k.luz - .55) * .5 + (1 - lejos) * .7), 1);
         x.beginPath(); x.moveTo(k.q[0][0], k.q[0][1]);
         for (var j = 1; j < 4; j++) x.lineTo(k.q[j][0], k.q[j][1]);
         x.closePath(); x.fill();
@@ -113,20 +114,63 @@
   var lz = document.createElement('canvas'); lz.className = 'pluma'; lz.setAttribute('aria-hidden', 'true'); cab.appendChild(lz);
   var x = lz.getContext('2d'); if (!x) { cab.classList.add('escrito'); return; }
 
-  listo.then(function () {
-    var m = medida(lz, movil ? 1.5 : 2), W = m[0], H = m[1], base = lz.getBoundingClientRect();
-    /* se copian las palabras donde las ha puesto el navegador y de ahí salen los puntos */
-    var copia = document.createElement('canvas'); copia.width = W; copia.height = H;
+  /* se copian las palabras donde las ha puesto el navegador y de ahí salen los puntos */
+  function muestra(lienzo, W, H, paso) {
+    var base = lienzo.getBoundingClientRect(), copia = document.createElement('canvas'); copia.width = W; copia.height = H;
     var cx = copia.getContext('2d', { willReadFrequently: true }), st = getComputedStyle(titulo);
     cx.font = st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily; cx.textBaseline = 'middle'; cx.fillStyle = '#000';
-    var nodo = titulo.firstChild, texto = nodo.textContent, re = /\S+/g, palabra, rango = document.createRange();
-    while ((palabra = re.exec(texto))) {
+    var nodo = titulo.firstChild, re = /\S+/g, palabra, rango = document.createRange();
+    while ((palabra = re.exec(nodo.textContent))) {
       rango.setStart(nodo, palabra.index); rango.setEnd(nodo, palabra.index + palabra[0].length);
       var r = rango.getBoundingClientRect();
       cx.save(); cx.translate(r.left - base.left, r.top - base.top + r.height / 2); cx.scale(r.width / cx.measureText(palabra[0]).width, 1); cx.fillText(palabra[0], 0, 0); cx.restore();
     }
-    var d = cx.getImageData(0, 0, W, H).data, puntos = [], paso = movil ? 4 : 5;
-    for (var py = 0; py < H; py += paso) for (var px = (py / paso % 2) * (paso / 2); px < W; px += paso) if (d[(py * W + (px | 0)) * 4 + 3] > 128) puntos.push([px, py]);
+    var d = cx.getImageData(0, 0, W, H).data, puntos = [];
+    for (var py = 0; py < H; py += paso) for (var px = (py / paso % 2) * (paso / 2); px < W; px += paso) if (d[((py | 0) * W + (px | 0)) * 4 + 3] > 128) puntos.push([px, py]);
+    return puntos;
+  }
+
+  /* al pasar el ratón o el dedo, las letras cercanas se vuelven polvo fino y regresan */
+  function polvo() {
+    var c = document.createElement('canvas'); c.className = 'pluma polvo'; c.setAttribute('aria-hidden', 'true'); cab.appendChild(c);
+    var x = c.getContext('2d'), puntos = [], ancho = 0, alto = 0, raton = [0, 0], fuerza = 0, meta = 0, raf = 0, R = movil ? 62 : 110;
+    function hueco() {
+      if (fuerza < .02) { titulo.style.webkitMaskImage = titulo.style.maskImage = ''; return; }
+      var a = c.getBoundingClientRect(), b = titulo.getBoundingClientRect();
+      var g = 'radial-gradient(circle ' + R + 'px at ' + (raton[0] - (b.left - a.left)) + 'px ' + (raton[1] - (b.top - a.top)) + 'px, rgba(0,0,0,' + (1 - fuerza) + ') 45%, #000 100%)';
+      titulo.style.webkitMaskImage = titulo.style.maskImage = g;
+    }
+    function cuadro(ms) {
+      var m = medida(c, 2), t = ms / 1000;
+      if (m[0] !== ancho || m[1] !== alto) { ancho = m[0]; alto = m[1]; puntos = muestra(c, ancho, alto, 3); }
+      fuerza += (meta - fuerza) * .14;
+      x.setTransform(m[2], 0, 0, m[2], 0, 0); x.clearRect(0, 0, ancho, alto); hueco();
+      if (fuerza > .02) puntos.forEach(function (p, i) {
+        var dx = p[0] - raton[0], dy = p[1] - raton[1], l = Math.hypot(dx, dy);
+        if (l > R) return;
+        var k = (1 - l / R) * fuerza, sale = k * 9 / (l || 1);
+        var px = p[0] + dx * sale + Math.sin(t * 3 + i) * 1.8 * k, py = p[1] + dy * sale + Math.cos(t * 2.6 + i * 1.7) * 1.8 * k;
+        x.fillStyle = rgb(tono(p[0] / ancho * .66 + .02), .6, Math.min(1, fuerza * (1 - l / R) * 3));
+        x.fillRect(px - 1, py - 1, 2.1, 2.1);
+      });
+      raf = meta || fuerza > .02 ? requestAnimationFrame(cuadro) : 0;
+      if (!raf) { fuerza = 0; hueco(); x.clearRect(0, 0, ancho, alto); }
+    }
+    function toca(e) {
+      var a = c.getBoundingClientRect(), b = titulo.getBoundingClientRect();
+      raton = [e.clientX - a.left, e.clientY - a.top];
+      meta = e.clientX > b.left - 30 && e.clientX < b.right + 30 && e.clientY > b.top - 30 && e.clientY < b.bottom + 30 ? 1 : 0;
+      if (!raf && meta) raf = requestAnimationFrame(cuadro);
+    }
+    function suelta() { meta = 0; }
+    cab.addEventListener('pointermove', toca, { passive: true }); cab.addEventListener('pointerdown', toca, { passive: true });
+    cab.addEventListener('pointerleave', suelta); cab.addEventListener('pointercancel', suelta);
+    cab.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') suelta(); });
+  }
+
+  listo.then(function () {
+    var m = medida(lz, movil ? 1.5 : 2), W = m[0], H = m[1];
+    var puntos = muestra(lz, W, H, movil ? 4 : 5);
     var max = movil ? 750 : 1500;
     while (puntos.length > max) puntos.splice(Math.random() * puntos.length | 0, 1);
     if (!puntos.length) { cab.classList.add('escrito'); return; }
@@ -150,7 +194,7 @@
       });
       x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
       if (t > 2.5) cab.classList.add('escrito');
-      if (t > 3.6) { lz.remove(); return false; }
+      if (t > 3.6) { lz.remove(); if (cab.querySelector('.cab-sello')) polvo(); return false; }
     });
   });
 })();

@@ -6,6 +6,7 @@ html body .portada{position:relative;display:flex;flex-direction:column;align-it
 .anillo-atras,.anillo-delante{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .anillo-atras{z-index:0}
 .anillo-delante{z-index:0}
+.anillo-atras,.anillo-delante{opacity:.9}
 html body .portada h1.portada-tit{position:relative;z-index:1;margin:0;max-width:100%;color:#0B1F52;font-family:Archivo,sans-serif;font-weight:800;text-align:center}
 html body .portada .portada-frase{display:block;font-size:clamp(3.1rem,10.5vw,10rem);font-stretch:118%;line-height:.98;letter-spacing:-.035em;text-wrap:balance;text-shadow:0 0 30px #fff,0 0 12px #fff}
 html body .portada .portada-sitio{display:block;margin:26px auto 0;max-width:30ch;font-size:clamp(1rem,1.5vw,1.25rem);font-weight:600;font-stretch:100%;line-height:1.45;letter-spacing:0;color:#1E293B;text-shadow:0 0 14px #fff,0 0 6px #fff}
@@ -28,7 +29,8 @@ html.noche .cinta{background:#050C26}
 html.noche body .cab.cab-liq{position:relative;height:auto;min-height:100vh;min-height:100svh;align-items:center;justify-content:center;text-align:center;padding:96px 18px 80px;color:#fff;overflow:hidden}
 html.noche body .cab.cab-liq h1.tit{position:relative;z-index:2;max-width:none;text-align:center;color:#fff;-webkit-text-fill-color:#fff}
 html.noche body .cab.cab-liq h1.tit .tit-a{display:table;margin:0 auto 22px;background:none;color:#C7D2FE;-webkit-text-fill-color:#C7D2FE;font-size:clamp(1.1rem,1.8vw,1.5rem)}
-html.noche body .cab.cab-liq h1.tit .tit-b{display:block;margin:0 auto;font-size:clamp(2.65rem,min(11vw,17vh),10.5rem);font-stretch:118%;line-height:1;letter-spacing:-.03em;text-wrap:balance;background:linear-gradient(100deg,#fff 20%,#9CC2FF 40%,#C4B5FD 55%,#FDBA74 68%,#fff 85%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 26px rgba(99,102,241,.75)) drop-shadow(0 3px 8px rgba(0,0,0,.8));opacity:0;transition:opacity 1s ease}
+html.noche body .cab.cab-liq h1.tit .tit-b{display:block;margin:0 auto;font-size:clamp(2.65rem,min(11vw,17vh),10.5rem);font-stretch:118%;line-height:1;padding-bottom:.16em;letter-spacing:-.03em;text-wrap:balance;background:linear-gradient(100deg,#fff 20%,#9CC2FF 40%,#C4B5FD 55%,#FDBA74 68%,#fff 85%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;opacity:0;transition:opacity 1s ease}
+html.noche body .cab.cab-liq h1.tit{filter:drop-shadow(0 0 26px rgba(99,102,241,.75)) drop-shadow(0 3px 8px rgba(0,0,0,.8))}
 html.noche body .cab.cab-liq.escrito h1.tit .tit-b{opacity:1;animation:barrido 7s ease-in-out infinite alternate}
 @keyframes barrido{from{background-position:0 0}to{background-position:100% 0}}
 html.noche body .cab-liq .cab-lema,.cab-liq .cab-sello{position:relative;z-index:2;margin:30px auto 0;max-width:30ch;text-align:center;color:#E6ECFF;text-shadow:0 2px 10px #050C26,0 0 4px #050C26}
@@ -36,7 +38,8 @@ html.noche body .cab-liq .cab-lema,.cab-liq .cab-sello{position:relative;z-index
 .cab-sello svg{width:22px;height:22px;flex:none;fill:#F97316;filter:drop-shadow(0 0 10px #F97316);animation:late 2.6s ease-in-out infinite}
 @keyframes late{50%{transform:scale(1.35) rotate(45deg)}}
 .pluma{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;transition:opacity .9s ease}
-.cab-liq.escrito .pluma{opacity:0}
+.cab-liq.escrito .pluma:not(.polvo){opacity:0}
+.pluma.polvo{z-index:3}
 html.noche body .cab-liq .cab-aro{position:absolute;left:50%;top:50%;width:min(94vw,1100px);height:auto;transform:translate(-50%,-50%) rotate(-9deg);z-index:0;fill:none;pointer-events:none;overflow:visible}
 .cab-aro ellipse{stroke:url(#aro-g);stroke-width:2.5;stroke-dasharray:100;stroke-dashoffset:100;animation:traza 2.4s .4s cubic-bezier(.65,0,.35,1) forwards}
 .cab-aro ellipse+ellipse{stroke-width:1;opacity:.5;animation-delay:.9s}

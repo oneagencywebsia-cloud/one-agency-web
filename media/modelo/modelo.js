@@ -26,15 +26,15 @@
     '   if(az>.86){vec2 o=vec2(r(id+1.3),r(id+2.7))-.5;float d=length(fr-o*.7);c+=vec3(.85,.9,1.)*smoothstep(.09-f*.02,0.,d)*(.45+.55*sin(tl*(1.+az*2.)+az*40.));}}}',
     ' float fuera=smoothstep(.15,1.1,sc);',
     /* seis cordones distintos (seda ancha, haz de hebras, cristal) que se trenzan y se abren al bajar */
-    ' float abanico=.5+.5*sin(sc*.7-1.2),rizo=1.+.45*sin(sc*.4);',
-    ' for(int i=0;i<6;i++){float k=float(i),tipo=mod(k,3.),f=sc*.55,az=r(vec2(k,3.1));',
+    ' float abanico=.5+.5*sin(sc*.2-1.2),rizo=1.;',
+    ' for(int i=0;i<6;i++){float k=float(i),tipo=mod(k,3.),f=sc*.14,az=r(vec2(k,3.1));',
     '  float frec=(2.2+az*2.6)*rizo,vel=(.14+az*.3)*(mod(k,2.)<1.?1.:-1.);',
     '  float centro=mix(.56,.5,fuera)+(.14+.14*az+.08*fuera)*sin(x*frec+tl*vel+k*1.1+f)+.07*sin(x*frec*2.3-tl*vel*1.6+k*2.4-f*.7)-.1*(x-.5)*cos(f*.8+k);',
     '  float giro=cos(x*(3.+az*3.)+tl*.34+k*1.7+f*1.1);',
     '  float ancho=tipo<.5?.03+.085*abs(giro):(tipo<1.5?.035+.05*abs(sin(x*2.3+k+tl*.2)):.008+.009*abs(giro));',
     '  float y=centro+(k-2.5)*(.012+.07*abanico),s=(u.y-y)/ancho;',
     '  vec3 col=tono(x+(az-.5)*.3);vec3 sd;float al,cuerpo=smoothstep(1.,tipo>1.5?.55:.8,abs(s));',
-    '  if(tipo<.5){float br=pow(max(0.,1.-abs(s+.35*sign(giro))*1.5),3.);sd=mix(col,vec3(1.),(giro>0.?.42:.16)+.55*br);al=cuerpo*(.18+.4*abs(giro))+smoothstep(.16,0.,abs(abs(s)-.9))*cuerpo*.28;}',
+    '  if(tipo<.5){float br=pow(max(0.,1.-abs(s+.35*clamp(giro*4.,-1.,1.))*1.5),3.);sd=mix(col,vec3(1.),mix(.16,.42,smoothstep(-.3,.3,giro))+.55*br);al=cuerpo*(.18+.4*abs(giro))+smoothstep(.16,0.,abs(abs(s)-.9))*cuerpo*.28;}',
     '  else if(tipo<1.5){float hilo=pow(abs(sin(s*11.+sin(x*5.+tl*.4+k)*2.2)),9.);sd=mix(col,vec3(.1,.12,.4),.12);al=cuerpo*(hilo*.85+.03);}',
     '  else{float nz=sqrt(max(0.,1.-s*s));float br=pow(max(0.,1.-abs(s+.42)*2.2),4.);float pulso=pow(.5+.5*sin(x*9.-tl*2.2+k*2.),14.);',
     '   sd=col*(.55+.55*nz)+vec3(br)+vec3(1.,.93,.82)*pulso*.7;al=cuerpo*(.82+pulso*.18);float halo=exp(-s*s*.16)*(.1+.35*pulso);if(noche<.5)c=mix(c,col,halo*(1.-cuerpo)*.5);else c+=col*halo;}',
@@ -86,12 +86,15 @@
   else {
     var carga = function () { cinta.textura(img); lista = true; cab.classList.add('gl'); };
     if (img) { if (img.complete && img.naturalWidth) carga(); else img.addEventListener('load', carga); }
-    var antes = 0, cuadro = function (ms) {
+    var antes = 0, tiempo = 0, previo = 0, baja = null, cuadro = function (ms) {
       if (!calma && (toca30(ms, antes) || document.querySelector('#mnav.open, .mm[open]'))) return requestAnimationFrame(cuadro);
       antes = ms;
-      var t = calma ? 4 : ms / 1000, pl = null;
+      tiempo += previo ? Math.min(.05, (ms - previo) / 1000) : 0; previo = ms;
+      var meta = scrollY / (fondo.clientHeight || innerHeight);
+      baja = baja === null || calma ? meta : baja + Math.max(-.02, Math.min(.02, (meta - baja) * .08));
+      var t = calma ? 4 : tiempo + 4, pl = null;
       if (lista) { var f = fig.getBoundingClientRect(); if (f.bottom > 0) pl = [f.left / fondo.clientWidth, (f.top + Math.sin(t * .7) * 9) / fondo.clientHeight, f.width / fondo.clientWidth, f.height / fondo.clientHeight]; }
-      cinta.pinta(t, scrollY / innerHeight + (cab && cab.querySelector('h1') ? 0 : 1.1), 1, pl);
+      cinta.pinta(t, baja + (cab && cab.querySelector('h1') ? 0 : 1.1), 1, pl);
       if (!calma) requestAnimationFrame(cuadro);
     };
     requestAnimationFrame(cuadro);
