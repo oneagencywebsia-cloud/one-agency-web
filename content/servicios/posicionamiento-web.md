@@ -2,7 +2,7 @@
 title: Posicionamiento web en Google para empresas
 acento: en Google
 seoTitle: Posicionamiento web en Google (SEO) | O.N.E Agency
-description: Posicionamiento web en Google para empresas: SEO técnico, ficha de Google, contenidos y respuestas de IA, con un informe claro cada mes.
+description: Posicionamiento web en Google para empresas: SEO técnico, ficha de Google, contenidos y GEO para las respuestas de IA, con informe cada mes.
 lead: Si tu cliente busca lo que haces y sale otro, lo pierdes sin enterarte. Trabajamos tu posicionamiento web mes a mes para que te encuentre a ti.
 cluster: web-seo
 serviceType: Posicionamiento web (SEO)
@@ -36,13 +36,20 @@ En el diagnóstico gratuito miramos cuál es la tuya.
 | SEO técnico | Que Google lea, entienda y guarde bien tu web |
 | Ficha de Google | Que aparezcas en el mapa con datos correctos |
 | Reseñas | Un sistema para pedirlas a clientes reales, nunca inventadas ni compradas |
+| GEO | Que ChatGPT, Gemini o la IA de Google puedan nombrarte y citarte |
 | Informe mensual | Ver apariciones, visitas y contactos sin tecnicismos |
 
-## SEO y AEO: Google y las respuestas de la IA
+## SEO, AEO y GEO: Google y las respuestas de la IA
 
-Cada vez más gente pregunta directamente a ChatGPT, Gemini o al resumen con IA de Google. El AEO es preparar tu web para que esos asistentes la entiendan y puedan citarla: respuestas directas, datos claros de tu empresa y contenido bien estructurado.
+Cada vez más gente pregunta directamente a ChatGPT, Gemini o al resumen con IA de Google. Por eso trabajamos tres cosas a la vez:
 
-No son dos trabajos separados. Una web clara para Google ya tiene mucho hecho para la IA, así que los llevamos juntos.
+- **SEO:** que tu web salga en los resultados de Google.
+- **AEO:** que tu texto conteste directamente la pregunta de tu cliente.
+- **GEO** (optimización para motores generativos): que las IA te conozcan y puedan nombrarte cuando redactan una respuesta.
+
+El GEO se trabaja con información clara y contrastable de tu negocio, los mismos datos en todas partes, reseñas reales y menciones en otras webs. Nadie puede garantizar que una IA te cite, pero sí se puede poner fácil.
+
+No son trabajos separados. Una web clara para Google ya tiene mucho hecho para la IA, así que los llevamos juntos.
 
 ## Posicionamiento local: que te encuentren en tu zona
 
@@ -67,6 +74,10 @@ Lo llevamos nosotros, Ángel y Telmo, sin intermediarios. Aplicamos en tu web lo
 ### ¿Podéis posicionar una web que ya tengo?
 
 Sí. Primero la revisamos. Si la base es buena, trabajamos sobre ella; si frena el posicionamiento, te decimos por qué y qué conviene cambiar.
+
+### ¿Qué es el posicionamiento GEO?
+
+Es el trabajo para que asistentes como ChatGPT, Gemini o Perplexity te mencionen o te citen al responder. No tiene que ver con la geografía: salir en tu zona y en el mapa es SEO local.
 
 ### ¿Es lo mismo SEO que anuncios en Google?
 
