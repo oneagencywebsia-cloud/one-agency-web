@@ -97,7 +97,7 @@
     + '#oa-panel .oa-sec{display:block;width:100%;min-height:46px;margin-top:10px;padding:10px 14px;border:1px solid rgba(15,23,42,.18);border-radius:14px;background:#fff;font-weight:700;text-align:center;text-decoration:none;color:#0F172A}'
     + '#oa-panel .oa-rojo{color:#B91C1C;border-color:rgba(185,28,28,.35)}'
     + '#oa-panel .oa-cita{margin:0 0 4px;padding:14px;border:1px solid rgba(37,99,235,.25);border-radius:16px;background:#fff}#oa-panel .oa-cita b{display:block;font-size:1.05rem}'
-    + '#oa-panel .oa-aviso{margin:0 0 12px;padding:9px 12px;border-radius:12px;background:#FFF7ED;color:#9A3412;font-size:.88rem}#oa-panel .oa-aviso.oa-bien{background:#ECFDF5;color:#065F46}'
+    + '#oa-panel .oa-aviso{margin:0 0 12px;padding:9px 12px;border-radius:12px;background:#FFF7ED;color:#4F46E5;font-size:.88rem}#oa-panel .oa-aviso.oa-bien{background:#ECFDF5;color:#065F46}'
     + '#oa-panel .oa-quien{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}'
     + '#oa-panel .oa-quien button,#oa-panel .oa-dia button{min-height:44px;padding:8px 12px;border:1px solid rgba(15,23,42,.16);border-radius:12px;background:#fff;font-weight:700}'
     + '#oa-panel .oa-dia{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}#oa-panel .oa-dia b{width:100%;font-size:.84rem;color:#475569}#oa-panel .oa-dia b::first-letter{text-transform:uppercase}'

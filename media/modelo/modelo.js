@@ -229,7 +229,7 @@
       });
     };
     parte(frase, false);
-    var dos = palabras.filter(function (w) { return w.classList.contains('dos'); }), tonos = [[37, 99, 235], [124, 58, 237], [194, 65, 12]];
+    var dos = palabras.filter(function (w) { return w.classList.contains('dos'); }), tonos = [[37, 99, 235], [99, 68, 236], [147, 51, 234]];
     dos.forEach(function (w, i) {
       var x = dos.length > 1 ? i / (dos.length - 1) * 2 : 0, k = Math.min(1, Math.floor(x)), f = x - k;
       w.style.color = 'rgb(' + tonos[k].map(function (c, j) { return Math.round(c + (tonos[k + 1][j] - c) * f); }).join(',') + ')';
