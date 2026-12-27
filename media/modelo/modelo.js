@@ -172,6 +172,20 @@
     };
   }
 
+  /* el diagrama de flujo de los servicios pasa a ser una línea de pasos a todo el ancho */
+  var flujo = document.querySelector('.lp .vis.flujo'), pasos = flujo ? flujo.querySelectorAll('.pasos li') : [];
+  if (pasos.length) {
+    var linea = document.createElement('ol'), seccion = flujo.closest('.lp-in');
+    linea.className = 'pasos-linea';
+    [].forEach.call(pasos, function (li) {
+      var n = li.cloneNode(true), b = n.querySelector('b'), nuevo = document.createElement('li');
+      if (b) { var t = document.createElement('strong'); t.textContent = b.textContent.replace(/:\s*$/, ''); nuevo.appendChild(t); b.remove(); }
+      var d = document.createElement('span'), txt = n.textContent.trim(); d.textContent = txt.charAt(0).toUpperCase() + txt.slice(1); nuevo.appendChild(d);
+      linea.appendChild(nuevo);
+    });
+    seccion.appendChild(linea); seccion.classList.add('con-pasos'); flujo.remove();
+  }
+
   /* maqueta animada junto al texto en las páginas de servicio */
   function maq(x) { return '<div class="maq" aria-hidden="true">' + x + '<small>Ejemplo ilustrativo</small></div>'; }
   var barra = '<div class="m-barra"><i></i><i></i><i></i></div>', MAQ = {
@@ -182,7 +196,7 @@
     app: maq('<div class="m-movil"><i></i><i class="g" style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i class="b" style="--d:5"></i></div>')
   };
   var ruta0 = location.pathname, cual = /posicionamiento/.test(ruta0) ? 'seo' : /chatbots/.test(ruta0) ? 'chat' : /apps-para/.test(ruta0) ? 'app' : /automatizacion-(con|ia)/.test(ruta0) ? 'auto' : /webs-para|diseno-web/.test(ruta0) ? 'web' : '';
-  var hueco = cual && /^\/servicios\//.test(ruta0) && document.querySelector('.lp-s .lp-h');
+  var hueco = cual && !pasos.length && /^\/servicios\//.test(ruta0) && document.querySelector('.lp-s .lp-h');
   if (hueco) hueco.insertAdjacentHTML('beforeend', MAQ[cual]);
 
   /* menú del blog: las mismas órbitas */
