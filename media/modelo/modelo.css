@@ -252,3 +252,12 @@ html body .lp-in.con-pasos>.lp-c>p{margin-left:auto;margin-right:auto;text-shado
 
 /* nombre de la sección sobre el título: grande y con el degradado de la marca, como «Agency» del logo */
 html body .cab.cab-liq h1.tit .tit-a{display:table;margin:0 0 14px;padding:0 0 2px;font-size:clamp(1.3rem,2vw,1.75rem);font-weight:800;font-stretch:118%;line-height:1.2;letter-spacing:-.005em;background:linear-gradient(90deg,#2563EB,#7C3AED 50%,#C2410C);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}
+
+/* la barra es la misma en todas las páginas: mismo ancho, letra y botón que en la portada */
+@media(min-width:1181px){
+ html body header.hd.hd-ag .hd-in,html body header.hd.hd-blog .hd-in{width:calc(100% - 32px);max-width:1320px;height:58px;padding:0 8px 0 24px!important}
+ html body header.hd .nav{gap:2px}
+ html body header.hd .nav>a:not(.btn),html body header.hd .nav>.nav-sub>a,html body .navbar .nav-links>li>.nav-link{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:44px;padding:0 14px;font-size:1rem;font-weight:500;line-height:1}
+ html body .navbar .nav-links .nav-g2{margin-left:0}
+ html body header.hd .nav>a.btn,html body .navbar #nav-cta{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:46px;margin:0 0 0 12px;min-height:0;min-width:0;width:auto;padding:0 18px!important;font-family:inherit;font-size:.95rem!important;font-weight:700!important;font-stretch:100%!important;letter-spacing:0!important;text-transform:none;line-height:1!important;white-space:nowrap}
+}
