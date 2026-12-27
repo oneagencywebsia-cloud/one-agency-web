@@ -924,7 +924,7 @@ writeOut('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="
   const link = (u, t, d) => `- [${t}](${SITE}${u})${d ? ': ' + d : ''}`;
   const lines = [
     '# O.N.E Agency', '',
-    '> Agencia de soluciones digitales de Santaella (Córdoba, España), fundada por Ángel Carrillo (CEO) con Telmo Gutiérrez como cofundador. Su servicio principal es el diseño web con posicionamiento en Google; además desarrolla automatizaciones con IA y chatbots de WhatsApp para pymes y empresas de oficios en Córdoba, Andalucía y toda España. Diagnóstico inicial gratuito.', '',
+    '> Agencia de soluciones digitales de Santaella (Córdoba, España), fundada por Ángel Carrillo (CEO) con Telmo Gutiérrez como cofundador. Su servicio principal es el diseño web con posicionamiento en Google (SEO), en respuestas directas (AEO) y en asistentes de IA como ChatGPT, Gemini o Perplexity (GEO); además desarrolla automatizaciones con IA y chatbots de WhatsApp para pymes y empresas de oficios en Córdoba, Andalucía y toda España. Diagnóstico inicial gratuito.', '',
     '## Servicios',
     link('/servicios/', 'Todos los servicios', 'página general con cada servicio y cuándo conviene.'),
     ...[...services].sort((a, b) => (b.url.includes('webs-para-empresas') - a.url.includes('webs-para-empresas'))).map((s) => link(s.url, s.fm.title, s.fm.lead ? s.fm.lead.split('. ')[0].replace(/\.$/, '') + '.' : '')),
