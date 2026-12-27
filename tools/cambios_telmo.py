@@ -121,7 +121,7 @@ def cabecera_marca(s):
     return s[:i] + '<div class="cab cab-liq">' + m.group(0) + '</div>' + s[i:]
 
 # Estilo de toda la web: cordones de fondo, cabecera clara y menú de cielo (media/modelo)
-V = '11'
+V = '12'
 def estilo(s):
     s = re.sub(r'<link rel="stylesheet" href="/media/(planetas/planetas|modelo/modelo)\.css[^"]*">\n?', '', s)
     s = re.sub(r'<script src="/media/(planetas/planetas|modelo/modelo)\.js[^"]*" defer></script>\n?', '', s)
