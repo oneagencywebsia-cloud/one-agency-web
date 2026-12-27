@@ -44,7 +44,7 @@ TITULOS = {
  'servicios/chatbots-whatsapp-cordoba': ('Chatbots en Córdoba', 'Atiende a todas horas'),
  'casos': ('Casos de éxito', 'Trabajo que ya funciona'),
  'soluciones-para-instaladores': ('Para instaladores', 'Menos papeles en tu oficio'),
- 'sobre-nosotros': ('Nosotros', 'Quién te atiende'),
+ 'sobre-nosotros': ('Nosotros', 'Trabajamos directamente contigo'),
  'automatizacion': ('Automatización', 'Que el resto se haga solo'),
  'como-trabajamos': ('Cómo trabajamos', 'Método Órbita'),
  'contacto': ('Contacto', 'Hablemos de tu negocio'),
@@ -121,14 +121,22 @@ def cabecera_marca(s):
     return s[:i] + '<div class="cab cab-liq">' + m.group(0) + '</div>' + s[i:]
 
 # Estilo de toda la web: cordones de fondo, cabecera clara y menú de cielo (media/modelo)
-V = '25'
-def estilo(s):
+V = '26'
+NOCHE = ('como-trabajamos/index.html', 'sobre-nosotros/index.html')
+def estilo(s, p=''):
+    s = re.sub(r'<link rel="stylesheet" href="/media/modelo/portada\.css[^"]*">\n?', '', s)
+    s = re.sub(r'<script src="/media/modelo/portada\.js[^"]*" defer></script>\n?', '', s)
     s = re.sub(r'<link rel="stylesheet" href="/media/(planetas/planetas|modelo/modelo)\.css[^"]*">\n?', '', s)
     s = re.sub(r'<script src="/media/(planetas/planetas|modelo/modelo)\.js[^"]*" defer></script>\n?', '', s)
     s = re.sub(r'<div class="cab v\d" data-planeta="\w+">(<h1.*?</h1>)<figure class="cab-pl".*?</figure></div>', r'<div class="cab cab-liq">\1</div>', s, flags=re.S)
     if 'id="mnav"' not in s and 'class="hd hd-' not in s: return s
+    if p in NOCHE and not re.search(r'<html[^>]*class="noche"', s):
+        s = s.replace('<html ', '<html class="noche" ', 1)
     i = s.rfind('</head>')
-    return s[:i] + '<link rel="stylesheet" href="/media/modelo/modelo.css?v=%s">\n<script src="/media/modelo/modelo.js?v=%s" defer></script>\n' % (V, V) + s[i:]
+    extra = '<link rel="stylesheet" href="/media/modelo/portada.css?v=%s">\n' % V
+    if p in NOCHE or p == 'index.html':
+        extra += '<script src="/media/modelo/portada.js?v=%s" defer></script>\n' % V
+    return s[:i] + '<link rel="stylesheet" href="/media/modelo/modelo.css?v=%s">\n<script src="/media/modelo/modelo.js?v=%s" defer></script>\n' % (V, V) + extra + s[i:]
 
 intros = json.load(open('content/intros.json', encoding='utf-8'))
 for p in glob.glob('**/*.html', recursive=True):
@@ -171,7 +179,7 @@ for p in glob.glob('**/*.html', recursive=True):
     clave = p[:-len('/index.html')]
     if clave in TITULOS: s = poner_titulo(s, TITULOS[clave])
     s = cabecera_marca(s)
-    s = estilo(s)
+    s = estilo(s, p)
     if s != o:
         out = s.encode('utf-8')
         if b'\r\n' in raw: out = out.replace(b'\n', b'\r\n')

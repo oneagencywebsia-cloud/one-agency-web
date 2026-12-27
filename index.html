@@ -4436,8 +4436,10 @@ html body .nav-sub>div,html body .nav-sub>ul{background:#0B1F52;border:1px solid
 html body .nav-sub>div a,html body .nav-sub>ul a,html body .navbar .nav-sub>ul .nav-link{color:#fff!important;-webkit-text-fill-color:#fff!important}
 html body .nav-sub>div a:hover,html body .nav-sub>div a:focus-visible,html body .nav-sub>ul a:hover,html body .nav-sub>ul a:focus-visible{background:rgba(255,255,255,.12);border-radius:8px}
 </style>
-<link rel="stylesheet" href="/media/modelo/modelo.css?v=25">
-<script src="/media/modelo/modelo.js?v=25" defer></script>
+<link rel="stylesheet" href="/media/modelo/modelo.css?v=26">
+<script src="/media/modelo/modelo.js?v=26" defer></script>
+<link rel="stylesheet" href="/media/modelo/portada.css?v=26">
+<script src="/media/modelo/portada.js?v=26" defer></script>
 </head>
 
 <body><style id="nt-css">#nt{position:fixed;inset:0;z-index:100020;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;--tapa:#151d38;background:var(--tapa);
@@ -4627,20 +4629,26 @@ addEventListener('hashchange',suelta);
   </div>
 
   <main>
+  <!-- PORTADA -->
+  <section class="portada" id="hero" aria-label="Inicio">
+    <canvas class="anillo-atras" aria-hidden="true"></canvas>
+    <h1 class="portada-tit"><span class="portada-frase">Que te elijan a ti.</span> <span class="portada-sitio">Diseño web y posicionamiento en todo internet · Santaella, Córdoba</span></h1>
+    <a href="#contacto" class="btn-primary btn-glow portada-boton" id="hero-cta-primary">Pedir diagnóstico gratuito</a>
+    <canvas class="anillo-delante" aria-hidden="true"></canvas>
+    <span class="portada-baja" aria-hidden="true"></span>
+  </section>
+
   <!-- HERO -->
-  <section class="hero" id="hero" aria-label="Inicio">
+  <section class="hero hero-2" id="que-hacemos" aria-label="Qué hacemos">
     <div class="hero-bg-glow" aria-hidden="true"></div>
     <div class="hero-container">
       <div class="hero-content">
-        <h1 class="hero-title reveal reveal-delay-1">
-          Que te elijan a ti. <span class="gradient-text">Una sola agencia para todo lo digital</span>
-          <span class="hero-tagline">Diseño web y posicionamiento en todo internet · Santaella, Córdoba</span>
-        </h1>
+        <h2 class="hero-title reveal reveal-delay-1"><span class="gradient-text">Una sola agencia para todo lo digital</span></h2>
         <p class="hero-subtitle reveal reveal-delay-2">
           Creamos tu <strong>web profesional</strong> y trabajamos tu <strong>posicionamiento</strong>, para que quien busca lo que haces llegue hasta ti. También <strong>automatizamos</strong> tareas y creamos chatbots y apps.
         </p>
         <div class="hero-ctas reveal reveal-delay-3">
-          <a href="#contacto" class="btn-primary btn-glow" id="hero-cta-primary">Pedir diagnóstico gratuito</a>
+          <a href="#contacto" class="btn-primary btn-glow" id="hero-cta-segundo">Pedir diagnóstico gratuito</a>
         </div>
         <p class="hero-wa reveal reveal-delay-3">¿Prefieres hablar ya? <a href="https://wa.me/34684787701?text=Hola%20%C3%81ngel%2C%20he%20visto%20one-agency.es%20y%20me%20gustar%C3%ADa%20un%20diagn%C3%B3stico%20gratuito.%20Mi%20negocio%20es%3A%20&amp;utm_source=web&amp;utm_medium=whatsapp&amp;utm_campaign=hero" target="_blank" rel="noopener" data-wa="hero">Escríbeme por WhatsApp</a> · Ángel, fundador, te responde en persona.</p>
         

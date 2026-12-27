@@ -21,7 +21,7 @@
     ' u+=(vec2(fbm(u*2.1+tl*.09),fbm(u*2.1+5.3-tl*.07))-.47)*.11;',
     ' float x=u.x/asp;',
     ' vec3 c=noche>.5?mix(vec3(.02,.035,.13),vec3(.04,.08,.25),v.y):vec3(1.);',
-    ' if(noche>.5){vec3 neb=tono(fbm(u*1.6+tl*.02));c+=neb*pow(fbm(u*2.4-tl*.03),3.)*.75;',
+    ' if(noche>.5){vec3 neb=tono(fbm(u*1.6+tl*.02));c+=neb*pow(fbm(u*2.4-tl*.03),3.)*.3;',
     '  for(int k=0;k<3;k++){float f=float(k),esc=18.+f*16.;vec2 p=(v-.5)*a*esc*(1.+(1.-abre)*(1.6-f*.4))+vec2(0.,tl*(.12+f*.07));vec2 id=floor(p),fr=fract(p)-.5;float az=r(id+f*7.);',
     '   if(az>.86){vec2 o=vec2(r(id+1.3),r(id+2.7))-.5;float d=length(fr-o*.7);c+=vec3(.85,.9,1.)*smoothstep(.09-f*.02,0.,d)*(.45+.55*sin(tl*(1.+az*2.)+az*40.));}}}',
     ' float fuera=smoothstep(.15,1.1,sc);',
@@ -39,7 +39,7 @@
     '  else{float nz=sqrt(max(0.,1.-s*s));float br=pow(max(0.,1.-abs(s+.42)*2.2),4.);float pulso=pow(.5+.5*sin(x*9.-tl*2.2+k*2.),14.);',
     '   sd=col*(.55+.55*nz)+vec3(br)+vec3(1.,.93,.82)*pulso*.7;al=cuerpo*(.82+pulso*.18);float halo=exp(-s*s*.16)*(.1+.35*pulso);if(noche<.5)c=mix(c,col,halo*(1.-cuerpo)*.5);else c+=col*halo;}',
     '  al*=mix(smoothstep(-.05,.62,x)*.8+.2,.18+.55*smoothstep(.16,.5,abs(v.x-.5)),fuera);',
-    '  if(noche>.5){c+=(tipo<1.5?col*.9:sd)*al*.6;}else c=mix(c,sd,clamp(al,0.,1.));',
+    '  if(noche>.5){c=mix(c,tipo<.5?mix(col*.85,sd,.55):sd,clamp(al*1.15,0.,1.));c+=col*al*.22;}else c=mix(c,sd,clamp(al,0.,1.));',
     '  if(noche<.5&&tipo<.5){float sombra=smoothstep(1.9,.9,abs(s-.55))*(1.-cuerpo);c-=vec3(.06,.07,.02)*sombra*al*.9;}}',
     ' if(hp>.5){vec2 p=(u-pl.xy*a)/vec2(pl.z*asp,pl.w);if(p.x>0.&&p.x<1.&&p.y>0.&&p.y<1.){vec4 s=texture2D(P,p);c=s.rgb+c*(1.-s.a);}}',
     ' gl_FragColor=vec4(c,1.);}'].join('\n');
@@ -81,7 +81,7 @@
   }
 
   var fondo = document.createElement('canvas'); fondo.className = 'cinta'; fondo.setAttribute('aria-hidden', 'true'); document.body.prepend(fondo);
-  var cinta = seda(fondo, 0), cab = document.querySelector('.cab-liq'), fig = cab && cab.querySelector('.cab-pl-fijo'), img = fig && fig.querySelector('img'), lista = false;
+  var cinta = seda(fondo, document.documentElement.classList.contains('noche') ? 1 : 0), cab = document.querySelector('.cab-liq'), fig = cab && cab.querySelector('.cab-pl-fijo'), img = fig && fig.querySelector('img'), lista = false;
   if (!cinta) fondo.remove();
   else {
     var carga = function () { cinta.textura(img); lista = true; cab.classList.add('gl'); };
