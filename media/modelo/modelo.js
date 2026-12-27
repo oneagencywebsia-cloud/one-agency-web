@@ -212,6 +212,43 @@
     if (document.fonts) document.fonts.ready.then(orbita);
   }
 
+  /* la frase de «Nosotros» va saliendo palabra a palabra con el scroll, y vuelve atrás si subes */
+  var frase = document.querySelector('.lema p');
+  if (frase && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var palabras = [];
+    var parte = function (nodo, destacada) {
+      [].slice.call(nodo.childNodes).forEach(function (n) {
+        if (n.nodeType === 1) return parte(n, true);
+        if (n.nodeType !== 3) return;
+        var trozo = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(function (t) {
+          if (!t.trim()) return trozo.appendChild(document.createTextNode(t));
+          var w = document.createElement('span'); w.className = 'pal' + (destacada ? ' dos' : ''); w.textContent = t; palabras.push(w); trozo.appendChild(w);
+        });
+        nodo.replaceChild(trozo, n);
+      });
+    };
+    parte(frase, false);
+    var dos = palabras.filter(function (w) { return w.classList.contains('dos'); }), tonos = [[37, 99, 235], [124, 58, 237], [194, 65, 12]];
+    dos.forEach(function (w, i) {
+      var x = dos.length > 1 ? i / (dos.length - 1) * 2 : 0, k = Math.min(1, Math.floor(x)), f = x - k;
+      w.style.color = 'rgb(' + tonos[k].map(function (c, j) { return Math.round(c + (tonos[k + 1][j] - c) * f); }).join(',') + ')';
+    });
+    frase.classList.add('por-palabras');
+    var pendiente = false;
+    var sale = function () {
+      pendiente = false;
+      var r = frase.getBoundingClientRect(), h = innerHeight, ini = h * .9, fin = Math.max(h * .12, (h - r.height) / 2);
+      var p = Math.max(0, Math.min(1, (ini - r.top) / (ini - fin))), n = palabras.length;
+      palabras.forEach(function (w, i) {
+        var v = Math.max(0, Math.min(1, (p * (n + 4) - i) / 4));
+        w.style.opacity = .08 + .92 * v; w.style.transform = 'translateY(' + (1 - v) * 18 + 'px)';
+      });
+    };
+    addEventListener('scroll', function () { if (!pendiente) { pendiente = true; requestAnimationFrame(sale); } }, { passive: true });
+    addEventListener('resize', sale); sale();
+  }
+
   /* maqueta animada junto al texto en las páginas de servicio */
   function maq(x) { return '<div class="maq" aria-hidden="true">' + x + '<small>Ejemplo ilustrativo</small></div>'; }
   var barra = '<div class="m-barra"><i></i><i></i><i></i></div>', MAQ = {
