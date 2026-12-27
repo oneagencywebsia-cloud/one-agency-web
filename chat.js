@@ -215,7 +215,7 @@
   // «pensando…» un momento antes de cada mensaje: una respuesta instantánea se siente rara
   function escribiendo() {
     var pensando = orbe(); pensando.className += ' oa-piensa';
-    var n = el('div', { 'class': 'oa-m oa-escribe' }, pensando, el('span', { texto: NOMBRE + ' está escribiendo' }), el('span', { 'class': 'oa-puntos', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')));
+    var n = el('div', { 'class': 'oa-m oa-escribe' }, pensando, el('span', { texto: NOMBRE + ' está pensando' }), el('span', { 'class': 'oa-puntos', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')));
     ocupado = true; enviar.disabled = true; cara.className = 'oa-orbe oa-piensa';
     cuerpo.appendChild(n); abajo();
     return function () { ocupado = false; enviar.disabled = false; n.remove(); cara.className = 'oa-orbe'; };
