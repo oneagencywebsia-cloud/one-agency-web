@@ -46,7 +46,7 @@ TITULOS = {
  'soluciones-para-instaladores': ('Para instaladores', 'Menos papeles en tu oficio'),
  'sobre-nosotros': ('Nosotros', 'Quién te atiende'),
  'automatizacion': ('Automatización', 'Que el resto se haga solo'),
- 'como-trabajamos': ('Cómo trabajamos', 'Paso a paso, sin sorpresas'),
+ 'como-trabajamos': ('Cómo trabajamos', 'Método Órbita'),
  'contacto': ('Contacto', 'Hablemos de tu negocio'),
  'preguntas-frecuentes': ('Preguntas frecuentes', 'Resolvemos tus dudas'),
  'blog': ('Blog', 'Ideas que puedes aplicar'),
@@ -88,6 +88,63 @@ def poner_titulo(s, t):
     largo = re.sub(r'<[^>]+>', '', m.group(1)).strip()
     return (s[:m.start()] + h1_nuevo(*t, largo) + s[m.end():]).replace('</head>', TITULO_CSS, 1)
 
+# Cabecera unica de marca (misma medida en todos los apartados) y desplegable legible
+ORBITA = ('<svg class="cab-orb" viewBox="0 0 600 360" aria-hidden="true" focusable="false"><defs><linearGradient id="cab-g" x1="0" x2="1">'
+  '<stop offset="0" stop-color="#3B82F6"/><stop offset=".55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs>'
+  '<g transform="rotate(-17 300 180)" fill="none" stroke="url(#cab-g)"><ellipse cx="300" cy="180" rx="270" ry="96" stroke-width="3"/>'
+  '<ellipse cx="300" cy="180" rx="196" ry="66" stroke-width="1.5" opacity=".55"/></g>'
+  '<circle cx="300" cy="180" r="58" fill="url(#cab-g)"/><circle cx="62" cy="232" r="11" fill="#F97316"/><circle cx="470" cy="84" r="7" fill="#93C5FD"/>'
+  '<path transform="translate(532 112) scale(2.2)" fill="#fff" d="M12 0c1.300 7 5 10.700 12 12-7 1.300-10.700 5-12 12-1.300-7-5-10.700-12-12C7 10.700 10.700 7 12 0z"/></svg>')
+CAB_MARCA = '''<style id="marca-cab">
+html body .cab{position:relative;overflow:hidden;display:flex;align-items:center;height:400px;padding:84px clamp(16px,2.2vw,44px) 0;box-sizing:border-box;color:#fff;background:radial-gradient(55% 90% at 0% 0%,rgba(139,92,246,.34),transparent 70%),radial-gradient(45% 90% at 100% 100%,rgba(249,115,22,.28),transparent 70%),#0B1F52}
+html body .cab:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#3B82F6,#8B5CF6,#F97316)}
+html body .cab h1.tit{position:relative;z-index:1;margin:0;padding:0;max-width:min(100%,900px);color:#fff;-webkit-text-fill-color:#fff}
+html body .cab h1.tit .tit-a{margin:0 0 12px;font-size:1.1rem;font-weight:600;letter-spacing:0;text-transform:none;color:#FDBA74;-webkit-text-fill-color:#FDBA74}
+html body .cab h1.tit .tit-b{font-size:clamp(2.3rem,4.8vw,4.2rem);line-height:1.08;color:#fff;-webkit-text-fill-color:#fff}
+html body .cab h1.tit .tit-b:after{content:none}
+html body .cab-orb{position:absolute;right:clamp(-60px,2vw,60px);top:84px;bottom:0;margin:auto;width:min(46vw,540px);height:auto}
+@media(max-width:700px){html body .cab{height:300px}html body .cab-orb{width:330px;right:-130px;opacity:.45}}
+html body .lp-hero.solo,html body .pg-cab,html body .au-cab{display:none}
+html body .lp-hero{padding:clamp(24px,3vw,48px) 0;border:0}
+html body .lp-hero:before,html body .lp-hero:after{display:none}
+html body .lp-hero .lp-v{margin:0}
+html body .quien{padding-top:clamp(32px,5vw,72px)}
+html body .hub{padding-top:clamp(20px,3vw,40px)}
+html body .nav-sub>div,html body .nav-sub>ul{background:#0B1F52;border:1px solid rgba(255,255,255,.18);box-shadow:0 22px 44px -18px rgba(2,6,23,.7)}
+html body .nav-sub>div a,html body .nav-sub>ul a,html body .navbar .nav-sub>ul .nav-link{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body .nav-sub>div a:hover,html body .nav-sub>div a:focus-visible,html body .nav-sub>ul a:hover,html body .nav-sub>ul a:focus-visible{background:rgba(255,255,255,.12);border-radius:8px}
+</style>
+</head>'''
+
+def cabecera_marca(s):
+    if 'class="nav-sub' in s and 'id="marca-cab"' not in s:
+        s = s.replace('</head>', CAB_MARCA, 1)
+    m = re.search(r'<h1 class="tit">.*?</h1>', s, re.S)
+    if not m or '<div class="cab' in s: return s
+    s = s[:m.start()] + s[m.end():]
+    i = s.find('<nav class="temas"')
+    if i < 0: i = re.search(r'<main\b', s).start()
+    return s[:i] + '<div class="cab">' + m.group(0) + ORBITA + '</div>' + s[i:]
+
+# Planeta de cada apartado (planeta, composicion) y sistema solar del Metodo Orbita
+PLANETAS = {'servicios': ('gigante', 'v1'), 'servicios/webs-para-empresas': ('oceano', 'v2'), 'servicios/diseno-web-cordoba': ('oceano', 'v3'),
+  'servicios/posicionamiento-web': ('azul', 'v3'), 'servicios/automatizacion-con-ia': ('violeta', 'v4'), 'automatizacion': ('violeta', 'v2'),
+  'servicios/chatbots-whatsapp': ('luna', 'v1'), 'servicios/apps-para-empresas': ('rojo', 'v4'), 'casos': ('lava', 'v1'),
+  'como-trabajamos': ('anillos', 'v3'), 'sobre-nosotros': ('oceano', 'v2'), 'contacto': ('luna', 'v2'), 'preguntas-frecuentes': ('azul', 'v4'),
+  'blog': ('gigante', 'v2'), 'soluciones-para-instaladores': ('rojo', 'v1')}
+
+def planetas(s, url):
+    if 'class="cab"' not in s and 'id="metodo-orbita"' not in s: return s
+    ruta = url.strip('/')
+    n = sum(map(ord, ruta))
+    nombre, v = PLANETAS.get(ruta) or (['oceano', 'gigante', 'anillos', 'violeta', 'rojo', 'luna', 'azul', 'lava'][n % 8], 'v%d' % (1 + n % 4))
+    fig = '<figure class="cab-pl" aria-hidden="true"><img src="/media/planetas/%s.webp?v=1" width="800" height="800" alt="" decoding="async"></figure>' % nombre
+    s = re.sub(r'<div class="cab">(<h1.*?</h1>)<svg class="cab-orb".*?</svg></div>',
+               lambda m: '<div class="cab %s" data-planeta="%s">%s%s</div>' % (v, nombre, m.group(1), fig), s, count=1, flags=re.S)
+    if '/media/planetas/planetas.css' not in s:
+        s = s.replace('</head>', '<link rel="stylesheet" href="/media/planetas/planetas.css?v=1">\n<script src="/media/planetas/planetas.js?v=1" defer></script>\n</head>', 1)
+    return s
+
 intros = json.load(open('content/intros.json', encoding='utf-8'))
 for p in glob.glob('**/*.html', recursive=True):
     p = p.replace('\\', '/')
@@ -128,6 +185,8 @@ for p in glob.glob('**/*.html', recursive=True):
         s = s.replace('</head>', LADOS, 1)
     clave = p[:-len('/index.html')]
     if clave in TITULOS: s = poner_titulo(s, TITULOS[clave])
+    s = cabecera_marca(s)
+    s = planetas(s, url)
     if s != o:
         out = s.encode('utf-8')
         if b'\r\n' in raw: out = out.replace(b'\n', b'\r\n')

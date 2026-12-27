@@ -376,6 +376,27 @@ html body .hub>h1.tit{padding:clamp(36px,5vw,84px) 0 clamp(20px,3vw,40px)}
 html body article>h1.tit,html body main>h1.tit{padding:clamp(118px,11vw,170px) clamp(16px,2.2vw,44px) clamp(12px,2vw,24px)}
 html body .hub>h1.tit{padding-left:0;padding-right:0}
 </style>
+<style id="marca-cab">
+html body .cab{position:relative;overflow:hidden;display:flex;align-items:center;height:400px;padding:84px clamp(16px,2.2vw,44px) 0;box-sizing:border-box;color:#fff;background:radial-gradient(55% 90% at 0% 0%,rgba(139,92,246,.34),transparent 70%),radial-gradient(45% 90% at 100% 100%,rgba(249,115,22,.28),transparent 70%),#0B1F52}
+html body .cab:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#3B82F6,#8B5CF6,#F97316)}
+html body .cab h1.tit{position:relative;z-index:1;margin:0;padding:0;max-width:min(100%,900px);color:#fff;-webkit-text-fill-color:#fff}
+html body .cab h1.tit .tit-a{margin:0 0 12px;font-size:1.1rem;font-weight:600;letter-spacing:0;text-transform:none;color:#FDBA74;-webkit-text-fill-color:#FDBA74}
+html body .cab h1.tit .tit-b{font-size:clamp(2.3rem,4.8vw,4.2rem);line-height:1.08;color:#fff;-webkit-text-fill-color:#fff}
+html body .cab h1.tit .tit-b:after{content:none}
+html body .cab-orb{position:absolute;right:clamp(-60px,2vw,60px);top:84px;bottom:0;margin:auto;width:min(46vw,540px);height:auto}
+@media(max-width:700px){html body .cab{height:300px}html body .cab-orb{width:330px;right:-130px;opacity:.45}}
+html body .lp-hero.solo,html body .pg-cab,html body .au-cab{display:none}
+html body .lp-hero{padding:clamp(24px,3vw,48px) 0;border:0}
+html body .lp-hero:before,html body .lp-hero:after{display:none}
+html body .lp-hero .lp-v{margin:0}
+html body .quien{padding-top:clamp(32px,5vw,72px)}
+html body .hub{padding-top:clamp(20px,3vw,40px)}
+html body .nav-sub>div,html body .nav-sub>ul{background:#0B1F52;border:1px solid rgba(255,255,255,.18);box-shadow:0 22px 44px -18px rgba(2,6,23,.7)}
+html body .nav-sub>div a,html body .nav-sub>ul a,html body .navbar .nav-sub>ul .nav-link{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body .nav-sub>div a:hover,html body .nav-sub>div a:focus-visible,html body .nav-sub>ul a:hover,html body .nav-sub>ul a:focus-visible{background:rgba(255,255,255,.12);border-radius:8px}
+</style>
+<link rel="stylesheet" href="/media/planetas/planetas.css?v=1">
+<script src="/media/planetas/planetas.js?v=1" defer></script>
 </head><body><style id="nt-css">#nt{position:fixed;inset:0;z-index:100020;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;--tapa:#151d38;background:var(--tapa);
 transform:translateY(calc(100% + 10vh));border-radius:0;will-change:transform}
 #nt.in{transform:translateY(0);border-radius:0;transition:transform .36s cubic-bezier(.7,0,.2,1)}
@@ -558,9 +579,9 @@ m.addEventListener('click',function(e){if(!e.defaultPrevented&&e.target.closest&
 addEventListener('resize',function(){if(innerWidth>1180&&m.classList.contains('open'))abrir(false,true)});
 })();
 </script><!--/mnav-->
-<main class="lp" id="main"><article>
+<div class="cab v1" data-planeta="rojo"><h1 class="tit"><span class="tit-a">Para instaladores</span><span class="tit-b">Menos papeles en tu oficio</span><span class="solo-lectura">: Web y digitalización para instaladores y empresas de oficios</span></h1><figure class="cab-pl" aria-hidden="true"><img src="/media/planetas/rojo.webp?v=1" width="800" height="800" alt="" decoding="async"></figure></div><main class="lp" id="main"><article>
 <section class="lp-hero"><div class="lp-in"><nav class="crumbs" aria-label="Migas de pan"><a href="/">Inicio</a><i>›</i><span>Soluciones para instaladores</span></nav>
-<div class="lp-t"><h1 class="tit"><span class="tit-a">Para instaladores</span><span class="tit-b">Menos papeles en tu oficio</span><span class="solo-lectura">: Web y digitalización para instaladores y empresas de oficios</span></h1><p class="lead">Una web que te presenta como la empresa seria que eres, presupuestos y documentación sin perseguir papeles, y un canal claro para que te lleguen clientes nuevos.</p><div class="lp-b"><a class="btn" data-cta="hero" href="/contacto/?fuente=instaladores&amp;utm_source=web&amp;utm_medium=cta-hero&amp;utm_campaign=instaladores#contacto">Reservar diagnóstico gratuito</a><a class="btn btn-ghost" href="/casos/automatizacion-empresa-electricidad-ia/">Ver un caso real</a></div></div>
+<div class="lp-t"><p class="lead">Una web que te presenta como la empresa seria que eres, presupuestos y documentación sin perseguir papeles, y un canal claro para que te lleguen clientes nuevos.</p><div class="lp-b"><a class="btn" data-cta="hero" href="/contacto/?fuente=instaladores&amp;utm_source=web&amp;utm_medium=cta-hero&amp;utm_campaign=instaladores#contacto">Reservar diagnóstico gratuito</a><a class="btn btn-ghost" href="/casos/automatizacion-empresa-electricidad-ia/">Ver un caso real</a></div></div>
 <div class="lp-v"><figure class="vis" data-media="furgoneta"><video autoplay muted loop playsinline preload="metadata" width="1280" height="704" poster="/media/video/furgoneta.webp" aria-label="Instalador cargando una bobina de cable en su furgoneta por la mañana"><source src="/media/video/furgoneta.mp4" type="video/mp4"></video><figcaption>Vídeo ilustrativo generado con IA</figcaption></figure></div></div></section>
 <section class="lp-s"><div class="lp-in"><div class="lp-h"><h2 id="el-problema">Trabajas bien, pero lo digital te quita tiempo</h2></div><div class="lp-c"><ul class="checks males"><li>Los presupuestos se hacen a mano, tarde y cada uno distinto.</li><li>Partes de obra, fotos y facturas repartidos entre WhatsApp, papel y el móvil de cada uno.</li><li>Una web antigua (o ninguna) que no transmite la calidad de tu trabajo.</li><li>Los clientes nuevos llegan solo por el boca a boca.</li></ul></div></div></section>
 <section class="lp-s"><div class="lp-in"><div class="lp-h"><h2 id="que-hacemos">Qué hacemos por tu empresa de instalaciones</h2></div><div class="lp-c"><h3>Imagen profesional</h3>

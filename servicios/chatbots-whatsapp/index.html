@@ -548,6 +548,27 @@ html body .hub>h1.tit{padding:clamp(36px,5vw,84px) 0 clamp(20px,3vw,40px)}
 html body article>h1.tit,html body main>h1.tit{padding:clamp(118px,11vw,170px) clamp(16px,2.2vw,44px) clamp(12px,2vw,24px)}
 html body .hub>h1.tit{padding-left:0;padding-right:0}
 </style>
+<style id="marca-cab">
+html body .cab{position:relative;overflow:hidden;display:flex;align-items:center;height:400px;padding:84px clamp(16px,2.2vw,44px) 0;box-sizing:border-box;color:#fff;background:radial-gradient(55% 90% at 0% 0%,rgba(139,92,246,.34),transparent 70%),radial-gradient(45% 90% at 100% 100%,rgba(249,115,22,.28),transparent 70%),#0B1F52}
+html body .cab:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#3B82F6,#8B5CF6,#F97316)}
+html body .cab h1.tit{position:relative;z-index:1;margin:0;padding:0;max-width:min(100%,900px);color:#fff;-webkit-text-fill-color:#fff}
+html body .cab h1.tit .tit-a{margin:0 0 12px;font-size:1.1rem;font-weight:600;letter-spacing:0;text-transform:none;color:#FDBA74;-webkit-text-fill-color:#FDBA74}
+html body .cab h1.tit .tit-b{font-size:clamp(2.3rem,4.8vw,4.2rem);line-height:1.08;color:#fff;-webkit-text-fill-color:#fff}
+html body .cab h1.tit .tit-b:after{content:none}
+html body .cab-orb{position:absolute;right:clamp(-60px,2vw,60px);top:84px;bottom:0;margin:auto;width:min(46vw,540px);height:auto}
+@media(max-width:700px){html body .cab{height:300px}html body .cab-orb{width:330px;right:-130px;opacity:.45}}
+html body .lp-hero.solo,html body .pg-cab,html body .au-cab{display:none}
+html body .lp-hero{padding:clamp(24px,3vw,48px) 0;border:0}
+html body .lp-hero:before,html body .lp-hero:after{display:none}
+html body .lp-hero .lp-v{margin:0}
+html body .quien{padding-top:clamp(32px,5vw,72px)}
+html body .hub{padding-top:clamp(20px,3vw,40px)}
+html body .nav-sub>div,html body .nav-sub>ul{background:#0B1F52;border:1px solid rgba(255,255,255,.18);box-shadow:0 22px 44px -18px rgba(2,6,23,.7)}
+html body .nav-sub>div a,html body .nav-sub>ul a,html body .navbar .nav-sub>ul .nav-link{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body .nav-sub>div a:hover,html body .nav-sub>div a:focus-visible,html body .nav-sub>ul a:hover,html body .nav-sub>ul a:focus-visible{background:rgba(255,255,255,.12);border-radius:8px}
+</style>
+<link rel="stylesheet" href="/media/planetas/planetas.css?v=1">
+<script src="/media/planetas/planetas.js?v=1" defer></script>
 </head><body><style id="nt-css">#nt{position:fixed;inset:0;z-index:100020;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;--tapa:#151d38;background:var(--tapa);
 transform:translateY(calc(100% + 10vh));border-radius:0;will-change:transform}
 #nt.in{transform:translateY(0);border-radius:0;transition:transform .36s cubic-bezier(.7,0,.2,1)}
@@ -730,9 +751,9 @@ m.addEventListener('click',function(e){if(!e.defaultPrevented&&e.target.closest&
 addEventListener('resize',function(){if(innerWidth>1180&&m.classList.contains('open'))abrir(false,true)});
 })();
 </script><!--/mnav-->
-<main class="lp" id="main"><article>
+<div class="cab v1" data-planeta="luna"><h1 class="tit"><span class="tit-a">Chatbots de WhatsApp</span><span class="tit-b">Responde aunque no estés</span><span class="solo-lectura">: Chatbots de WhatsApp con IA para empresas</span></h1><figure class="cab-pl" aria-hidden="true"><img src="/media/planetas/luna.webp?v=1" width="800" height="800" alt="" decoding="async"></figure></div><main class="lp" id="main"><article>
 <section class="lp-hero"><div class="lp-in"><nav class="crumbs" aria-label="Migas de pan"><a href="/">Inicio</a><i>›</i><a href="/servicios/">Servicios</a><i>›</i><span>Chatbots de WhatsApp con IA para empresas</span></nav>
-<div class="lp-t"><h1 class="tit"><span class="tit-a">Chatbots de WhatsApp</span><span class="tit-b">Responde aunque no estés</span><span class="solo-lectura">: Chatbots de WhatsApp con IA para empresas</span></h1><p class="lead">Atiende a tus clientes por WhatsApp a cualquier hora, con respuestas fiables basadas en la información de tu negocio y con paso a una persona cuando hace falta.</p><div class="lp-b"><a class="btn" data-cta="hero" href="/contacto/?fuente=chatbots-whatsapp&amp;utm_source=web&amp;utm_medium=cta-hero&amp;utm_campaign=chatbots-whatsapp#contacto">Reservar diagnóstico gratuito</a><a class="btn btn-ghost" href="/casos/">Ver proyectos reales</a></div></div>
+<div class="lp-t"><p class="lead">Atiende a tus clientes por WhatsApp a cualquier hora, con respuestas fiables basadas en la información de tu negocio y con paso a una persona cuando hace falta.</p><div class="lp-b"><a class="btn" data-cta="hero" href="/contacto/?fuente=chatbots-whatsapp&amp;utm_source=web&amp;utm_medium=cta-hero&amp;utm_campaign=chatbots-whatsapp#contacto">Reservar diagnóstico gratuito</a><a class="btn btn-ghost" href="/casos/">Ver proyectos reales</a></div></div>
 <div class="lp-v"><figure class="vis"><video autoplay muted loop playsinline preload="metadata" width="1280" height="704" poster="/media/servicios/whatsapp.webp" aria-label="Móvil encendido sobre el mostrador de una clínica cerrada por la noche" style="aspect-ratio:16/10;object-fit:cover"><source src="/media/video/mensaje-de-noche.mp4" type="video/mp4"></video><figcaption>Vídeo ilustrativo generado con IA</figcaption></figure></div></div></section>
 <section class="lp-s"><div class="lp-in"><div class="lp-h"><h2 id="que-es-un-chatbot-de-whatsapp-con-ia-y-que-resuelve">Qué es un chatbot de WhatsApp con IA y qué resuelve</h2><figure class="vis flujo"><img src="/media/flujos/chatbot.svg" alt="Flujo de un chatbot de WhatsApp: el cliente escribe, la IA responde, agenda o recoge datos y avisa al equipo" width="360" height="374" loading="lazy" decoding="async"><figcaption>Así funciona, paso a paso</figcaption><details class="pasos"><summary>Ver los pasos en texto</summary><ol><li><b>Tu cliente escribe:</b> por WhatsApp, a cualquier hora.</li><li><b>La IA responde:</b> con la información de tu negocio.</li><li><b>Agenda o recoge los datos:</b> cita, presupuesto o consulta.</li><li><b>Avisa a tu equipo:</b> cuando hace falta una persona.</li></ol></details></figure></div><div class="lp-c"><p>Un asistente de IA para WhatsApp responde al instante a los mensajes de tus clientes con información de tu negocio: horarios, servicios, condiciones, disponibilidad, estado de un pedido. Puede recoger los datos de un presupuesto, agendar una cita y avisar a tu equipo cuando una conversación necesita a una persona.</p>
 <p>El resultado es <strong>menos mensajes sin responder</strong>, menos tiempo de tu equipo dedicado a preguntas repetitivas y atención también fuera de horario. Si quieres entender cómo funciona por dentro, lee la <a href="/blog/chatbot-whatsapp-empresas/">guía de chatbots de WhatsApp para empresas</a>.</p>
