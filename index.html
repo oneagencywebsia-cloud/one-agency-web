@@ -6290,7 +6290,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     var q = new URLSearchParams(location.search);
     var got = {}, any = false;
     KEYS.forEach(function (k) { var v = q.get(k); if (v) { got[k] = v.slice(0, 120); any = true; } });
-    if (any) sessionStorage.setItem('lead_src', JSON.stringify(got));
+    // se suma a lo ya guardado: un clic interno no borra de dónde vino la visita
+    if (any) {
+      var antes = JSON.parse(sessionStorage.getItem('lead_src') || '{}');
+      for (var n in got) antes[n] = got[n];
+      sessionStorage.setItem('lead_src', JSON.stringify(antes));
+    }
     var s = q.get('sector');
     var sel = document.getElementById('sector');
     if (s && sel) {

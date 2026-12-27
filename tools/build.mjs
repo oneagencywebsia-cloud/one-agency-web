@@ -25,9 +25,9 @@ const rmrf = (p) => fs.rmSync(p, { recursive: true, force: true });
 const writeOut = (rel, content) => {
   const f = path.join(ROOT, rel);
   fs.mkdirSync(path.dirname(f), { recursive: true });
-  // ctaUrl marca utm_source=blog: fuera del blog el contacto viene de la web, no de una guía
+  // sin utm_ en enlaces internos (pisan el origen real en Analytics); la cabecera y el pie del blog se distinguen por fuente
   // las guías no pasan por header(): la animación de los accesos se les pone aquí, para que también salga al irse desde ellas
-  fs.writeFileSync(f, ((c) => rel.endsWith('.html') ? ponChat(c) : c)(rel.startsWith('blog/') ? (rel.endsWith('.html') ? ponEntrada(content) : content) : content.replaceAll('utm_source=blog', 'utm_source=web')), 'utf8');
+  fs.writeFileSync(f, ((c) => rel.endsWith('.html') ? ponChat(c) : c)(rel.startsWith('blog/') ? (rel.endsWith('.html') ? ponEntrada(content) : content).replace(/fuente=(header|footer)(?=&|#|")/g, 'fuente=blog-$1') : content), 'utf8');
 };
 
 // ───────────────────────── markdown (subconjunto propio) ─────────────────────────
@@ -365,9 +365,6 @@ const ctaUrl = (slug, sector, cluster, pos) => {
   const q = new URLSearchParams();
   if (sector) q.set('sector', sector);
   q.set('fuente', slug || 'web');
-  q.set('utm_source', 'blog');
-  q.set('utm_medium', 'cta-' + pos);
-  if (cluster) q.set('utm_campaign', cluster);
   return '/contacto/?' + q.toString().replace(/&/g, '&amp;') + '#contacto';
 };
 
@@ -897,7 +894,7 @@ for (const f of ['sobre-nosotros', 'soluciones-para-instaladores', 'recursos/cal
     .replace('@media(max-width:780px){.nav a:not(.btn){display:none}.nav{gap:10px}.hd-in{gap:12px}.brand span.w{display:none}}', '')
     .replace(/\n?<style id="lp-css">[\s\S]*?<\/style>/, '')
     .replace('</head>', () => `<style id="menu-css">${menuCss}${CAB_CSS}</style>${t.includes('class="lp"') ? `<style id="lp-css">${LP_CSS}</style>` : ''}</head>`);
-  fs.writeFileSync(p, ponChat(ponEntrada(t)).replaceAll('utm_source=blog', 'utm_source=web'));
+  fs.writeFileSync(p, ponChat(ponEntrada(t)));
 }
 
 // anchura y alineación: el bloque de la portada es el único original y aquí se copia
