@@ -4142,6 +4142,9 @@ html body .nav-sub>div a{display:block;white-space:nowrap}
 .temas a{flex:none;padding:6px 14px;border-radius:999px;border:1px solid rgba(59,130,246,.22);background:#fff;color:#334155;font-size:.88rem;font-weight:600;text-decoration:none}
 .temas a[aria-current]{background:#1D4ED8;color:#fff;border-color:#1D4ED8}
 </style>
+<style id="sin-lados">
+html body .section-container,html body .hero-container,html body .footer-container,html body .footer-bottom,html body .navbar .nav-container,html body .lp-in,html body .lp-faq>.lp-in,html body .hd.hd-ag .hd-in,html body .hd.hd-blog .hd-in,html body .temas,html body .crumbs,html body .crumbs:has(+.wrap:not(.one)),html body .wrap,html body .wrap.one,html body .wrap:not(.one),html body .hub,html body .ft .ft-in,html body .mf-texto{max-width:none;padding-left:clamp(16px,2.2vw,44px);padding-right:clamp(16px,2.2vw,44px)}
+</style>
 <style id="ancho">
 /* toda la anchura útil; cada bloque se reparte entre los dos lados, no se apila en uno (html body gana a los estilos del cuerpo) */
 html body .section-container,html body .hero-container,html body .footer-container,html body .footer-bottom,html body .navbar .nav-container{max-width:1760px;padding-left:clamp(16px,4.4vw,72px);padding-right:clamp(16px,4.4vw,72px)}
@@ -4242,9 +4245,6 @@ html body .proceso .step-card:nth-of-type(even){grid-template-columns:160px minm
 .hero-ej{margin:8px 0 0;text-align:center;font-size:.8rem;color:var(--text3)}
 /* el botón flotante nunca tapa el aviso de cookies */
 body.banner-visible #diag-float{bottom:calc(var(--banner-h,100px) + 1rem + env(safe-area-inset-bottom,0px))!important}
-</style>
-<style id="sin-lados">
-html body .section-container,html body .hero-container,html body .footer-container,html body .footer-bottom,html body .navbar .nav-container,html body .lp-in,html body .lp-faq>.lp-in,html body .hd.hd-ag .hd-in,html body .hd.hd-blog .hd-in,html body .temas,html body .crumbs,html body .crumbs:has(+.wrap:not(.one)),html body .wrap,html body .wrap.one,html body .wrap:not(.one),html body .hub,html body .ft .ft-in,html body .mf-texto{max-width:none;padding-left:clamp(16px,2.2vw,44px);padding-right:clamp(16px,2.2vw,44px)}
 </style>
 </head>
 
@@ -4444,53 +4444,68 @@ addEventListener('hashchange',suelta);
     <div class="section-container">
       <div class="split">
       <div class="section-header reveal">
-        <h2 class="section-title">Tu web en marcha <span class="gradient-text">en 4 pasos</span></h2>
+        <h2 class="section-title">Así trabajamos: <span class="gradient-text">Método Órbita</span></h2>
         <p class="section-subtitle">Nosotros nos encargamos de todo, desde la primera llamada hasta publicarla.</p>
       </div>
       <figure class="split-media reveal"><video data-auto muted loop playsinline preload="auto" width="1280" height="704" poster="/media/video/oficina.webp" aria-label="Mesa de oficina de una pequeña empresa"><source src="/media/video/oficina-m.mp4" type="video/mp4" media="(max-width: 700px)"><source src="/media/video/oficina.mp4" type="video/mp4"></video><figcaption>Vídeo ilustrativo generado con IA</figcaption></figure>
       </div>
-      <div class="steps-grid">
-        <div class="step-card glass-card reveal">
-          <div class="step-num">01</div>
-          <div class="svc-anim step-scene" aria-hidden="true"><svg viewBox="0 0 160 160" focusable="false"><circle cx="80" cy="80" r="74" fill="#fff" stroke="#2563EB" stroke-opacity=".25" stroke-width="2"/><g class="sa-spin"><circle cx="80" cy="80" r="74" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-dasharray="70 395"/></g><g class="sa-float"><rect x="30" y="44" width="70" height="30" rx="15" fill="#2563EB" /><rect x="42" y="55" width="44" height="3" rx="1.5" fill="#DBEAFE" /><rect x="42" y="63" width="30" height="3" rx="1.5" fill="#DBEAFE" /></g><g class="sa-float" style="animation-delay:-2s"><rect x="60" y="84" width="70" height="30" rx="15" fill="#FFEDD5" /><rect x="72" y="95" width="44" height="3" rx="1.5" fill="#F97316" /><rect x="72" y="103" width="30" height="3" rx="1.5" fill="#F97316" /></g><circle cx="68" cy="130" r="4" fill="#2563EB" class="sa-hop" style="animation-delay:-1.0s"/><circle cx="80" cy="130" r="4" fill="#2563EB" class="sa-hop" style="animation-delay:-0.8200000000000001s"/><circle cx="92" cy="130" r="4" fill="#2563EB" class="sa-hop" style="animation-delay:-0.64s"/></svg></div>
-          <h3>Hablamos</h3>
-          <p>Nos cuentas qué vendes y a quién. Revisamos cómo apareces hoy en Google
-            y qué buscan tus clientes.</p>
-        </div>
-        <div class="step-connector"></div>
-        <div class="step-card glass-card reveal reveal-delay-1">
-          <div class="step-num">02</div>
-          <div class="svc-anim step-scene" aria-hidden="true"><svg viewBox="0 0 160 160" focusable="false"><circle cx="80" cy="80" r="74" fill="#fff" stroke="#F97316" stroke-opacity=".25" stroke-width="2"/><g class="sa-spin"><circle cx="80" cy="80" r="74" fill="none" stroke="#F97316" stroke-width="3" stroke-linecap="round" stroke-dasharray="70 395"/></g><rect x="48" y="34" width="64" height="86" rx="8" fill="#fff" stroke="#94A3B8" stroke-width="2"/><rect x="58" y="44" width="30" height="7" rx="3" fill="#2563EB" /><rect x="58" y="60" width="44" height="4" rx="2" fill="#94A3B8" class="sa-write" style="animation-delay:0.0s"/><rect x="58" y="72" width="36" height="4" rx="2" fill="#94A3B8" class="sa-write" style="animation-delay:0.35s"/><rect x="58" y="84" width="42" height="4" rx="2" fill="#94A3B8" class="sa-write" style="animation-delay:0.7s"/><rect x="58" y="96" width="28" height="4" rx="2" fill="#94A3B8" class="sa-write" style="animation-delay:1.0499999999999998s"/><g class="sa-msg3"><circle cx="108" cy="116" r="15" fill="#059669"/><path d="M103 116l4 4 6-8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
-          <h3>Te proponemos la web</h3>
-          <p>Estructura, diseño, plazo y precio claros, y qué haremos cada mes
-            para posicionarla. Tú decides.</p>
-        </div>
-        <div class="step-connector"></div>
-        <div class="step-card glass-card reveal reveal-delay-2">
-          <div class="step-num">03</div>
-          <div class="svc-anim step-scene" aria-hidden="true"><svg viewBox="0 0 160 160" focusable="false"><circle cx="80" cy="80" r="74" fill="#fff" stroke="#059669" stroke-opacity=".25" stroke-width="2"/><g class="sa-spin"><circle cx="80" cy="80" r="74" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-dasharray="70 395"/></g><g class="sa-spin"><rect x="62" y="42" width="8" height="12" rx="3" fill="#2563EB" transform="rotate(0 66 70)"/><rect x="62" y="42" width="8" height="12" rx="3" fill="#2563EB" transform="rotate(45 66 70)"/><rect x="62" y="42" width="8" height="12" rx="3" fill="#2563EB" transform="rotate(90 66 70)"/><rect x="62" y="42" width="8" height="12" rx="3" fill="#2563EB" transform="rotate(135 66 70)"/><rect x="62" y="42" width="8" height="12" rx="3" fill="#2563EB" transform="rotate(180 66 70)"/><rect x="62" y="42" width="8" height="12" rx="3" fill="#2563EB" transform="rotate(225 66 70)"/><rect x="62" y="42" width="8" height="12" rx="3" fill="#2563EB" transform="rotate(270 66 70)"/><rect x="62" y="42" width="8" height="12" rx="3" fill="#2563EB" transform="rotate(315 66 70)"/><circle cx="66" cy="70" r="21" fill="#2563EB"/><circle cx="66" cy="70" r="8.4" fill="#fff"/></g><g class="sa-spin" style="animation-direction:reverse;animation-duration:4.3s"><rect x="101" y="74" width="8" height="12" rx="3" fill="#F97316" transform="rotate(0 105 96)"/><rect x="101" y="74" width="8" height="12" rx="3" fill="#F97316" transform="rotate(45 105 96)"/><rect x="101" y="74" width="8" height="12" rx="3" fill="#F97316" transform="rotate(90 105 96)"/><rect x="101" y="74" width="8" height="12" rx="3" fill="#F97316" transform="rotate(135 105 96)"/><rect x="101" y="74" width="8" height="12" rx="3" fill="#F97316" transform="rotate(180 105 96)"/><rect x="101" y="74" width="8" height="12" rx="3" fill="#F97316" transform="rotate(225 105 96)"/><rect x="101" y="74" width="8" height="12" rx="3" fill="#F97316" transform="rotate(270 105 96)"/><rect x="101" y="74" width="8" height="12" rx="3" fill="#F97316" transform="rotate(315 105 96)"/><circle cx="105" cy="96" r="15" fill="#F97316"/><circle cx="105" cy="96" r="6.0" fill="#fff"/></g><rect x="38" y="124" width="84" height="8" rx="4" fill="#E2E8F0" /><rect x="38" y="124" width="84" height="8" rx="4" fill="#059669" class="sa-load"/></svg></div>
-          <h3>Diseñamos y publicamos</h3>
-          <p>La construimos, la pruebas en tu móvil y la publicamos en el plazo acordado.
-            Sin que tengas que hacer nada técnico.</p>
-        </div>
-        <div class="step-connector"></div>
-        <div class="step-card glass-card reveal reveal-delay-3">
-          <div class="step-num">04</div>
-          <div class="svc-anim step-scene" aria-hidden="true"><svg viewBox="0 0 160 160" focusable="false"><circle cx="80" cy="80" r="74" fill="#fff" stroke="#2563EB" stroke-opacity=".25" stroke-width="2"/><g class="sa-spin"><circle cx="80" cy="80" r="74" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-dasharray="70 395"/></g><path d="M34 120H128" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><rect x="42" y="94" width="14" height="24" rx="4" fill="#2563EB" class="sa-bar" style="animation-delay:0.0s"/><rect x="64" y="78" width="14" height="40" rx="4" fill="#2563EB" class="sa-bar" style="animation-delay:0.18s"/><rect x="86" y="62" width="14" height="56" rx="4" fill="#2563EB" class="sa-bar" style="animation-delay:0.36s"/><rect x="108" y="42" width="14" height="76" rx="4" fill="#F97316" class="sa-bar" style="animation-delay:0.54s"/><path pathLength="1" d="M44 82L70 66 92 52 118 28" fill="none" stroke="#059669" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="sa-draw"/></svg></div>
-          <h3>Posicionamos cada mes</h3>
-          <p>Ficha de Google, contenidos y reseñas, con un informe claro de lo hecho
-            y de lo que ha cambiado.</p>
-        </div>
-      </div>
     </div>
   </section>
+<!-- metodo-orbita -->
+<style id="metodo-css">
+.mo{position:relative;background:radial-gradient(60% 60% at 0% 0%,rgba(139,92,246,.34),transparent 70%),radial-gradient(55% 60% at 100% 100%,rgba(249,115,22,.26),transparent 70%),#0B1F52;color:#fff;padding:72px 20px;overflow:hidden}
+.mo::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#3B82F6,#8B5CF6,#F97316)}
+.mo-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:center}
+.mo .mo-t{margin:0;font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.02;font-weight:800;letter-spacing:-.02em;color:#fff}
+.mo .mo-t span{background:linear-gradient(90deg,#93C5FD,#C4B5FD,#FDBA74);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mo .mo-l{margin:14px 0 26px;font-size:1.15rem;line-height:1.5;color:#DBEAFE}
+.mo ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:mo}
+.mo li{display:flex;gap:16px;align-items:flex-start;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.14);animation:mo-fase 16s linear infinite}
+.mo li::before{counter-increment:mo;content:counter(mo);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#fff;color:#0B1F52}
+.mo li b{display:block;font-size:1.08rem;color:#fff}
+.mo li p{margin:2px 0 0;font-size:.95rem;line-height:1.45;color:#C7D2FE}
+.mo-a{display:inline-block;margin-top:22px;color:#fff;font-weight:700;text-underline-offset:4px}
+.mo-g{position:relative;width:min(100%,460px);aspect-ratio:1;margin:0 auto}
+.mo-g>i{position:absolute;inset:9%;border-radius:50%;border:2px solid rgba(255,255,255,.18)}
+.mo-g>i+i{inset:24%;border-style:dashed;border-color:rgba(255,255,255,.14)}
+.mo-giro{position:absolute;inset:9%;animation:mo-giro 16s linear infinite}
+.mo-giro::before{content:"";position:absolute;inset:-2px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 62%,rgba(139,92,246,.7) 85%,#F97316 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px))}
+.mo-giro svg{position:absolute;left:50%;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;fill:#F97316;filter:drop-shadow(0 0 12px rgba(249,115,22,.9))}
+.mo-c{position:absolute;inset:31%;border-radius:50%;background:#fff;color:#0B1F52;display:grid;place-content:center;text-align:center;font-weight:800;font-size:clamp(1.1rem,3.6vw,1.6rem);line-height:1.15;box-shadow:0 0 70px rgba(147,197,253,.55)}
+.mo-n{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.2rem;background:#132A6B;border:2px solid rgba(255,255,255,.35);animation:mo-nodo 16s linear infinite}
+.mo-n:nth-of-type(1){left:50%;top:9%}.mo-n:nth-of-type(2){left:91%;top:50%}.mo-n:nth-of-type(3){left:50%;top:91%}.mo-n:nth-of-type(4){left:9%;top:50%}
+/* cada fase se enciende cuando la estrella pasa por su numero: 16 s la vuelta, 4 s por fase */
+.mo li:nth-child(1),.mo-n:nth-of-type(1){animation-delay:-16s}
+.mo li:nth-child(2),.mo-n:nth-of-type(2){animation-delay:-12s}
+.mo li:nth-child(3),.mo-n:nth-of-type(3){animation-delay:-8s}
+.mo li:nth-child(4),.mo-n:nth-of-type(4){animation-delay:-4s}
+@keyframes mo-giro{to{transform:rotate(360deg)}}
+@keyframes mo-fase{0%,23%{background:rgba(255,255,255,.14);border-color:#FDBA74}27%,100%{background:transparent;border-color:rgba(255,255,255,.14)}}
+@keyframes mo-nodo{0%,23%{background:#F97316;border-color:#fff;scale:1.16}27%,100%{background:#132A6B;border-color:rgba(255,255,255,.35);scale:1}}
+@media (max-width:860px){.mo{padding:52px 18px}.mo-in{grid-template-columns:minmax(0,1fr)}.mo-g{order:-1;width:min(100%,340px)}.mo-n{width:44px;height:44px;margin:-22px 0 0 -22px;font-size:1rem}}
+@media (prefers-reduced-motion:reduce){.mo-giro,.mo-n,.mo li{animation:none}}
+</style>
+<section class="mo" id="metodo-orbita" aria-labelledby="mo-t">
+  <div class="mo-in">
+    <div>
+      <h2 class="mo-t" id="mo-t">Método <span>Órbita</span></h2>
+      <p class="mo-l">Tu negocio en el centro. Nosotros, girando a su alrededor en cuatro fases.</p>
+      <ol><li><div><b>Escuchamos</b><p>Diagnóstico gratuito: miramos tu negocio y te decimos por dónde empezar.</p></div></li><li><div><b>Trazamos</b><p>Propuesta con el alcance, el plazo y el precio cerrados. Tú decides.</p></div></li><li><div><b>Lanzamos</b><p>Construimos tu web o tu automatización, la pruebas y la ponemos en marcha.</p></div></li><li><div><b>Te mantenemos en órbita</b><p>Cada mes mejoramos y te contamos qué ha cambiado.</p></div></li></ol>
+      
+    </div>
+    <div class="mo-g" aria-hidden="true"><i></i><i></i><div class="mo-giro"><svg viewBox="0 0 24 24"><path d="M12 0c1.3 7 5 10.700 12 12-7 1.300-10.700 5-12 12-1.300-7-5-10.700-12-12C7 10.700 10.700 7 12 0z"/></svg></div><div class="mo-c">Tu<br>negocio</div><span class="mo-n">1</span><span class="mo-n">2</span><span class="mo-n">3</span><span class="mo-n">4</span></div>
+  </div>
+</section>
+<script>/* orbita, numeros y lista con el mismo reloj, aunque alguno empiece a pintarse mas tarde */
+(function(){var s=document.getElementById('metodo-orbita');if(!s||!s.getAnimations)return;function igual(){s.getAnimations({subtree:true}).forEach(function(a){a.startTime=0})}s.addEventListener('animationstart',igual);requestAnimationFrame(igual)})();</script>
+<!-- /metodo-orbita -->
   <section class="pg">
-    <h2>Qué recibes en cada paso del diseño web</h2>
+    <h2>Qué recibes en cada fase</h2>
     <dl>
-      <div><dt>1. Diagnóstico gratuito</dt><dd>Una videollamada de 30 minutos por Google Meet. Sales sabiendo cómo apareces hoy en Google y por dónde conviene empezar, contrates o no.</dd></div>
-      <div><dt>2. Propuesta</dt><dd>Un documento con la estructura de la web, el alcance, el plazo y el precio cerrados. Nada empieza hasta que tú dices que sí.</dd></div>
-      <div><dt>3. Diseño y publicación</dt><dd>Ves la web antes de que sea pública y la revisas en tu propio móvil. Publicamos cuando está probada: velocidad, formularios y textos.</dd></div>
-      <div><dt>4. Posicionamiento mensual</dt><dd>Un informe al mes con lo que se ha hecho y lo que ha cambiado en apariciones, visitas y contactos.</dd></div>
+      <div><dt>1. Escuchamos: diagnóstico gratuito</dt><dd>Una videollamada de 30 minutos por Google Meet. Sales sabiendo cómo apareces hoy en Google y por dónde conviene empezar, contrates o no.</dd></div>
+      <div><dt>2. Trazamos: propuesta</dt><dd>Un documento con la estructura de la web, el alcance, el plazo y el precio cerrados. Nada empieza hasta que tú dices que sí.</dd></div>
+      <div><dt>3. Lanzamos: diseño y publicación</dt><dd>Ves la web antes de que sea pública y la revisas en tu propio móvil. Publicamos cuando está probada: velocidad, formularios y textos.</dd></div>
+      <div><dt>4. En órbita: posicionamiento mensual</dt><dd>Un informe al mes con lo que se ha hecho y lo que ha cambiado en apariciones, visitas y contactos.</dd></div>
     </dl>
   </section>
   <section class="pg">

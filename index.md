@@ -27,6 +27,30 @@ Diseño web y posicionamiento van juntos: primero la web y después la trabajamo
 
 El posicionamiento no es de un día para otro: suele tardar meses y nadie puede garantizar un puesto en Google. Te enseñamos qué se ha hecho y qué ha cambiado.
 
+## Método Órbita
+
+Tu negocio en el centro. Nosotros, girando a su alrededor en cuatro fases.
+
+1. **Escuchamos**
+
+   Diagnóstico gratuito: miramos tu negocio y te decimos por dónde empezar.
+2. **Trazamos**
+
+   Propuesta con el alcance, el plazo y el precio cerrados. Tú decides.
+3. **Lanzamos**
+
+   Construimos tu web o tu automatización, la pruebas y la ponemos en marcha.
+4. **Te mantenemos en órbita**
+
+   Cada mes mejoramos y te contamos qué ha cambiado.
+
+[Ver cómo trabajamos](https://one-agency.es/como-trabajamos/)
+
+Tu
+negocio
+
+1234
+
 CASOS DE ÉXITO
 
 ## Proyectos reales. Ya funcionan cada día

@@ -12,7 +12,7 @@ Fuente: https://one-agency.es/como-trabajamos/
 
 Sabes en todo momento qué toca, qué te cuesta y cuándo está. Sin tecnicismos y sin sorpresas a mitad de camino.
 
-## Tu web en marcha en 4 pasos
+## Así trabajamos: Método Órbita
 
 Nosotros nos encargamos de todo, desde la primera llamada hasta publicarla.
 
@@ -20,46 +20,40 @@ Nosotros nos encargamos de todo, desde la primera llamada hasta publicarla.
 
 Vídeo ilustrativo generado con IA
 
-01
+## Método Órbita
 
-### Hablamos
+Tu negocio en el centro. Nosotros, girando a su alrededor en cuatro fases.
 
-Nos cuentas qué vendes y a quién. Revisamos cómo apareces hoy en Google
-y qué buscan tus clientes.
+1. **Escuchamos**
 
-02
+   Diagnóstico gratuito: miramos tu negocio y te decimos por dónde empezar.
+2. **Trazamos**
 
-### Te proponemos la web
+   Propuesta con el alcance, el plazo y el precio cerrados. Tú decides.
+3. **Lanzamos**
 
-Estructura, diseño, plazo y precio claros, y qué haremos cada mes
-para posicionarla. Tú decides.
+   Construimos tu web o tu automatización, la pruebas y la ponemos en marcha.
+4. **Te mantenemos en órbita**
 
-03
+   Cada mes mejoramos y te contamos qué ha cambiado.
 
-### Diseñamos y publicamos
+Tu
+negocio
 
-La construimos, la pruebas en tu móvil y la publicamos en el plazo acordado.
-Sin que tengas que hacer nada técnico.
+1234
 
-04
+## Qué recibes en cada fase
 
-### Posicionamos cada mes
-
-Ficha de Google, contenidos y reseñas, con un informe claro de lo hecho
-y de lo que ha cambiado.
-
-## Qué recibes en cada paso del diseño web
-
-1. Diagnóstico gratuito
+1. Escuchamos: diagnóstico gratuito
 :   Una videollamada de 30 minutos por Google Meet. Sales sabiendo cómo apareces hoy en Google y por dónde conviene empezar, contrates o no.
 
-2. Propuesta
+2. Trazamos: propuesta
 :   Un documento con la estructura de la web, el alcance, el plazo y el precio cerrados. Nada empieza hasta que tú dices que sí.
 
-3. Diseño y publicación
+3. Lanzamos: diseño y publicación
 :   Ves la web antes de que sea pública y la revisas en tu propio móvil. Publicamos cuando está probada: velocidad, formularios y textos.
 
-4. Posicionamiento mensual
+4. En órbita: posicionamiento mensual
 :   Un informe al mes con lo que se ha hecho y lo que ha cambiado en apariciones, visitas y contactos.
 
 ## Qué necesitamos de ti

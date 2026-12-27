@@ -4666,6 +4666,54 @@ addEventListener('hashchange',suelta);
     </div>
   </section>
 
+<!-- metodo-orbita -->
+<style id="metodo-css">
+.mo{position:relative;background:radial-gradient(60% 60% at 0% 0%,rgba(139,92,246,.34),transparent 70%),radial-gradient(55% 60% at 100% 100%,rgba(249,115,22,.26),transparent 70%),#0B1F52;color:#fff;padding:72px 20px;overflow:hidden}
+.mo::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#3B82F6,#8B5CF6,#F97316)}
+.mo-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:center}
+.mo .mo-t{margin:0;font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.02;font-weight:800;letter-spacing:-.02em;color:#fff}
+.mo .mo-t span{background:linear-gradient(90deg,#93C5FD,#C4B5FD,#FDBA74);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mo .mo-l{margin:14px 0 26px;font-size:1.15rem;line-height:1.5;color:#DBEAFE}
+.mo ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:mo}
+.mo li{display:flex;gap:16px;align-items:flex-start;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.14);animation:mo-fase 16s linear infinite}
+.mo li::before{counter-increment:mo;content:counter(mo);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#fff;color:#0B1F52}
+.mo li b{display:block;font-size:1.08rem;color:#fff}
+.mo li p{margin:2px 0 0;font-size:.95rem;line-height:1.45;color:#C7D2FE}
+.mo-a{display:inline-block;margin-top:22px;color:#fff;font-weight:700;text-underline-offset:4px}
+.mo-g{position:relative;width:min(100%,460px);aspect-ratio:1;margin:0 auto}
+.mo-g>i{position:absolute;inset:9%;border-radius:50%;border:2px solid rgba(255,255,255,.18)}
+.mo-g>i+i{inset:24%;border-style:dashed;border-color:rgba(255,255,255,.14)}
+.mo-giro{position:absolute;inset:9%;animation:mo-giro 16s linear infinite}
+.mo-giro::before{content:"";position:absolute;inset:-2px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 62%,rgba(139,92,246,.7) 85%,#F97316 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px))}
+.mo-giro svg{position:absolute;left:50%;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;fill:#F97316;filter:drop-shadow(0 0 12px rgba(249,115,22,.9))}
+.mo-c{position:absolute;inset:31%;border-radius:50%;background:#fff;color:#0B1F52;display:grid;place-content:center;text-align:center;font-weight:800;font-size:clamp(1.1rem,3.6vw,1.6rem);line-height:1.15;box-shadow:0 0 70px rgba(147,197,253,.55)}
+.mo-n{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.2rem;background:#132A6B;border:2px solid rgba(255,255,255,.35);animation:mo-nodo 16s linear infinite}
+.mo-n:nth-of-type(1){left:50%;top:9%}.mo-n:nth-of-type(2){left:91%;top:50%}.mo-n:nth-of-type(3){left:50%;top:91%}.mo-n:nth-of-type(4){left:9%;top:50%}
+/* cada fase se enciende cuando la estrella pasa por su numero: 16 s la vuelta, 4 s por fase */
+.mo li:nth-child(1),.mo-n:nth-of-type(1){animation-delay:-16s}
+.mo li:nth-child(2),.mo-n:nth-of-type(2){animation-delay:-12s}
+.mo li:nth-child(3),.mo-n:nth-of-type(3){animation-delay:-8s}
+.mo li:nth-child(4),.mo-n:nth-of-type(4){animation-delay:-4s}
+@keyframes mo-giro{to{transform:rotate(360deg)}}
+@keyframes mo-fase{0%,23%{background:rgba(255,255,255,.14);border-color:#FDBA74}27%,100%{background:transparent;border-color:rgba(255,255,255,.14)}}
+@keyframes mo-nodo{0%,23%{background:#F97316;border-color:#fff;scale:1.16}27%,100%{background:#132A6B;border-color:rgba(255,255,255,.35);scale:1}}
+@media (max-width:860px){.mo{padding:52px 18px}.mo-in{grid-template-columns:minmax(0,1fr)}.mo-g{order:-1;width:min(100%,340px)}.mo-n{width:44px;height:44px;margin:-22px 0 0 -22px;font-size:1rem}}
+@media (prefers-reduced-motion:reduce){.mo-giro,.mo-n,.mo li{animation:none}}
+</style>
+<section class="mo" id="metodo-orbita" aria-labelledby="mo-t">
+  <div class="mo-in">
+    <div>
+      <h2 class="mo-t" id="mo-t">Método <span>Órbita</span></h2>
+      <p class="mo-l">Tu negocio en el centro. Nosotros, girando a su alrededor en cuatro fases.</p>
+      <ol><li><div><b>Escuchamos</b><p>Diagnóstico gratuito: miramos tu negocio y te decimos por dónde empezar.</p></div></li><li><div><b>Trazamos</b><p>Propuesta con el alcance, el plazo y el precio cerrados. Tú decides.</p></div></li><li><div><b>Lanzamos</b><p>Construimos tu web o tu automatización, la pruebas y la ponemos en marcha.</p></div></li><li><div><b>Te mantenemos en órbita</b><p>Cada mes mejoramos y te contamos qué ha cambiado.</p></div></li></ol>
+      <a class="mo-a" href="/como-trabajamos/">Ver cómo trabajamos</a>
+    </div>
+    <div class="mo-g" aria-hidden="true"><i></i><i></i><div class="mo-giro"><svg viewBox="0 0 24 24"><path d="M12 0c1.3 7 5 10.700 12 12-7 1.300-10.700 5-12 12-1.300-7-5-10.700-12-12C7 10.700 10.700 7 12 0z"/></svg></div><div class="mo-c">Tu<br>negocio</div><span class="mo-n">1</span><span class="mo-n">2</span><span class="mo-n">3</span><span class="mo-n">4</span></div>
+  </div>
+</section>
+<script>/* orbita, numeros y lista con el mismo reloj, aunque alguno empiece a pintarse mas tarde */
+(function(){var s=document.getElementById('metodo-orbita');if(!s||!s.getAnimations)return;function igual(){s.getAnimations({subtree:true}).forEach(function(a){a.startTime=0})}s.addEventListener('animationstart',igual);requestAnimationFrame(igual)})();</script>
+<!-- /metodo-orbita -->
   <section class="casos-home" id="casos" aria-label="Casos de éxito">
     <div class="section-container">
       <div class="section-header reveal">
