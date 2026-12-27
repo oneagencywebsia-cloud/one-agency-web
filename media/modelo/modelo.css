@@ -322,3 +322,19 @@ html body .lema p span{margin-top:.8em;color:#0B1F52}
 html body .lema p.por-palabras span.pal{display:inline-block;margin:0;background:none;color:#0B1F52;-webkit-text-fill-color:currentColor;text-shadow:0 0 18px #fff,0 0 8px #fff}
 html body .lema p.por-palabras>span:not(.pal){background:none;color:inherit;-webkit-text-fill-color:currentColor}
 html body .lema p.por-palabras span.pal.dos{-webkit-text-fill-color:currentColor}
+
+/* cristal líquido de color: que la barra contraste con el fondo claro */
+@media(min-width:1181px){
+ html body .navbar .nav-container:before,html body header.hd .hd-in:before{background:radial-gradient(60% 180% at 8% 0,rgba(59,130,246,.75),transparent 60%),radial-gradient(45% 190% at 72% 120%,rgba(139,92,246,.8),transparent 65%),radial-gradient(30% 170% at 100% 0,rgba(249,115,22,.7),transparent 70%),linear-gradient(100deg,rgba(11,23,66,.93),rgba(37,37,120,.88) 55%,rgba(67,32,122,.9));background-size:100% 100%;border:1px solid rgba(255,255,255,.28);box-shadow:0 0 0 1px rgba(30,27,75,.25),0 18px 40px -18px rgba(49,46,129,.75),inset 0 1px 1px rgba(255,255,255,.55),inset 0 -10px 18px -10px rgba(165,180,252,.6)}
+ html body .navbar .nav-links .nav-link,html body header.hd .nav a:not(.btn){color:#fff!important;-webkit-text-fill-color:#fff!important}
+ html body .navbar .nav-links .nav-link:hover,html body .navbar .nav-links .nav-link.active,html body header.hd .nav a:not(.btn):hover,html body header.hd .nav a.n-on,html body header.hd .nav a:not(.btn)[aria-current=page]{background:rgba(255,255,255,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 1px rgba(255,255,255,.22)}
+ html body .navbar .nav-logo img,html body header.hd .brand img{content:normal}
+ html body .navbar .nav-links .nav-sub>ul .nav-link,html body .navbar .nav-links .nav-sub>div a,html body header.hd .nav .nav-sub>ul a:not(.btn),html body header.hd .nav .nav-sub>div a:not(.btn){color:#0B1F52!important;-webkit-text-fill-color:#0B1F52!important}
+ html body .navbar .nav-links .nav-sub>ul .nav-link:hover,html body header.hd .nav .nav-sub>ul a:not(.btn):hover,html body header.hd .nav .nav-sub>div a:not(.btn):hover{background:rgba(99,102,241,.12)!important}
+}
+@media(min-width:1181px) and (prefers-reduced-transparency:reduce){
+ html body .navbar .nav-container:before,html body header.hd .hd-in:before{background:#111a4a!important}
+}
+
+/* «nuestro propio sistema» sin color aparte: solo en negrita */
+html body .propio p strong{color:inherit;-webkit-text-fill-color:currentColor}
