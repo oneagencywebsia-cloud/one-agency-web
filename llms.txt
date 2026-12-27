@@ -72,6 +72,7 @@
 
 ## Herramientas
 - [Calculadora de ahorro](https://one-agency.es/recursos/calculadora-ahorro-automatizacion/): estima el ahorro anual y la amortización de automatizar tareas repetitivas.
+- [Calculadora de costes de IA para empresas](https://one-agency.es/recursos/calculadora-coste-herramientas-ia/)
 
 ## Contacto
 - Web: https://one-agency.es/

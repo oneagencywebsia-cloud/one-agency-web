@@ -393,7 +393,7 @@ addEventListener('load',function(){setTimeout(function(){(window.requestIdleCall
 ${/^\/blog\//.test(url) ? '' : `<style id="cab-css">${CAB_CSS}</style>`}<style id="barra-color">${BARRA_CSS}</style>
 <style id="sx">${fs.readFileSync(path.join(ROOT, 'tools/scroll.css'), 'utf8')}</style>
 <script id="sxjs">${fs.readFileSync(path.join(ROOT, 'tools/scroll.js'), 'utf8')}</script>
-${jsonld.concat(JSON.stringify(jsonld).includes('"Organization"') ? [] : [orgLd()]).map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}${/datePublished|dateModified/.test(JSON.stringify(jsonld)) ? '' : `<meta property="article:modified_time" content="${TODAY}T09:00:00+01:00">`}<link rel="alternate" type="text/markdown" href="${url}index.md">
+${jsonld.concat(jsonld.some((j) => j['@type'] === 'Organization') ? [] : [orgLd()]).map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}${/datePublished|dateModified/.test(JSON.stringify(jsonld)) ? '' : `<meta property="article:modified_time" content="${TODAY}T09:00:00+01:00">`}<link rel="alternate" type="text/markdown" href="${url}index.md">
 </head>`;
 }
 
