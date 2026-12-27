@@ -70,7 +70,7 @@ El proceso es el mismo, pero empezamos mirando qué tareas se repiten cada seman
 
 ## Posicionamiento SEO, AEO y GEO
 
-**Qué hacemos:** Trabajamos tu posicionamiento con un sistema propio que hemos ido cambiando a medida que han aparecido los modelos de lenguaje: que te encuentren en Google y también en los asistentes de IA.
+**Qué hacemos:** Trabajamos para que te encuentren en Google y también en los asistentes de IA, y vamos cambiando la forma de hacerlo a medida que aparecen nuevos modelos de lenguaje.
 
 **Cómo lo hacemos:** Con artículos de blog, guías en PDF y unas palabras clave definidas para cada página.
 
@@ -78,7 +78,7 @@ El proceso es el mismo, pero empezamos mirando qué tareas se repiten cada seman
 
 ## Diseño y creación de páginas web
 
-**Qué hacemos:** Creamos tu web con un sistema propio y herramientas de última generación, para que sea actual, clara, concisa y enfocada a atraer visitas, adaptada a tus ideas y necesidades.
+**Qué hacemos:** Creamos tu web con herramientas de última generación, para que sea actual, clara, concisa y enfocada a atraer visitas, adaptada a tus ideas y necesidades.
 
 **Cómo lo hacemos:** Estudiamos cómo se comporta tu cliente y partimos de la idea que tienes en la cabeza.
 
@@ -86,7 +86,7 @@ El proceso es el mismo, pero empezamos mirando qué tareas se repiten cada seman
 
 ## Automatización de procesos
 
-**Qué hacemos:** Creamos automatizaciones con un sistema propio para las tareas en las que todavía no estás aprovechando la tecnología actual, cada vez más avanzada y útil.
+**Qué hacemos:** Creamos automatizaciones para las tareas en las que todavía no estás aprovechando la tecnología actual, cada vez más avanzada y útil.
 
 **Cómo lo hacemos:** Estudiamos los procesos internos que se repiten y elegimos los que tienen más posibilidades de automatizarse.
 
@@ -100,3 +100,6 @@ El proceso es el mismo, pero empezamos mirando qué tareas se repiten cada seman
 
 [Consultar por un CRM o ERP](/contacto/)
 
+## Un sistema propio, hecho por nosotros
+
+No todas las empresas trabajan así. Es nuestro propio sistema, y con él hemos visto que se consiguen resultados.
