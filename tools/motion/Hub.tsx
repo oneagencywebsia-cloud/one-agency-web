@@ -16,7 +16,7 @@ new FontFace('Archivo', `url(${staticFile('archivo.woff2')})`, {weight: '100 900
 const clamp = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const};
 const ease = Easing.bezier(0.16, 1, 0.3, 1);
 const tween = (f: number, a: number, b: number, from = 0, to = 1) => interpolate(f, [a, b], [from, to], {...clamp, easing: ease});
-const pop = (f: number, at: number) => spring({frame: f - at, fps: FPS, config: {damping: 13, stiffness: 140, mass: 0.7}});
+const pop = (f: number, at: number) => spring({frame: f - at, fps: FPS, config: {damping: 200, stiffness: 90, mass: 0.8}});
 
 const Icon: React.FC<{n: string; s: number; c?: string}> = ({n, s, c = '#fff'}) => (
   <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
@@ -63,10 +63,10 @@ const Scene: React.FC<{f: number; from: number; title: string; icon: string; col
   return (
     <AbsoluteFill style={{transform: `translateX(${(1 - inn - out) * 1080}px)`}}>
       <div style={{position: 'absolute', left: 70, top: 66, width: 940, ...row, gap: 30}}>
-        <div style={{width: 112, height: 112, borderRadius: 32, background: color, boxShadow: `0 20px 36px -14px ${color}`, ...row, justifyContent: 'center', transform: `scale(${pop(l, -6)}) rotate(${(1 - pop(l, -6)) * -30}deg)`}}>
-          <Icon n={icon} s={62} c="#fff" />
+        <div style={{width: 96, height: 96, borderRadius: 24, background: color, ...row, justifyContent: 'center', opacity: tween(l, -6, 8)}}>
+          <Icon n={icon} s={50} c="#fff" />
         </div>
-        <div style={{fontSize: 90, fontWeight: 800, color: C.white, letterSpacing: -2, ...row, gap: 22}}>
+        <div style={{fontSize: 82, fontWeight: 700, color: C.white, letterSpacing: -2, ...row, gap: 22}}>
           {title.split(' ').map((w, i) => (
             <span key={i} style={{display: 'inline-block', overflow: 'hidden', paddingBottom: 8}}>
               <span style={{display: 'inline-block', transform: `translateY(${(1 - tween(l, -2 + i * 4, 12 + i * 4)) * 120}%)`}}>{w}</span>
@@ -109,7 +109,7 @@ const Web = (l: number) => {
 };
 
 const Bubble: React.FC<{l: number; at: number; mine?: boolean; y: number; text: string}> = ({l, at, mine, y, text}) => (
-  <div style={{position: 'absolute', top: y, [mine ? 'right' : 'left']: 0, maxWidth: 780, padding: '30px 44px', borderRadius: 44, borderBottomRightRadius: mine ? 8 : 44, borderBottomLeftRadius: mine ? 44 : 8, background: mine ? 'linear-gradient(135deg,#3B82F6,#1D4ED8)' : '#F1F5F9', color: mine ? '#fff' : '#0F172A', fontSize: 46, fontWeight: 600, lineHeight: 1.25, transformOrigin: mine ? 'right bottom' : 'left bottom', transform: `scale(${pop(l, at)})`, boxShadow: '0 24px 44px -22px rgba(15,23,42,.35)'}}>{text}</div>
+  <div style={{position: 'absolute', top: y, [mine ? 'right' : 'left']: 0, maxWidth: 780, padding: '30px 44px', borderRadius: 44, borderBottomRightRadius: mine ? 8 : 44, borderBottomLeftRadius: mine ? 44 : 8, background: mine ? 'linear-gradient(135deg,#3B82F6,#1D4ED8)' : '#F1F5F9', color: mine ? '#fff' : '#0F172A', fontSize: 46, fontWeight: 600, lineHeight: 1.25, opacity: pop(l, at), transform: `translateY(${(1 - pop(l, at)) * 22}px)`, boxShadow: '0 24px 44px -22px rgba(15,23,42,.35)'}}>{text}</div>
 );
 
 const Chat = (l: number) => (
@@ -138,7 +138,7 @@ const Citas = (l: number) => (
         const s = pop(l, -4 + (i % 5) * 2 + Math.floor(i / 5) * 2);
         const hit = chosen ? pop(l, 34) : 0;
         return (
-          <div key={i} style={{height: 90, borderRadius: 22, transform: `scale(${s * (1 + hit * 0.16)})`, background: chosen && l >= 34 ? C.amber : busy ? 'rgba(37,99,235,.26)' : '#F1F5F9', border: `2px solid ${C.line}`, boxShadow: chosen && l >= 34 ? `0 0 60px ${C.amber}` : 'none', ...row, justifyContent: 'center'}}>
+          <div key={i} style={{height: 90, borderRadius: 22, opacity: Math.min(1, s), transform: `scale(${(0.9 + 0.1 * s) * (1 + hit * 0.04)})`, background: chosen && l >= 34 ? C.amber : busy ? 'rgba(37,99,235,.26)' : '#F1F5F9', border: `2px solid ${C.line}`, boxShadow: chosen && l >= 34 ? '0 14px 26px -12px rgba(249,115,22,.55)' : 'none', ...row, justifyContent: 'center'}}>
             {chosen && l >= 34 && <span style={{fontSize: 40, fontWeight: 900, color: '#fff'}}>10:00</span>}
           </div>
         );
@@ -197,33 +197,32 @@ const Informes = (l: number) => {
   );
 };
 
+const NAVY = '#0B1F52';
 const SERVICES = [
-  {n: 'web', t: 'Web', c: C.cyan},
-  {n: 'chat', t: 'WhatsApp', c: C.violet},
-  {n: 'cal', t: 'Citas', c: C.amber},
-  {n: 'doc', t: 'Facturas', c: '#1D4ED8'},
-  {n: 'bars', t: 'Informes', c: C.orange},
+  {n: 'web', t: 'Web', c: '#0B1F52'},
+  {n: 'chat', t: 'WhatsApp', c: '#0B1F52'},
+  {n: 'cal', t: 'Citas', c: '#0B1F52'},
+  {n: 'doc', t: 'Facturas', c: '#0B1F52'},
+  {n: 'bars', t: 'Informes', c: '#0B1F52'},
 ];
 const START = 60;
 
 // Logo por capas (logo-nuevo/capas.py): se dibuja al volver a la portada y queda quieto en el corte del bucle
-const AN = 540, AL = AN * 1023 / 2275;
+const AN = 500, AL = AN * 1023 / 2275;
 const Capa: React.FC<{n: string; st?: React.CSSProperties}> = ({n, st}) => <Img src={staticFile(`${n}.png`)} style={{position: 'absolute', left: 0, top: 0, width: AN, height: AL, ...st}} />;
 const barrido = (p: number, desde: number): React.CSSProperties => {
-  if (p >= 1) return {};
+  if (p >= 0.99) return {};
   const m = `conic-gradient(from ${desde}deg at 22.5% 37.5%, #000 ${p * 360}deg, transparent ${p * 360}deg)`;
   return {WebkitMaskImage: m, maskImage: m};
 };
 const Logo: React.FC<{f: number}> = ({f}) => {
   const b = f >= 426 ? f - 426 : 100;
-  const t = (f / DUR) * Math.PI * 2;
-  const estrella = b >= 100 ? 1 : b < 34 ? 0 : spring({frame: b - 34, fps: FPS, config: {damping: 9, stiffness: 150, mass: 0.6}, durationInFrames: 18, durationRestThreshold: 0.001});
-  const sube = (a: number): React.CSSProperties => ({opacity: tween(b, a, a + 8), transform: `translateY(${tween(b, a, a + 12, 34, 0)}px)`});
+  const sube = (a: number): React.CSSProperties => ({opacity: tween(b, a, a + 8), transform: `translateY(${tween(b, a, a + 16, 12, 0)}px)`});
   return (
     <div style={{position: 'absolute', left: 300 - AN / 2, top: 300 - AL / 2, width: AN, height: AL}}>
       <Capa n="o" st={barrido(tween(b, 8, 26), 0)} />
-      <Capa n="anillo" st={barrido(tween(b, 16, 36), 70)} />
-      <Capa n="estrella" st={{transformOrigin: '39% 13.2%', transform: `scale(${estrella * (1 + Math.sin(t * 12) * 0.09)}) rotate(${(1 - estrella) * -120}deg)`}} />
+      <Capa n="anillo" st={barrido(tween(b, 18, 38), 45)} />
+      <Capa n="estrella" st={{opacity: tween(b, 12, 20)}} />
       <Capa n="n" st={sube(22)} />
       <Capa n="e" st={sube(27)} />
       <Capa n="agency" st={{clipPath: `inset(0 ${(1 - tween(b, 32, 48)) * 75}% 0 0)`, opacity: tween(b, 32, 38)}} />
@@ -237,28 +236,23 @@ const Home: React.FC<{f: number}> = ({f}) => {
   const push = (a: number) => interpolate(f, [a, a + 18], [0, 1], {...clamp, easing: Easing.bezier(0.65, 0, 0.35, 1)});
   const x = f < 100 ? -push(51) : 1 - push(426);
   if (Math.abs(x) >= 1) return null;
-  const s = 1;
   const t = (f / DUR) * Math.PI * 2;
-  const beat = 1 + Math.sin(t * 8) * 0.018;
   return (
     <AbsoluteFill style={{transform: `translateX(${x * 1080}px)`}}>
-      {[0, 1, 2].map((i) => {
-        const p = ((f / 60 + i / 3) % 1);
-        return <div key={i} style={{position: 'absolute', left: 540 - 300, top: 480 - 300, width: 600, height: 600, borderRadius: '50%', border: `4px solid ${i === 1 ? C.orange : C.cyan}`, transform: `scale(${1 + p * 0.5})`, opacity: (1 - p) * 0.55}} />;
-      })}
-      <div style={{position: 'absolute', left: 540 - 300, top: 480 - 300, width: 600, height: 600, transform: `scale(${(0.55 + 0.45 * s) * beat})`}}>
-        <div style={{position: 'absolute', inset: -10, borderRadius: '50%', background: `conic-gradient(from ${(f / DUR) * 1440}deg, ${C.cyan}, ${C.violet}, ${C.amber}, ${C.blue}, ${C.cyan})`, boxShadow: '0 34px 80px -20px rgba(37,99,235,.55)'}} />
+      {[385, 432].map((r) => <div key={r} style={{position: 'absolute', left: 540 - r, top: 480 - r, width: r * 2, height: r * 2, borderRadius: '50%', border: '1.5px solid rgba(11,31,82,.10)'}} />)}
+      <div style={{position: 'absolute', left: 540 - 300, top: 480 - 300, width: 600, height: 600}}>
+        <div style={{position: 'absolute', inset: -3, borderRadius: '50%', background: `conic-gradient(from ${(f / DUR) * 360}deg, ${C.blue}, ${C.violet}, ${C.amber}, rgba(249,115,22,.08), rgba(59,130,246,.08), ${C.blue})`, boxShadow: '0 40px 90px -36px rgba(11,31,82,.35)'}} />
         <div style={{position: 'absolute', inset: 0, borderRadius: '50%', background: '#FFFFFF'}} />
         <Logo f={f} />
       </div>
       {SERVICES.map((sv, i) => {
         const a = (-90 + i * 72) * (Math.PI / 180) + t;
-        const R = 385 * s + (1 - s) * 60;
+        const R = 385;
         const x = 540 + Math.cos(a) * R;
         const y = 480 + Math.sin(a) * R;
         return (
-          <div key={sv.n} style={{position: 'absolute', left: x - 62, top: y - 62, width: 124, height: 124, borderRadius: 38, background: sv.c, boxShadow: `0 22px 40px -14px ${sv.c}`, ...row, justifyContent: 'center', transform: `scale(${s})`}}>
-            <Icon n={sv.n} s={66} c="#fff" />
+          <div key={sv.n} style={{position: 'absolute', left: x - 50, top: y - 50, width: 100, height: 100, borderRadius: 50, background: '#fff', border: '1.5px solid rgba(11,31,82,.12)', boxSizing: 'border-box', boxShadow: '0 18px 34px -18px rgba(11,31,82,.35)', ...row, justifyContent: 'center'}}>
+            <Icon n={sv.n} s={46} c={NAVY} />
           </div>
         );
       })}
@@ -273,11 +267,9 @@ const Dock: React.FC<{f: number}> = ({f}) => {
     <div style={{position: 'absolute', left: 40, right: 40, bottom: 44, ...row, justifyContent: 'space-between'}}>
       {SERVICES.map((sv, i) => {
         const on = i === active;
-        const p = on ? (f - START - i * 75) / 75 : 0;
         return (
-          <div key={sv.n} style={{position: 'relative', width: 188, height: 84, borderRadius: 26, overflow: 'hidden', background: on ? 'linear-gradient(135deg,#3B82F6,#1D4ED8)' : '#fff', border: `2px solid ${on ? '#1D4ED8' : C.line}`, ...row, justifyContent: 'center', fontSize: 34, fontWeight: 800, color: on ? '#fff' : '#334155', boxSizing: 'border-box'}}>
+          <div key={sv.n} style={{position: 'relative', width: 188, height: 84, borderRadius: 26, overflow: 'hidden', background: on ? '#0B1F52' : '#fff', border: `2px solid ${on ? '#0B1F52' : C.line}`, ...row, justifyContent: 'center', fontSize: 34, fontWeight: 800, color: on ? '#fff' : '#334155', boxSizing: 'border-box'}}>
             {sv.t}
-            {on && <div style={{position: 'absolute', left: 0, bottom: 0, height: 9, width: `${p * 100}%`, background: '#FB923C'}} />}
           </div>
         );
       })}

@@ -379,7 +379,7 @@ function head({ title, desc, url, ogImage, jsonld = [], noindex = false, type = 
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}var po=false;try{po=localStorage.getItem('priv_ok')==='1'}catch(e){}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:po?'granted':'denied'});gtag('js',new Date());gtag('config','G-H3Y3WFCTL6');(function(){var d=0;function g(){if(d)return;d=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-H3Y3WFCTL6';document.head.appendChild(s)}
 ['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,g,{once:true,passive:true})});
 addEventListener('load',function(){setTimeout(function(){(window.requestIdleCallback||setTimeout)(g,{timeout:2000})},7000)})})();</script>
-<meta charset="UTF-8"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=2"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=2"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -430,7 +430,7 @@ const blogHeader = (actual = '') => {
   const temas = Object.entries(TEMAS).map(([id, n]) => { if (!site.clusters.some((c) => c.id === id)) throw new Error('tema desconocido: ' + id); return `<a href="/blog/${id}/"${id === actual ? ' class="n-on" aria-current="true"' : ''}>${n}</a>`; }).join('');
   return `<a class="skip" href="#main">Saltar al contenido</a>
 <header class="hd hd-blog"><div class="hd-in">
-<span class="brand"><a class="brand" href="/" aria-label="O.N.E Agency, inicio"><picture><source media="(max-width:600px)" srcset="/logo.png"><img src="/logo-one2-blanco.png" width="172" height="30" alt="O.N.E Agency" decoding="async" style="width:clamp(128px,40vw,172px);height:auto;border-radius:0;max-width:100%"></picture></a><a class="b-blog" href="/blog/">Blog</a></span>
+<span class="brand"><a class="brand" href="/" aria-label="O.N.E Agency, inicio"><picture><source media="(max-width:600px)" srcset="/logo.png?v=2"><img src="/logo-one2-blanco.png" width="172" height="30" alt="O.N.E Agency" decoding="async" style="width:clamp(128px,40vw,172px);height:auto;border-radius:0;max-width:100%"></picture></a><a class="b-blog" href="/blog/">Blog</a></span>
 <nav class="nav" aria-label="Temas del blog">
 ${temas}
 <a class="btn btn-sm" data-cta="header" href="${ctaUrl('header', '', '', 'header')}">Diagnóstico gratuito</a>
