@@ -188,7 +188,7 @@ html body main h2.tit-sec.al-centro:after{margin-left:auto;margin-right:auto}
  html body .navbar:after{display:none!important}
  html body .navbar .nav-container{position:relative;width:calc(100% - 32px);max-width:1320px;height:58px;margin:0 auto;padding:0 8px 0 24px!important;box-sizing:border-box}
 }
-@media(min-width:981px){
+@media(min-width:1181px){
  html body header.hd{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:10px 0!important}
  html body header.hd:before,html body header.hd:after{display:none!important}
  html body header.hd .hd-in{position:relative;width:calc(100% - 32px);max-width:1320px;min-height:58px;margin:0 auto;padding:0 8px 0 24px!important;box-sizing:border-box}
@@ -229,6 +229,7 @@ html body .lp-s>.lp-in.con-pasos{display:block}
 html body .lp-in.con-pasos>.lp-h{position:static;max-width:900px;margin:0 auto 18px;text-align:center}
 html body .lp-in.con-pasos>.lp-c{max-width:760px;margin:0 auto;text-align:center}
 html body .lp-in.con-pasos>.lp-c>p{margin-left:auto;margin-right:auto;text-shadow:0 0 12px #fff,0 0 4px #fff}
+:root{--pasos:1}
 .pasos-linea{list-style:none;counter-reset:pl;margin:clamp(36px,4vw,60px) auto 0;padding:0;max-width:1280px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:18px}
 .pasos-linea li{counter-increment:pl;position:relative;display:flex;flex-direction:column;gap:8px;margin-top:22px;padding:42px 22px 24px;text-align:center;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.94),rgba(255,255,255,.74));border:1px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(99,102,241,.13),0 24px 46px -30px rgba(30,27,75,.45),inset 0 1px 1px #fff}
 .pasos-linea li:before{content:counter(pl);position:absolute;left:50%;top:-22px;margin-left:-22px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:#0B1F52;box-shadow:0 0 0 5px #fff,0 10px 20px -8px rgba(11,31,82,.7);z-index:1}

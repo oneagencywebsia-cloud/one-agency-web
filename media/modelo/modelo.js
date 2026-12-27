@@ -174,7 +174,8 @@
 
   /* el diagrama de flujo de los servicios pasa a ser una línea de pasos a todo el ancho */
   var flujo = document.querySelector('.lp .vis.flujo'), pasos = flujo ? flujo.querySelectorAll('.pasos li') : [];
-  if (pasos.length) {
+  /* solo si la hoja de estilos nueva ha llegado: con una antigua en cache se deja el diagrama */
+  if (pasos.length && getComputedStyle(document.documentElement).getPropertyValue('--pasos')) {
     var linea = document.createElement('ol'), seccion = flujo.closest('.lp-in');
     linea.className = 'pasos-linea';
     [].forEach.call(pasos, function (li) {
