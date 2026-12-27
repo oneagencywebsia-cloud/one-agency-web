@@ -1,5 +1,5 @@
 // Animacion del hero de one-agency.es (Remotion 4). Render: npx remotion render Hub.tsx Hub master.mp4
-// Necesita public/archivo.woff2 (fonts/archivo-latin-v2.woff2) y public/logo.png (logo original 1024px recortado 7px).
+// Necesita public/archivo.woff2 (fonts/archivo-latin-v2.woff2) y public/{o,anillo,estrella,n,e,agency}.png (capas del logo).
 import React from 'react';
 import {AbsoluteFill, Composition, Easing, Img, continueRender, delayRender, interpolate, registerRoot, spring, staticFile, useCurrentFrame} from 'remotion';
 
@@ -206,6 +206,31 @@ const SERVICES = [
 ];
 const START = 60;
 
+// Logo por capas (logo-nuevo/capas.py): se dibuja al volver a la portada y queda quieto en el corte del bucle
+const AN = 540, AL = AN * 1023 / 2275;
+const Capa: React.FC<{n: string; st?: React.CSSProperties}> = ({n, st}) => <Img src={staticFile(`${n}.png`)} style={{position: 'absolute', left: 0, top: 0, width: AN, height: AL, ...st}} />;
+const barrido = (p: number, desde: number): React.CSSProperties => {
+  if (p >= 1) return {};
+  const m = `conic-gradient(from ${desde}deg at 22.5% 37.5%, #000 ${p * 360}deg, transparent ${p * 360}deg)`;
+  return {WebkitMaskImage: m, maskImage: m};
+};
+const Logo: React.FC<{f: number}> = ({f}) => {
+  const b = f >= 426 ? f - 426 : 100;
+  const t = (f / DUR) * Math.PI * 2;
+  const estrella = b >= 100 ? 1 : b < 34 ? 0 : spring({frame: b - 34, fps: FPS, config: {damping: 9, stiffness: 150, mass: 0.6}, durationInFrames: 18, durationRestThreshold: 0.001});
+  const sube = (a: number): React.CSSProperties => ({opacity: tween(b, a, a + 8), transform: `translateY(${tween(b, a, a + 12, 34, 0)}px)`});
+  return (
+    <div style={{position: 'absolute', left: 300 - AN / 2, top: 300 - AL / 2, width: AN, height: AL}}>
+      <Capa n="o" st={barrido(tween(b, 8, 26), 0)} />
+      <Capa n="anillo" st={barrido(tween(b, 16, 36), 70)} />
+      <Capa n="estrella" st={{transformOrigin: '39% 13.2%', transform: `scale(${estrella * (1 + Math.sin(t * 12) * 0.09)}) rotate(${(1 - estrella) * -120}deg)`}} />
+      <Capa n="n" st={sube(22)} />
+      <Capa n="e" st={sube(27)} />
+      <Capa n="agency" st={{clipPath: `inset(0 ${(1 - tween(b, 32, 48)) * 75}% 0 0)`, opacity: tween(b, 32, 38)}} />
+    </div>
+  );
+};
+
 // Logo con las cinco piezas alrededor. Es el primer y el ultimo estado: el bucle cierra aqui
 const Home: React.FC<{f: number}> = ({f}) => {
   // entra y sale con el mismo empujon que las escenas
@@ -223,7 +248,8 @@ const Home: React.FC<{f: number}> = ({f}) => {
       })}
       <div style={{position: 'absolute', left: 540 - 300, top: 480 - 300, width: 600, height: 600, transform: `scale(${(0.55 + 0.45 * s) * beat})`}}>
         <div style={{position: 'absolute', inset: -10, borderRadius: '50%', background: `conic-gradient(from ${(f / DUR) * 1440}deg, ${C.cyan}, ${C.violet}, ${C.amber}, ${C.blue}, ${C.cyan})`, boxShadow: '0 34px 80px -20px rgba(37,99,235,.55)'}} />
-        <Img src={staticFile('logo.png')} style={{position: 'absolute', width: '100%', height: '100%', borderRadius: '50%'}} />
+        <div style={{position: 'absolute', inset: 0, borderRadius: '50%', background: '#FFFFFF'}} />
+        <Logo f={f} />
       </div>
       {SERVICES.map((sv, i) => {
         const a = (-90 + i * 72) * (Math.PI / 180) + t;
