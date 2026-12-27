@@ -281,3 +281,25 @@ html body .lp-hero .lp-v .vis img,html body .lp-hero .lp-v .vis video{aspect-rat
 html body .lp-anc .vis img,html body .lp-anc .vis video{max-height:60vh;object-fit:cover}
 @media(min-width:901px){html body .hero .hero-visual>*{max-width:min(100%,72vh)}}
 html body .lp-caso .btn{text-shadow:none}
+
+/* tarjeta animada de las fotos del equipo */
+:root{--foto:1}
+.quien-fila>.foto{position:relative;min-width:0}
+.quien-fila:nth-child(even)>.foto{order:2}
+.foto:before{content:"";position:absolute;inset:-14% -10%;pointer-events:none;background:radial-gradient(38% 46% at 26% 34%,rgba(59,130,246,.42),transparent 72%),radial-gradient(38% 46% at 74% 66%,rgba(249,115,22,.36),transparent 72%);animation:duo-halo 9s ease-in-out infinite alternate}
+.foto figure{position:relative;z-index:1;isolation:isolate;margin:0;padding:3px;border-radius:27px;overflow:hidden;background:#DCE6F7;box-shadow:0 34px 64px -34px rgba(15,23,42,.62);animation:duo-flota 5s ease-in-out infinite alternate;transition:scale .45s cubic-bezier(.22,1,.36,1)}
+.foto figure:before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:170%;aspect-ratio:1;margin:-85% 0 0 -85%;background:conic-gradient(transparent 0 48%,#2563EB 62%,#7C4DFF 76%,#F97316 92%,transparent);animation:duo-gira 5s linear infinite}
+.foto figure:hover{scale:1.035}
+.foto .f{display:block;position:relative;overflow:hidden;border-radius:24px;isolation:isolate}
+html body .quien-fila .foto img{display:block;box-shadow:none;border-radius:0;animation:duo-zoom 8s ease-in-out infinite alternate}
+.foto .f:after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:46%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent);transform:translate3d(-160%,0,0) skewX(-16deg);animation:duo-luz 7s ease-in-out infinite}
+.quien-fila+.quien-fila .foto figure{animation-delay:-5s}
+.quien-fila+.quien-fila .foto figure:before{animation-delay:-2.5s}
+html body .quien-fila+.quien-fila .foto img{animation-delay:-4s}
+.quien-fila+.quien-fila .foto .f:after{animation-delay:.7s}
+@keyframes duo-flota{from{translate:0 7px}to{translate:0 -7px}}
+@keyframes duo-gira{to{transform:rotate(1turn)}}
+@keyframes duo-zoom{from{transform:scale(1.005)}to{transform:scale(1.075)}}
+@keyframes duo-luz{0%,38%{transform:translate3d(-160%,0,0) skewX(-16deg)}72%,100%{transform:translate3d(330%,0,0) skewX(-16deg)}}
+@keyframes duo-halo{from{transform:translate3d(-2.5%,2%,0) scale(.96)}to{transform:translate3d(2.5%,-2%,0) scale(1.05)}}
+@media(prefers-reduced-motion:reduce){.foto:before,.foto figure,.foto figure:before,html body .quien-fila .foto img,.foto .f:after{animation:none}.foto .f:after{display:none}}

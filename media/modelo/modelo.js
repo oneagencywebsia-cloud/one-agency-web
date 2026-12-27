@@ -187,6 +187,13 @@
     seccion.appendChild(linea); seccion.classList.add('con-pasos'); flujo.remove();
   }
 
+  /* las fotos del equipo recuperan su tarjeta animada; la foto no se modifica */
+  if (getComputedStyle(document.documentElement).getPropertyValue('--foto')) [].forEach.call(document.querySelectorAll('.quien-fila > img'), function (img) {
+    var caja = document.createElement('div'), marco = document.createElement('figure'), f = document.createElement('span');
+    caja.className = 'foto'; f.className = 'f';
+    img.parentNode.insertBefore(caja, img); caja.appendChild(marco); marco.appendChild(f); f.appendChild(img);
+  });
+
   /* maqueta animada junto al texto en las páginas de servicio */
   function maq(x) { return '<div class="maq" aria-hidden="true">' + x + '<small>Ejemplo ilustrativo</small></div>'; }
   var barra = '<div class="m-barra"><i></i><i></i><i></i></div>', MAQ = {
