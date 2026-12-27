@@ -37,11 +37,6 @@ Tu negocio en el centro. Nosotros, girando a su alrededor en cuatro fases.
 
    Cada mes mejoramos y te contamos qué ha cambiado.
 
-Tu
-negocio
-
-1234
-
 ## Qué recibes en cada fase
 
 1. Escuchamos: diagnóstico gratuito

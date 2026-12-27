@@ -46,11 +46,6 @@ Tu negocio en el centro. Nosotros, girando a su alrededor en cuatro fases.
 
 [Ver cómo trabajamos](https://one-agency.es/como-trabajamos/)
 
-Tu
-negocio
-
-1234
-
 CASOS DE ÉXITO
 
 ## Proyectos reales. Ya funcionan cada día
