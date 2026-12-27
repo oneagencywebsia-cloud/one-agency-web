@@ -171,7 +171,16 @@ html body .navbar .nav-link:hover,html body .navbar .nav-link.active,html body h
 html body header.hd .b-blog{border-color:rgba(255,255,255,.3)!important}
 html body .navbar #nav-cta#nav-cta,html body .navbar .btn-nav,html body header.hd .nav .btn{background:linear-gradient(135deg,#F97316,#EA580C)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1.5px solid transparent!important;box-shadow:0 10px 22px -12px rgba(249,115,22,.9)!important}
 html body .navbar .mobile-menu-toggle,html body header.hd .mobile-menu-toggle,html body header.hd .mm>summary{background-color:rgba(255,255,255,.13)!important;border-color:rgba(255,255,255,.3)!important}
-html body .navbar .mobile-menu-toggle span,html body header.hd .mobile-menu-toggle span,html body header.hd .mm>summary i,html body header.hd .mm>summary i::before,html body header.hd .mm>summary i::after{background-color:#fff!important}</style><style id="menu-css">@media(min-width:1181px){.hd .hd-in{max-width:1300px;gap:16px}.hd .nav{gap:clamp(11px,1.2vw,18px)}.hd .nav a{white-space:nowrap;font-size:.86rem}.hd .brand{white-space:nowrap}}
+html body .navbar .mobile-menu-toggle span,html body header.hd .mobile-menu-toggle span,html body header.hd .mm>summary i,html body header.hd .mm>summary i::before,html body header.hd .mm>summary i::after{background-color:#fff!important}</style><style id="menu-unico">
+.nav-sub{position:relative;display:inline-block}
+.nav-sub>div,.nav-sub>ul{position:absolute;top:100%;left:0;min-width:210px;margin:0;padding:8px;list-style:none;background:#fff;border:1px solid rgba(59,130,246,.22);border-radius:14px;box-shadow:0 18px 40px -20px rgba(29,78,216,.45);opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s;z-index:200}
+.nav-sub:hover>div,.nav-sub:focus-within>div,.nav-sub:hover>ul,.nav-sub:focus-within>ul{opacity:1;visibility:visible}
+html body .nav-sub>div a{display:block;white-space:nowrap}
+.temas{display:flex;gap:8px;overflow-x:auto;max-width:1180px;margin:0 auto;padding:10px 20px}
+.temas a{flex:none;padding:6px 14px;border-radius:999px;border:1px solid rgba(59,130,246,.22);background:#fff;color:#334155;font-size:.88rem;font-weight:600;text-decoration:none}
+.temas a[aria-current]{background:#1D4ED8;color:#fff;border-color:#1D4ED8}
+</style>
+<style id="menu-css">@media(min-width:1181px){.hd .hd-in{max-width:1300px;gap:16px}.hd .nav{gap:clamp(11px,1.2vw,18px)}.hd .nav a{white-space:nowrap;font-size:.86rem}.hd .brand{white-space:nowrap}}
 @media(max-width:1180px){.nav a:not(.btn){display:none}.nav{gap:10px}.hd-in{gap:12px}}
 @media(max-width:400px){.brand span.w{display:none}}
 .mm{display:none}.mm summary{list-style:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;cursor:pointer}.mm summary::-webkit-details-marker{display:none}
@@ -348,16 +357,7 @@ html body .lp-fin .cta>*{grid-column:1}
 html body .lp-fin .cta>.row{grid-column:2;grid-row:1/span 3}
 html body .lp-fin .cta p{margin-bottom:0}
 }
-</style><style id="menu-unico">
-.nav-sub{position:relative;display:inline-block}
-.nav-sub>div,.nav-sub>ul{position:absolute;top:100%;left:0;min-width:210px;margin:0;padding:8px;list-style:none;background:#fff;border:1px solid rgba(59,130,246,.22);border-radius:14px;box-shadow:0 18px 40px -20px rgba(29,78,216,.45);opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s;z-index:200}
-.nav-sub:hover>div,.nav-sub:focus-within>div,.nav-sub:hover>ul,.nav-sub:focus-within>ul{opacity:1;visibility:visible}
-html body .nav-sub>div a{display:block;white-space:nowrap}
-.temas{display:flex;gap:8px;overflow-x:auto;max-width:1180px;margin:0 auto;padding:10px 20px}
-.temas a{flex:none;padding:6px 14px;border-radius:999px;border:1px solid rgba(59,130,246,.22);background:#fff;color:#334155;font-size:.88rem;font-weight:600;text-decoration:none}
-.temas a[aria-current]{background:#1D4ED8;color:#fff;border-color:#1D4ED8}
-</style>
-</head><body><style id="nt-css">#nt{position:fixed;inset:0;z-index:100020;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;--tapa:#151d38;background:var(--tapa);
+</style></head><body><style id="nt-css">#nt{position:fixed;inset:0;z-index:100020;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;--tapa:#151d38;background:var(--tapa);
 transform:translateY(calc(100% + 10vh));border-radius:0;will-change:transform}
 #nt.in{transform:translateY(0);border-radius:0;transition:transform .36s cubic-bezier(.7,0,.2,1)}
 /* mientras tapa la pantalla no deja pulsar lo de debajo (toques rapidos) */

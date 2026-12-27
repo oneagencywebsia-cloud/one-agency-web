@@ -155,7 +155,8 @@ const Facturas = (l: number) => {
   return (
     <>
       <div style={{position: 'absolute', left: 0, top: 40, width: 360, height: 500, borderRadius: 22, background: '#fff', border: '2px solid #E2E8F0', padding: 40, boxSizing: 'border-box', transform: `rotate(${tween(l, 0, 14, -14, -4)}deg)`, boxShadow: '0 30px 56px -22px rgba(15,23,42,.35)'}}>
-        <div style={{fontSize: 44, fontWeight: 900, color: '#0F172A'}}>Factura</div>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 14, borderRadius: '20px 20px 0 0', background: '#0F766E'}} />
+        <div style={{fontSize: 44, fontWeight: 900, color: '#0F766E'}}>Factura</div>
         {[250, 190, 270, 150, 230, 200].map((w, i) => <div key={i} style={{marginTop: 34}}><Bar w={w} c="#CBD5E1" /></div>)}
         <div style={{position: 'absolute', left: 12, right: 12, top: 20 + scan * 450, height: 8, borderRadius: 8, background: C.cyan, boxShadow: `0 0 40px 14px rgba(37,99,235,.45)`, opacity: l > 12 && l < 40 ? 1 : 0}} />
       </div>
@@ -197,13 +198,12 @@ const Informes = (l: number) => {
   );
 };
 
-const NAVY = '#0B1F52';
 const SERVICES = [
-  {n: 'web', t: 'Web', c: '#0B1F52'},
-  {n: 'chat', t: 'WhatsApp', c: '#0B1F52'},
-  {n: 'cal', t: 'Citas', c: '#0B1F52'},
-  {n: 'doc', t: 'Facturas', c: '#0B1F52'},
-  {n: 'bars', t: 'Informes', c: '#0B1F52'},
+  {n: 'web', t: 'Web', c: '#2563EB'},
+  {n: 'chat', t: 'WhatsApp', c: '#7C3AED'},
+  {n: 'cal', t: 'Citas', c: '#EA580C'},
+  {n: 'doc', t: 'Facturas', c: '#0F766E'},
+  {n: 'bars', t: 'Informes', c: '#4338CA'},
 ];
 const START = 60;
 
@@ -251,8 +251,8 @@ const Home: React.FC<{f: number}> = ({f}) => {
         const x = 540 + Math.cos(a) * R;
         const y = 480 + Math.sin(a) * R;
         return (
-          <div key={sv.n} style={{position: 'absolute', left: x - 50, top: y - 50, width: 100, height: 100, borderRadius: 50, background: '#fff', border: '1.5px solid rgba(11,31,82,.12)', boxSizing: 'border-box', boxShadow: '0 18px 34px -18px rgba(11,31,82,.35)', ...row, justifyContent: 'center'}}>
-            <Icon n={sv.n} s={46} c={NAVY} />
+          <div key={sv.n} style={{position: 'absolute', left: x - 50, top: y - 50, width: 100, height: 100, borderRadius: 50, background: `linear-gradient(180deg, #fff 20%, ${sv.c}24)`, border: `2px solid ${sv.c}59`, boxSizing: 'border-box', boxShadow: '0 18px 34px -18px rgba(11,31,82,.35)', ...row, justifyContent: 'center'}}>
+            <Icon n={sv.n} s={48} c={sv.c} />
           </div>
         );
       })}

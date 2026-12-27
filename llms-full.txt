@@ -9,99 +9,54 @@
 
 # Que te elijan a ti. Una sola agencia para todo lo digital Diseño web y posicionamiento en todo internet · Santaella, Córdoba
 
-Creamos tu **web profesional** en semanas y trabajamos tu **posicionamiento** mes a mes, para que quien busca lo que haces llegue hasta ti. También **automatizamos** tareas y creamos chatbots y apps.
+Creamos tu **web profesional** en semanas y trabajamos tu **posicionamiento**, para que quien busca lo que haces llegue hasta ti. También **automatizamos** tareas y creamos chatbots y apps.
 
 ¿Prefieres hablar ya? [Escríbeme por WhatsApp](https://wa.me/34684787701?text=Hola%20%C3%81ngel%2C%20he%20visto%20one-agency.es%20y%20me%20gustar%C3%ADa%20un%20diagn%C3%B3stico%20gratuito.%20Mi%20negocio%20es%3A%20&utm_source=web&utm_medium=whatsapp&utm_campaign=hero) · Ángel, fundador, te responde en persona.
-
-- ✓ Web lista en semanas
-- ✓ SEO, AEO y GEO mes a mes
-- ✓ Informe cada mes
 
 [![](/media/video/hero-v6.webp)](/media/video/hero-v6-m.mp4)
 
 Animación de ejemplo
 
-## ¿Te pasa algo de esto?
+## Diseño web que se ve bien y que se encuentra
+
+Diseño web y posicionamiento van juntos: primero la web y después la trabajamos para que Google la enseñe a quien busca lo que ofreces.
 
 - [No tienes web, o la que tienes no te trae llamadasWeb profesional en semanas](https://one-agency.es/servicios/webs-para-empresas/)
 - [Te buscan en Google y sale tu competenciaPosicionamiento mes a mes](https://one-agency.es/servicios/posicionamiento-web/)
 - [Te escriben fuera de horario y se van a otroChatbot de WhatsApp](https://one-agency.es/servicios/chatbots-whatsapp/)
 - [Se te van las horas copiando datos a manoAutomatización de tareas](https://one-agency.es/servicios/automatizacion-con-ia/)
 
-[Cuéntanos tu caso](#contacto)El diagnóstico es gratuito.
+El posicionamiento no es de un día para otro: suele tardar meses y nadie puede garantizar un puesto en Google. Te enseñamos qué se ha hecho y qué ha cambiado.
 
-Ahora mismo alguien está buscando lo que tú vendes. Si no te encuentra, elegirá a otro. Haz que te elija a ti.
+CASOS DE ÉXITO
 
-## Diseño web que se ve bien y que se encuentra
-
-Diseño web y posicionamiento van juntos: la web la tienes en semanas y después la trabajamos para que Google la enseñe a quien busca lo que ofreces.
-
-Lista en semanas
-
-### Diseño web
-
-Lo que tu cliente ve el primer día.
-
-- Con tu marca, y perfecta en cualquier pantalla
-- Carga al momento: llamarte o escribirte cuesta un toque
-- Formulario y WhatsApp conectados para no perder contactos
-- SEO de base incluido: estructura, títulos, datos estructurados y mapa del sitio
-
-Trabajo mes a mes
-
-### Posicionamiento en Google
-
-Lo que hace que te sigan encontrando.
-
-- Tu ficha de Google completa y al día
-- Páginas y contenidos según lo que buscan tus clientes
-- Sistema para pedir reseñas a clientes reales
-- Informe claro cada mes: apariciones, visitas y contactos
-
-El posicionamiento no es de un día para otro: suele tardar meses y nadie puede garantizar un puesto en Google. Te enseñamos cada mes qué se ha hecho y qué ha cambiado.
-
-## Esto no es una maqueta. Ya funciona cada día
+## Proyectos reales. Ya funcionan cada día
 
 Casos de éxito: dos proyectos que hemos construido y que siguen en marcha, cada uno con su marca.
 
 **FishZone**
 Córdoba · fishzone.es
 
-### De tres aficionados a una marca de pesca que aparece unas 8.000 veces al mes en Google
+Marca + web + SEO
 
-FishZone es un proyecto de pesca de Córdoba creado por tres aficionados sin actividad empresarial. Les creamos la **marca desde cero** y una **web profesional adaptada a todo tipo de pescadores y dispositivos**, con 22 guías, herramientas propias y SEO técnico: **100 en SEO en Lighthouse** y carga en 1,4 s en un móvil lento.
+### FishZone: de cero a unas 8.000 apariciones al mes en Google
 
-Logo, colores y tipografías
-Móvil, tableta y escritorio
-Buscador de embalses a medida
-SEO técnico y 22 guías
-
-[Ver el caso completo](https://one-agency.es/casos/marca-y-web-de-pesca-fishzone/)
+[Ver caso →](https://one-agency.es/casos/marca-y-web-de-pesca-fishzone/)
 
 **Carrillo Electricidad**
 Santaella, Córdoba
 
 ### Le quitamos el papeleo a una empresa de electricidad
 
-Instalaciones Eléctricas Carrillo apuntaba los partes de obra a mano. Le construimos un **agente de IA en Telegram** que registra cada parte con un solo mensaje, más una **app instalable** con su propia marca para el jefe, los trabajadores y los aprendices.
-
-App instalable con su marca
-Agente de IA en Telegram
-Notificaciones push reales
-IA que lee facturas y calcula la ganancia
-
-[Ver el caso completo](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
+[Ver caso →](https://one-agency.es/casos/automatizacion-empresa-electricidad-ia/)
 
 [Ver todos los casos de éxito](https://one-agency.es/casos/)
-
-## Conoce a ONA, nuestra agente especial
-
-Es la inteligencia artificial de O.N.E Agency. Resuelve tus dudas a cualquier hora, te reserva la reunión en la misma conversación y te deja cambiarla sin llamar a nadie. Así es un asistente como el que podemos montar en tu negocio.
 
 ## Agencia de diseño web, SEO y automatización. Conócenos por dentro
 
 [**Somos Ángel y Telmo**
-Aquí no hay comerciales ni centralita: hablas con quien hace tu proyecto. Descubre por qué montamos la agencia.
+Ángel, fundador · Telmo, cofundador
+Hablas directamente con quien hace tu proyecto. Descubre por qué montamos la agencia.
 **Conocer al equipo**](https://one-agency.es/sobre-nosotros/)
 
 - [**Diseño web**¿Tu web te trae clientes o solo está ahí?](https://one-agency.es/servicios/webs-para-empresas/)
@@ -987,7 +942,19 @@ Automatizar facturas, cobros, conciliación y tareas administrativas de tu empre
 
 Facturas, cobros, conciliación y papeleo consumen horas que no generan ventas. Estas guías explican qué partes de la administración se pueden automatizar sin perder control y por dónde empezar.
 
+**En 30 segundos**
+
+La facturación suele ser el primer proceso que compensa automatizar: se repite mucho, tiene reglas claras y el ahorro se mide fácil (facturas al mes por los minutos que te lleva cada una). Lo que no conviene automatizar a ciegas es el criterio fiscal: la gestoría sigue validando.
+
 - [**Cómo automatizar la facturación y la administración de tu empresa**: Cómo automatizar facturas, cobros, conciliación bancaria e informes con IA: qué se puede hacer, qué controles poner y qué normativa tener en cuenta. · Guía completa, 6 min](https://one-agency.es/blog/automatizar-facturacion-y-administracion/)
+
+## Por dónde se empieza
+
+Casi siempre por la entrada de datos: leer la factura de un proveedor y sacar importe, fecha, base, IVA y concepto sin teclearlos. Después vienen la conciliación de cobros, los recordatorios de impago y el envío ordenado a la gestoría. El orden correcto no es el más vistoso, sino el que más veces se repite al mes: si recibes 20 facturas y emites 200, empieza por las que emites.
+
+## Qué tener en cuenta antes de tocar nada
+
+La facturación está regulada y el software tiene que cumplir los requisitos de facturación verificable. Automatizar no puede sacarte de un programa que cumpla: lo que se automatiza es lo que ocurre *alrededor* de la factura, no la factura en sí. Y una regla que ahorra disgustos: guarda siempre el documento original junto al dato extraído, para poder comprobar de dónde salió cada cifra.
 
 
 ---
@@ -3547,7 +3514,19 @@ Atención al cliente automática por WhatsApp y web: cómo funciona un chatbot c
 
 WhatsApp es donde ya hablan tus clientes. Estas guías explican cómo montar una atención automática que responde, recoge datos y pasa a una persona cuando hace falta, qué coste tiene y cuánto tarda en estar funcionando.
 
+**En 30 segundos**
+
+Un chatbot de WhatsApp compensa cuando recibes muchas preguntas repetidas y fuera de horario. No compensa para vender solo ni para sustituir a tu equipo: lo que de verdad decide si funciona es lo bien resuelto que esté el paso a una persona.
+
 - [**Chatbot para empresas con WhatsApp: guía completa**: Chatbot para empresas y pymes en WhatsApp: qué hace, tipos, de qué depende el precio, qué exige la ley y cómo ponerlo en marcha paso a paso. · Guía completa, 10 min](https://one-agency.es/blog/chatbot-whatsapp-empresas/)
+
+## Cuándo compensa y cuándo no
+
+Compensa si contestas lo mismo muchas veces al día (horarios, precios orientativos, disponibilidad, estado de un pedido) o si pierdes contactos por responder tarde. No compensa si cada consulta es distinta y requiere criterio, o si tu volumen es bajo: ahí sale más a cuenta una plantilla de respuesta rápida y un aviso en el móvil.
+
+## Lo que exige la ley y la propia plataforma
+
+Para usar WhatsApp con un sistema automático hace falta la API oficial de WhatsApp Business, y los mensajes que inicias tú van con plantillas aprobadas. Por el lado del RGPD: informar de que se trata de un sistema automático, pedir consentimiento para guardar los datos, y poder entregar o borrar la conversación si el cliente lo pide. Montarlo sobre un WhatsApp normal es el atajo que acaba con el número bloqueado.
 
 
 ---
@@ -3825,11 +3804,15 @@ Desarrollador full-stack especializado en automatización con IA. Diseña e impl
 
 Coste y retorno
 
-# Coste y retorno
+# Cuánto cuesta automatizar y cuándo sale rentable
 
 Cuánto cuesta automatizar una empresa, cómo calcular el retorno de la inversión y cómo decidir con números antes de gastar un euro.
 
 Antes de automatizar conviene saber cuánto cuesta, qué incluye un presupuesto y cuándo se amortiza. Estas guías te dan método y cifras para decidir con números y detectar propuestas poco claras.
+
+**En 30 segundos**
+
+La cuenta es más simple de lo que parece: horas que ahorras al mes x lo que te cuesta esa hora x 12, frente al coste del proyecto más su mantenimiento anual. Si no se recupera en 12-18 meses, casi siempre conviene replantear el alcance antes que descartar la idea.
 
 - [**Cuánto cuesta automatizar una empresa con IA: guía de costes**: De qué se compone el coste de automatizar una empresa con IA, qué lo sube o lo baja, cómo comparar presupuestos y cómo calcular en cuánto tiempo se amortiza. · Guía completa, 6 min](https://one-agency.es/blog/cuanto-cuesta-automatizar-una-empresa/)
 - [**Automatización a medida o herramientas ya hechas: cuál elegir**: Comparativa entre automatizar con software ya hecho (SaaS) y con flujos a medida. Ventajas, límites, costes y cuándo conviene cada opción en una pyme. · 4 min](https://one-agency.es/blog/automatizacion-a-medida-o-herramientas-listas/)
@@ -3841,6 +3824,14 @@ Antes de automatizar conviene saber cuánto cuesta, qué incluye un presupuesto 
 - [**Qué debe incluir un presupuesto de automatización**: Lista de control para revisar un presupuesto de automatización con IA: alcance, costes recurrentes, plazos, propiedad, soporte y protección de datos. · 4 min](https://one-agency.es/blog/que-incluye-un-presupuesto-de-automatizacion/)
 - [**Qué procesos automatizar primero en tu empresa**: Cómo elegir el primer proceso a automatizar: criterios, matriz de impacto y esfuerzo, ejemplos de buenos candidatos y señales de que todavía no toca. · 4 min](https://one-agency.es/blog/que-procesos-automatizar-primero/)
 - [**ROI de la automatización: cómo calcularlo paso a paso**: Cómo calcular el retorno de invertir en automatización: fórmula, qué costes y ahorros contar, ejemplo con números y errores habituales al hacer la cuenta. · 4 min](https://one-agency.es/blog/roi-de-la-automatizacion-como-calcularlo/)
+
+## Cómo calcularlo sin montarte una hoja de cálculo
+
+Coge un solo proceso y cronométralo una semana real, no de memoria. Multiplica por las veces que se repite al mes y por el coste de la hora de quien lo hace (salario bruto más cotización, dividido entre las horas trabajadas). Eso es el ahorro bruto. Réstale el tiempo que seguirá necesitando supervisión, porque casi nunca es cero. Si prefieres no hacerlo a mano, puedes usar la [calculadora de ahorro por automatizar](https://one-agency.es/recursos/calculadora-ahorro-automatizacion/) con tus propias cifras.
+
+## Lo que suele faltar en los presupuestos
+
+Tres partidas que se olvidan y luego duelen: el mantenimiento (las APIs cambian y alguien tiene que arreglarlo), la formación del equipo que va a convivir con el sistema, y el coste de las herramientas de terceros que el flujo necesita cada mes. Un presupuesto que solo pone el precio de montarlo está incompleto, y la diferencia no es pequeña.
 
 
 ---
@@ -4340,7 +4331,19 @@ Guías y comparativas de las herramientas de automatización: n8n, Make y Zapier
 
 n8n, Make y Zapier resuelven problemas parecidos con enfoques distintos. Aquí comparamos para qué sirve cada una, cuándo conviene alojarla tú mismo y cómo combinarlas con IA para conectar los sistemas de tu empresa.
 
+**En 30 segundos**
+
+n8n, Make y Zapier hacen lo mismo con distinto equilibrio: Zapier es el más fácil y el que más se encarece al crecer; Make queda en medio y es muy visual; n8n es el más flexible y el único que puedes alojar en tu propio servidor.
+
 - [**n8n en español: qué es y cómo usarlo en tu empresa**: Qué es n8n, cómo funciona, qué puedes automatizar con él, cómo se compara con Make y Zapier y cuándo conviene alojarlo tú mismo. Guía para empresas. · Guía completa, 6 min](https://one-agency.es/blog/n8n-que-es-y-como-usarlo-en-tu-empresa/)
+
+## Cómo elegir entre las tres
+
+Tres preguntas bastan casi siempre. ¿Cuántas ejecuciones vas a tener al mes? Si son miles, el precio por tarea manda. ¿Tus datos pueden salir a un servidor de terceros? Si no, n8n autoalojado es la única de las tres que lo resuelve. ¿La lógica tiene condiciones, bucles o llamadas a varias APIs? Cuanto más compleja, más se nota la flexibilidad de n8n y más se atraganta Zapier.
+
+## El coste real no es la licencia
+
+La suscripción es la parte barata y predecible. Lo que cuesta de verdad es el mantenimiento: las APIs cambian, los proveedores rompen cosas sin avisar y un flujo que falla en silencio puede estar perdiendo trabajo durante semanas. Antes de elegir herramienta, decide quién va a vigilar que siga funcionando.
 
 
 ---
@@ -4349,13 +4352,25 @@ n8n, Make y Zapier resuelven problemas parecidos con enfoques distintos. Aquí c
 
 IA en la empresa
 
-# IA en la empresa
+# Inteligencia artificial en la empresa: por dónde empezar
 
 ChatGPT, agentes de IA y RGPD: cómo usar la inteligencia artificial en una empresa con criterio, con control humano y sin riesgos innecesarios.
 
 Usar ChatGPT y agentes de IA en una empresa exige criterio: qué datos compartir, cómo cumplir el RGPD y dónde aporta valor real. Estas guías te ayudan a adoptarla sin riesgos innecesarios.
 
+**En 30 segundos**
+
+La IA aporta donde hay mucho texto repetitivo y el criterio está acotado: clasificar, resumir, extraer datos, redactar un primer borrador. Donde hay una decisión con consecuencias, el que decide es una persona. Esa frontera es casi todo el trabajo de adoptarla bien.
+
 - [**ChatGPT y agentes de IA para empresas: usos, límites y RGPD**: Cómo usar ChatGPT y agentes de IA en una empresa con criterio: usos con valor real, límites, qué datos no compartir, RGPD y Reglamento europeo de IA. · Guía completa, 6 min](https://one-agency.es/blog/chatgpt-y-agentes-de-ia-para-empresas/)
+
+## Dónde aporta valor real
+
+En tareas con mucho volumen y poca ambigüedad: leer correos y clasificarlos, sacar datos de documentos, preparar resúmenes, redactar borradores que alguien revisa. Ahí el error es barato y se detecta rápido. En cambio, donde una equivocación cuesta dinero o reputación —un presupuesto, un diagnóstico, una respuesta en firme a un cliente— la IA prepara y la persona aprueba. Un sistema bien montado deja siempre ese botón de aprobación.
+
+## Qué datos no deberías compartir
+
+Datos personales de clientes o empleados sin base legal, información sujeta a secreto profesional y cualquier cosa que no querrías ver fuera de tu empresa. El RGPD sigue aplicando igual, y el Reglamento europeo de IA añade obligaciones de transparencia según el uso. En la práctica: usa cuentas de empresa, revisa si el proveedor entrena con tus datos y escribe una norma de una página que tu equipo pueda leer en dos minutos.
 
 
 ---
