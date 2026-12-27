@@ -17,6 +17,21 @@ html body .nav-sub>div a{display:block;white-space:nowrap}
 </head>'''
 def cur(u,url,prefix=False): return ' aria-current="page"' if u==url else ''
 def links(url,items,cls=''): return ''.join(f'<a href="{u}"{cls}{cur(u,url)}>{t}</a>' for u,t in items)
+ANCHO = '''<style id="ancho-blog">
+html body .hd.hd-blog .hd-in,html body .temas,html body .crumbs,html body .crumbs:has(+.wrap:not(.one)),html body .wrap,html body .wrap.one,html body .wrap:not(.one),html body .hub,html body .ft .ft-in{max-width:1760px;padding-left:clamp(16px,4.4vw,72px);padding-right:clamp(16px,4.4vw,72px)}
+@media(min-width:1021px){
+html body .wrap:not(.one){grid-template-columns:minmax(0,1fr) 340px;column-gap:clamp(40px,4vw,80px)}
+html body .wrap.one{grid-template-columns:minmax(0,1fr)}
+html body .hub>p,html body .hub>div{max-width:none!important}
+html body .hub>ul.lista{max-width:none!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,4vw,72px);align-content:start}
+}
+@media(min-width:1600px){html{font-size:17.6px}}
+</style>
+</head>'''
+LADOS = '''<style id="sin-lados">
+html body .section-container,html body .hero-container,html body .footer-container,html body .footer-bottom,html body .navbar .nav-container,html body .lp-in,html body .lp-faq>.lp-in,html body .hd.hd-ag .hd-in,html body .hd.hd-blog .hd-in,html body .temas,html body .crumbs,html body .crumbs:has(+.wrap:not(.one)),html body .wrap,html body .wrap.one,html body .wrap:not(.one),html body .hub,html body .ft .ft-in,html body .mf-texto{max-width:none;padding-left:clamp(16px,2.2vw,44px);padding-right:clamp(16px,2.2vw,44px)}
+</style>
+</head>'''
 intros = json.load(open('content/intros.json', encoding='utf-8'))
 for p in glob.glob('**/*.html', recursive=True):
     p = p.replace('\\', '/')
@@ -51,6 +66,10 @@ for p in glob.glob('**/*.html', recursive=True):
             if d['h1']: s = re.sub(r'<h1>.*?</h1>', lambda m: f"<h1>{d['h1']}</h1>", s, count=1, flags=re.S)
     if s != o and ('nav-sub' in s) and 'id="menu-unico"' not in s:
         s = s.replace('</head>', CSS, 1)
+    if 'class="hd hd-blog"' in s and 'id="ancho-blog"' not in s:
+        s = s.replace('</head>', ANCHO, 1)
+    if ('class="hd hd-' in s or 'class="nav-links"' in s) and 'id="sin-lados"' not in s:
+        s = s.replace('</head>', LADOS, 1)
     if s != o:
         out = s.encode('utf-8')
         if b'\r\n' in raw: out = out.replace(b'\n', b'\r\n')
