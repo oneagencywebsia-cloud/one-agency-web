@@ -29,7 +29,8 @@
   function pila(n) { return String(n || '').split(' ')[0]; }
   var SIN_RED = 'No se ha podido conectar. Inténtalo otra vez o escríbenos por WhatsApp.';
   var FAQ = [
-    ['¿Qué incluye el diseño web?', 'Una web a medida, rápida y adaptada a móvil, con el SEO de base ya hecho. Después, trabajo mensual de posicionamiento: ficha de Google, contenidos, reseñas e informe de resultados.'],
+    ['¿Qué incluye el diseño web?', 'Una web a medida, rápida y adaptada a móvil, con el SEO de base ya hecho. Después, trabajo mensual de posicionamiento (SEO, AEO y GEO): ficha de Google, contenidos, reseñas e informe de resultados.'],
+    ['¿Cómo trabajáis el posicionamiento?', 'En tres frentes. SEO: que salgas en Google y en el mapa. AEO: que las dudas de tus clientes estén contestadas claras para que Google las muestre. GEO: que ChatGPT y otras IA puedan entender tu negocio y nombrarlo. Cada mes lo revisamos y te enviamos un informe.'],
     ['¿Cuánto tarda en notarse en Google?', 'Lleva tiempo y depende de tu sector, tu zona y tu competencia. La web la tienes antes. Nadie puede garantizar un puesto concreto en Google.'],
     ['¿Cuánto cuesta?', 'Depende de lo que necesites. Primero hacemos el diagnóstico gratuito y ahí te damos un presupuesto claro y sin letra pequeña.'],
     ['¿Cómo es el diagnóstico gratuito?', 'Una videollamada de 30 minutos por Google Meet, sin compromiso. Revisamos tu web, cómo apareces en Google y qué tareas te quitan tiempo, y te decimos por dónde empezar. Te la puedo reservar yo aquí mismo.'],
