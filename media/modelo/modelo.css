@@ -174,3 +174,7 @@ html body header.hd .mm[open] nav a:nth-of-type(2){animation-delay:.05s}html bod
 @media(prefers-reduced-motion:reduce){html body .mo li:before,html body header.hd .mm[open] nav a{animation:none}}
 html body .cab.cab-liq h1.tit .tit-a{text-transform:none;letter-spacing:0}
 @media(max-width:900px){html body header.hd~.cab.cab-liq{height:230px;padding-top:0}}
+/* títulos de sección de los servicios */
+html body main h2.tit-sec{color:#0B1F52!important;-webkit-text-fill-color:#0B1F52!important;background:none;font-weight:800;font-stretch:118%;font-size:clamp(1.9rem,3.8vw,3.1rem)!important;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;text-shadow:0 0 18px #fff,0 0 8px #fff,0 0 3px #fff}
+html body main h2.tit-sec:after{content:'';display:block;width:84px;height:6px;border-radius:9px;margin:16px 0 0;background:linear-gradient(90deg,#3B82F6,#8B5CF6,#F97316)}
+html body main h2.tit-sec.al-centro:after{margin-left:auto;margin-right:auto}
