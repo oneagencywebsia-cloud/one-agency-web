@@ -3,7 +3,10 @@
   var R = '/media/planetas/', LISTA = ['oceano', 'gigante', 'anillos', 'violeta', 'rojo', 'luna', 'azul', 'lava'];
   var calma = matchMedia('(prefers-reduced-motion: reduce)').matches, cache = {};
   function img(n) {
-    return cache[n] || (cache[n] = new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = R + n + '.webp?v=1'; }));
+    return cache[n] || (cache[n] = new Promise(function (ok, no) {
+      var intentos = 0;
+      (function pide() { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { if (++intentos < 4) setTimeout(pide, 600 * intentos); else { delete cache[n]; no(); } }; i.src = R + n + '.webp?v=1' + (intentos ? '&r=' + intentos : ''); })();
+    }));
   }
   /* solo anima lo que se ve */
   function bucle(el, pinta) {
