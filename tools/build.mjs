@@ -203,6 +203,7 @@ img{max-width:100%;height:auto}
 .mm nav a{display:block;padding:13px 2px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700}
 @media(max-width:1180px){.mm{display:block}}
 .hd .btn{white-space:nowrap}@media(min-width:1181px) and (max-width:1300px){.hd .nav{gap:9px}.hd .nav a:not(.btn){font-size:.79rem}.hd .nav .btn{padding:9px 13px;font-size:.8rem}}@media(max-width:480px){.hd-blog .hd-in{gap:9px;padding-left:16px;padding-right:16px}.hd-blog .brand{gap:8px}.b-blog{padding-left:9px;font-size:1rem}.hd-blog .btn{padding:9px 11px;font-size:.81rem}}.brand img{flex:0 0 38px}@media(max-width:345px){.hd-blog .hd-in{gap:7px;padding-left:12px;padding-right:12px}.hd-blog .btn{padding:9px 8px;font-size:.76rem}}
+@media(max-width:600px){.hd-blog .brand img{width:38px!important;height:38px!important;border-radius:50%!important}}
 .b-blog{color:var(--ink2);text-decoration:none;font-weight:700;padding-left:12px;border-left:1px solid rgba(30,64,175,.28)}.b-blog:hover{color:var(--blue-d)}.nav a.n-on,.mm nav a.n-on{color:var(--blue-d)}@media(min-width:1181px){.nav a.n-on{box-shadow:0 2px 0 var(--orange)}}
 body{padding-bottom:0!important}@media(max-width:1020px){body:has(#sticky) .ft{padding-bottom:104px}}
 .crumbs{max-width:1180px;margin:0 auto;padding:22px 20px 0;font-size:.82rem;color:var(--soft)}
@@ -392,7 +393,7 @@ addEventListener('load',function(){setTimeout(function(){(window.requestIdleCall
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${img}">
 <style>@font-face{font-family:'Archivo';font-style:normal;font-weight:400 800;font-stretch:100% 125%;font-display:swap;src:url(/fonts/archivo-latin-v2.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}address{font-style:normal;margin:0}</style><link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/archivo-latin-v2.woff2">
 <style>${CSS}</style>
-${/^\/blog\//.test(url) ? '' : `<style id="cab-css">${CAB_CSS}</style>`}
+${/^\/blog\//.test(url) ? '' : `<style id="cab-css">${CAB_CSS}</style>`}<style id="barra-color">${BARRA_CSS}</style>
 <style id="sx">${fs.readFileSync(path.join(ROOT, 'tools/scroll.css'), 'utf8')}</style>
 <script id="sxjs">${fs.readFileSync(path.join(ROOT, 'tools/scroll.js'), 'utf8')}</script>
 ${jsonld.concat(JSON.stringify(jsonld).includes('"Organization"') ? [] : [orgLd()]).map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}${/datePublished|dateModified/.test(JSON.stringify(jsonld)) ? '' : `<meta property="article:modified_time" content="${TODAY}T09:00:00+01:00">`}<link rel="alternate" type="text/markdown" href="${url}index.md">
@@ -403,6 +404,7 @@ ${jsonld.concat(JSON.stringify(jsonld).includes('"Organization"') ? [] : [orgLd(
 const LANDING = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').replace(/\r\n/g, '\n');
 const trozo = (a, b) => { const i = LANDING.indexOf(a), j = LANDING.indexOf(b, i); if (i < 0 || j < 0) throw new Error('no encuentro en la landing: ' + a); return LANDING.slice(i, j); };
 const MNAV = trozo('<div class="mnav" id="mnav"', '<main>').trim();
+const BARRA_CSS = fs.readFileSync(path.join(ROOT, 'tools/barra.css'), 'utf8').trim();
 const CAB_CSS = trozo('.mobile-menu-toggle{display:none', '</style>').trim() + '\n' + trozo('/* ── MENU MOVIL ── */', '/* ── TRANSICION ENTRE SECCIONES') + fs.readFileSync(path.join(ROOT, 'tools/cabecera.css'), 'utf8');
 const MENU_JS = `<script id="mnjs">${fs.readFileSync(path.join(ROOT, 'tools/menu.js'), 'utf8')}</script>`;
 const ACCESOS = [['/servicios/', 'Servicios'], ['/servicios/webs-para-empresas/', 'Diseño web'], ['/servicios/posicionamiento-web/', 'Posicionamiento'], ['/automatizacion/', 'Automatización'], ['/casos/', 'Casos de éxito'], ['/como-trabajamos/', 'Cómo trabajamos'], ['/sobre-nosotros/', 'Nosotros']];
@@ -412,7 +414,7 @@ const cabecera = (url = '') => {
   const menu = MNAV.replace('href="#hero"', 'href="/"').replace('href="#contacto"', `data-cta="menu" href="${ctaUrl('menu', '', '', 'menu')}"`);
   if (/href="#/.test(menu)) throw new Error('el menú de la landing tiene anclas que no existen en otras páginas');
   return `<header class="hd hd-ag"><div class="hd-in">
-<a class="brand" href="/" aria-label="O.N.E Agency, inicio"><img src="/logo.png" width="40" height="40" alt="Logo de O.N.E Agency" decoding="async"><span class="w">O.N.E <b>Agency</b></span></a>
+<a class="brand" href="/" aria-label="O.N.E Agency, inicio"><img src="/logo-one-blanco.png" width="172" height="30" alt="O.N.E Agency" decoding="async" style="width:clamp(128px,40vw,172px);height:auto;border-radius:0;max-width:100%"></a>
 <nav class="nav" aria-label="Principal">
 ${aqui(ACCESOS.map(([u, n]) => `<a href="${u}"${u === '/casos/' ? ' class="n-g2"' : ''}>${n}</a>`).join(''))}
 <a class="btn" data-cta="header" href="${ctaUrl('header', '', '', 'header')}">Hablar con un experto</a>
@@ -428,7 +430,7 @@ const blogHeader = (actual = '') => {
   const temas = Object.entries(TEMAS).map(([id, n]) => { if (!site.clusters.some((c) => c.id === id)) throw new Error('tema desconocido: ' + id); return `<a href="/blog/${id}/"${id === actual ? ' class="n-on" aria-current="true"' : ''}>${n}</a>`; }).join('');
   return `<a class="skip" href="#main">Saltar al contenido</a>
 <header class="hd hd-blog"><div class="hd-in">
-<span class="brand"><a class="brand" href="/" aria-label="O.N.E Agency, inicio"><img src="/logo.png" width="38" height="38" alt="Logo de O.N.E Agency" decoding="async"><span class="w">O.N.E <b>Agency</b></span></a><a class="b-blog" href="/blog/">Blog</a></span>
+<span class="brand"><a class="brand" href="/" aria-label="O.N.E Agency, inicio"><picture><source media="(max-width:600px)" srcset="/logo.png"><img src="/logo-one-blanco.png" width="172" height="30" alt="O.N.E Agency" decoding="async" style="width:clamp(128px,40vw,172px);height:auto;border-radius:0;max-width:100%"></picture></a><a class="b-blog" href="/blog/">Blog</a></span>
 <nav class="nav" aria-label="Temas del blog">
 ${temas}
 <a class="btn btn-sm" data-cta="header" href="${ctaUrl('header', '', '', 'header')}">Diagnóstico gratuito</a>
@@ -444,7 +446,7 @@ const ponChat = (t) => t.replace(/<script src="\/chat\.js" defer><\/script>/g, '
 const ponEntrada = (t) => t.replace(/<style id="nt-css">[\s\S]*?<\/style>(?:<script id="nt-in">[\s\S]*?<\/script>)?|<script id="ntv">[\s\S]*?<\/script>|<style id="fl-css">[\s\S]*?<\/style>|<script id="fluido">[\s\S]*?<\/script>/g, '').replace('<body>', () => `<body>${ENTRADA}`);
 // las guías solo salen en el pie del blog; en las páginas de la agencia hay un único enlace
 const footer = (blog = false) => `<footer class="ft"><div class="ft-in${blog ? '' : ' sin-guias'}">
-<div><a class="brand" href="/"><img src="/logo.png" width="38" height="38" alt="Logo de O.N.E Agency" loading="lazy"><span>O.N.E <b>Agency</b></span></a><p>Diseño web, posicionamiento y automatización para empresas de toda España.</p></div>
+<div><a class="brand" href="/"><img src="/logo-one-blanco.png" width="172" height="30" alt="O.N.E Agency" loading="lazy" style="width:clamp(128px,40vw,172px);height:auto;border-radius:0;max-width:100%"></a><p>Diseño web, posicionamiento y automatización para empresas de toda España.</p></div>
 ${blog ? `<div><h3>Guías</h3>${site.clusters.map((c) => `<a href="/blog/${c.id}/">${esc(c.name)}</a>`).join('')}<a href="/blog/">Todas las guías</a></div>` : ''}
 <div><h3>Servicios</h3><a href="/servicios/">Todos los servicios</a><a href="/servicios/webs-para-empresas/">Diseño web para empresas</a><a href="/servicios/posicionamiento-web/">Posicionamiento web</a><a href="/servicios/automatizacion-con-ia/">Automatización con IA</a><a href="/servicios/chatbots-whatsapp/">Chatbots y WhatsApp</a><a href="/servicios/apps-para-empresas/">Apps para empresas</a><a href="/soluciones-para-instaladores/">Para instaladores</a><a href="/servicios/automatizacion-ia-cordoba/">Automatización IA en Córdoba</a><a href="/servicios/chatbots-whatsapp-cordoba/">Chatbots WhatsApp en Córdoba</a><a href="/servicios/diseno-web-cordoba/">Diseño web en Córdoba</a><a href="/recursos/calculadora-ahorro-automatizacion/">Calculadora de ahorro</a><a href="/recursos/calculadora-coste-herramientas-ia/">Calculadora de costes de IA</a>
         <a href="https://coverlyst.com/" target="_blank" rel="noopener">Coverlyst: guías de precios de IA</a></div>
