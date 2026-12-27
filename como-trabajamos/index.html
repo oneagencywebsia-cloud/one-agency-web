@@ -4246,6 +4246,34 @@ body.banner-visible #diag-float{bottom:calc(var(--banner-h,100px) + 1rem + env(s
 <style id="sin-lados">
 html body .section-container,html body .hero-container,html body .footer-container,html body .footer-bottom,html body .navbar .nav-container,html body .lp-in,html body .lp-faq>.lp-in,html body .hd.hd-ag .hd-in,html body .hd.hd-blog .hd-in,html body .temas,html body .crumbs,html body .crumbs:has(+.wrap:not(.one)),html body .wrap,html body .wrap.one,html body .wrap:not(.one),html body .hub,html body .ft .ft-in,html body .mf-texto{max-width:none;padding-left:clamp(16px,2.2vw,44px);padding-right:clamp(16px,2.2vw,44px)}
 </style>
+<style id="titulo-limpio">
+html{background:#fff}
+.solo-lectura{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+html body h1.tit{margin:0;max-width:none;text-align:left;color:#0F172A;-webkit-text-fill-color:#0F172A;font-family:Archivo,sans-serif}
+html body h1.tit .tit-a{display:block;font-size:.85rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#C2410C;-webkit-text-fill-color:#C2410C;margin:0 0 18px}
+html body h1.tit .tit-b{display:block;font-size:clamp(2.4rem,6.2vw,6rem);font-weight:800;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+html body h1.tit .tit-b:after{content:".";color:#F97316;-webkit-text-fill-color:#F97316}
+html body .lp-hero .crumbs,html body .lp-hero .lead,html body .lp-hero .lp-b,html body .pg-miga,html body .au-miga,html body .pg-cab>p,html body .au-cab>p,html body .au-cab>a,html body .hub>.kick,html body .hub>p.lead,html body .hub>p.lead+p,html body .crumbs:has(+.hub>h1.tit){display:none}
+html body .lp-hero,html body .pg-cab,html body .au-cab{background:#fff;min-height:0;text-align:left;max-width:none;margin:0;padding:clamp(118px,11vw,170px) 0 clamp(28px,4vw,56px)}
+html body .lp-hero .lp-in{display:block;padding-top:0;padding-bottom:0}
+html body .lp-hero .lp-t{display:block;max-width:none;text-align:left}
+html body .lp-hero .lp-v{max-width:none;margin:clamp(28px,4vw,52px) 0 0}
+html body .lp-hero .lp-v figure{margin:0}
+html body .lp-hero .lp-v video,html body .lp-hero .lp-v img{width:100%;max-height:560px;object-fit:cover}
+html body .pg-cab h1.tit,html body .au-cab h1.tit{padding:0 clamp(16px,2.2vw,44px)}
+html body .hub>h1.tit{padding:clamp(36px,5vw,84px) 0 clamp(20px,3vw,40px)}
+html body article>h1.tit,html body main>h1.tit{padding:clamp(118px,11vw,170px) clamp(16px,2.2vw,44px) clamp(12px,2vw,24px)}
+html body .hub>h1.tit{padding-left:0;padding-right:0}
+</style>
+<style id="qh-css">
+.qh{background:#fff;padding:0 clamp(16px,2.2vw,44px) clamp(40px,6vw,88px)}
+.qh-fila{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:20px clamp(24px,4vw,72px);padding:clamp(28px,4vw,52px) 0;border-top:1px solid #DBE3F0}
+.qh-fila h2{margin:0 0 14px;font-size:clamp(1.5rem,2.4vw,2.3rem);line-height:1.15;color:#0F172A}
+.qh-fila h3{margin:0 0 10px;font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#C2410C}
+.qh-fila p{margin:0;font-size:1.05rem;line-height:1.7;color:#334155}
+.qh-fila a{font-weight:700;color:#1D4ED8;text-decoration:none}
+@media(max-width:860px){.qh-fila{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 
 <body><style id="nt-css">#nt{position:fixed;inset:0;z-index:100020;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;--tapa:#151d38;background:var(--tapa);
@@ -4437,10 +4465,11 @@ addEventListener('hashchange',suelta);
   <main>
   <section class="pg-cab">
     <p class="pg-miga"><a href="/">Inicio</a> / Cómo trabajamos</p>
-    <h1>Nuestro proceso de diseño web: de la primera llamada a que te encuentren</h1>
+    <h1 class="tit"><span class="tit-a">Cómo trabajamos</span><span class="tit-b">Paso a paso, sin sorpresas</span><span class="solo-lectura">: Nuestro proceso de diseño web: de la primera llamada a que te encuentren</span></h1>
     <p>Sabes en todo momento qué toca, qué te cuesta y cuándo está. Sin tecnicismos y sin sorpresas a mitad de camino.</p>
   </section>
-  <section class="proceso" id="proceso" aria-label="Proceso de trabajo">
+  <section class="qh" aria-label="Qué hacemos y cómo lo hacemos"><article class="qh-fila"><div><h2>Posicionamiento SEO, AEO y GEO</h2><a href="/servicios/posicionamiento-web/">Ver posicionamiento web →</a></div><div><h3>Qué hacemos</h3><p>Trabajamos tu posicionamiento con un sistema propio que hemos ido cambiando a medida que han aparecido los modelos de lenguaje: que te encuentren en Google y también en los asistentes de IA.</p></div><div><h3>Cómo lo hacemos</h3><p>Con artículos de blog, guías en PDF y unas palabras clave definidas para cada página.</p></div></article><article class="qh-fila"><div><h2>Diseño y creación de páginas web</h2><a href="/servicios/webs-para-empresas/">Ver diseño web para empresas →</a></div><div><h3>Qué hacemos</h3><p>Creamos tu web con un sistema propio y herramientas de última generación, para que sea actual, clara, concisa y enfocada a atraer visitas, adaptada a tus ideas y necesidades.</p></div><div><h3>Cómo lo hacemos</h3><p>Estudiamos cómo se comporta tu cliente y partimos de la idea que tienes en la cabeza.</p></div></article><article class="qh-fila"><div><h2>Automatización de procesos</h2><a href="/automatizacion/">Ver automatización →</a></div><div><h3>Qué hacemos</h3><p>Creamos automatizaciones con un sistema propio para las tareas en las que todavía no estás aprovechando la tecnología actual, cada vez más avanzada y útil.</p></div><div><h3>Cómo lo hacemos</h3><p>Estudiamos los procesos internos que se repiten y elegimos los que tienen más posibilidades de automatizarse.</p></div></article><article class="qh-fila"><div><h2>CRM y ERP a medida</h2><a href="/contacto/">Consultar por un CRM o ERP →</a></div><div><h3>Qué hacemos</h3><p>Creamos CRM y ERP para que la información de tu empresa esté protegida, guardada y al alcance del empleado y del empresario.</p></div><div><h3>Cómo lo hacemos</h3><p>Partimos de cómo trabaja tu equipo y dejamos a la vista la información clara, concisa y necesaria.</p></div></article></section>
+<section class="proceso" id="proceso" aria-label="Proceso de trabajo">
     <div class="section-container">
       <div class="split">
       <div class="section-header reveal">

@@ -78,3 +78,36 @@ El proceso es el mismo, pero empezamos mirando qué tareas se repiten cada seman
 ¿Te queda alguna duda sobre plazos o precios? Está en las [preguntas frecuentes](https://one-agency.es/preguntas-frecuentes/).
 
 [Pedir diagnóstico gratuito](https://one-agency.es/contacto/)
+
+## Posicionamiento SEO, AEO y GEO
+
+**Qué hacemos:** Trabajamos tu posicionamiento con un sistema propio que hemos ido cambiando a medida que han aparecido los modelos de lenguaje: que te encuentren en Google y también en los asistentes de IA.
+
+**Cómo lo hacemos:** Con artículos de blog, guías en PDF y unas palabras clave definidas para cada página.
+
+[Ver posicionamiento web](/servicios/posicionamiento-web/)
+
+## Diseño y creación de páginas web
+
+**Qué hacemos:** Creamos tu web con un sistema propio y herramientas de última generación, para que sea actual, clara, concisa y enfocada a atraer visitas, adaptada a tus ideas y necesidades.
+
+**Cómo lo hacemos:** Estudiamos cómo se comporta tu cliente y partimos de la idea que tienes en la cabeza.
+
+[Ver diseño web para empresas](/servicios/webs-para-empresas/)
+
+## Automatización de procesos
+
+**Qué hacemos:** Creamos automatizaciones con un sistema propio para las tareas en las que todavía no estás aprovechando la tecnología actual, cada vez más avanzada y útil.
+
+**Cómo lo hacemos:** Estudiamos los procesos internos que se repiten y elegimos los que tienen más posibilidades de automatizarse.
+
+[Ver automatización](/automatizacion/)
+
+## CRM y ERP a medida
+
+**Qué hacemos:** Creamos CRM y ERP para que la información de tu empresa esté protegida, guardada y al alcance del empleado y del empresario.
+
+**Cómo lo hacemos:** Partimos de cómo trabaja tu equipo y dejamos a la vista la información clara, concisa y necesaria.
+
+[Consultar por un CRM o ERP](/contacto/)
+

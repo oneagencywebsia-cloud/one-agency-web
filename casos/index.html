@@ -528,6 +528,25 @@ html body .nav-sub>div a{display:block;white-space:nowrap}
 <style id="sin-lados">
 html body .section-container,html body .hero-container,html body .footer-container,html body .footer-bottom,html body .navbar .nav-container,html body .lp-in,html body .lp-faq>.lp-in,html body .hd.hd-ag .hd-in,html body .hd.hd-blog .hd-in,html body .temas,html body .crumbs,html body .crumbs:has(+.wrap:not(.one)),html body .wrap,html body .wrap.one,html body .wrap:not(.one),html body .hub,html body .ft .ft-in,html body .mf-texto{max-width:none;padding-left:clamp(16px,2.2vw,44px);padding-right:clamp(16px,2.2vw,44px)}
 </style>
+<style id="titulo-limpio">
+html{background:#fff}
+.solo-lectura{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+html body h1.tit{margin:0;max-width:none;text-align:left;color:#0F172A;-webkit-text-fill-color:#0F172A;font-family:Archivo,sans-serif}
+html body h1.tit .tit-a{display:block;font-size:.85rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#C2410C;-webkit-text-fill-color:#C2410C;margin:0 0 18px}
+html body h1.tit .tit-b{display:block;font-size:clamp(2.4rem,6.2vw,6rem);font-weight:800;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+html body h1.tit .tit-b:after{content:".";color:#F97316;-webkit-text-fill-color:#F97316}
+html body .lp-hero .crumbs,html body .lp-hero .lead,html body .lp-hero .lp-b,html body .pg-miga,html body .au-miga,html body .pg-cab>p,html body .au-cab>p,html body .au-cab>a,html body .hub>.kick,html body .hub>p.lead,html body .hub>p.lead+p,html body .crumbs:has(+.hub>h1.tit){display:none}
+html body .lp-hero,html body .pg-cab,html body .au-cab{background:#fff;min-height:0;text-align:left;max-width:none;margin:0;padding:clamp(118px,11vw,170px) 0 clamp(28px,4vw,56px)}
+html body .lp-hero .lp-in{display:block;padding-top:0;padding-bottom:0}
+html body .lp-hero .lp-t{display:block;max-width:none;text-align:left}
+html body .lp-hero .lp-v{max-width:none;margin:clamp(28px,4vw,52px) 0 0}
+html body .lp-hero .lp-v figure{margin:0}
+html body .lp-hero .lp-v video,html body .lp-hero .lp-v img{width:100%;max-height:560px;object-fit:cover}
+html body .pg-cab h1.tit,html body .au-cab h1.tit{padding:0 clamp(16px,2.2vw,44px)}
+html body .hub>h1.tit{padding:clamp(36px,5vw,84px) 0 clamp(20px,3vw,40px)}
+html body article>h1.tit,html body main>h1.tit{padding:clamp(118px,11vw,170px) clamp(16px,2.2vw,44px) clamp(12px,2vw,24px)}
+html body .hub>h1.tit{padding-left:0;padding-right:0}
+</style>
 </head><body><style id="nt-css">#nt{position:fixed;inset:0;z-index:100020;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;--tapa:#151d38;background:var(--tapa);
 transform:translateY(calc(100% + 10vh));border-radius:0;will-change:transform}
 #nt.in{transform:translateY(0);border-radius:0;transition:transform .36s cubic-bezier(.7,0,.2,1)}
@@ -712,7 +731,7 @@ addEventListener('resize',function(){if(innerWidth>1180&&m.classList.contains('o
 </script><!--/mnav-->
 <main class="lp" id="main">
 <section class="lp-hero solo"><div class="lp-in"><nav class="crumbs" aria-label="Migas de pan"><a href="/">Inicio</a><i>›</i><span>Casos de éxito</span></nav>
-<div class="lp-t"><h1>Casos de éxito en <span class="gt">diseño web, marca e IA</span></h1><p class="lead">Nada de maquetas ni demos: son proyectos que ya funcionan, desde sistemas de automatización con IA hasta marcas y webs completas. Qué necesitaban, qué construimos y qué resultado tienen hoy.</p><div class="lp-b"><a class="btn" data-cta="hero" href="/contacto/?fuente=casos-hub&amp;utm_source=web&amp;utm_medium=cta-hero&amp;utm_campaign=sectores#contacto">Reservar diagnóstico gratuito</a><a class="btn btn-ghost" href="/como-trabajamos/">Cómo trabajamos</a></div></div></div></section>
+<div class="lp-t"><h1 class="tit"><span class="tit-a">Casos de éxito</span><span class="tit-b">Trabajo que ya funciona</span><span class="solo-lectura">: Casos de éxito en diseño web, marca e IA</span></h1><p class="lead">Nada de maquetas ni demos: son proyectos que ya funcionan, desde sistemas de automatización con IA hasta marcas y webs completas. Qué necesitaban, qué construimos y qué resultado tienen hoy.</p><div class="lp-b"><a class="btn" data-cta="hero" href="/contacto/?fuente=casos-hub&amp;utm_source=web&amp;utm_medium=cta-hero&amp;utm_campaign=sectores#contacto">Reservar diagnóstico gratuito</a><a class="btn btn-ghost" href="/como-trabajamos/">Cómo trabajamos</a></div></div></div></section>
 <section class="lp-s lp-caso"><div class="lp-in"><a class="v" href="/casos/marca-y-web-de-pesca-fishzone/" aria-hidden="true" tabindex="-1"><img src="/media/casos/fishzone/portada-fishzone.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></a><div class="lp-c"><h2>Caso de diseño web y posicionamiento</h2><h3 style="margin-top:0"><a href="/casos/marca-y-web-de-pesca-fishzone/">Creamos la marca y la web de FishZone, la guía de pesca de Córdoba y Andalucía</a></h3><p>FishZone empezó sin nombre ni web. Trabajamos la marca, la web y los contenidos a la vez, para que Google entendiera desde el principio de qué trata. Si buscas algo parecido, mira el <a href="/servicios/webs-para-empresas/">diseño web para empresas</a> y el <a href="/servicios/posicionamiento-web/">posicionamiento web en Google</a>.</p><p><a class="btn" href="/casos/marca-y-web-de-pesca-fishzone/">Ver el caso de FishZone</a></p></div></div></section>
 <section class="lp-s lp-caso"><div class="lp-in"><a class="v logo" href="/casos/automatizacion-empresa-electricidad-ia/" aria-hidden="true" tabindex="-1"><img src="/carrillo-logo.png" alt="" width="512" height="512" loading="lazy" decoding="async"></a><div class="lp-c"><h2>Caso de app a medida y automatización con IA</h2><h3 style="margin-top:0"><a href="/casos/automatizacion-empresa-electricidad-ia/">Le construimos una app instalable con IA a una empresa de electricidad</a></h3><p>Instalaciones Eléctricas Carrillo apuntaba los partes a mano. Ahora el equipo los registra desde el móvil y el jefe recibe un resumen cada tarde. Es la unión de dos servicios: <a href="/servicios/apps-para-empresas/">apps a medida</a> y <a href="/servicios/automatizacion-con-ia/">automatización con IA</a>.</p><p><a class="btn" href="/casos/automatizacion-empresa-electricidad-ia/">Ver el caso de Carrillo Electricidad</a></p></div></div></section>
 
