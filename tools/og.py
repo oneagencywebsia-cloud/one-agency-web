@@ -9,7 +9,9 @@ BLUE, ORANGE, INK, INK2 = (37, 99, 235), (249, 115, 22), (15, 23, 42), (71, 85, 
 FONT = os.path.join(ROOT, 'fonts/archivo-latin-v2.woff2')
 site = json.load(io.open(os.path.join(ROOT, 'content/site.json'), encoding='utf-8'))
 clusters = {c['id']: c['name'] for c in site['clusters']}
-logo = Image.open(os.path.join(ROOT, 'logo.png')).convert('RGBA').resize((72 * 4, 72 * 4), Image.LANCZOS)
+logo = Image.open(os.path.join(ROOT, 'logo-one2.png')).convert('RGBA')
+logo = logo.crop(logo.getbbox())
+logo = logo.resize((round(logo.width * 72 / logo.height), 72), Image.LANCZOS)
 
 
 def font(weight, size):
@@ -52,10 +54,7 @@ def make(title, kicker, out):
     img = background()
     d = ImageDraw.Draw(img)
     M = 80
-    mask = Image.new('L', logo.size, 0)
-    ImageDraw.Draw(mask).ellipse((0, 0, logo.width - 1, logo.height - 1), fill=255)
-    img.paste(logo.resize((72, 72), Image.LANCZOS), (M, 56), mask.resize((72, 72), Image.LANCZOS))
-    bf = font(800, 32)
+    img.paste(logo, (M, 56), logo)
 
     def degradado(x, y, text, fnt):
         m = Image.new('L', (W, H), 0)
@@ -64,9 +63,6 @@ def make(title, kicker, out):
         g = Image.new('RGB', (W, H))
         g.paste(gradient(x1 - x0, H), (x0, 0))
         img.paste(g, (0, 0), m)
-
-    d.text((M + 92, 74), 'O.N.E ', font=bf, fill=INK)
-    degradado(M + 92 + d.textlength('O.N.E ', font=bf), 74, 'Agency', bf)
 
     # una frase en tinta y, si hay segunda, en degradado (como el titular de la web)
     frases = [f.strip() for f in re.split(r'(?<=[.]) ', title) if f.strip()]
