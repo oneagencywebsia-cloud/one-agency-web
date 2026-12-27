@@ -186,12 +186,12 @@ html body main h2.tit-sec.al-centro:after{margin-left:auto;margin-right:auto}
 @media(min-width:1181px){
  html body .navbar,html body .navbar.scrolled,html body .navbar:not(.scrolled){background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:10px 0!important}
  html body .navbar:after{display:none!important}
- html body .navbar .nav-container{position:relative;width:calc(100% - 32px);max-width:1320px;height:58px;margin:0 auto;padding:0 8px 0 24px!important;box-sizing:border-box}
+ html body .navbar .nav-container{position:relative;width:calc(100% - 32px);max-width:1760px;height:58px;margin:0 auto;padding:0 8px 0 24px!important;box-sizing:border-box}
 }
 @media(min-width:1181px){
  html body header.hd{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:10px 0!important}
  html body header.hd:before,html body header.hd:after{display:none!important}
- html body header.hd .hd-in{position:relative;width:calc(100% - 32px);max-width:1320px;min-height:58px;margin:0 auto;padding:0 8px 0 24px!important;box-sizing:border-box}
+ html body header.hd .hd-in{position:relative;width:calc(100% - 32px);max-width:1760px;min-height:58px;margin:0 auto;padding:0 8px 0 24px!important;box-sizing:border-box}
  html body header.hd .hd-in:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.52));border:1px solid rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(15,23,42,.07),0 18px 40px -20px rgba(30,27,75,.45),inset 0 1px 1px #fff,inset 0 -8px 16px -10px rgba(99,102,241,.35);-webkit-backdrop-filter:blur(22px) saturate(1.9);backdrop-filter:blur(22px) saturate(1.9)}
  html body header.hd .nav a:not(.btn){color:#0B1F52!important;-webkit-text-fill-color:#0B1F52!important;padding:9px 14px;border-radius:999px;transition:background .25s ease,box-shadow .25s ease}
  html body header.hd .nav a:not(.btn):hover,html body header.hd .nav a.n-on,html body header.hd .nav a:not(.btn)[aria-current=page]{background:rgba(255,255,255,.85);box-shadow:0 4px 14px -6px rgba(30,27,75,.35),inset 0 1px 0 #fff,0 0 0 1px rgba(99,102,241,.16)}
@@ -255,7 +255,7 @@ html body .cab.cab-liq h1.tit .tit-a{display:table;margin:0 0 14px;padding:0 0 2
 
 /* la barra es la misma en todas las páginas: mismo ancho, letra y botón que en la portada */
 @media(min-width:1181px){
- html body header.hd.hd-ag .hd-in,html body header.hd.hd-blog .hd-in{width:calc(100% - 32px);max-width:1320px;height:58px;padding:0 8px 0 24px!important}
+ html body header.hd.hd-ag .hd-in,html body header.hd.hd-blog .hd-in{width:calc(100% - 32px);max-width:1760px;height:58px;padding:0 8px 0 24px!important}
  html body header.hd .nav{gap:2px}
  html body header.hd .nav>a:not(.btn),html body header.hd .nav>.nav-sub>a,html body .navbar .nav-links>li>.nav-link{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:44px;padding:0 14px;font-size:1rem;font-weight:500;line-height:1}
  html body .navbar .nav-links .nav-g2{margin-left:0}
@@ -422,7 +422,7 @@ html body .propio p strong{color:inherit;-webkit-text-fill-color:currentColor}
 
 /* pantallas muy anchas o zoom alejado: todo en una columna centrada del ancho de la barra; los fondos siguen de lado a lado */
 @media(min-width:1440px){
- html body .cab,html body nav.temas,html body nav.crumbs,html body main:not(.hub)>section,html body main>article>*,html body main.hub,html body div#main.wrap,html body .case-hero,html body footer.footer,html body footer.ft{box-sizing:border-box!important;width:auto!important;max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:max(44px,calc((100% - 1320px)/2))!important;padding-right:max(44px,calc((100% - 1320px)/2))!important}
+ html body .cab,html body nav.temas,html body nav.crumbs,html body main:not(.hub)>section,html body main>article>*,html body main.hub,html body div#main.wrap,html body .case-hero,html body footer.footer,html body footer.ft{box-sizing:border-box!important;width:auto!important;max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:max(44px,calc((100% - 1760px)/2))!important;padding-right:max(44px,calc((100% - 1760px)/2))!important}
 }
 
 /* en pantallas anchas los titulares no siguen creciendo con la ventana */
@@ -512,3 +512,10 @@ h2.section-title{text-wrap:balance}
 .mx-sig i{background:#F97316;border:0;color:#fff}
 .mx-sig b{color:#fff}
 .mx-sig span{color:#E0E7FF}
+
+/* PC: texto a un lado y el dibujo al otro, sin hueco vacio */
+@media(min-width:1100px){
+html body main .lp-hero>.lp-in{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,5vw,110px);align-items:center}
+html body main .lp-hero>.lp-in>.lp-t{grid-column:1;grid-row:1;min-width:0}
+html body main .lp-hero>.lp-in>.lp-v{grid-column:2;grid-row:1;min-width:0;margin:0}
+}
