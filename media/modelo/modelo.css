@@ -519,3 +519,5 @@ html body main .lp-hero>.lp-in{display:grid!important;grid-template-columns:minm
 html body main .lp-hero>.lp-in>.lp-t{grid-column:1;grid-row:1;min-width:0}
 html body main .lp-hero>.lp-in>.lp-v{grid-column:2;grid-row:1;min-width:0;margin:0}
 }
+/* equipos justos: el cristal se cambia por un fondo casi opaco (difuminar lo que se mueve es lo que mas cuesta) */
+html.calidad-baja *,html.calidad-baja *::before,html.calidad-baja *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}

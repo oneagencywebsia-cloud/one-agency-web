@@ -687,10 +687,16 @@
     porDireccion();
     // el saludo espera a que se haya pasado la primera pantalla: ahí están los botones que importan
     var desde = Date.now();
+    var mirando = 0;
     function alBajar() {
-      if (window.pageYOffset < window.innerHeight * 0.9 || Date.now() - desde < 6000) return;
-      removeEventListener('scroll', alBajar);
-      saluda(0);
+      // se mira como mucho dos veces por segundo: preguntar la posición en cada avance frena el deslizamiento
+      if (mirando || Date.now() - desde < 6000) return;
+      mirando = setTimeout(function () {
+        mirando = 0;
+        if (window.pageYOffset < window.innerHeight * 0.9) return;
+        removeEventListener('scroll', alBajar);
+        saluda(0);
+      }, 500);
     }
     addEventListener('scroll', alBajar, { passive: true });
   }

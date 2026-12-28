@@ -3,7 +3,29 @@
   var calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* en teléfonos: menos resolución y 30 imágenes por segundo */
   var movil = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
-  function toca30(ms, antes) { return movil && ms - antes < 30; }
+  /* calidad según lo que aguanta cada equipo: 0 todo, 1 y 2 el mismo movimiento con menos puntos por imagen.
+     Se mide la fluidez real y solo baja; nada se quita. */
+  var calidad = window.__calidad = (function () {
+    var guardada = 0; try { guardada = +sessionStorage.getItem('calidad') || 0; } catch (e) {}
+    var q = { n: Math.max(guardada, (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 ? 1 : 0),
+      sube: function (n) {
+        if (n > q.n) { q.n = Math.min(2, n); try { sessionStorage.setItem('calidad', q.n); } catch (e) {} }
+        document.documentElement.classList.toggle('calidad-baja', q.n > 0);
+      },
+      /* tiempo mínimo entre imágenes: 60 por segundo como mucho, 30 en móviles y equipos justos */
+      pausa: function () { return movil || q.n ? 30 : 15; } };
+    q.sube(q.n);
+    var n = 0, suma = 0, antes = 0;
+    function mide(ms) {
+      var d = ms - antes; antes = ms;
+      if (d < 400 && !document.hidden) { suma += d; n++; }
+      if (n >= 40 || suma > 2000) { var media = suma / n; n = suma = 0; if (media > 24) q.sube(media > 45 ? 2 : q.n + 1); }
+      if (q.n < 2 && performance.now() < 30000) requestAnimationFrame(mide);
+    }
+    setTimeout(function () { requestAnimationFrame(function (ms) { antes = ms; requestAnimationFrame(mide); }); }, 600);
+    return q;
+  })();
+  function toca30(ms, antes) { return ms - antes < calidad.pausa(); }
 
   /* motor de seda líquida: un solo lienzo de fondo, sin cortes entre secciones; también pinta el cielo del menú */
   var VS = 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
@@ -66,7 +88,7 @@
       },
       pinta: function (t, sc, abre, pl) {
         reloj = t;
-        var d = movil ? .85 : Math.min(1.25, devicePixelRatio || 1), W = Math.round(c.clientWidth * d), H = Math.round(c.clientHeight * d);
+        var d = (movil ? .85 : Math.min(1.25, devicePixelRatio || 1)) * [1, .7, .45][calidad.n], W = Math.round(c.clientWidth * d), H = Math.round(c.clientHeight * d);
         if (!W || !H) return;
         if (c.width !== W || c.height !== H) { c.width = W; c.height = H; gl.viewport(0, 0, W, H); }
         m[0] += (meta[0] - m[0]) * .08; m[1] += (meta[1] - m[1]) * .08;

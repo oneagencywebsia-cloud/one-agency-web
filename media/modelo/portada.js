@@ -2,6 +2,7 @@
 (function () {
   var calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var movil = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+  var calidad = window.__calidad || { n: 0, pausa: function () { return movil ? 30 : 15; } };
   var listo = document.fonts ? document.fonts.ready : Promise.resolve();
   var AZUL = [59, 130, 246], VIOLETA = [139, 92, 246], NARANJA = [249, 115, 22];
   function tono(x) {
@@ -16,7 +17,7 @@
   }
   function suave(k) { k = Math.max(0, Math.min(1, k)); return 1 - Math.pow(1 - k, 3); }
   function medida(c, tope) {
-    var d = Math.min(tope, devicePixelRatio || 1), W = c.clientWidth, H = c.clientHeight;
+    var d = Math.min(tope, devicePixelRatio || 1) * [1, .8, .65][calidad.n], W = c.clientWidth, H = c.clientHeight;
     if (c.width !== Math.round(W * d) || c.height !== Math.round(H * d)) { c.width = Math.round(W * d); c.height = Math.round(H * d); }
     return [W, H, d];
   }
@@ -26,7 +27,7 @@
     function cuadro(ms) {
       raf = 0;
       if (!ve) return;
-      if (!(movil && ms - antes < 30) && !document.querySelector('#mnav.open')) { antes = ms; tiempo += previo ? Math.min(.05, (ms - previo) / 1000) : 0; previo = ms; if (pinta(tiempo) === false) return; }
+      if (!(ms - antes < calidad.pausa()) && !document.querySelector('#mnav.open')) { antes = ms; tiempo += previo ? Math.min(.05, (ms - previo) / 1000) : 0; previo = ms; if (pinta(tiempo) === false) return; }
       raf = requestAnimationFrame(cuadro);
     }
     var sigue = function () { if (!raf && ve) raf = requestAnimationFrame(cuadro); };
@@ -53,7 +54,17 @@
   function particulas(zona, lienzo, puntos) {
     var x = lienzo.getContext('2d'), granos = [], ancho = 0, alto = 0, raton = null, inicio = null;
     var R = movil ? 85 : 130, SALTO = movil ? 30 : 46;
-    var nitido = movil && zona.classList.contains('cab'), quieto = null;
+    var nitido = movil && zona.classList.contains('cab'), quieto = null, foto = null, suelto = 0;
+    /* con el nombre ya formado se pinta una sola vez y se mueve a tiras: misma respiración y misma ola, sin miles de dibujos */
+    function retrata(d) {
+      var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      granos.forEach(function (g) { x0 = Math.min(x0, g.x - g.r); x1 = Math.max(x1, g.x + g.r); y0 = Math.min(y0, g.y - g.r); y1 = Math.max(y1, g.y + g.r); g.px = g.x; g.py = g.y; g.vx = g.vy = 0; });
+      x0 = Math.floor(x0); y0 = Math.floor(y0);
+      var c = document.createElement('canvas'); c.width = Math.ceil((x1 - x0) * d) + 1; c.height = Math.ceil((y1 - y0) * d) + 1;
+      var y = c.getContext('2d'); y.setTransform(d, 0, 0, d, -x0 * d, -y0 * d);
+      granos.forEach(function (g) { y.drawImage(g.b, g.x - g.r, g.y - g.r, g.r * 2, g.r * 2); });
+      return { c: c, x: x0, y: y0, w: c.width / d, h: c.height / d, d: d };
+    }
     function siembra(W, H) {
       granos = puntos(W, H).map(function (p, n) {
         var lado = p[0] < W / 2 ? -1 : 1;
@@ -71,7 +82,25 @@
       if (W !== ancho || Math.abs(H - alto) > 4) { ancho = W; alto = H; siembra(W, H); }
       x.setTransform(m[2], 0, 0, m[2], 0, 0); x.clearRect(0, 0, W, H);
       var vivo = false;
-      for (var i = 0; i < granos.length; i++) {
+      if (raton) suelto = ahora;
+      var formado = !raton && hecho > 3 && ahora - suelto > 1.2 && granos.length;
+      if (!formado) foto = null;
+      else if (!foto || foto.d !== m[2] || foto.n !== granos) { foto = retrata(m[2]); foto.n = granos; }
+      if (foto) {
+        var TIRA = calidad.n > 1 ? 24 : 12, medio = foto.y + foto.h / 2;
+        x.globalAlpha = 1;
+        for (var tx0 = 0; tx0 < foto.w; tx0 += TIRA) {
+          var ancha = Math.min(TIRA, foto.w - tx0), gx = foto.x + tx0 + ancha / 2;
+          var ola2 = calma ? 0 : Math.max(0, 1 - Math.abs(gx - ((hecho % 5.5) / 5.5 * (ancho + 500) - 250)) / 90);
+          var dx2 = calma ? 0 : Math.sin(hecho * 1.7 + medio * .045 + gx * .018) * 1.25;
+          var dy2 = calma ? 0 : Math.cos(hecho * 1.35 + gx * .031) * 1.5 - ola2 * ola2 * 7;
+          var sx = tx0 * foto.d, sw = Math.min(ancha * foto.d, foto.c.width - sx);
+          if (sw <= 0) break;
+          x.drawImage(foto.c, sx, 0, sw, foto.c.height, foto.x + tx0 + dx2, foto.y + dy2, sw / foto.d, foto.h);
+          if (ola2 > .05) { x.globalCompositeOperation = 'lighter'; x.globalAlpha = ola2 * .45; x.drawImage(foto.c, sx, 0, sw, foto.c.height, foto.x + tx0 + dx2, foto.y + dy2 - 1, sw / foto.d, foto.h); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; }
+        }
+      }
+      else for (var i = 0; i < granos.length; i++) {
         var g = granos[i], k = (hecho - g.ini) / g.dur, r = g.r;
         if (k <= 0) { vivo = true; continue; }
         if (k < 1) {
@@ -105,7 +134,7 @@
         var x0 = 1e9, x1 = 0, y0 = 1e9, y1 = 0, paso = Math.max(1, granos.length / 40 | 0);
         for (var j = 0; j < granos.length; j += paso) { var q = granos[j]; x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); }
         var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, rx = (x1 - x0) / 2 + 24, ry = (y1 - y0) / 2 + 22, entra = suave((hecho - 1.2) / 1.5);
-        for (var m2 = 0; m2 < (movil ? 45 : 110); m2++) {
+        for (var m2 = 0; m2 < [movil ? 45 : 110, 45, 28][calidad.n]; m2++) {
           var vel = (.18 + .4 * azar(m2)) * (m2 % 3 ? 1 : -1), ang = azar(m2 + 2) * 6.29 + hecho * vel, lejos = .8 + .45 * azar(m2 + 4) + .12 * Math.sin(hecho + m2);
           for (var c2 = 0; c2 < 4; c2++) {
             var an = ang - c2 * vel * .09;
@@ -186,7 +215,7 @@
     var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(pr)); return; }
     gl.useProgram(pr);
-    var COL = movil ? 90 : 180, FIL = movil ? 40 : 60, v = new Float32Array((COL + 1) * FIL * 2), n = 0;
+    var COL = movil || calidad.n ? 90 : 180, FIL = movil || calidad.n ? 40 : 60, v = new Float32Array((COL + 1) * FIL * 2), n = 0;
     for (var fi = FIL - 1; fi >= 0; fi--) for (var co = 0; co <= COL; co++) { v[n++] = co / COL; v[n++] = fi / (FIL - 1); }
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW);
     var at = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
