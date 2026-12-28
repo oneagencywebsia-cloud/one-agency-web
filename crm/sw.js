@@ -1,6 +1,6 @@
 // Siempre se pide la última versión a la red; la copia solo sirve para abrir sin conexión.
 // Los datos de los contactos no se guardan: van por POST a otro dominio y aquí no se tocan.
-const CAJA = 'crm-14';
+const CAJA = 'crm-15';
 const BASE = ['/crm/', '/crm/manifest.json', '/crm/icon-192.png', '/fonts/archivo-latin-v2.woff2'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CAJA).then(c => c.addAll(BASE))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
@@ -13,7 +13,7 @@ self.addEventListener('push', e => e.waitUntil((async () => {
     const j = await r.json();
     if (j.title) m = j;
   } catch (err) {}
-  await self.registration.showNotification(m.title, { body: m.body, icon: '/crm/icon-192.png', tag: m.title, lang: 'es' });
+  await self.registration.showNotification(m.title, { body: m.body, icon: '/crm/icon-192.png?v=2', tag: m.title, lang: 'es' });
 })()));
 self.addEventListener('notificationclick', e => {
   e.notification.close();
