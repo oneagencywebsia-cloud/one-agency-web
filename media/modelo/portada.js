@@ -58,11 +58,11 @@
         var lado = p[0] < W / 2 ? -1 : 1;
         return { x: p[0], y: p[1], r: p[2], b: bola(p[3]), px: p[0], py: p[1], vx: 0, vy: 0,
           ox: lado < 0 ? -20 - azar(n) * W * .5 : W + 20 + azar(n) * W * .5, oy: p[1] + (azar(n + 1) - .5) * H * .55,
-          curva: (azar(n + 2) - .5) * 150, ini: .1 + azar(n + 3) * .7, dur: 1.3 + azar(n + 4) * .8, a: azar(n + 5) * 6.28, f: .45 + azar(n + 6) * .9 };
+          curva: (azar(n + 2) - .5) * 150, giro: 30 + 90 * azar(n + 7), ini: .1 + azar(n + 3) * .7, dur: 1.3 + azar(n + 4) * .8, a: azar(n + 5) * 6.28, f: .45 + azar(n + 6) * .9 };
       });
     }
     var sigue = bucle(zona, function (t) {
-      var m = medida(lienzo, movil ? 1.5 : 2), W = m[0], H = m[1];
+      var m = medida(lienzo, movil ? 1.4 : 1.5), W = m[0], H = m[1];
       if (!W) return;
       if (inicio === null) inicio = t;
       var hecho = calma ? 99 : t - inicio;
@@ -74,28 +74,47 @@
         if (k <= 0) { vivo = true; continue; }
         if (k < 1) {
           var e = suave(k);
-          g.px = g.ox + (g.x - g.ox) * e; g.py = g.oy + (g.y - g.oy) * e + Math.sin(e * Math.PI) * g.curva;
+          var rem = (1 - e) * g.giro, fase = e * 9 + g.a;
+          g.px = g.ox + (g.x - g.ox) * e + Math.cos(fase) * rem; g.py = g.oy + (g.y - g.oy) * e + Math.sin(e * Math.PI) * g.curva + Math.sin(fase) * rem;
           r *= 1 + (1 - e) * .5; vivo = true;
           x.globalAlpha = Math.min(1, k * 3);
         } else {
-          var tx = g.x, ty = g.y;
+          /* respiración de fluido y, cada pocos segundos, una ola de luz que cruza el nombre */
+          var ola = calma ? 0 : Math.max(0, 1 - Math.abs(g.x - ((hecho % 5.5) / 5.5 * (ancho + 500) - 250)) / 90);
+          var tx = g.x + (calma ? 0 : Math.sin(hecho * 1.7 + g.y * .045 + g.x * .018) * 1.25);
+          var ty = g.y + (calma ? 0 : Math.cos(hecho * 1.35 + g.x * .031) * 1.5 - ola * ola * 7);
+          r *= 1 + ola * .55;
           if (raton) {
             var dx = g.x - raton[0], dy = g.y - raton[1], l = Math.sqrt(dx * dx + dy * dy);
             if (l < R) {
               var fz = (1 - l / R) * SALTO * g.f;
-              tx += dx / (l || 1) * fz + Math.cos(g.a) * fz * .35; ty += dy / (l || 1) * fz + Math.sin(g.a) * fz * .35;
+              var gira = fz * .9 * Math.sin(hecho * 2 + g.a);
+              tx += dx / (l || 1) * fz - dy / (l || 1) * gira + Math.cos(g.a) * fz * .3; ty += dy / (l || 1) * fz + dx / (l || 1) * gira + Math.sin(g.a) * fz * .3;
             }
           }
           g.vx = (g.vx + (tx - g.px) * .09) * .76; g.vy = (g.vy + (ty - g.py) * .09) * .76;
           g.px += g.vx; g.py += g.vy;
-          if (Math.abs(g.vx) + Math.abs(g.vy) > .04) vivo = true;
           x.globalAlpha = 1;
         }
         x.drawImage(g.b, g.px - r, g.py - r, r * 2, r * 2);
       }
+      /* motas sueltas que rodean el nombre y dejan estela */
+      if (!calma && granos.length) {
+        var x0 = 1e9, x1 = 0, y0 = 1e9, y1 = 0, paso = Math.max(1, granos.length / 40 | 0);
+        for (var j = 0; j < granos.length; j += paso) { var q = granos[j]; x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); }
+        var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, rx = (x1 - x0) / 2 + 24, ry = (y1 - y0) / 2 + 22, entra = suave((hecho - 1.2) / 1.5);
+        for (var m2 = 0; m2 < (movil ? 45 : 110); m2++) {
+          var vel = (.18 + .4 * azar(m2)) * (m2 % 3 ? 1 : -1), ang = azar(m2 + 2) * 6.29 + hecho * vel, lejos = .8 + .45 * azar(m2 + 4) + .12 * Math.sin(hecho + m2);
+          for (var c2 = 0; c2 < 4; c2++) {
+            var an = ang - c2 * vel * .09;
+            x.globalAlpha = entra * (.75 - c2 * .18) * (.4 + .6 * azar(m2 + 8));
+            var tm = (1.6 + 3 * azar(m2 + 6)) * (1 - c2 * .2);
+            x.drawImage(bola(tono(m2 / 110 * .7)), cx + Math.cos(an) * rx * lejos - tm / 2, cy + Math.sin(an) * ry * lejos * (1 + .25 * Math.sin(an * 3 + m2)) - tm / 2, tm, tm);
+          }
+        }
+      }
       x.globalAlpha = 1;
-      /* quietas no se redibujan: no gastan batería */
-      if (!vivo && !raton) return false;
+      if (calma && !vivo && !raton) return false;
     });
     function toca(e) { var r = lienzo.getBoundingClientRect(); raton = [e.clientX - r.left, e.clientY - r.top]; sigue(); }
     function suelta() { raton = null; sigue(); }
@@ -128,48 +147,80 @@
       img.src = '/logo-one2.png';
     }
 
-    /* el campo: un mar de puntos en perspectiva y, entre todos, el que eligen */
-    var c = portada.querySelector('.campo'), x = c && c.getContext('2d');
-    if (!x) return;
-    var COL = movil ? 34 : 76, FIL = movil ? 16 : 26, meta = .66, sitio = .66;
-    portada.addEventListener('pointermove', function (e) { meta = Math.max(.12, Math.min(.88, e.clientX / innerWidth)); }, { passive: true });
-    var tintas = []; for (var i = 0; i < 24; i++) tintas.push(rgb(tono(i / 24 * .7), 0, 1));
+    /* el manto: miles de puntos calculados en la tarjeta gráfica y, entre todos, el que eligen */
+    var c = portada.querySelector('.campo'), gl = c && c.getContext('webgl', { antialias: true, premultipliedAlpha: true, powerPreference: 'low-power' });
+    if (!gl) return;
+    var VS = [
+      'attribute vec2 a;uniform float t,sitio,nace,dpr;uniform mediump float linea;uniform vec2 tam,raton;varying vec4 col;',
+      'vec3 tono(float x){vec3 c=mix(vec3(.23,.51,.96),vec3(.55,.36,.96),smoothstep(.1,.55,x));return mix(c,vec3(.98,.45,.09),smoothstep(.62,1.,x));}',
+      'void main(){float u=a.x,d=a.y,f=1./(1.+d*2.4);',
+      ' float h=.55*sin(u*7.+t*.8+d*3.)+.3*sin(u*13.-d*9.-t*1.15)+.16*sin((u+d)*23.+t*1.7)+.12*sin((u-d*.6)*41.-t*2.1)+.45*sin(u*3.-t*.45)*cos(d*5.+t*.6);',
+      ' vec2 q=vec2((u-sitio)*2.3,d-.3);float l=length(q);',
+      ' float onda=sin(l*38.-t*3.4)*exp(-l*4.2);',
+      ' h+=2.5*exp(-l*l*45.)+.55*onda;',
+      ' vec2 q2=vec2((u-raton.x)*2.3,d-raton.y);float l2=length(q2);h+=.7*sin(l2*30.-t*5.)*exp(-l2*7.);',
+      ' float x=(u-.5)*tam.x*2.15*f+tam.x*.5,y=tam.y*.72+(f-.294)*tam.y*.34-h*19.*f*nace;',
+      ' gl_Position=vec4(x/tam.x*2.-1.,1.-y/tam.y*2.,0.,1.);',
+      ' float cresta=smoothstep(.45,1.4,h);',
+      ' float foco=1.-smoothstep(0.,.45,abs(d-.28));',
+      ' gl_PointSize=dpr*(.9+3.6*f*f+cresta*1.6+(1.-foco)*1.2*f);',
+      ' vec3 k=tono(u*.85+.06*sin(t*.3+d*4.));',
+      ' k=mix(k,vec3(.98,.45,.09),clamp(exp(-l*l*30.)+max(onda,0.)*.9,0.,1.));',
+      ' k=mix(k*.82,vec3(1.),cresta*.28);',
+      ' float al=(.2+.75*f)*(.55+.45*foco+cresta*.3)*nace*smoothstep(0.,.06,u)*smoothstep(1.,.94,u)*smoothstep(1.,.75,d);',
+      ' if(linea>.5)al*=.22+cresta*.2;',
+      ' col=vec4(k,clamp(al,0.,1.));}'].join('\n');
+    var FS = 'precision mediump float;uniform mediump float linea;varying vec4 col;void main(){float a=col.a;if(linea<.5){float r=length(gl_PointCoord-.5);a*=smoothstep(.5,.22,r);}gl_FragColor=vec4(col.rgb*a,a);}';
+    function sh(tp, src) { var o = gl.createShader(tp); gl.shaderSource(o, src); gl.compileShader(o); return o; }
+    var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(pr)); return; }
+    gl.useProgram(pr);
+    var COL = movil ? 90 : 180, FIL = movil ? 40 : 60, v = new Float32Array((COL + 1) * FIL * 2), n = 0;
+    for (var fi = FIL - 1; fi >= 0; fi--) for (var co = 0; co <= COL; co++) { v[n++] = co / COL; v[n++] = fi / (FIL - 1); }
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW);
+    var at = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    var U = {}; ['t', 'sitio', 'nace', 'dpr', 'linea', 'tam', 'raton'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
+
+    var luz = document.createElement('canvas'); luz.className = 'elegido'; luz.setAttribute('aria-hidden', 'true'); c.after(luz);
+    var x = luz.getContext('2d');
+    var meta = .66, sitio = .66, raton = [-3, -3], destino = [-3, -3];
+    portada.addEventListener('pointermove', function (e) {
+      var r = c.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+      meta = Math.max(.34, Math.min(.66, px / r.width)) ;
+      var f = Math.max(.3, Math.min(1, (py / r.height - .72) / .34 + .294));
+      destino = [(px - r.width / 2) / (r.width * 2.15 * f) + .5, Math.max(0, (1 / f - 1) / 2.4)];
+      if (raton[0] < -2) raton = destino.slice();
+    }, { passive: true });
     bucle(portada, function (t) {
-      var m = medida(c, movil ? 1.25 : 1.5), W = m[0], H = m[1];
-      x.setTransform(m[2], 0, 0, m[2], 0, 0); x.clearRect(0, 0, W, H);
-      var hor = H * .72, fondo = H * .34, nace = calma ? 1 : suave(t / 2);
-      sitio += (meta - sitio) * .03;
-      function punto(u, d) {
-        var f = 1 / (1 + d * 2.4), ola = Math.sin(u * 9 + t * 1.1) * Math.cos(d * 7 - t * .8) + .5 * Math.sin(u * 17 - t * .7 + d * 3);
-        var cerca = Math.exp(-(Math.pow((u - sitio) * 7, 2) + Math.pow((d - .3) * 6, 2)));
-        return [W / 2 + (u - .5) * W * 2.1 * f, hor + (f - .294) * fondo - (ola * 17 + cerca * 46) * f * nace, f];
+      var m = medida(c, movil ? 1.25 : 1.35), W = m[0], H = m[1], d = m[2], nace = calma ? 1 : suave(t / 2.2);
+      medida(luz, movil ? 1.25 : 1.35);
+      sitio += (meta - sitio) * .025; raton[0] += (destino[0] - raton[0]) * .08; raton[1] += (destino[1] - raton[1]) * .08;
+      gl.viewport(0, 0, c.width, c.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform1f(U.t, t); gl.uniform1f(U.sitio, sitio); gl.uniform1f(U.nace, nace); gl.uniform1f(U.dpr, d); gl.uniform2f(U.tam, W, H); gl.uniform2f(U.raton, raton[0], raton[1]);
+      gl.uniform1f(U.linea, 1); for (var i = 0; i < FIL; i += 2) gl.drawArrays(gl.LINE_STRIP, i * (COL + 1), COL + 1);
+      gl.uniform1f(U.linea, 0); gl.drawArrays(gl.POINTS, 0, (COL + 1) * FIL);
+
+      /* el elegido: haz, estrella, ondas y chispas que suben */
+      x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H);
+      var fe = 1 / (1 + .3 * 2.4), ex = (sitio - .5) * W * 2.15 * fe + W / 2;
+      var u = sitio, he = .55 * Math.sin(u * 7 + t * .8 + .9) + .3 * Math.sin(u * 13 - 2.7 - t * 1.15) + .16 * Math.sin((u + .3) * 23 + t * 1.7) + .12 * Math.sin((u - .18) * 41 - t * 2.1) + .45 * Math.sin(u * 3 - t * .45) * Math.cos(1.5 + t * .6) + 2.5 + .55 * Math.sin(-t * 3.4);
+      var ey = H * .72 + (fe - .294) * H * .34 - he * 19 * fe * nace, sube = H * .1 * nace;
+      var haz = x.createLinearGradient(0, ey, 0, ey - sube * 1.5);
+      haz.addColorStop(0, 'rgba(249,115,22,.55)'); haz.addColorStop(1, 'rgba(249,115,22,0)');
+      x.fillStyle = haz; x.beginPath(); x.moveTo(ex - 9, ey); x.lineTo(ex - 1.5, ey - sube * 1.5); x.lineTo(ex + 1.5, ey - sube * 1.5); x.lineTo(ex + 9, ey); x.fill();
+      for (var k = 0; k < (movil ? 16 : 34); k++) {
+        var vida = (t * (.16 + .14 * azar(k)) + azar(k + 3)) % 1;
+        var px = ex + (azar(k + 5) - .5) * 110 * (.3 + vida) + Math.sin(t * 2 + k) * 6, py = ey - vida * sube * 1.7;
+        x.fillStyle = rgb(tono(.66 + azar(k + 9) * .08), .15, (1 - vida) * nace); x.beginPath(); x.arc(px, py, .7 + 1.8 * azar(k + 7) * (1 - vida), 0, 6.29); x.fill();
       }
-      for (var fi = FIL - 1; fi >= 0; fi--) {
-        var d = fi / (FIL - 1), fila = [];
-        for (var co = 0; co <= COL; co++) fila.push(punto(co / COL, d));
-        x.globalAlpha = (.12 + .22 * (1 - d)) * nace; x.strokeStyle = tintas[(fi * 3 + 4) % 24]; x.lineWidth = 1;
-        x.beginPath(); fila.forEach(function (p, i) { if (i) x.lineTo(p[0], p[1]); else x.moveTo(p[0], p[1]); }); x.stroke();
-        x.globalAlpha = (.3 + .65 * (1 - d)) * nace;
-        for (var j = 0; j <= COL; j++) {
-          var p = fila[j]; if (p[0] < -4 || p[0] > W + 4) continue;
-          var tam = 1 + 3.6 * p[2] * p[2];
-          x.fillStyle = tintas[(j * 24 / COL) | 0]; x.fillRect(p[0] - tam / 2, p[1] - tam / 2, tam, tam);
-        }
-      }
-      /* el elegido: ondas, haz de luz y la estrella de la marca */
-      var e = punto(sitio, .3), sube = H * .075 * nace;
-      for (var o = 0; o < 3; o++) {
-        var k = ((t * .45 + o / 3) % 1);
-        x.globalAlpha = (1 - k) * .7 * nace; x.strokeStyle = '#F97316'; x.lineWidth = 1.6;
-        x.beginPath(); x.ellipse(e[0], e[1], 10 + k * 120, (10 + k * 120) * .24, 0, 0, 6.29); x.stroke();
-      }
-      var haz = x.createLinearGradient(0, e[1], 0, e[1] - sube);
-      haz.addColorStop(0, 'rgba(249,115,22,.75)'); haz.addColorStop(1, 'rgba(249,115,22,0)');
-      x.globalAlpha = nace; x.fillStyle = haz; x.fillRect(e[0] - 2, e[1] - sube, 4, sube);
-      var sy = e[1] - sube * .55 - Math.sin(t * 1.8) * 4, rs = (movil ? 12 : 17) * nace;
-      x.fillStyle = '#F97316'; x.beginPath(); x.moveTo(e[0], sy - rs);
-      [[rs, 0], [0, rs], [-rs, 0], [0, -rs]].forEach(function (q) { x.quadraticCurveTo(e[0], sy, e[0] + q[0], sy + q[1]); });
-      x.fill(); x.globalAlpha = 1;
+      var sy = ey - sube * .7 - Math.sin(t * 1.8) * 5, rs = (movil ? 13 : 19) * nace * (1 + .08 * Math.sin(t * 3));
+      var res = x.createRadialGradient(ex, sy, 0, ex, sy, rs * 3.2);
+      res.addColorStop(0, 'rgba(249,115,22,.5)'); res.addColorStop(1, 'rgba(249,115,22,0)');
+      x.fillStyle = res; x.fillRect(ex - rs * 4, sy - rs * 4, rs * 8, rs * 8);
+      x.fillStyle = '#F97316'; x.beginPath(); x.moveTo(ex, sy - rs);
+      [[rs, 0], [0, rs], [-rs, 0], [0, -rs]].forEach(function (q) { x.quadraticCurveTo(ex, sy, ex + q[0], sy + q[1]); });
+      x.fill();
       if (calma) return false;
     });
   })();
@@ -218,11 +269,12 @@
         x.strokeStyle = rgb(tono(.33 * j + .1), .2, .32 * p); x.lineWidth = 1;
         x.beginPath(); x.ellipse(cx, cy, RX * o[0], Math.max(10, RY + o[1]), giro + o[2], -Math.PI / 2, -Math.PI / 2 + tope); x.stroke();
       });
-      /* polvo de estrellas a lo largo de la órbita */
-      for (var d = 0; d < N; d++) {
-        var ad = azar(d) * Math.PI * 2 + t * (.03 + .05 * azar(d + 3)), k = 1 + (azar(d + 7) - .5) * (azar(d + 9) > .8 ? .2 : .09);
-        var qd = en(ad, k, (azar(d + 11) - .5) * 26), tam = .6 + 1.7 * Math.pow(azar(d + 13), 3);
-        x.fillStyle = rgb(tono(ad / 6.28), .55, p * (.3 + .6 * (qd[2] + 1) / 2) * (.6 + .4 * Math.sin(t * 2 + d)));
+      /* corriente de partículas: tres hilos que se trenzan y respiran alrededor de la frase */
+      for (var d = 0; d < N * 2; d++) {
+        var hilo = d % 3, ad = azar(d) * Math.PI * 2 + t * (.05 + .09 * azar(d + 3)) * (hilo === 1 ? -1 : 1);
+        var onda = Math.sin(ad * 4 + t * 1.1 + hilo * 2.09), k = 1 + onda * .045 + (azar(d + 7) - .5) * (azar(d + 9) > .85 ? .22 : .05);
+        var qd = en(ad, k, Math.cos(ad * 6 - t * 1.4 + hilo * 2.09) * 13 + (azar(d + 11) - .5) * 12), tam = .5 + 2.1 * Math.pow(azar(d + 13), 3) * (.6 + .4 * (qd[2] + 1));
+        x.fillStyle = rgb(tono(ad / 6.28 + hilo * .12), .5, p * (.25 + .6 * (qd[2] + 1) / 2) * (.65 + .35 * Math.sin(t * 2.6 + d)));
         x.fillRect(qd[0], qd[1], tam, tam);
       }
       /* tres cometas con estela */

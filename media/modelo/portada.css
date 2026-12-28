@@ -55,3 +55,14 @@ html.noche body .lema p span.pal.dos{color:#A5B4FC!important;-webkit-text-fill-c
 html.noche body main>section,html.noche body main>article>section{background-color:transparent}
 @media(max-width:700px){html.noche body .cab.cab-liq{height:auto;padding-top:90px}html.noche body .cab-liq .cab-aro{width:150vw}}
 @media(prefers-reduced-motion:reduce){.cab-aro ellipse{stroke-dashoffset:0;animation:none}.cab-sello svg,.portada-baja:after{animation:none}.portada .portada-frase,.portada .portada-sitio{animation:none}}
+
+/* bloques de abajo de Método y Nosotros: todo el texto claro sobre el azul noche */
+html.noche body .ofr h3,html.noche body .nec2 strong,html.noche body .fin h2,html.noche body .lp-faq summary,html.noche body .lp-fin h2{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 10px #050C26}
+html.noche body .ofr p:not(.maq p),html.noche body .nec2 li,html.noche body .nec2 p,html.noche body .fin p,html.noche body .lp-faq details p,html.noche body .lp-fin p{color:#DCE4FF!important;-webkit-text-fill-color:#DCE4FF!important;text-shadow:0 0 12px #050C26,0 0 4px #050C26}
+html.noche body .ofr h4:not(.maq h4){color:#C4B5FD!important;-webkit-text-fill-color:#C4B5FD!important}
+html.noche body .fin p a,html.noche body .lp-faq details p a{color:#93C5FD!important;-webkit-text-fill-color:#93C5FD!important;text-decoration:underline}
+html.noche body .lp-faq details,html.noche body .lp-fin .cta{background:rgba(10,20,60,.82)!important;border-color:rgba(165,180,252,.35)!important}
+html.noche body .lp-fin .cta .k{color:#FDBA74!important;-webkit-text-fill-color:#FDBA74!important}
+html.noche body .lp-fin .cta .btn{background:#fff!important;color:#0B1F52!important;-webkit-text-fill-color:#0B1F52!important}
+.elegido{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+html.noche body .lp-s.lp-fin,html.noche body .lp-fin{background:transparent!important}
