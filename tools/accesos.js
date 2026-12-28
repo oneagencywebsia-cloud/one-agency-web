@@ -2,30 +2,32 @@
    (al principio para que ya funcione aunque la pagina no haya terminado de cargar) */
 (function(){
 /* secciones de la misma pagina */
-var M={hero:'servicios','web-posicionamiento':'web',servicios:'auto',resultados:'resultados',proceso:'proceso',nosotros:'nosotros',faq:'faq',casos:'casos',contacto:'contacto'};
+var M={hero:'servicios','web-posicionamiento':'web',servicios:'servicios',resultados:'resultados',proceso:'proceso',nosotros:'nosotros',faq:'faq',casos:'casos',contacto:'contacto'};
 /* paginas: [video, titulo] */
-var P={'/':['servicios','Inicio'],'/servicios/':['servicios','Servicios'],'/servicios/webs-para-empresas/':['web','Dise\u00F1o web'],'/servicios/posicionamiento-web/':['resultados','Posicionamiento'],'/automatizacion/':['auto','Automatizaci\u00F3n'],'/casos/':['casos','Casos de \u00E9xito'],'/blog/':['blog','Blog'],'/como-trabajamos/':['proceso','C\u00F3mo trabajamos'],'/sobre-nosotros/':['nosotros','Nosotros'],'/preguntas-frecuentes/':['faq','Preguntas'],'/contacto/':['contacto','Hablemos'],
+var P={'/':['servicios','Inicio'],'/servicios/':['servicios','Servicios'],'/servicios/webs-para-empresas/':['web','Dise\u00F1o web'],'/servicios/posicionamiento-web/':['resultados','Posicionamiento'],'/automatizacion/':['auto','Automatizaci\u00F3n'],'/casos/':['casos','Casos de \u00E9xito'],'/blog/':['blog','Blog'],'/como-trabajamos/':['proceso','C\u00F3mo trabajamos'],'/sobre-nosotros/':['nosotros','Nosotros'],'/preguntas-frecuentes/':['faq','Preguntas'],'/contacto/':['contacto','Contacto'],
 '/servicios/automatizacion-con-ia/':['auto','Automatizaci\u00F3n con IA'],'/servicios/automatizacion-ia-cordoba/':['auto','Automatizaci\u00F3n en C\u00F3rdoba'],'/servicios/chatbots-whatsapp/':['contacto','Chatbots y WhatsApp'],'/servicios/chatbots-whatsapp-cordoba/':['contacto','Chatbots en C\u00F3rdoba'],'/servicios/apps-para-empresas/':['servicios','Apps para empresas'],'/servicios/diseno-web-cordoba/':['web','Dise\u00F1o web en C\u00F3rdoba'],'/soluciones-para-instaladores/':['servicios','Para instaladores']};
 function pagina(r){return P[r]||(/^\/servicios\/./.test(r)?P['/servicios/']:/^\/casos\/./.test(r)?['casos','Caso de \u00E9xito']:/^\/blog\/./.test(r)?['blog','Blog']:/^\/recursos\/./.test(r)?['resultados','Calculadora']:null)}
+/* accesos a una parte de la portada desde otra pagina: se nombra la parte, no «Inicio» */
+var H={servicios:['servicios','Servicios'],'web-posicionamiento':['web','Dise\u00F1o web'],resultados:['resultados','Resultados'],proceso:['proceso','C\u00F3mo trabajamos'],nosotros:['nosotros','Nosotros'],faq:['faq','Preguntas'],casos:['casos','Casos de \u00E9xito'],contacto:['contacto','Contacto']};
 var cache={},fotos={},quieto=!!(navigator.connection&&navigator.connection.saveData);
 function ruta(n){return '/media/nav/'+n+(matchMedia('(max-width:900px)').matches?'-m':'')}
-function foto(n){if(!fotos[n]){fotos[n]=new Image();fotos[n].alt='';fotos[n].className='nt-v';fotos[n].src=ruta(n)+(quieto?'-f':'')+'.webp?v=4'}return fotos[n]}
-function get(n){if(cache[n])return cache[n];foto(n);var v=document.createElement('video');v.className='nt-v';v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.src=ruta(n)+'.mp4?v=4';return cache[n]=v}
+function foto(n){if(!fotos[n]){fotos[n]=new Image();fotos[n].alt='';fotos[n].className='nt-v';fotos[n].src=ruta(n)+(quieto?'-f':'')+'.webp?v=5'}return fotos[n]}
+function get(n){if(cache[n])return cache[n];foto(n);var v=document.createElement('video');v.className='nt-v';v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.src=ruta(n)+'.mp4?v=5';return cache[n]=v}
 /* portada debajo y video encima: mientras el video arranca (o si el movil no lo deja arrancar) se ve la portada, nunca un hueco.
    si la portada aun no ha llegado, entra fundiendose en vez de aparecer de golpe.
    sin video (ahorro de datos o de bateria) la portada se mueve sola: clase quieto */
 function capas(n,o){var im=foto(n),v=quieto?null:get(n),d=v?[im,v]:[im],lista=im.complete&&im.naturalWidth;d.forEach(function(x){x.classList.remove('espera','ya');if(!lista)x.classList.add('espera');o.appendChild(x)});
 if(!lista){var ver=function(){d.forEach(function(x){x.classList.add('ya')})};im.addEventListener('load',ver,{once:true});if(v)v.addEventListener('loadeddata',ver,{once:true})}
-function sin(){if(im.src.indexOf('-f.webp')<0)im.src=ruta(n)+'-f.webp?v=4';im.classList.add('quieto');if(v)v.sinVideo=1}
+function sin(){if(im.src.indexOf('-f.webp')<0)im.src=ruta(n)+'-f.webp?v=5';im.classList.add('quieto');if(v)v.sinVideo=1}
 im.classList.remove('quieto');if(!v){sin();return null}
 v.sinVideo=0;v.addEventListener('error',sin,{once:true});
 /* conexion lenta: si el video no ha arrancado, se ensena la figura ya formada, nunca solo el fondo */
-setTimeout(function(){if(v.currentTime<.05&&o.isConnected!==false)im.src=ruta(n)+'-f.webp?v=4'},500);if(v.error)sin();try{v.currentTime=0}catch(e){}var p=v.play();if(p&&p.catch)p.catch(sin);return v}
+setTimeout(function(){if(v.currentTime<.05&&o.isConnected!==false)im.src=ruta(n)+'-f.webp?v=5'},500);if(v.error)sin();try{v.currentTime=0}catch(e){}var p=v.play();if(p&&p.catch)p.catch(sin);return v}
 window.__ntVideo=function(id){var n=M[id];if(!n)return null;var f=document.createDocumentFragment();capas(n,f);return f};
 /* que enlace se ha pulsado: cualquiera que lleve a otra pagina de la agencia (menu, botones, tarjetas y pie) */
 function dest(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||a.hasAttribute('download')||a.origin!==location.origin)return null;
 /* si solo cambia lo de despues de "#" (tambien un "#" suelto, como el logo de la portada) no se abre otra pagina: la capa de cambio de pagina se quedaria puesta */
-if(a.pathname===location.pathname&&a.search===location.search&&a.href.indexOf('#')>-1)return null;var p=pagina(a.pathname);return p?{a:a,v:p[0],t:p[1]}:null}
+if(a.pathname===location.pathname&&a.search===location.search&&a.href.indexOf('#')>-1)return null;var p=pagina(a.pathname),h=a.pathname==='/'&&H[a.hash.slice(1)];if(h)p=h;return p?{a:a,v:p[0],t:p[1]}:null}
 function enMenu(e){return e.target.closest&&e.target.closest('#menu-toggle,#nav-links,.navbar,.hd,.mnav')}
 /* al abrir el menu o acercarse a el se piden ya las portadas (unos 20 KB cada una): al pulsar no aparece nada de golpe.
    el video se pide al pasar el raton o al tocar un acceso del menu; en las tarjetas, con el dedo, solo la portada (puede estar bajando la pagina) */

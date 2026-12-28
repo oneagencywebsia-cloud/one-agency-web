@@ -20,6 +20,11 @@ transform:translateY(calc(100% + 10vh));border-radius:0;will-change:transform}
 /* sin video (ahorro de bateria o de datos): la portada se mueve sola */
 #nt .nt-v.quieto{animation:ntq 1.05s cubic-bezier(.3,.6,.3,1) both}@keyframes ntq{from{scale:1.2}to{scale:1}}
 #nt .nt-v~.nt-card{margin-bottom:5vh;text-shadow:0 2px 18px rgba(5,10,30,.9)}
+/* el nombre de lo que se ha pulsado, grande y bajo el dibujo */
+html #nt .nt-v~.nt-card{margin-bottom:5vh}
+html #nt .nt-v~.nt-card .nt-t{font-size:clamp(46px,9vw,118px)}
+@media (max-aspect-ratio:1/1){html #nt .nt-v~.nt-card{margin-bottom:38vh}html #nt .nt-v~.nt-card .nt-t{font-size:clamp(40px,12.5vw,84px)}}
+html #nt .nt-v~.nt-card .nt-s,html #nt .nt-v~.nt-card .nt-bar{display:none}
 /* gana a la regla antigua del azul oscuro que aun traen algunas paginas */
 html #nt:has(.nt-v){background:var(--tapa)}
 #nt .nt-v~.nt-card .nt-ic{display:none}

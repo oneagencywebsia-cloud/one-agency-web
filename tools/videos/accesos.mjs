@@ -12,7 +12,7 @@ const solo = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv
 const NOMBRES = ['servicios', 'web', 'auto', 'resultados', 'proceso', 'nosotros', 'faq', 'casos', 'contacto', 'blog'];
 
 function pagina() {
-  let W, H, x, c, logo, trazos, rellenos;
+  let W, H, x, c, trazos, rellenos;
   const cl = k => Math.max(0, Math.min(1, k)), suave = k => 1 - Math.pow(1 - cl(k), 3), vaiven = k => { k = cl(k); return k * k * (3 - 2 * k); };
   const azar = n => { const v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); };
   const AZUL = '#3B82F6', VIO = '#8B5CF6', NAR = '#F97316';
@@ -32,9 +32,8 @@ function pagina() {
     contacto: [['M108,38H292C332,38 354,62 354,102V166C354,206 332,230 292,230H192L98,278L112,230H108C68,230 46,206 46,166V102C46,62 68,38 108,38Z', circ(128, 134, 19), circ(200, 134, 19), circ(272, 134, 19)], [[circ(128, 134, 19), 2], [circ(200, 134, 19), 2], [circ(272, 134, 19), 1]]],
     blog: [['M200,74C160,42 100,40 46,60V246C100,228 160,232 200,262C240,232 300,228 354,246V60C300,40 240,42 200,74Z', 'M200,74V262', 'M80,108C110,100 140,102 166,114', 'M80,152C110,144 140,146 166,158', 'M234,114C260,102 290,100 320,108', 'M234,158C260,146 290,144 320,152'], [['M200,74C160,42 100,40 46,60V246C100,228 160,232 200,262Z', 0]]]
   };
-  window.prepara = async (nombre, w, h, src) => {
+  window.prepara = (nombre, w, h) => {
     W = w; H = h; c = document.createElement('canvas'); c.width = W; c.height = H; x = c.getContext('2d');
-    if (!logo) { logo = new Image(); logo.src = src; await logo.decode(); }
     const svg = 'http://www.w3.org/2000/svg';
     trazos = D[nombre][0].map(d => { const p = document.createElementNS(svg, 'path'); p.setAttribute('d', d); const l = p.getTotalLength(), n = Math.max(2, Math.ceil(l / 3)); return { p: new Path2D(d), l, pts: Array.from({ length: n + 1 }, (_, i) => { const q = p.getPointAtLength(l * i / n); return [q.x, q.y]; }) }; });
     rellenos = D[nombre][1].map(([d, t]) => ({ p: new Path2D(d), t }));
@@ -43,7 +42,7 @@ function pagina() {
   const degr = (a, b, w, h, al) => { const g = x.createLinearGradient(a, b, a + w, b + h); [['59,130,246', 0], ['139,92,246', .55], ['249,115,22', 1]].forEach(k => g.addColorStop(k[1], 'rgba(' + k[0] + ',' + al + ')')); return g; };
   window.cuadro = f => {
     /* un tercio mas rapido: el dibujo entero se ve antes de que cambie la pagina */
-    const s = f / 30 * 1.35, cx = W / 2, cy = H * .5;
+    const s = f / 30 * 1.35, cx = W / 2, cy = H * .41;
     x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
     /* el azul de la cabecera: noche, con su luz azul a un lado, violeta y naranja al otro */
     x.fillStyle = '#080F2E'; x.fillRect(0, 0, W, H);
@@ -51,7 +50,7 @@ function pagina() {
     for (let i = 0; i < 70; i++) { x.globalAlpha = suave(s / .6) * (.12 + .4 * azar(i)) * (.6 + .4 * Math.sin(s * 5 + i)); x.fillStyle = '#DCE6FF'; const t = azar(i + 9) > .85 ? 2.6 : 1.4; x.fillRect(azar(i + 1) * W, azar(i + 2) * H, t, t); }
     x.globalAlpha = 1;
     /* la orbita del logo: se cierra alrededor del dibujo y dos satelites la recorren */
-    const RX = W * .29, RY = H * .34, GIRO = -.2, abre = vaiven(s / 1.2);
+    const RX = W * .29, RY = H * .31, GIRO = -.2, abre = vaiven(s / 1.2);
     const en = (a, k) => { const ex = Math.cos(a) * RX * k, ey = Math.sin(a) * RY * k; return [cx + ex * Math.cos(GIRO) - ey * Math.sin(GIRO), cy + ex * Math.sin(GIRO) + ey * Math.cos(GIRO)]; };
     const orbita = (desde, hasta, ancho, al, k) => { x.lineWidth = ancho; x.strokeStyle = degr(cx - RX, cy - RY, RX * 2, RY * 2, al); x.beginPath(); x.ellipse(cx, cy, RX * k, RY * k, GIRO, desde, hasta); x.stroke(); };
     if (abre > 0) { orbita(2.4, 2.4 + 6.283 * abre, H * .006, .9, 1); orbita(2.4, 2.4 + 6.283 * abre, H * .002, .35, 1.09);
@@ -77,14 +76,10 @@ function pagina() {
     const golpe = Math.max(0, 1 - Math.abs(s - 1.5) / .16);
     if (s > .1) estrella(ex, ey, H * (.03 + .032 * vuela + .022 * golpe), NAR, H * .06);
     if (s > 1.45) { const o = cl((s - 1.45) / .2); x.strokeStyle = 'rgba(249,115,22,' + (1 - o) * .8 + ')'; x.lineWidth = H * .004; x.beginPath(); x.arc(sitio[0], sitio[1], H * (.03 + .09 * o), 0, 7); x.stroke(); }
-    /* el logo de la agencia, tal cual es */
-    const lw = W * .21, lh = lw * logo.height / logo.width, ent = suave((s - .2) / .45);
-    x.globalAlpha = ent; x.drawImage(logo, cx - lw / 2, H * .09 - lh / 2 - (1 - ent) * H * .03, lw, lh); x.globalAlpha = 1;
     return c.toDataURL('image/jpeg', .95).slice(23);
   };
 }
 
-const logo = 'data:image/png;base64,' + fs.readFileSync(path.join(RAIZ, 'logo-one2-blanco.png')).toString('base64');
 const nav = await chromium.launch({ executablePath: process.env.EXE || undefined });
 const salida = path.join(RAIZ, 'media/nav'), muestras = path.join(AQUI, 'muestras');
 if (fotos) fs.mkdirSync(muestras, { recursive: true });
@@ -93,7 +88,7 @@ async function tanda(sufijo, W, H) {
   const g = await nav.newPage();
   await g.setContent('<body></body>'); await g.evaluate('(' + pagina.toString() + ')()');
   for (const n of solo || NOMBRES) {
-    await g.evaluate(a => window.prepara(...a), [n, W, H, logo]);
+    await g.evaluate(a => window.prepara(...a), [n, W, H]);
     const toma = async f => Buffer.from(await g.evaluate(f => window.cuadro(f), f), 'base64');
     if (fotos) { for (const f of [10, 22, 34, 49]) fs.writeFileSync(path.join(muestras, n + sufijo + '_' + f + '.jpg'), await toma(f)); continue; }
     const lista = []; for (let f = 0; f < 50; f++) lista.push(await toma(f));
