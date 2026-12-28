@@ -9,14 +9,16 @@ var P={'/':['servicios','Inicio'],'/servicios/':['servicios','Servicios'],'/serv
 function pagina(r){return P[r]||(/^\/servicios\/./.test(r)?P['/servicios/']:/^\/casos\/./.test(r)?['casos','Caso de \u00E9xito']:/^\/recursos\/./.test(r)?['resultados','Calculadora']:null)}
 var cache={},fotos={},calma=matchMedia('(prefers-reduced-motion: reduce)').matches,ahorro=!!(navigator.connection&&navigator.connection.saveData),quieto=calma||ahorro;
 function ruta(n){return '/media/nav/'+n+(matchMedia('(max-width:900px)').matches?'-m':'')}
-function foto(n){if(!fotos[n]){fotos[n]=new Image();fotos[n].alt='';fotos[n].className='nt-v';fotos[n].src=ruta(n)+'.webp?v=2'}return fotos[n]}
-function get(n){if(cache[n])return cache[n];foto(n);var v=document.createElement('video');v.className='nt-v';v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.src=ruta(n)+'.mp4?v=2';return cache[n]=v}
+function foto(n){if(!fotos[n]){fotos[n]=new Image();fotos[n].alt='';fotos[n].className='nt-v';fotos[n].src=ruta(n)+(quieto?'-f':'')+'.webp?v=3'}return fotos[n]}
+function get(n){if(cache[n])return cache[n];foto(n);var v=document.createElement('video');v.className='nt-v';v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.src=ruta(n)+'.mp4?v=3';return cache[n]=v}
 /* portada debajo y video encima: mientras el video arranca (o si el movil no lo deja arrancar) se ve la portada, nunca un hueco.
    si la portada aun no ha llegado, entra fundiendose en vez de aparecer de golpe.
    sin video (ahorro de datos o de bateria) la portada se mueve sola: clase quieto */
 function capas(n,o){var im=foto(n),v=quieto?null:get(n),d=v?[im,v]:[im],lista=im.complete&&im.naturalWidth;d.forEach(function(x){x.classList.remove('espera','ya');if(!lista)x.classList.add('espera');o.appendChild(x)});
 if(!lista){var ver=function(){d.forEach(function(x){x.classList.add('ya')})};im.addEventListener('load',ver,{once:true});if(v)v.addEventListener('loadeddata',ver,{once:true})}
-function sin(){im.classList.add('quieto');if(v)v.sinVideo=1}
+/* Metodo y Nosotros son paginas de noche: su video y su titulo tambien */
+if(/^(proceso|nosotros)$/.test(n))d.forEach(function(x){x.classList.add('nt-osc')});
+function sin(){if(im.src.indexOf('-f.webp')<0)im.src=ruta(n)+'-f.webp?v=3';im.classList.add('quieto');if(v)v.sinVideo=1}
 im.classList.remove('quieto');if(!v){sin();return null}
 v.sinVideo=0;v.addEventListener('error',sin,{once:true});if(v.error)sin();try{v.currentTime=0}catch(e){}var p=v.play();if(p&&p.catch)p.catch(sin);return v}
 window.__ntVideo=function(id){var n=M[id];if(!n)return null;var f=document.createDocumentFragment();capas(n,f);return f};
@@ -37,7 +39,7 @@ document.addEventListener('pointerover',antes,{passive:true});document.addEventL
 function lienzo(q,w){var k=document.createElement('canvas'),a=q.videoWidth||q.naturalWidth||q.width,b=q.videoHeight||q.naturalHeight||q.height;k.width=Math.min(a,w);k.height=Math.round(k.width*b/a);k.getContext('2d').drawImage(q,0,0,k.width,k.height);return k}
 function ir(a,n,v,t,mio){try{if(v)v.pause();var q=v&&v.readyState>1&&!v.sinVideo?v:foto(n),k=lienzo(q,1280);
 try{var p=lienzo(k,600),d=p.getContext('2d').getImageData(0,0,p.width,p.height).data,c=new Uint16Array(d.length/2),z=0,s='';for(var i=0;i<d.length;i+=4){c[z++]=256+(d[i]<<4|d[i+1]>>4);c[z++]=256+((d[i+1]&15)<<8|d[i+2])}for(i=0;i<c.length;i+=8192)s+=String.fromCharCode.apply(null,c.subarray(i,i+8192));sessionStorage.setItem('acceso2',p.width+'x'+p.height+'|'+s)}catch(e){}
-sessionStorage.setItem('acceso',JSON.stringify({u:a.pathname,n:t,f:k.toDataURL('image/jpeg',.86),t:Date.now()}))}catch(e){}location.href=a.href;setTimeout(function(){if(mio===turno)suelta()},9000)}
+sessionStorage.setItem('acceso',JSON.stringify({u:a.pathname,n:t,o:/^(proceso|nosotros)$/.test(n),f:k.toDataURL('image/jpeg',.86),t:Date.now()}))}catch(e){}location.href=a.href;setTimeout(function(){if(mio===turno)suelta()},9000)}
 function suelta(){enMarcha=0;turno++;var o=document.getElementById('nt');if(o)o.remove();if(window.__closeMenu)window.__closeMenu(true)}
 var enMarcha=0,turno=0;
 document.addEventListener('click',function(e){var d=dest(e);if(!d||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
@@ -45,11 +47,11 @@ document.addEventListener('click',function(e){var d=dest(e);if(!d||e.button||e.c
 e.preventDefault();if(enMarcha)return;enMarcha=1;var mio=++turno;/* doble clic: el segundo no corta la animacion */
 /* si queda la capa de haber llegado hace un momento, se quita y empieza la nueva */
 var vieja=document.getElementById('nt');if(vieja)vieja.remove();
-var o=document.createElement('div');o.id='nt';var v=capas(d.v,o),c=document.createElement('div'),t=document.createElement('div'),s=document.createElement('small'),pre=document.createElement('link');
-c.className='nt-card';t.className='nt-t';t.textContent=d.t;c.appendChild(t);o.appendChild(c);s.className='nt-ia';s.textContent=(v?'V\u00EDdeo':'Imagen')+' generad'+(v?'o':'a')+' con IA';o.appendChild(s);
+var o=document.createElement('div');o.id='nt';var v=capas(d.v,o),c=document.createElement('div'),t=document.createElement('div'),pre=document.createElement('link');
+c.className='nt-card';t.className='nt-t';t.textContent=d.t;c.appendChild(t);o.appendChild(c);
 document.body.appendChild(o);void o.offsetWidth;o.classList.add('in','show','solo');pre.rel='prefetch';pre.href=d.a.href;document.head.appendChild(pre);
 /* se cambia de pagina cuando el video ya se ha visto moverse; con conexion lenta se le espera un poco mas */
-var t0=performance.now();(function mira(){if(mio!==turno)return;var y=performance.now()-t0;if(y>=1000&&(!v||v.sinVideo||v.currentTime>.5||y>2200))ir(d.a,d.v,v,d.t,mio);else setTimeout(mira,y<1000?1000-y:50)})();
+var t0=performance.now();(function mira(){if(mio!==turno)return;var y=performance.now()-t0;if(y>=1100&&(!v||v.sinVideo||v.currentTime>1||y>2200))ir(d.a,d.v,v,d.t,mio);else setTimeout(mira,y<1100?1100-y:50)})();
 },true);
 addEventListener('pageshow',function(e){if(e.persisted)suelta()});
 /* red de seguridad: si la direccion solo cambia dentro de la misma pagina, fuera capa */
