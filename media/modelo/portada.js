@@ -1,4 +1,4 @@
-/* Portadas: el anillo líquido del inicio y los cordones que escriben el nombre */
+/* Portadas: letras de partículas, el campo del inicio y la órbita de Nosotros */
 (function () {
   var calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var movil = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
@@ -35,166 +35,244 @@
     return sigue;
   }
 
-  /* ---------- inicio: un anillo en 3D, como el del logo, con su estrella en órbita ---------- */
-  var portada = document.querySelector('.portada');
-  if (portada) {
-    var atras = portada.querySelector('.anillo-atras'), delante = portada.querySelector('.anillo-delante');
-    var xa = atras.getContext('2d'), xd = delante.getContext('2d');
-    var meta = [0, 0], mira = [0, 0], hundido = 0;
-    addEventListener('pointermove', function (e) { meta = [e.clientX / innerWidth - .5, e.clientY / innerHeight - .5]; }, { passive: true });
-    var N = movil ? 260 : 420, L = [-.35, -.75, .56];
+  /* ---------- letras hechas de partículas: entran por los lados y se apartan al tocarlas ---------- */
+  function azar(n) { var v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); }
+  var bolas = {};
+  function bola(c) {
+    var k = (c[0] & 240) + ',' + (c[1] & 240) + ',' + (c[2] & 240);
+    if (!bolas[k]) {
+      var col = k.split(',').map(Number), o = document.createElement('canvas'); o.width = o.height = 16; var y = o.getContext('2d');
+      var g = y.createRadialGradient(6.5, 6, 0, 8, 8, 8);
+      g.addColorStop(0, rgb(col, .7, 1)); g.addColorStop(.45, rgb(col, .05, 1)); g.addColorStop(.8, rgb(col, -.1, .95)); g.addColorStop(1, rgb(col, -.1, 0));
+      y.fillStyle = g; y.fillRect(0, 0, 16, 16); bolas[k] = o;
+    }
+    return bolas[k];
+  }
 
-    var anillo = function (t) {
-      var m = medida(atras, movil ? 1.5 : 2); medida(delante, movil ? 1.5 : 2);
-      var W = m[0], H = m[1], d = m[2];
-      [xa, xd].forEach(function (x) { x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H); });
-      mira[0] += (meta[0] - mira[0]) * .05; mira[1] += (meta[1] - mira[1]) * .05;
-      hundido += (Math.min(1, Math.max(0, scrollY / (H || 1))) - hundido) * .08;
-      var baja = hundido;
-      var nace = calma ? 1 : suave(t / 2.2);
-      var R = Math.min(W * (W < 700 ? .56 : .42), H * .62) * (.7 + .3 * nace) * (1 + baja * .25);
-      var cx = W / 2, cy = H * .5;
-      var inc = -.56 + mira[1] * .3 - baja * .5, lado = -.22 + mira[0] * .45 + (1 - nace) * 1.6, giro = t * .12 + baja * 1.4;
-      var ci = Math.cos(inc), si = Math.sin(inc), cl = Math.cos(lado), sl = Math.sin(lado), F = R * 3.2;
-      function proy(x, y, z) {
-        var y1 = y * ci - z * si, z1 = y * si + z * ci, x2 = x * cl - y1 * sl, y2 = x * sl + y1 * cl, e = F / (F - z1);
-        return [cx + x2 * e, cy + y2 * e, z1];
-      }
-      /* punto de la cinta: a = vuelta al anillo, s = de un borde al otro */
-      function punto(a, s, r, hilo) {
-        var fi = a * 1.5 + t * .35 + hilo, ancho = R * .12 * (1 + .35 * Math.sin(a * 3 - t * .6));
-        var rad = R * r + Math.cos(fi) * ancho * s;
-        return proy(rad * Math.cos(a), Math.sin(fi) * ancho * s + R * .025 * Math.sin(a * 4 + t + hilo), rad * Math.sin(a));
-      }
-      var caras = [], tope = Math.PI * 2 * nace;
-      for (var i = 0; i < N; i++) {
-        var a0 = i / N * tope, a1 = (i + 1.6) / N * tope, q = [punto(a0 + giro, -1, 1, 0), punto(a1 + giro, -1, 1, 0), punto(a1 + giro, 1, 1, 0), punto(a0 + giro, 1, 1, 0)];
-        var u = [q[1][0] - q[0][0], q[1][1] - q[0][1], q[1][2] - q[0][2]], v = [q[3][0] - q[0][0], q[3][1] - q[0][1], q[3][2] - q[0][2]];
-        var n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(n[0], n[1], n[2]) || 1;
-        var dif = Math.abs((n[0] * L[0] + n[1] * L[1] + n[2] * L[2]) / l);
-        caras.push({ q: q, z: (q[0][2] + q[2][2]) / 2, c: tono(i / N + t * .03), luz: dif, brillo: Math.pow(dif, 14) });
-      }
-      caras.sort(function (p, q) { return p.z - q.z; });
-      caras.forEach(function (k) {
-        var x = k.z < 0 ? xa : xd, lejos = .55 + .45 * (k.z / R + 1) / 2;
-        x.fillStyle = rgb(k.c, Math.min(.85, k.brillo * .9 + (k.luz - .55) * .5 + (1 - lejos) * .7), 1);
-        x.beginPath(); x.moveTo(k.q[0][0], k.q[0][1]);
-        for (var j = 1; j < 4; j++) x.lineTo(k.q[j][0], k.q[j][1]);
-        x.closePath(); x.fill();
+  /* zona: la portada; lienzo: cubre la zona; puntos(W, H) devuelve [x, y, radio, color] */
+  function particulas(zona, lienzo, puntos) {
+    var x = lienzo.getContext('2d'), granos = [], ancho = 0, alto = 0, raton = null, inicio = null;
+    var R = movil ? 85 : 130, SALTO = movil ? 30 : 46;
+    function siembra(W, H) {
+      granos = puntos(W, H).map(function (p, n) {
+        var lado = p[0] < W / 2 ? -1 : 1;
+        return { x: p[0], y: p[1], r: p[2], b: bola(p[3]), px: p[0], py: p[1], vx: 0, vy: 0,
+          ox: lado < 0 ? -20 - azar(n) * W * .5 : W + 20 + azar(n) * W * .5, oy: p[1] + (azar(n + 1) - .5) * H * .55,
+          curva: (azar(n + 2) - .5) * 150, ini: .1 + azar(n + 3) * .7, dur: 1.3 + azar(n + 4) * .8, a: azar(n + 5) * 6.28, f: .45 + azar(n + 6) * .9 };
       });
-      /* hebras sueltas alrededor */
-      [[1.16, 1.3, .55], [.86, 2.7, .4], [1.24, 4.2, .3]].forEach(function (h, k) {
-        var antes = punto(giro, .2, h[0], h[1]);
-        for (var i = 1; i <= 90; i++) {
-          var p = punto(giro * (1 + k * .3) + i / 90 * tope, .2, h[0], h[1]), x = p[2] < 0 ? xa : xd;
-          x.strokeStyle = rgb(tono(i / 90 + k / 3), .1, h[2]); x.lineWidth = 1.4;
-          x.beginPath(); x.moveTo(antes[0], antes[1]); x.lineTo(p[0], p[1]); x.stroke(); antes = p;
+    }
+    var sigue = bucle(zona, function (t) {
+      var m = medida(lienzo, movil ? 1.5 : 2), W = m[0], H = m[1];
+      if (!W) return;
+      if (inicio === null) inicio = t;
+      var hecho = calma ? 99 : t - inicio;
+      if (W !== ancho || Math.abs(H - alto) > 4) { ancho = W; alto = H; siembra(W, H); }
+      x.setTransform(m[2], 0, 0, m[2], 0, 0); x.clearRect(0, 0, W, H);
+      var vivo = false;
+      for (var i = 0; i < granos.length; i++) {
+        var g = granos[i], k = (hecho - g.ini) / g.dur, r = g.r;
+        if (k <= 0) { vivo = true; continue; }
+        if (k < 1) {
+          var e = suave(k);
+          g.px = g.ox + (g.x - g.ox) * e; g.py = g.oy + (g.y - g.oy) * e + Math.sin(e * Math.PI) * g.curva;
+          r *= 1 + (1 - e) * .5; vivo = true;
+          x.globalAlpha = Math.min(1, k * 3);
+        } else {
+          var tx = g.x, ty = g.y;
+          if (raton) {
+            var dx = g.x - raton[0], dy = g.y - raton[1], l = Math.sqrt(dx * dx + dy * dy);
+            if (l < R) {
+              var fz = (1 - l / R) * SALTO * g.f;
+              tx += dx / (l || 1) * fz + Math.cos(g.a) * fz * .35; ty += dy / (l || 1) * fz + Math.sin(g.a) * fz * .35;
+            }
+          }
+          g.vx = (g.vx + (tx - g.px) * .09) * .76; g.vy = (g.vy + (ty - g.py) * .09) * .76;
+          g.px += g.vx; g.py += g.vy;
+          if (Math.abs(g.vx) + Math.abs(g.vy) > .04) vivo = true;
+          x.globalAlpha = 1;
         }
+        x.drawImage(g.b, g.px - r, g.py - r, r * 2, r * 2);
+      }
+      x.globalAlpha = 1;
+      /* quietas no se redibujan: no gastan batería */
+      if (!vivo && !raton) return false;
+    });
+    function toca(e) { var r = lienzo.getBoundingClientRect(); raton = [e.clientX - r.left, e.clientY - r.top]; sigue(); }
+    function suelta() { raton = null; sigue(); }
+    zona.addEventListener('pointermove', toca, { passive: true }); zona.addEventListener('pointerdown', toca, { passive: true });
+    zona.addEventListener('pointerleave', suelta); zona.addEventListener('pointercancel', suelta);
+    zona.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') suelta(); });
+    addEventListener('resize', sigue);
+  }
+
+  /* ---------- inicio ---------- */
+  var portada = document.querySelector('.portada');
+  if (portada) (function () {
+    /* el logo «ONE» */
+    var hueco = portada.querySelector('.logo-hueco'), lp = portada.querySelector('.polvo-logo'), img = new Image();
+    if (hueco && lp) {
+      img.onload = function () {
+        particulas(portada, lp, function () {
+          var z = lp.getBoundingClientRect(), h = hueco.getBoundingClientRect(), lw = h.width / 1.08, lh = lw * 120 / 400;
+          var ox = h.left - z.left + (h.width - lw) / 2, oy = h.top - z.top + (h.height - lh) / 2;
+          var o = document.createElement('canvas'); o.width = Math.round(lw); o.height = Math.round(lh);
+          var y = o.getContext('2d', { willReadFrequently: true }); y.drawImage(img, 0, 0, img.width * 400 / 689, img.height, 0, 0, o.width, o.height);
+          var d = y.getImageData(0, 0, o.width, o.height).data, paso = Math.max(2.1, lw / 200), lista = [], n = 0;
+          for (var py = 0; py < o.height; py += paso) for (var px = 0; px < o.width; px += paso) {
+            var i = ((py | 0) * o.width + (px | 0)) * 4;
+            if (d[i + 3] > 110) lista.push([ox + px, oy + py, paso * (.7 + .25 * azar(++n)), [d[i], d[i + 1], d[i + 2]]]);
+          }
+          return lista;
+        });
+      };
+      img.src = '/logo-one2.png';
+    }
+
+    /* el campo: un mar de puntos en perspectiva y, entre todos, el que eligen */
+    var c = portada.querySelector('.campo'), x = c && c.getContext('2d');
+    if (!x) return;
+    var COL = movil ? 34 : 76, FIL = movil ? 16 : 26, meta = .66, sitio = .66;
+    portada.addEventListener('pointermove', function (e) { meta = Math.max(.12, Math.min(.88, e.clientX / innerWidth)); }, { passive: true });
+    var tintas = []; for (var i = 0; i < 24; i++) tintas.push(rgb(tono(i / 24 * .7), 0, 1));
+    bucle(portada, function (t) {
+      var m = medida(c, movil ? 1.25 : 1.5), W = m[0], H = m[1];
+      x.setTransform(m[2], 0, 0, m[2], 0, 0); x.clearRect(0, 0, W, H);
+      var hor = H * .72, fondo = H * .34, nace = calma ? 1 : suave(t / 2);
+      sitio += (meta - sitio) * .03;
+      function punto(u, d) {
+        var f = 1 / (1 + d * 2.4), ola = Math.sin(u * 9 + t * 1.1) * Math.cos(d * 7 - t * .8) + .5 * Math.sin(u * 17 - t * .7 + d * 3);
+        var cerca = Math.exp(-(Math.pow((u - sitio) * 7, 2) + Math.pow((d - .3) * 6, 2)));
+        return [W / 2 + (u - .5) * W * 2.1 * f, hor + (f - .294) * fondo - (ola * 17 + cerca * 46) * f * nace, f];
+      }
+      for (var fi = FIL - 1; fi >= 0; fi--) {
+        var d = fi / (FIL - 1), fila = [];
+        for (var co = 0; co <= COL; co++) fila.push(punto(co / COL, d));
+        x.globalAlpha = (.12 + .22 * (1 - d)) * nace; x.strokeStyle = tintas[(fi * 3 + 4) % 24]; x.lineWidth = 1;
+        x.beginPath(); fila.forEach(function (p, i) { if (i) x.lineTo(p[0], p[1]); else x.moveTo(p[0], p[1]); }); x.stroke();
+        x.globalAlpha = (.3 + .65 * (1 - d)) * nace;
+        for (var j = 0; j <= COL; j++) {
+          var p = fila[j]; if (p[0] < -4 || p[0] > W + 4) continue;
+          var tam = 1 + 3.6 * p[2] * p[2];
+          x.fillStyle = tintas[(j * 24 / COL) | 0]; x.fillRect(p[0] - tam / 2, p[1] - tam / 2, tam, tam);
+        }
+      }
+      /* el elegido: ondas, haz de luz y la estrella de la marca */
+      var e = punto(sitio, .3), sube = H * .075 * nace;
+      for (var o = 0; o < 3; o++) {
+        var k = ((t * .45 + o / 3) % 1);
+        x.globalAlpha = (1 - k) * .7 * nace; x.strokeStyle = '#F97316'; x.lineWidth = 1.6;
+        x.beginPath(); x.ellipse(e[0], e[1], 10 + k * 120, (10 + k * 120) * .24, 0, 0, 6.29); x.stroke();
+      }
+      var haz = x.createLinearGradient(0, e[1], 0, e[1] - sube);
+      haz.addColorStop(0, 'rgba(249,115,22,.75)'); haz.addColorStop(1, 'rgba(249,115,22,0)');
+      x.globalAlpha = nace; x.fillStyle = haz; x.fillRect(e[0] - 2, e[1] - sube, 4, sube);
+      var sy = e[1] - sube * .55 - Math.sin(t * 1.8) * 4, rs = (movil ? 12 : 17) * nace;
+      x.fillStyle = '#F97316'; x.beginPath(); x.moveTo(e[0], sy - rs);
+      [[rs, 0], [0, rs], [-rs, 0], [0, -rs]].forEach(function (q) { x.quadraticCurveTo(e[0], sy, e[0] + q[0], sy + q[1]); });
+      x.fill(); x.globalAlpha = 1;
+      if (calma) return false;
+    });
+  })();
+
+  /* ---------- Nosotros: la órbita de la frase ---------- */
+  var lema = document.querySelector('html.noche .lema');
+  if (lema) (function () {
+    var vieja = lema.querySelector('.lema-orbita'); if (vieja) vieja.remove();
+    var c = document.createElement('canvas'); c.className = 'lema-cielo'; c.setAttribute('aria-hidden', 'true'); lema.prepend(c);
+    var x = c.getContext('2d'); if (!x) return;
+    var azar = function (n) { var v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); };
+    var N = movil ? 320 : 700, nace = null;
+    var sigue = bucle(lema, function (t) {
+      var m = medida(c, movil ? 1.5 : 2), W = m[0], H = m[1], r = lema.getBoundingClientRect();
+      if (nace === null && (calma || r.top < innerHeight * .75)) nace = t;
+      var p = calma ? 1 : (nace === null ? 0 : suave((t - nace) / 2.4));
+      x.setTransform(m[2], 0, 0, m[2], 0, 0); x.clearRect(0, 0, W, H);
+      var cx = W / 2, cy = H / 2, RX = W * .46, RY = H / 2 - 38, giro = -.055, co = Math.cos(giro), se = Math.sin(giro);
+      function en(a, k, sube) {
+        var ex = Math.cos(a) * RX * k, ey = Math.sin(a) * RY * k + (sube || 0);
+        return [cx + ex * co - ey * se, cy + ex * se + ey * co, Math.sin(a)];
+      }
+      /* resplandor */
+      var luz = x.createRadialGradient(cx, cy, 0, cx, cy, RX);
+      luz.addColorStop(0, 'rgba(99,102,241,' + .2 * p + ')'); luz.addColorStop(1, 'rgba(99,102,241,0)');
+      x.save(); x.translate(cx, cy); x.scale(1, RY / RX); x.translate(-cx, -cy); x.fillStyle = luz; x.fillRect(cx - RX, cy - RX, RX * 2, RX * 2); x.restore();
+      x.globalCompositeOperation = 'lighter'; x.lineCap = 'round';
+      /* la cinta: hebras trenzadas que siguen la elipse */
+      var tope = Math.PI * 2 * p, TR = 150;
+      for (var h = 0; h < 9; h++) {
+        var antes = null;
+        for (var i = 0; i <= TR; i++) {
+          var a = -Math.PI * .5 + i / TR * tope, trenza = Math.sin(a * 3 + t * .7 + h * .42);
+          var q = en(a, 1 + trenza * .03 + (h - 4) * .004, Math.cos(a * 5 - t * .9 + h * .5) * 7);
+          if (antes) {
+            var cerca = (q[2] + 1) / 2;
+            x.strokeStyle = rgb(tono(i / TR + t * .04 + h * .012), .15 + .35 * cerca, .22 + .5 * cerca);
+            x.lineWidth = (h === 4 ? 3.2 : 1) * (.55 + cerca);
+            x.beginPath(); x.moveTo(antes[0], antes[1]); x.lineTo(q[0], q[1]); x.stroke();
+          }
+          antes = q;
+        }
+      }
+      /* dos órbitas finas cruzadas */
+      [[.9, 16, .045], [1.035, -14, -.03]].forEach(function (o, j) {
+        x.strokeStyle = rgb(tono(.33 * j + .1), .2, .32 * p); x.lineWidth = 1;
+        x.beginPath(); x.ellipse(cx, cy, RX * o[0], Math.max(10, RY + o[1]), giro + o[2], -Math.PI / 2, -Math.PI / 2 + tope); x.stroke();
       });
-      /* la estrella naranja */
-      var pa = punto(t * .5 - 1.2, 0, 1.3, 0), xs = pa[2] < 0 ? xa : xd, rs = (movil ? 10 : 15) * (calma ? 1 : suave((t - 1.4) / .8)) * (1 + .12 * Math.sin(t * 2.4));
-      if (rs > 0) {
-        var g = xs.createRadialGradient(pa[0], pa[1], 0, pa[0], pa[1], rs * 3.4);
-        g.addColorStop(0, 'rgba(249,115,22,.55)'); g.addColorStop(1, 'rgba(249,115,22,0)');
-        xs.fillStyle = g; xs.fillRect(pa[0] - rs * 4, pa[1] - rs * 4, rs * 8, rs * 8);
-        xs.fillStyle = '#F97316'; xs.beginPath(); xs.moveTo(pa[0], pa[1] - rs);
-        [[rs, 0], [0, rs], [-rs, 0], [0, -rs]].forEach(function (p) { xs.quadraticCurveTo(pa[0], pa[1], pa[0] + p[0], pa[1] + p[1]); });
-        xs.fill();
+      /* polvo de estrellas a lo largo de la órbita */
+      for (var d = 0; d < N; d++) {
+        var ad = azar(d) * Math.PI * 2 + t * (.03 + .05 * azar(d + 3)), k = 1 + (azar(d + 7) - .5) * (azar(d + 9) > .8 ? .2 : .09);
+        var qd = en(ad, k, (azar(d + 11) - .5) * 26), tam = .6 + 1.7 * Math.pow(azar(d + 13), 3);
+        x.fillStyle = rgb(tono(ad / 6.28), .55, p * (.3 + .6 * (qd[2] + 1) / 2) * (.6 + .4 * Math.sin(t * 2 + d)));
+        x.fillRect(qd[0], qd[1], tam, tam);
+      }
+      /* tres cometas con estela */
+      for (var z = 0; z < 3; z++) {
+        var ac = t * (.34 - z * .05) * (z === 1 ? -1 : 1) + z * 2.1, col = tono(z / 3 + .05), kk = [1, .9, 1.035][z], sentido = z === 1 ? -1 : 1;
+        for (var s = 26; s >= 0; s--) {
+          var f = 1 - s / 27, pc = en(ac - s * .026 * sentido, kk, 0);
+          x.fillStyle = rgb(col, f * .5, f * f * p); x.beginPath(); x.arc(pc[0], pc[1], (.5 + 3.6 * f) * (.7 + .3 * (pc[2] + 1)), 0, 6.29); x.fill();
+        }
+        var cab0 = en(ac, kk, 0), halo = x.createRadialGradient(cab0[0], cab0[1], 0, cab0[0], cab0[1], 22);
+        halo.addColorStop(0, rgb(col, .5, .8 * p)); halo.addColorStop(1, rgb(col, 0, 0)); x.fillStyle = halo; x.fillRect(cab0[0] - 22, cab0[1] - 22, 44, 44);
+      }
+      x.globalCompositeOperation = 'source-over';
+      /* la estrella de la marca */
+      var e = en(t * .22 - 1.2, 1, 0), rs = (movil ? 14 : 22) * p * (.9 + .1 * Math.sin(t * 2.4));
+      if (rs > .5) {
+        x.fillStyle = '#F97316'; x.shadowColor = '#F97316'; x.shadowBlur = 24; x.beginPath(); x.moveTo(e[0], e[1] - rs);
+        [[rs, 0], [0, rs], [-rs, 0], [0, -rs]].forEach(function (v) { x.quadraticCurveTo(e[0], e[1], e[0] + v[0], e[1] + v[1]); });
+        x.fill(); x.shadowBlur = 0;
       }
       if (calma) return false;
-    };
-    bucle(portada, anillo);
-    requestAnimationFrame(function () { portada.classList.add('viva'); });
-  }
-
-  /* ---------- Método y Nosotros: los cordones llegan y escriben el nombre ---------- */
-  var cab = document.querySelector('html.noche .cab-liq'), titulo = cab && cab.querySelector('.tit-b');
-  if (!cab || !titulo) return;
-  if (calma) { cab.classList.add('escrito'); return; }
-  var lz = document.createElement('canvas'); lz.className = 'pluma'; lz.setAttribute('aria-hidden', 'true'); cab.appendChild(lz);
-  var x = lz.getContext('2d'); if (!x) { cab.classList.add('escrito'); return; }
-
-  /* se copian las palabras donde las ha puesto el navegador y de ahí salen los puntos */
-  function muestra(lienzo, W, H, paso) {
-    var base = lienzo.getBoundingClientRect(), copia = document.createElement('canvas'); copia.width = W; copia.height = H;
-    var cx = copia.getContext('2d', { willReadFrequently: true }), st = getComputedStyle(titulo);
-    cx.font = st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily; cx.textBaseline = 'middle'; cx.fillStyle = '#000';
-    var nodo = titulo.firstChild, re = /\S+/g, palabra, rango = document.createRange();
-    while ((palabra = re.exec(nodo.textContent))) {
-      rango.setStart(nodo, palabra.index); rango.setEnd(nodo, palabra.index + palabra[0].length);
-      var r = rango.getBoundingClientRect();
-      cx.save(); cx.translate(r.left - base.left, r.top - base.top + r.height / 2); cx.scale(r.width / cx.measureText(palabra[0]).width, 1); cx.fillText(palabra[0], 0, 0); cx.restore();
-    }
-    var d = cx.getImageData(0, 0, W, H).data, puntos = [];
-    for (var py = 0; py < H; py += paso) for (var px = (py / paso % 2) * (paso / 2); px < W; px += paso) if (d[((py | 0) * W + (px | 0)) * 4 + 3] > 128) puntos.push([px, py]);
-    return puntos;
-  }
-
-  /* al pasar el ratón o el dedo, las letras cercanas se vuelven polvo fino y regresan */
-  function polvo() {
-    var c = document.createElement('canvas'); c.className = 'pluma polvo'; c.setAttribute('aria-hidden', 'true'); cab.appendChild(c);
-    var x = c.getContext('2d'), puntos = [], ancho = 0, alto = 0, raton = [0, 0], fuerza = 0, meta = 0, raf = 0, R = movil ? 62 : 110;
-    function hueco() {
-      if (fuerza < .02) { titulo.style.webkitMaskImage = titulo.style.maskImage = ''; return; }
-      var a = c.getBoundingClientRect(), b = titulo.getBoundingClientRect();
-      var g = 'radial-gradient(circle ' + R + 'px at ' + (raton[0] - (b.left - a.left)) + 'px ' + (raton[1] - (b.top - a.top)) + 'px, rgba(0,0,0,' + (1 - fuerza) + ') 45%, #000 100%)';
-      titulo.style.webkitMaskImage = titulo.style.maskImage = g;
-    }
-    function cuadro(ms) {
-      var m = medida(c, 2), t = ms / 1000;
-      if (m[0] !== ancho || m[1] !== alto) { ancho = m[0]; alto = m[1]; puntos = muestra(c, ancho, alto, 3); }
-      fuerza += (meta - fuerza) * .14;
-      x.setTransform(m[2], 0, 0, m[2], 0, 0); x.clearRect(0, 0, ancho, alto); hueco();
-      if (fuerza > .02) puntos.forEach(function (p, i) {
-        var dx = p[0] - raton[0], dy = p[1] - raton[1], l = Math.hypot(dx, dy);
-        if (l > R) return;
-        var k = (1 - l / R) * fuerza, sale = k * 9 / (l || 1);
-        var px = p[0] + dx * sale + Math.sin(t * 3 + i) * 1.8 * k, py = p[1] + dy * sale + Math.cos(t * 2.6 + i * 1.7) * 1.8 * k;
-        x.fillStyle = rgb(tono(p[0] / ancho * .66 + .02), .6, Math.min(1, fuerza * (1 - l / R) * 3));
-        x.fillRect(px - 1, py - 1, 2.1, 2.1);
-      });
-      raf = meta || fuerza > .02 ? requestAnimationFrame(cuadro) : 0;
-      if (!raf) { fuerza = 0; hueco(); x.clearRect(0, 0, ancho, alto); }
-    }
-    function toca(e) {
-      var a = c.getBoundingClientRect(), b = titulo.getBoundingClientRect();
-      raton = [e.clientX - a.left, e.clientY - a.top];
-      meta = e.clientX > b.left - 30 && e.clientX < b.right + 30 && e.clientY > b.top - 30 && e.clientY < b.bottom + 30 ? 1 : 0;
-      if (!raf && meta) raf = requestAnimationFrame(cuadro);
-    }
-    function suelta() { meta = 0; }
-    cab.addEventListener('pointermove', toca, { passive: true }); cab.addEventListener('pointerdown', toca, { passive: true });
-    cab.addEventListener('pointerleave', suelta); cab.addEventListener('pointercancel', suelta);
-    cab.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') suelta(); });
-  }
-
-  listo.then(function () {
-    var m = medida(lz, movil ? 1.5 : 2), W = m[0], H = m[1];
-    var puntos = muestra(lz, W, H, movil ? 4 : 5);
-    var max = movil ? 750 : 1500;
-    while (puntos.length > max) puntos.splice(Math.random() * puntos.length | 0, 1);
-    if (!puntos.length) { cab.classList.add('escrito'); return; }
-    /* cada punto viaja por uno de los tres cordones que entran en la pantalla */
-    var bocas = [[-W * .15, H * .2], [W * 1.15, H * .42], [-W * .1, H * .92]];
-    var hilos = puntos.map(function (p) {
-      var k = Math.min(2, Math.max(0, Math.floor(p[0] / W * 3))), o = bocas[k], az = Math.random();
-      return { o: [o[0] + (Math.random() - .5) * 60, o[1] + (Math.random() - .5) * 90], p: p,
-        c: [W * (k === 1 ? .2 : .75) + (Math.random() - .5) * W * .12, H * (k === 2 ? .35 : .78) + (Math.random() - .5) * 70],
-        ini: .15 + p[0] / W * .9 + az * .35, dur: 1.25 + az * .5, col: rgb(tono(p[0] / W * .66 + .02), .25, 1), g: 1 + az * 1.3 };
     });
-    function en(h, k) { var u = 1 - k; return [u * u * h.o[0] + 2 * u * k * h.c[0] + k * k * h.p[0], u * u * h.o[1] + 2 * u * k * h.c[1] + k * k * h.p[1]]; }
-    bucle(cab, function (t) {
-      x.setTransform(m[2], 0, 0, m[2], 0, 0); x.clearRect(0, 0, W, H);
-      x.globalCompositeOperation = 'lighter'; x.lineCap = 'round';
-      hilos.forEach(function (h) {
-        var k = suave((t - h.ini) / h.dur); if (t < h.ini) return;
-        var cola = Math.max(0, k - .16 * (1 - k)), a = en(h, cola), b = en(h, (cola + k) / 2), c = en(h, k);
-        x.strokeStyle = h.col; x.lineWidth = h.g; x.globalAlpha = .9;
-        x.beginPath(); x.moveTo(a[0], a[1]); x.quadraticCurveTo(b[0], b[1], c[0] + .6, c[1]); x.stroke();
-      });
-      x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
-      if (t > 2.5) cab.classList.add('escrito');
-      if (t > 3.6) { lz.remove(); if (cab.querySelector('.cab-sello')) polvo(); return false; }
+    addEventListener('resize', sigue);
+  })();
+
+  /* ---------- Método y Nosotros: el nombre se forma con partículas ---------- */
+  var cab = document.querySelector('html.noche .cab-liq'), titulo = cab && cab.querySelector('.tit-b');
+  if (!cab || !titulo || calma) return;
+  var lz = document.createElement('canvas'); lz.className = 'pluma'; lz.setAttribute('aria-hidden', 'true');
+  if (!lz.getContext('2d')) return;
+  cab.classList.add('granos'); cab.appendChild(lz);
+  listo.then(function () {
+    particulas(cab, lz, function (W, H) {
+      var base = lz.getBoundingClientRect(), copia = document.createElement('canvas'); copia.width = W; copia.height = H;
+      var cx = copia.getContext('2d', { willReadFrequently: true }), st = getComputedStyle(titulo), letra = parseFloat(st.fontSize);
+      cx.font = st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily; cx.textBaseline = 'middle'; cx.fillStyle = '#000';
+      var nodo = titulo.firstChild, re = /\S+/g, palabra, rango = document.createRange();
+      while ((palabra = re.exec(nodo.textContent))) {
+        rango.setStart(nodo, palabra.index); rango.setEnd(nodo, palabra.index + palabra[0].length);
+        var r = rango.getBoundingClientRect();
+        cx.save(); cx.translate(r.left - base.left, r.top - base.top + r.height / 2); cx.scale(r.width / cx.measureText(palabra[0]).width, 1); cx.fillText(palabra[0], 0, 0); cx.restore();
+      }
+      var d = cx.getImageData(0, 0, W, H).data, paso = Math.max(2.3, letra / 40), lista = [], n = 0;
+      var caja = titulo.getBoundingClientRect(), izq = caja.left - base.left;
+      for (var py = 0; py < H; py += paso) for (var px = 0; px < W; px += paso) {
+        if (d[((py | 0) * W + (px | 0)) * 4 + 3] <= 128) continue;
+        var u = (px - izq) / caja.width;
+        lista.push([px, py, paso * (.74 + .24 * azar(++n)), tono(u * .66 + .01).map(function (v) { return v + (255 - v) * .62; })]);
+      }
+      return lista;
     });
   });
 })();

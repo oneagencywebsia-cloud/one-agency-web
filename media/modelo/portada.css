@@ -1,25 +1,24 @@
 /* ---------- halo de los títulos: oscuro en lugar de blanco ---------- */
 html body main h2.tit-sec,.lp-s h2,.pg h2,html body .cen h2,html body .propio h2{text-shadow:0 2px 14px rgba(2,6,23,.38),0 1px 4px rgba(2,6,23,.26)!important}
 
-/* ---------- inicio: la frase dentro del anillo ---------- */
+/* ---------- inicio: logo, frase y el campo de puntos ---------- */
 html body .portada{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;min-height:100svh;padding:96px 20px 70px;box-sizing:border-box;text-align:center;overflow:hidden}
-.anillo-atras,.anillo-delante{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.anillo-atras{z-index:0}
-.anillo-delante{z-index:0}
-.anillo-atras,.anillo-delante{opacity:.9}
+.campo,.polvo-logo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.campo{z-index:0}
+.polvo-logo{z-index:2}
 html body .portada h1.portada-tit{position:relative;z-index:1;margin:0;max-width:100%;color:#0B1F52;font-family:Archivo,sans-serif;font-weight:800;text-align:center}
-html body .portada .portada-frase{display:block;font-size:clamp(3.1rem,10.5vw,10rem);font-stretch:118%;line-height:.98;letter-spacing:-.035em;text-wrap:balance;text-shadow:0 0 30px #fff,0 0 12px #fff}
+html body .portada .portada-frase{display:block;font-size:clamp(2.8rem,min(9.5vw,13vh),8.6rem);font-stretch:118%;line-height:.98;letter-spacing:-.035em;text-wrap:balance;text-shadow:0 0 30px #fff,0 0 12px #fff}
 html body .portada .portada-sitio{display:block;margin:26px auto 0;max-width:30ch;font-size:clamp(1rem,1.5vw,1.25rem);font-weight:600;font-stretch:100%;line-height:1.45;letter-spacing:0;color:#1E293B;text-shadow:0 0 14px #fff,0 0 6px #fff}
-.portada-boton{position:relative;z-index:3;margin-top:34px}
+.logo-hueco{width:min(640px,88vw,62vh);aspect-ratio:400/150;margin:0 auto 6px}
 .portada-baja{position:absolute;z-index:3;left:50%;bottom:22px;width:26px;height:42px;margin-left:-13px;border:2px solid #0B1F52;border-radius:20px;box-sizing:border-box}
 .portada-baja:after{content:"";position:absolute;left:9px;top:7px;width:4px;height:8px;border-radius:4px;background:#F97316;animation:baja 1.8s ease-in-out infinite}
 @keyframes baja{0%{transform:translateY(0);opacity:1}80%{transform:translateY(16px);opacity:0}100%{opacity:0}}
-.portada .portada-frase,.portada .portada-sitio,.portada-boton{animation:sube 1.2s cubic-bezier(.16,1,.3,1) both}
-.portada .portada-frase{animation-delay:.5s}.portada .portada-sitio{animation-delay:.9s}.portada-boton{animation-delay:1.15s}
-@keyframes sube{from{opacity:0;transform:translateY(38px);filter:blur(12px)}to{opacity:1;transform:none;filter:blur(0)}}
+.portada .portada-frase,.portada .portada-sitio{animation:sube 1.2s cubic-bezier(.16,1,.3,1) both}
+.portada .portada-frase{animation-delay:1.3s}.portada .portada-sitio{animation-delay:1.7s}
+@keyframes sube{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 html body .hero.hero-2{min-height:auto;padding-top:clamp(40px,6vw,90px)}
 html body .hero-2 h2.hero-title{margin-top:0}
-@media(max-width:900px){html body .portada .portada-frase{font-size:clamp(3.1rem,17vw,6rem)}}
+@media(max-width:900px){html body .portada .portada-frase{font-size:clamp(3rem,15vw,5.4rem)}}
 
 /* ---------- Método Órbita y Nosotros: azul noche ---------- */
 html.noche{background:#050C26}
@@ -29,21 +28,22 @@ html.noche .cinta{background:#050C26}
 html.noche body .cab.cab-liq{position:relative;height:auto;min-height:100vh;min-height:100svh;align-items:center;justify-content:center;text-align:center;padding:96px 18px 80px;color:#fff;overflow:hidden}
 html.noche body .cab.cab-liq h1.tit{position:relative;z-index:2;max-width:none;text-align:center;color:#fff;-webkit-text-fill-color:#fff}
 html.noche body .cab.cab-liq h1.tit .tit-a{display:table;margin:0 auto 22px;background:none;color:#C7D2FE;-webkit-text-fill-color:#C7D2FE;font-size:clamp(1.1rem,1.8vw,1.5rem)}
-html.noche body .cab.cab-liq h1.tit .tit-b{display:block;margin:0 auto;font-size:clamp(2.65rem,min(11vw,17vh),10.5rem);font-stretch:118%;line-height:1;padding-bottom:.16em;letter-spacing:-.03em;text-wrap:balance;background:linear-gradient(100deg,#fff 20%,#9CC2FF 40%,#C4B5FD 55%,#FDBA74 68%,#fff 85%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;opacity:0;transition:opacity 1s ease}
-html.noche body .cab.cab-liq h1.tit{filter:drop-shadow(0 0 26px rgba(99,102,241,.75)) drop-shadow(0 3px 8px rgba(0,0,0,.8))}
-html.noche body .cab.cab-liq.escrito h1.tit .tit-b{opacity:1;animation:barrido 7s ease-in-out infinite alternate}
-@keyframes barrido{from{background-position:0 0}to{background-position:100% 0}}
+html.noche body .cab.cab-liq h1.tit .tit-b{display:block;margin:0 auto;font-size:clamp(2.65rem,min(11vw,17vh),10.5rem);font-stretch:118%;line-height:1;padding-bottom:.16em;letter-spacing:-.03em;text-wrap:balance;color:#fff;-webkit-text-fill-color:#fff;background:none}
+html.noche body .cab.cab-liq.granos h1.tit .tit-b{opacity:0}
 html.noche body .cab-liq .cab-lema,.cab-liq .cab-sello{position:relative;z-index:2;margin:30px auto 0;max-width:30ch;text-align:center;color:#E6ECFF;text-shadow:0 2px 10px #050C26,0 0 4px #050C26}
 .cab-liq .cab-sello{display:flex;align-items:center;justify-content:center;gap:10px;max-width:none;margin-top:26px;font-size:1.05rem;font-weight:700}
 .cab-sello svg{width:22px;height:22px;flex:none;fill:#F97316;filter:drop-shadow(0 0 10px #F97316);animation:late 2.6s ease-in-out infinite}
 @keyframes late{50%{transform:scale(1.35) rotate(45deg)}}
-.pluma{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;transition:opacity .9s ease}
-.cab-liq.escrito .pluma:not(.polvo){opacity:0}
-.pluma.polvo{z-index:3}
+.pluma{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 html.noche body .cab-liq .cab-aro{position:absolute;left:50%;top:50%;width:min(94vw,1100px);height:auto;transform:translate(-50%,-50%) rotate(-9deg);z-index:0;fill:none;pointer-events:none;overflow:visible}
 .cab-aro ellipse{stroke:url(#aro-g);stroke-width:2.5;stroke-dasharray:100;stroke-dashoffset:100;animation:traza 2.4s .4s cubic-bezier(.65,0,.35,1) forwards}
 .cab-aro ellipse+ellipse{stroke-width:1;opacity:.5;animation-delay:.9s}
 @keyframes traza{to{stroke-dashoffset:0}}
+
+/* sin aros en las portadas (se salían de la pantalla) y órbita de la frase */
+html.noche .cab-aro{display:none}
+.lema-cielo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+html.noche body .lema{padding-top:clamp(150px,13vw,210px);padding-bottom:clamp(150px,13vw,210px)}
 
 /* textos sobre el fondo oscuro; las tarjetas claras conservan su tinta */
 html.noche body .cen h2,html.noche body main h2,html.noche body .parada h3,html.noche body .propio h2,html.noche body .quien-fila h2{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 2px 16px rgba(0,0,0,.75),0 1px 4px rgba(0,0,0,.6)!important}
@@ -54,4 +54,4 @@ html.noche body .lema p,html.noche body .lema p span.pal,html.noche body .lema p
 html.noche body .lema p span.pal.dos{color:#A5B4FC!important;-webkit-text-fill-color:#A5B4FC!important}
 html.noche body main>section,html.noche body main>article>section{background-color:transparent}
 @media(max-width:700px){html.noche body .cab.cab-liq{height:auto;padding-top:90px}html.noche body .cab-liq .cab-aro{width:150vw}}
-@media(prefers-reduced-motion:reduce){.cab-aro ellipse{stroke-dashoffset:0;animation:none}.cab-sello svg,.portada-baja:after{animation:none}.portada .portada-frase,.portada .portada-sitio,.portada-boton{animation:none}}
+@media(prefers-reduced-motion:reduce){.cab-aro ellipse{stroke-dashoffset:0;animation:none}.cab-sello svg,.portada-baja:after{animation:none}.portada .portada-frase,.portada .portada-sitio{animation:none}}

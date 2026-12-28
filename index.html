@@ -4436,10 +4436,26 @@ html body .nav-sub>div,html body .nav-sub>ul{background:#0B1F52;border:1px solid
 html body .nav-sub>div a,html body .nav-sub>ul a,html body .navbar .nav-sub>ul .nav-link{color:#fff!important;-webkit-text-fill-color:#fff!important}
 html body .nav-sub>div a:hover,html body .nav-sub>div a:focus-visible,html body .nav-sub>ul a:hover,html body .nav-sub>ul a:focus-visible{background:rgba(255,255,255,.12);border-radius:8px}
 </style>
-<link rel="stylesheet" href="/media/modelo/modelo.css?v=28">
-<script src="/media/modelo/modelo.js?v=28" defer></script>
-<link rel="stylesheet" href="/media/modelo/portada.css?v=28">
-<script src="/media/modelo/portada.js?v=28" defer></script>
+<style id="inicio-corto">
+.ir-mas{text-align:center;margin:34px 0 0}
+.blog-home{padding:72px 20px;text-align:center}
+.blog-home h2{margin:0 auto;max-width:18ch;font-size:clamp(1.9rem,4vw,3rem);line-height:1.12;letter-spacing:-.02em;color:#0B1F52;text-wrap:balance}
+/* método: oscuro, centrado y con dos órbitas; solo lo justo para querer entrar */
+html body section.mo#metodo-orbita{position:relative;overflow:hidden;background:radial-gradient(60% 90% at 50% 50%,#1B2A6B 0,#050C26 70%)!important;color:#fff;padding:clamp(110px,14vw,190px) 20px!important;text-align:center}
+html body .mo#metodo-orbita .mo-in{display:block;position:relative;z-index:1;max-width:900px;margin:0 auto}
+html body .mo#metodo-orbita .mo-t,html body .mo#metodo-orbita .mo-t span{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none;font-size:clamp(3rem,9vw,7.5rem);font-stretch:118%;line-height:1;text-shadow:0 0 30px rgba(99,102,241,.8)}
+html body .mo#metodo-orbita .mo-l{color:#DCE4FF!important;margin:24px auto 34px;font-size:clamp(1.15rem,2vw,1.5rem)}
+html body .mo#metodo-orbita a.mo-a{display:inline-block;background:#fff!important;color:#0B1F52!important;-webkit-text-fill-color:#0B1F52!important;text-decoration:none;margin:0;font-size:1.1rem;box-shadow:0 0 34px rgba(139,92,246,.75)}
+.mo#metodo-orbita:before,.mo#metodo-orbita:after{content:""!important;position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;width:min(1100px,92vw)!important;height:auto!important;aspect-ratio:1;margin:calc(min(1100px,92vw) / -2) 0 0 calc(min(1100px,92vw) / -2);border-radius:50%;border:4px solid transparent;background:linear-gradient(90deg,#3B82F6,#8B5CF6,#F97316) border-box!important;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;transform:scaleY(.36) rotate(0);animation:aro-gira 18s linear infinite;pointer-events:none}
+.mo#metodo-orbita:after{opacity:.5;animation-duration:27s;animation-direction:reverse}
+@keyframes aro-gira{from{transform:rotate(-8deg) scaleY(.36) rotate(0)}to{transform:rotate(-8deg) scaleY(.36) rotate(360deg)}}
+@media(max-width:700px){.mo#metodo-orbita:before,.mo#metodo-orbita:after{width:140vw!important;margin:-70vw 0 0 -70vw}}
+@media(prefers-reduced-motion:reduce){.mo#metodo-orbita:before,.mo#metodo-orbita:after{animation:none}}
+</style>
+<link rel="stylesheet" href="/media/modelo/modelo.css?v=31">
+<script src="/media/modelo/modelo.js?v=31" defer></script>
+<link rel="stylesheet" href="/media/modelo/portada.css?v=31">
+<script src="/media/modelo/portada.js?v=31" defer></script>
 </head>
 
 <body><style id="nt-css">#nt{position:fixed;inset:0;z-index:100020;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;--tapa:#151d38;background:var(--tapa);
@@ -4631,10 +4647,10 @@ addEventListener('hashchange',suelta);
   <main>
   <!-- PORTADA -->
   <section class="portada" id="hero" aria-label="Inicio">
-    <canvas class="anillo-atras" aria-hidden="true"></canvas>
+    <canvas class="campo" aria-hidden="true"></canvas>
+    <div class="logo-hueco" role="img" aria-label="ONE"></div>
     <h1 class="portada-tit"><span class="portada-frase">Que te elijan a ti.</span> <span class="portada-sitio">Diseño web y posicionamiento en todo internet · Santaella, Córdoba</span></h1>
-    <a href="#contacto" class="btn-primary btn-glow portada-boton" id="hero-cta-primary">Pedir diagnóstico gratuito</a>
-    <canvas class="anillo-delante" aria-hidden="true"></canvas>
+    <canvas class="polvo-logo" aria-hidden="true"></canvas>
     <span class="portada-baja" aria-hidden="true"></span>
   </section>
 
@@ -4648,7 +4664,7 @@ addEventListener('hashchange',suelta);
           Creamos tu <strong>web profesional</strong> y trabajamos tu <strong>posicionamiento</strong>, para que quien busca lo que haces llegue hasta ti. También <strong>automatizamos</strong> tareas y creamos chatbots y apps.
         </p>
         <div class="hero-ctas reveal reveal-delay-3">
-          <a href="#contacto" class="btn-primary btn-glow" id="hero-cta-segundo">Pedir diagnóstico gratuito</a>
+          <a href="#contacto" class="btn-primary btn-glow" id="hero-cta-primary">Pedir diagnóstico gratuito</a>
         </div>
         <p class="hero-wa reveal reveal-delay-3">¿Prefieres hablar ya? <a href="https://wa.me/34684787701?text=Hola%20%C3%81ngel%2C%20he%20visto%20one-agency.es%20y%20me%20gustar%C3%ADa%20un%20diagn%C3%B3stico%20gratuito.%20Mi%20negocio%20es%3A%20&amp;utm_source=web&amp;utm_medium=whatsapp&amp;utm_campaign=hero" target="_blank" rel="noopener" data-wa="hero">Escríbeme por WhatsApp</a> · Ángel, fundador, te responde en persona.</p>
         
@@ -4740,9 +4756,8 @@ addEventListener('hashchange',suelta);
   <div class="mo-in">
     <div>
       <h2 class="mo-t" id="mo-t">Método <span>Órbita</span></h2>
-      <p class="mo-l">Tu negocio en el centro. Nosotros, girando a su alrededor en cuatro fases.</p>
-      <ol><li><div><b>Escuchamos</b><p>Diagnóstico gratuito: miramos tu negocio y te decimos por dónde empezar.</p></div></li><li><div><b>Trazamos</b><p>Propuesta con el alcance, el plazo y el precio cerrados. Tú decides.</p></div></li><li><div><b>Lanzamos</b><p>Construimos tu web o tu automatización, la pruebas y la ponemos en marcha.</p></div></li><li><div><b>Te mantenemos en órbita</b><p>Cada mes mejoramos y te contamos qué ha cambiado.</p></div></li></ol>
-      <a class="mo-a" href="/como-trabajamos/">Ver cómo trabajamos</a>
+      <p class="mo-l">Cuatro fases. Un método propio en cada una.</p>
+      <a class="mo-a btn-primary" href="/como-trabajamos/">Nuestro método</a>
     </div>
     <div class="mo-g" aria-hidden="true"><svg viewBox="0 0 600 600" focusable="false"><defs><linearGradient id="mo-gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60A5FA"/><stop offset=".55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#F97316"/></linearGradient><linearGradient id="mo-es" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset=".52" stop-color="#7C3AED"/><stop offset="1" stop-color="#EA580C"/></linearGradient><radialGradient id="mo-luz"><stop offset=".35" stop-color="#60A5FA" stop-opacity=".55"/><stop offset="1" stop-color="#60A5FA" stop-opacity="0"/></radialGradient></defs><circle cx="300" cy="300" r="205" fill="url(#mo-luz)"/><g class="mo-dial"><circle cx="300" cy="300" r="262" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="8" stroke-dasharray="1.5 12.2"/></g><circle cx="300" cy="300" r="164" fill="none" stroke="#fff" stroke-opacity=".12"/><circle cx="300" cy="300" r="210" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="10"/><circle class="mo-arco" cx="300" cy="300" r="210" pathLength="100" transform="rotate(-90 300 300)"/><circle cx="300" cy="300" r="130" fill="url(#mo-es)"/><circle cx="300" cy="300" r="130" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2.5"/><image style="filter:brightness(0) invert(1)" href="/orbita-icono.png?v=2" x="262" y="190" width="76" height="76"/><g class="mo-x x1"><text class="mo-num" x="300" y="284">01</text><text class="mo-fn" x="300" y="326">Escuchamos</text><text class="mo-fd" x="300" y="356">Diagnóstico gratuito</text></g><g class="mo-x x2"><text class="mo-num" x="300" y="284">02</text><text class="mo-fn" x="300" y="326">Trazamos</text><text class="mo-fd" x="300" y="356">Plazo y precio cerrados</text></g><g class="mo-x x3"><text class="mo-num" x="300" y="284">03</text><text class="mo-fn" x="300" y="326">Lanzamos</text><text class="mo-fd" x="300" y="356">Todo en marcha</text></g><g class="mo-x x4"><text class="mo-num" x="300" y="284">04</text><text class="mo-fn" x="300" y="326">En órbita</text><text class="mo-fd" x="300" y="356">Mejoras cada mes</text></g><g class="mo-e e1"><circle class="mo-halo" cx="300" cy="90" r="50"/><circle class="mo-bola" cx="300" cy="90" r="38"/><svg class="mo-ic" x="282" y="72" width="36" height="36" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg><text class="mo-nom" x="300" y="34">Escuchamos</text></g><g class="mo-e e2"><circle class="mo-halo" cx="510" cy="300" r="50"/><circle class="mo-bola" cx="510" cy="300" r="38"/><svg class="mo-ic" x="492" y="282" width="36" height="36" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.500 19H16a3.500 3.500 0 0 0 0-7H8a3.500 3.500 0 0 1 0-7h7.500"/></svg><text class="mo-nom" x="510" y="372">Trazamos</text></g><g class="mo-e e3"><circle class="mo-halo" cx="300" cy="510" r="50"/><circle class="mo-bola" cx="300" cy="510" r="38"/><svg class="mo-ic" x="282" y="492" width="36" height="36" viewBox="0 0 24 24"><path d="M4.500 16.500c-1.5 1.300-2 5-2 5s3.700-.5 5-2c.7-.8.7-2.100-.1-2.900a2.200 2.200 0 0 0-2.900-.1zM12 15l-3-3a22 22 0 0 1 2-4A12.900 12.900 0 0 1 22 2c0 2.700-.8 7.500-6 11a22 22 0 0 1-4 2zM9 12H4s.5-3 2-4c1.600-1.1 5 0 5 0M12 15v5s3-.5 4-2c1.100-1.600 0-5 0-5"/></svg><text class="mo-nom" x="300" y="582">Lanzamos</text></g><g class="mo-e e4"><circle class="mo-halo" cx="90" cy="300" r="50"/><circle class="mo-bola" cx="90" cy="300" r="38"/><svg class="mo-ic" x="72" y="282" width="36" height="36" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><text class="mo-nom" x="90" y="372">En órbita</text></g><g class="mo-cometa"><circle cx="300" cy="90" r="17" fill="#F97316" opacity=".35"/><path transform="translate(286 76) scale(1.17)" fill="#fff" d="M12 0c1.3 7 5 10.700 12 12-7 1.300-10.700 5-12 12-1.300-7-5-10.700-12-12C7 10.700 10.700 7 12 0z"/></g></svg></div>
   </div>
@@ -4770,7 +4785,6 @@ addEventListener('hashchange',suelta);
           <span class="section-tag">Marca + web + SEO</span>
           <h3>FishZone: de cero a unas 8.000 apariciones al mes en Google</h3>
           <img class="case-shot" src="/media/casos/fishzone/portada-fishzone.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Web de FishZone en escritorio y móvil, con el logo de FishZone junto al de O.N.E Agency" />
-          <a href="/casos/marca-y-web-de-pesca-fishzone/" class="btn-primary">Ver caso →</a>
         </div>
       </div>
 
@@ -4784,12 +4798,11 @@ addEventListener('hashchange',suelta);
         </div>
         <div class="case-content glass-card">
           <h3>Le quitamos el papeleo a una empresa de electricidad</h3>
-          <a href="/casos/automatizacion-empresa-electricidad-ia/" class="btn-primary">Ver caso →</a>
         </div>
       </div>
       </div>
 
-      <p class="guias-all reveal"><a href="/casos/">Ver todos los casos de éxito</a></p>
+      <p class="ir-mas reveal"><a href="/casos/" class="btn-primary">Ver casos de éxito</a></p>
     </div>
   </section>
 
@@ -4835,6 +4848,11 @@ addEventListener('hashchange',suelta);
   @media(max-width:760px){.ona-home{padding:36px 0 0}.ona-caja{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:18px}.ona-cara{width:112px;height:112px}.ona-cara .oa-orbe{--o:112px}.ona-home h2{text-align:center}.ona-boton{width:100%}}
   </style>
   
+
+  <section class="blog-home" id="blog" aria-labelledby="blog-t">
+    <h2 id="blog-t">Ideas que puedes aplicar en tu negocio</h2>
+    <p class="ir-mas"><a href="/blog/" class="btn-primary">Ir al blog</a></p>
+  </section>
 
   <section class="mapa" id="conocenos" aria-labelledby="mapa-t">
     <div class="section-container">
