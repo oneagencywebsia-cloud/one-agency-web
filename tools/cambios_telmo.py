@@ -166,7 +166,7 @@ def cabecera_blog(s, url):
     menu = m[i:k].replace(' aria-current="page"', '')
     cab = cab.replace('href="/blog/"', 'href="/blog/"' + (' aria-current="page"' if url == '/blog/' else ''))
     cab = cab.replace('fuente=header#', 'fuente=blog-header#')
-    cab, n = re.subn(r'(<a class="brand"[^>]*>).*?(</a>)', lambda g: g.group(1) + '<img src="/logo-blog-blanco.png" width="116" height="30" alt="Blog de O.N.E Agency" decoding="async" style="width:clamp(104px,30vw,132px);height:auto;border-radius:0;max-width:100%;flex:none">' + g.group(2), cab, count=1, flags=re.S)
+    cab, n = re.subn(r'(<a class="brand"[^>]*>).*?(</a>)', lambda g: g.group(1) + '<img src="/media/logo-blog-blanco.png" width="116" height="30" alt="Blog de O.N.E Agency" decoding="async" style="width:clamp(104px,30vw,132px);height:auto;border-radius:0;max-width:100%;flex:none">' + g.group(2), cab, count=1, flags=re.S)
     assert n == 1
     a = s.index('<header class="hd hd-blog">'); b = s.index('</header>', a) + 9
     s = s[:a] + cab + menu + s[b:]
