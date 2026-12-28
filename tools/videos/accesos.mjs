@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const AQUI = path.dirname(fileURLToPath(import.meta.url)), RAIZ = path.join(AQUI, '../..');
 const { chromium } = createRequire(import.meta.url)(process.env.PW || 'playwright');
 const solo = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2].split(',') : null, fotos = process.argv.includes('--fotos');
-const NOMBRES = ['servicios', 'web', 'auto', 'resultados', 'proceso', 'nosotros', 'faq', 'casos', 'contacto'], OSCUROS = ['proceso', 'nosotros'];
+const NOMBRES = ['servicios', 'web', 'auto', 'resultados', 'proceso', 'nosotros', 'faq', 'casos', 'contacto', 'blog'], OSCUROS = ['proceso', 'nosotros'];
 /* las cintas son exactamente las del fondo de la web: se leen de modelo.js */
 const js = fs.readFileSync(path.join(RAIZ, 'media/modelo/modelo.js'), 'utf8').replace(/\r\n/g, '\n');
 const VS = eval(js.match(/var VS = ('.*?');\n/)[1]), FS = eval('[' + js.match(/var FS = \[\n([\s\S]*?)\]\.join\('\\n'\)/)[1] + ']').join('\n');
@@ -37,6 +37,7 @@ function pagina() {
   }
   /* cada acceso, dibujado en una caja de 400x300; los granos toman el color de este dibujo */
   const DIBUJOS = {
+    blog(y) { y.beginPath(); y.moveTo(194, 76); y.bezierCurveTo(150, 40, 90, 42, 46, 62); y.lineTo(46, 246); y.bezierCurveTo(94, 228, 150, 228, 194, 262); y.fill(); y.beginPath(); y.moveTo(206, 76); y.bezierCurveTo(250, 40, 310, 42, 354, 62); y.lineTo(354, 246); y.bezierCurveTo(306, 228, 250, 228, 206, 262); y.fill(); y.fillStyle = '#F97316'; estrella(y, 352, 44, 44); },
     servicios(y) { [[78, 28], [208, 28], [78, 158], [208, 158]].forEach((p, i) => { if (i === 1) return; y.beginPath(); y.roundRect(p[0], p[1], 114, 114, 26); y.fill(); }); y.fillStyle = '#F97316'; estrella(y, 265, 85, 74); },
     web(y) { y.lineWidth = 17; y.beginPath(); y.roundRect(42, 34, 316, 232, 26); y.stroke(); y.fillRect(42, 92, 316, 14); [78, 110, 142].forEach(a => { y.beginPath(); y.arc(a, 64, 10, 0, 7); y.fill(); }); y.beginPath(); y.roundRect(78, 134, 122, 98, 14); y.fill(); [140, 176, 212].forEach((a, i) => { y.beginPath(); y.roundRect(222, a, i === 2 ? 62 : 100, 18, 9); y.fill(); }); y.fillStyle = '#F97316'; estrella(y, 356, 42, 42); },
     /* los puntos se calculan en la caja, sin girar el lienzo: asi el degradado no se mueve con cada rueda */
