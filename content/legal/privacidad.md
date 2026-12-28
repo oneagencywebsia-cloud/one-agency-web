@@ -1,7 +1,7 @@
 ---
-title: Política de privacidad y cookies
-seoTitle: Política de privacidad y cookies de O.N.E Agency
-description: Política de privacidad y cookies de O.N.E Agency: responsable, finalidad, base legal, destinatarios, derechos, conservación y uso de cookies analíticas.
+title: Políticas de privacidad, cookies y garantía
+seoTitle: Políticas de privacidad, cookies y garantía de O.N.E Agency
+description: Políticas de privacidad, cookies y garantía de O.N.E Agency: responsable, finalidad, base legal, destinatarios, derechos, conservación y uso de cookies analíticas.
 lead: Última actualización: diciembre de 2026.
 slug: privacidad
 date: 2026-09-21
@@ -62,6 +62,26 @@ ONA también puede reservarte el diagnóstico. Los datos que te pide para ello (
 
 Para ver, cambiar o cancelar una cita te pedimos el correo con el que reservaste y un código de un solo uso que enviamos a ese correo. Los datos de la reserva se usan para organizar la reunión y enviarte los recordatorios.
 
-## 11. Cambios en esta política
+## 11. Condiciones de pago y garantía
+
+Antes de empezar un proyecto dejamos por escrito qué tiene que conseguir. Las condiciones completas se firman antes de empezar.
+
+**Cómo se paga**
+
+- El 40 % de la implementación para empezar.
+- El 60 % cuando te la entregamos y la has probado, con 7 días para avisarnos de cualquier fallo.
+- El primer mes no pagas mensualidad.
+
+**Si no se cumple lo acordado, se devuelve**
+
+- El 100 % de lo pagado por la implementación, si lo pides en los meses 1 a 3 desde la entrega.
+- El 50 % si lo pides del mes 4 al 6.
+- Después del mes 6 no hay devolución.
+
+Para pedir la devolución hace falta habernos dado los accesos y haber usado el sistema. Las mensualidades no se devuelven.
+
+Si hay devolución, se desactiva el sistema y la web, el servidor y los dominios que hayamos creado para el proyecto quedan para O.N.E Agency. Tu marca, los dominios que ya tenías y tus datos siguen siendo tuyos.
+
+## 12. Cambios en esta política
 
 Podemos actualizar esta política para reflejar cambios legales o de funcionamiento. La fecha de la última actualización figura al inicio del documento.
