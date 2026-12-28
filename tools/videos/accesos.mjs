@@ -42,12 +42,12 @@ function pagina() {
   const degr = (a, b, w, h, al) => { const g = x.createLinearGradient(a, b, a + w, b + h); [['59,130,246', 0], ['139,92,246', .55], ['249,115,22', 1]].forEach(k => g.addColorStop(k[1], 'rgba(' + k[0] + ',' + al + ')')); return g; };
   window.cuadro = f => {
     /* un tercio mas rapido: el dibujo entero se ve antes de que cambie la pagina */
-    const s = f / 30 * 1.35, cx = W / 2, cy = H * .41;
+    const s = f / 60 * 1.35, cx = W / 2, cy = H * .41;
     x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
     /* el azul de la cabecera: noche, con su luz azul a un lado, violeta y naranja al otro */
     x.fillStyle = '#080F2E'; x.fillRect(0, 0, W, H);
     [[.12, .2, .55, '37,99,235', .45], [.82, .22, .45, '124,58,237', .38], [.92, .92, .45, '249,115,22', .24]].forEach(([a, b, r, col, al], i) => { const px = W * a + Math.sin(s * 1.4 + i * 2) * W * .02, g = x.createRadialGradient(px, H * b, 0, px, H * b, W * r); g.addColorStop(0, 'rgba(' + col + ',' + al * suave(s / .5) + ')'); g.addColorStop(1, 'rgba(' + col + ',0)'); x.fillStyle = g; x.fillRect(0, 0, W, H); });
-    for (let i = 0; i < 70; i++) { x.globalAlpha = suave(s / .6) * (.12 + .4 * azar(i)) * (.6 + .4 * Math.sin(s * 5 + i)); x.fillStyle = '#DCE6FF'; const t = azar(i + 9) > .85 ? 2.6 : 1.4; x.fillRect(azar(i + 1) * W, azar(i + 2) * H, t, t); }
+    for (let i = 0; i < 70; i++) { x.globalAlpha = suave(s / .6) * (.12 + .4 * azar(i)) * (.6 + .4 * Math.sin(s * 5 + i)); x.fillStyle = '#DCE6FF'; const t = (azar(i + 9) > .85 ? 2.6 : 1.4) * W / 1600; x.fillRect(azar(i + 1) * W, azar(i + 2) * H, t, t); }
     x.globalAlpha = 1;
     /* la orbita del logo: se cierra alrededor del dibujo y dos satelites la recorren */
     const RX = W * .29, RY = H * .31, GIRO = -.2, abre = vaiven(s / 1.2);
@@ -62,7 +62,7 @@ function pagina() {
     if (enciende > 0) rellenos.forEach(r => { x.globalAlpha = enciende; x.fillStyle = r.t === 1 ? NAR : r.t === 2 ? '#FFFFFF' : degr(40, 30, 320, 250, .85); x.fill(r.p, 'evenodd'); });
     x.globalAlpha = 1;
     const total = trazos.reduce((a, t) => a + t.l, 0); let van = total * vaiven((s - .12) / .98), punta = trazos[0].pts[0];
-    x.lineCap = x.lineJoin = 'round'; x.lineWidth = 11; x.strokeStyle = degr(40, 30, 320, 250, 1); x.shadowColor = 'rgba(125,160,255,.8)'; x.shadowBlur = 20;
+    x.lineCap = x.lineJoin = 'round'; x.lineWidth = 11; x.strokeStyle = degr(40, 30, 320, 250, 1); x.shadowColor = 'rgba(125,160,255,.8)'; x.shadowBlur = 20 * W / 1600;
     for (const t of trazos) {
       if (van <= 0) break;
       if (van >= t.l) { x.stroke(t.p); punta = t.pts[t.pts.length - 1]; }
@@ -76,7 +76,7 @@ function pagina() {
     const golpe = Math.max(0, 1 - Math.abs(s - 1.5) / .16);
     if (s > .1) estrella(ex, ey, H * (.03 + .032 * vuela + .022 * golpe), NAR, H * .06);
     if (s > 1.45) { const o = cl((s - 1.45) / .2); x.strokeStyle = 'rgba(249,115,22,' + (1 - o) * .8 + ')'; x.lineWidth = H * .004; x.beginPath(); x.arc(sitio[0], sitio[1], H * (.03 + .09 * o), 0, 7); x.stroke(); }
-    return c.toDataURL('image/jpeg', .95).slice(23);
+    return c.toDataURL('image/jpeg', 1).slice(23);
   };
 }
 
@@ -90,14 +90,14 @@ async function tanda(sufijo, W, H) {
   for (const n of solo || NOMBRES) {
     await g.evaluate(a => window.prepara(...a), [n, W, H]);
     const toma = async f => Buffer.from(await g.evaluate(f => window.cuadro(f), f), 'base64');
-    if (fotos) { for (const f of [10, 22, 34, 49]) fs.writeFileSync(path.join(muestras, n + sufijo + '_' + f + '.jpg'), await toma(f)); continue; }
-    const lista = []; for (let f = 0; f < 50; f++) lista.push(await toma(f));
-    await ff(['-f', 'image2pipe', '-framerate', '30', '-i', '-', '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '27', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', path.join(salida, n + sufijo + '.mp4')], s => { lista.forEach(b => s.write(b)); s.end(); });
+    if (fotos) { for (const f of [20, 44, 68, 99]) fs.writeFileSync(path.join(muestras, n + sufijo + '_' + f + '.jpg'), await toma(f)); continue; }
+    const lista = []; for (let f = 0; f < 100; f++) lista.push(await toma(f));
+    await ff(['-f', 'image2pipe', '-framerate', '60', '-i', '-', '-c:v', 'libx264', '-vf', 'scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p', '-preset', 'veryslow', '-crf', '20', '-x264-params', 'aq-mode=3:deblock=-1,-1', '-profile:v', 'high', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', '-an', path.join(salida, n + sufijo + '.mp4')], s => { lista.forEach(b => s.write(b)); s.end(); });
     /* portada (primer fotograma, sin salto al arrancar) y figura formada (cuando no hay video) */
-    for (const [f, cola] of [[0, ''], [49, '-f']]) await ff(['-f', 'image2pipe', '-i', '-', '-c:v', 'libwebp', '-quality', '82', path.join(salida, n + sufijo + cola + '.webp')], s => s.end(lista[f]));
+    for (const [f, cola] of [[0, ''], [99, '-f']]) await ff(['-f', 'image2pipe', '-i', '-', '-c:v', 'libwebp', '-quality', '92', path.join(salida, n + sufijo + cola + '.webp')], s => s.end(lista[f]));
     console.log(n + sufijo, 'listo');
   }
   await g.close();
 }
-await Promise.all([tanda('', 1600, 880), tanda('-m', 960, 528)]);
+await Promise.all([tanda('', 2560, 1408), tanda('-m', 1600, 880)]);
 await nav.close();

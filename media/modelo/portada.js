@@ -393,7 +393,7 @@
 
       /* el tubo: solo se pinta la parte que se ve */
       var arriba = Math.max(0, Math.min(b.height - alto * 1.6, -b.top - alto * .3));
-      tubo.style.top = arriba + 'px'; tubo.style.left = (nodos[0].cx - 45) + 'px'; tubo.style.height = Math.min(b.height, alto * 1.6) + 'px';
+      tubo.style.transform = 'translate3d(' + (nodos[0].cx - 45) + 'px,' + arriba + 'px,0)'; var largo = Math.min(b.height, alto * 1.6) + 'px'; if (tubo.style.height !== largo) tubo.style.height = largo;
       var m = medida(tubo, 2), W = m[0], H = m[1];
       x.setTransform(m[2], 0, 0, m[2], 0, 0); x.clearRect(0, 0, W, H); x.translate(0, -arriba);
       var cx = 45, a = movil ? 14 : 20, fin = b.height;
