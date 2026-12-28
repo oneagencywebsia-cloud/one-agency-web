@@ -34,7 +34,9 @@
     ['¿Cuánto tarda en notarse en Google?', 'Lleva tiempo y depende de tu sector, tu zona y tu competencia. La web la tienes antes. Nadie puede garantizar un puesto concreto en Google.'],
     ['¿Cuánto cuesta?', 'Depende de lo que necesites. Primero hacemos el diagnóstico gratuito y ahí te damos un presupuesto claro y sin letra pequeña.'],
     ['¿Cómo es el diagnóstico gratuito?', 'Una videollamada de 30 minutos por Google Meet, sin compromiso. Revisamos tu web, cómo apareces en Google y qué tareas te quitan tiempo, y te decimos por dónde empezar. Te la puedo reservar yo aquí mismo.'],
-    ['¿De quién son la web y el dominio?', 'Tuyos. El dominio, la web y la ficha de Google son de tu empresa, también si un día dejas de trabajar con nosotros.'],
+    ['¿Cómo se paga?', 'En dos veces: el 40 % de la implementación para empezar y el 60 % cuando te la entregamos y la has probado, con 7 días para avisarnos de cualquier fallo. El primer mes no pagas mensualidad.'],
+    ['¿Y si no funciona? ¿Me devolvéis el dinero?', 'Antes de empezar fijamos por escrito los objetivos. Si no se cumplen, puedes pedir el 100 % de lo pagado por la implementación en los 3 primeros meses desde la entrega, o el 50 % del mes 4 al 6. Para pedirlo hace falta habernos dado los accesos y haber usado el sistema. Las mensualidades no se devuelven, y la web, el servidor y los dominios que hayamos creado para el proyecto quedan para O.N.E Agency.'],
+    ['¿De quién son la web y el dominio?', 'Tuyos. El dominio, la web y la ficha de Google son de tu empresa, también si un día dejas de trabajar con nosotros. La única excepción: si pides la devolución de la implementación, lo que hayamos creado para el proyecto queda para O.N.E Agency; lo que ya era tuyo sigue siendo tuyo.'],
     ['¿Trabajáis fuera de Córdoba?', 'Sí. Estamos en Santaella (Córdoba) y trabajamos a distancia con empresas de toda España.']
   ];
 

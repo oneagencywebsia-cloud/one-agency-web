@@ -39,7 +39,7 @@ Aquí tienes el servicio de [posicionamiento web en Google](/servicios/posiciona
 
 ## Cuánto tarda y qué no podemos prometerte
 
-La web la tienes antes; el posicionamiento **lleva tiempo** y depende del sector, la zona y la competencia. Nadie puede garantizar un puesto concreto en Google, y desconfía de quien lo haga. El dominio, la web y la ficha de Google son tuyos, también si dejas el servicio.
+La web la tienes antes; el posicionamiento **lleva tiempo** y depende del sector, la zona y la competencia. Nadie puede garantizar un puesto concreto en Google, y desconfía de quien lo haga. El dominio, la web y la ficha de Google son tuyos, también si dejas el servicio. La única excepción es que pidas la devolución de la implementación: entonces lo que hayamos creado para el proyecto queda para O.N.E Agency.
 
 ## Web y automatización, juntas
 

@@ -81,7 +81,7 @@ Es el trabajo para que asistentes como ChatGPT, Gemini o Perplexity te mencionen
 
 ### ¿Es lo mismo SEO que anuncios en Google?
 
-No. Los anuncios aparecen mientras pagas. El SEO tarda más, pero trabaja sobre tu propia web, que es tuya aunque dejes el servicio.
+No. Los anuncios aparecen mientras pagas. El SEO tarda más, pero trabaja sobre tu propia web, que es tuya aunque dejes el servicio. La única excepción es que pidas la devolución de la implementación: entonces lo que hayamos creado para el proyecto queda para O.N.E Agency.
 
 ### ¿Qué pasa si dejo de posicionar mi web?
 

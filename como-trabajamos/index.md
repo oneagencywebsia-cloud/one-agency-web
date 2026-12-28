@@ -103,3 +103,11 @@ El proceso es el mismo, pero empezamos mirando qué tareas se repiten cada seman
 ## Un sistema propio, hecho por nosotros
 
 No todas las empresas trabajan así. Es nuestro propio sistema, y con él hemos visto que se consiguen resultados.
+
+## Pagas en dos veces, y con garantía
+
+**¿Cómo se paga?** En dos veces: el 40 % de la implementación para empezar y el 60 % cuando te la entregamos y la has probado, con 7 días para avisarnos de cualquier fallo. El primer mes no pagas mensualidad.
+
+**¿Y si no funciona? ¿Me devolvéis el dinero?** Antes de empezar fijamos por escrito los objetivos. Si no se cumplen, puedes pedir el 100 % de lo pagado por la implementación en los 3 primeros meses desde la entrega, o el 50 % del mes 4 al 6. Para pedirlo hace falta habernos dado los accesos y haber usado el sistema. Las mensualidades no se devuelven, y la web, el servidor y los dominios que hayamos creado para el proyecto quedan para O.N.E Agency.
+
+Después del mes 6 no hay devolución. Las condiciones completas se firman antes de empezar.

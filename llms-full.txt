@@ -414,7 +414,7 @@ Aquí tienes el servicio de [posicionamiento web en Google](https://one-agency.e
 
 ## Cuánto tarda y qué no podemos prometerte
 
-La web la tienes antes; el posicionamiento **lleva tiempo** y depende del sector, la zona y la competencia. Nadie puede garantizar un puesto concreto en Google, y desconfía de quien lo haga. El dominio, la web y la ficha de Google son tuyos, también si dejas el servicio.
+La web la tienes antes; el posicionamiento **lleva tiempo** y depende del sector, la zona y la competencia. Nadie puede garantizar un puesto concreto en Google, y desconfía de quien lo haga. El dominio, la web y la ficha de Google son tuyos, también si dejas el servicio. La única excepción es que pidas la devolución de la implementación: entonces lo que hayamos creado para el proyecto queda para O.N.E Agency.
 
 ## Web y automatización, juntas
 
@@ -5207,7 +5207,7 @@ Una web a medida, rápida y adaptada a móvil, con el SEO de base ya hecho. Desp
 
 Lleva tiempo y depende de tu sector, tu zona y tu competencia. La web la tienes antes. Nadie puede garantizar un puesto concreto en Google.
 
-Tuyos. El dominio, la web y la ficha de Google son de tu empresa, también si un día dejas de trabajar con nosotros.
+Tuyos. El dominio, la web y la ficha de Google son de tu empresa, también si un día dejas de trabajar con nosotros. La única excepción: si pides la devolución de la implementación, lo que hayamos creado para el proyecto queda para O.N.E Agency; lo que ya era tuyo sigue siendo tuyo.
 
 No siempre. Primero la revisamos. Si la base es buena, la mejoramos; si te está frenando, te explicamos por qué y decides tú.
 
@@ -5921,7 +5921,7 @@ Es el trabajo para que asistentes como ChatGPT, Gemini o Perplexity te mencionen
 
 ¿Es lo mismo SEO que anuncios en Google?
 
-No. Los anuncios aparecen mientras pagas. El SEO tarda más, pero trabaja sobre tu propia web, que es tuya aunque dejes el servicio.
+No. Los anuncios aparecen mientras pagas. El SEO tarda más, pero trabaja sobre tu propia web, que es tuya aunque dejes el servicio. La única excepción es que pidas la devolución de la implementación: entonces lo que hayamos creado para el proyecto queda para O.N.E Agency.
 
 ¿Qué pasa si dejo de posicionar mi web?
 
@@ -5941,3 +5941,8 @@ Es una cuota mensual que depende de tu competencia y de la cantidad de trabajo. 
 - [Diseño web para empresas](https://one-agency.es/servicios/webs-para-empresas/)
 - [Preguntas frecuentes](https://one-agency.es/preguntas-frecuentes/)
 - [Todos los servicios](https://one-agency.es/servicios/)
+
+## Pago y garantía
+- ¿Cómo se paga? En dos veces: el 40 % de la implementación para empezar y el 60 % cuando te la entregamos y la has probado, con 7 días para avisarnos de cualquier fallo. El primer mes no pagas mensualidad.
+- ¿Y si no funciona? ¿Me devolvéis el dinero? Antes de empezar fijamos por escrito los objetivos. Si no se cumplen, puedes pedir el 100 % de lo pagado por la implementación en los 3 primeros meses desde la entrega, o el 50 % del mes 4 al 6. Para pedirlo hace falta habernos dado los accesos y haber usado el sistema. Las mensualidades no se devuelven, y la web, el servidor y los dominios que hayamos creado para el proyecto quedan para O.N.E Agency.
+- [Condiciones de pago y garantía](https://one-agency.es/como-trabajamos/#garantia)
