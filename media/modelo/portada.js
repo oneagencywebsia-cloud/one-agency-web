@@ -53,6 +53,7 @@
   function particulas(zona, lienzo, puntos) {
     var x = lienzo.getContext('2d'), granos = [], ancho = 0, alto = 0, raton = null, inicio = null;
     var R = movil ? 85 : 130, SALTO = movil ? 30 : 46;
+    var nitido = movil && zona.classList.contains('cab'), quieto = null;
     function siembra(W, H) {
       granos = puntos(W, H).map(function (p, n) {
         var lado = p[0] < W / 2 ? -1 : 1;
@@ -62,10 +63,11 @@
       });
     }
     var sigue = bucle(zona, function (t) {
-      var m = medida(lienzo, movil ? 1.4 : 1.5), W = m[0], H = m[1];
+      var m = medida(lienzo, movil ? 2 : 1.5), W = m[0], H = m[1];
       if (!W) return;
-      if (inicio === null) inicio = t;
-      var hecho = calma ? 99 : t - inicio;
+      var ahora = performance.now() / 1000;
+      if (inicio === null) inicio = ahora;
+      var hecho = calma ? 99 : ahora - inicio;
       if (W !== ancho || Math.abs(H - alto) > 4) { ancho = W; alto = H; siembra(W, H); }
       x.setTransform(m[2], 0, 0, m[2], 0, 0); x.clearRect(0, 0, W, H);
       var vivo = false;
@@ -114,6 +116,15 @@
         }
       }
       x.globalAlpha = 1;
+      /* en el móvil, una vez formado, el nombre pasa a texto nítido y deja de redibujarse */
+      if (nitido) {
+        if (raton || hecho < 2.8) { quieto = null; zona.classList.remove('formado'); }
+        else {
+          if (quieto === null) quieto = ahora;
+          zona.classList.add('formado');
+          if (ahora - quieto > 1.2) return false;
+        }
+      }
       if (calma && !vivo && !raton) return false;
     });
     function toca(e) { var r = lienzo.getBoundingClientRect(); raton = [e.clientX - r.left, e.clientY - r.top]; sigue(); }

@@ -66,3 +66,26 @@ html.noche body .lp-fin .cta .k{color:#FDBA74!important;-webkit-text-fill-color:
 html.noche body .lp-fin .cta .btn{background:#fff!important;color:#0B1F52!important;-webkit-text-fill-color:#0B1F52!important}
 .elegido{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 html.noche body .lp-s.lp-fin,html.noche body .lp-fin{background:transparent!important}
+
+/* ---------- ajustes de móvil y coherencia ---------- */
+html body .ofr-fila:before{display:none!important}
+html.noche body .cab.cab-liq.granos h1.tit .tit-b{transition:opacity .9s ease}
+html.noche body .cab-liq.granos .pluma{transition:opacity .9s ease}
+html.noche body .cab.cab-liq.granos.formado h1.tit .tit-b{opacity:1;background:linear-gradient(90deg,#CFE0FF,#E2D8FF 50%,#FFE0C7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+html.noche body .cab-liq.granos.formado .pluma{opacity:0}
+/* el título que seguía al de la portada es un subtítulo */
+html body h2.sub-cab,html body .section-header h2.sub-cab,html body .lp-h h2.sub-cab,html body .cta-content h2.sub-cab{font-size:clamp(1.15rem,2vw,1.5rem)!important;line-height:1.35!important;font-weight:700!important;font-stretch:100%!important;letter-spacing:0!important;color:#1D4ED8!important;-webkit-text-fill-color:#1D4ED8!important;background:none!important;text-shadow:none!important;margin-bottom:10px!important}
+html body h2.sub-cab *{font:inherit;color:inherit!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+html body h2.sub-cab:after,html body h2.sub-cab:before{display:none!important}
+@media(max-width:900px){
+  html.noche body .cab.cab-liq h1.tit{filter:none}
+  /* la cabecera fija no tapa el nombre de la sección, y no queda hueco debajo */
+  html:not(.noche) body .cab.cab-liq,html:not(.noche) body header.hd~.cab.cab-liq,html:not(.noche) body .cab.cab-liq:has(.cab-lema){height:auto;min-height:0;padding-top:30px;padding-bottom:18px}
+  html:not(.noche) body:has(main.lp) .cab.cab-liq,html:not(.noche) body:has(main.lp) header.hd~.cab.cab-liq{padding-top:112px}
+  html:not(.noche) body:has(.navbar) .cab.cab-liq{padding-top:104px}
+  html body main.lp .lp-hero{padding-top:6px!important}
+  html body .lp-s.lp-anc,html body .lp-hero+.lp-s{padding-top:28px}
+  html body .cab+main>section:first-of-type,html body main>.cab~section:first-of-type{padding-top:28px}
+  /* Nosotros: foto y después texto en los dos, y fotos más pequeñas */
+  html body .quien-fila>.foto,html body .quien-fila:nth-child(even)>.foto{order:0!important;width:min(66vw,270px)!important;max-width:100%;margin-left:auto!important;margin-right:auto!important;justify-self:center}
+}

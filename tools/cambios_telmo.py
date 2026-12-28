@@ -121,7 +121,7 @@ def cabecera_marca(s):
     return s[:i] + '<div class="cab cab-liq">' + m.group(0) + '</div>' + s[i:]
 
 # Estilo de toda la web: cordones de fondo, cabecera clara y menú de cielo (media/modelo)
-V = '33'
+V = '35'
 NOCHE = ('como-trabajamos/index.html', 'sobre-nosotros/index.html')
 def estilo(s, p=''):
     s = re.sub(r'<link rel="stylesheet" href="/media/modelo/portada\.css[^"]*">\n?', '', s)
@@ -137,6 +137,54 @@ def estilo(s, p=''):
     if p in NOCHE or p == 'index.html':
         extra += '<script src="/media/modelo/portada.js?v=%s" defer></script>\n' % V
     return s[:i] + '<link rel="stylesheet" href="/media/modelo/modelo.css?v=%s">\n<script src="/media/modelo/modelo.js?v=%s" defer></script>\n' % (V, V) + extra + s[i:]
+
+# El blog usa la misma cabecera y el mismo menu que el resto; solo cambia la marca: BLOG con la O de ONE
+def bloques(css):
+    i = 0
+    while True:
+        a = css.find('{', i)
+        if a < 0: return
+        n, j = 1, a + 1
+        while n:
+            n += {'{': 1, '}': -1}.get(css[j], 0); j += 1
+        yield css[i:a].strip(), css[a + 1:j - 1]
+        i = j
+def del_menu(css):
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S); r = ''
+    for sel, c in bloques(css):
+        if sel.startswith('@media'):
+            d = del_menu(c)
+            if d: r += sel + '{' + d + '}'
+        elif sel.startswith('@keyframes') or sel == ':root' or re.search(r'hd-ag|\.mnav|mobile-menu-toggle', sel):
+            r += sel + '{' + c + '}'
+    return r
+def cabecera_blog(s, url):
+    if 'class="hd hd-blog"' not in s: return s
+    m = open('sobre-nosotros/index.html', 'rb').read().decode('utf-8-sig').replace('\r\n', '\n')
+    cab = re.search(r'<header class="hd hd-ag">.*?</header>', m, re.S).group(0).replace(' aria-current="page"', '')
+    i = m.index('<div class="mnav" id="mnav"'); j = m.index('<script id="mnjs"'); k = m.index('</script>', j) + 9
+    menu = m[i:k].replace(' aria-current="page"', '')
+    cab = cab.replace('href="/blog/"', 'href="/blog/"' + (' aria-current="page"' if url == '/blog/' else ''))
+    cab = cab.replace('fuente=header#', 'fuente=blog-header#')
+    cab, n = re.subn(r'(<a class="brand"[^>]*>).*?(</a>)', lambda g: g.group(1) + '<img src="/logo-blog-blanco.png" width="116" height="30" alt="Blog de O.N.E Agency" decoding="async" style="width:clamp(104px,30vw,132px);height:auto;border-radius:0;max-width:100%;flex:none">' + g.group(2), cab, count=1, flags=re.S)
+    assert n == 1
+    a = s.index('<header class="hd hd-blog">'); b = s.index('</header>', a) + 9
+    s = s[:a] + cab + menu + s[b:]
+    css = ''.join(del_menu(re.search(r'<style id="%s">(.*?)</style>' % x, m, re.S).group(1)) for x in ('menu-css', 'lp-css'))
+    return s.replace('</head>', '<style id="menu-blog">' + css + '</style>\n</head>', 1)
+
+# Titulos que iban pegados al de la portada: se quedan como subtitulo
+SUBTITULOS = {'automatizacion/index.html': ('Cuando tu web ya trae',), 'contacto/index.html': ('¿Quieres que tus clientes',),
+              'servicios/index.html': ('Para que te encuentren', 'Para que nada se quede')}
+def subtitulos(s, p):
+    for t in SUBTITULOS.get(p, ()):
+        def pon(g):
+            if t not in g.group(0) or 'sub-cab' in g.group(1): return g.group(0)
+            at = g.group(1)
+            at = at.replace('class="', 'class="sub-cab ', 1) if 'class="' in at else at + ' class="sub-cab"'
+            return '<h2' + at + '>' + g.group(2) + '</h2>'
+        s = re.sub(r'<h2([^>]*)>((?:(?!</h2>).)*)</h2>', pon, s, flags=re.S)
+    return s
 
 intros = json.load(open('content/intros.json', encoding='utf-8'))
 for p in glob.glob('**/*.html', recursive=True):
@@ -179,6 +227,8 @@ for p in glob.glob('**/*.html', recursive=True):
     clave = p[:-len('/index.html')]
     if clave in TITULOS: s = poner_titulo(s, TITULOS[clave])
     s = cabecera_marca(s)
+    s = cabecera_blog(s, url)
+    s = subtitulos(s, p)
     s = estilo(s, p)
     if s != o:
         out = s.encode('utf-8')
