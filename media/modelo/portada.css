@@ -92,10 +92,14 @@ html body h2.sub-cab:after,html body h2.sub-cab:before{display:none!important}
 
 /* ---------- Método: tubo y esferas de líquido ---------- */
 html body .via-ruta.liquida:before,html body .via-ruta.liquida:after,html body .via-ruta.liquida .via-nave{display:none}
-.via-ruta .tubo-caja{position:absolute;inset:0;list-style:none;pointer-events:none;overflow:hidden;z-index:1}
-.via-ruta .tubo{position:absolute;left:0;top:0;width:90px;display:block}
+.via-ruta .tubo-caja{position:absolute;inset:-80px 0;list-style:none;pointer-events:none;overflow:hidden;z-index:1}
+.via-ruta .tubo{position:absolute;left:0;top:0;width:160px;display:block}
 html body .via-ruta.liquida .parada-nodo{overflow:hidden;z-index:2;border-radius:50%;animation:none;background:radial-gradient(circle at 50% 40%,rgba(30,41,99,.55),rgba(8,15,50,.88));border:2px solid rgba(199,210,254,.55);box-shadow:inset 8px 10px 20px rgba(255,255,255,.14),inset -10px -14px 24px rgba(2,6,23,.5),0 24px 44px -22px rgba(2,6,23,.8);transition:box-shadow .6s ease,border-color .6s ease}
 html body .via-ruta.liquida .parada-nodo.llena{border-color:#FDBA74;box-shadow:0 0 0 7px rgba(249,115,22,.16),0 0 46px 6px rgba(249,115,22,.55),inset 8px 10px 20px rgba(255,255,255,.2)}
+/* la esfera da un bote al llenarse */
+html body .via-ruta.liquida .parada-nodo.llena{animation:nodo-lleno .6s cubic-bezier(.3,.8,.3,1)}
+@keyframes nodo-lleno{35%{transform:scale(1.13)}65%{transform:scale(.96)}}
+@media(prefers-reduced-motion:reduce){html body .via-ruta.liquida .parada-nodo.llena{animation:none}}
 .via-ruta.liquida .parada-nodo canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
 .via-ruta.liquida .parada-nodo svg{position:relative;z-index:1;filter:drop-shadow(0 1px 3px rgba(67,20,7,.7))}
 .via-ruta.liquida .parada-nodo:after{content:"";position:absolute;z-index:2;left:16%;top:9%;width:34%;height:22%;border-radius:50%;background:linear-gradient(160deg,rgba(255,255,255,.65),rgba(255,255,255,0));transform:rotate(-28deg);pointer-events:none}

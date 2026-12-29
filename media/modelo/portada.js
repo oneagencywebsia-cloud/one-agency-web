@@ -351,7 +351,7 @@
     });
     var caja = document.createElement('li'); caja.className = 'tubo-caja'; caja.setAttribute('aria-hidden', 'true'); caja.appendChild(tubo); ruta.prepend(caja);
     ruta.classList.add('liquida');
-    var x = tubo.getContext('2d'), frente = null, antes = 0, reloj = 0, suaveF = 1, suaveN = 1;
+    var x = tubo.getContext('2d'), MARGEN = 80, frente = null, antes = 0, reloj = 0, suaveF = 1, suaveN = 1;
 
     function esfera(f, t, meta) {
       var W = f.n.offsetWidth - 4, H = f.n.offsetHeight - 4; if (W <= 0) return;
@@ -391,47 +391,86 @@
       fases.forEach(function (f, i) { var n = nodos[i]; esfera(f, t + i * 1.7, Math.max(0, Math.min(1, (frente - n.y) / Math.max(150, n.h * 1.7)))); });
       if (!nodos.length) return false;
 
-      /* el tubo: solo se pinta la parte que se ve */
-      var arriba = Math.max(0, Math.min(b.height - alto * 1.6, -b.top - alto * .3));
-      tubo.style.transform = 'translate3d(' + (nodos[0].cx - 45) + 'px,' + arriba + 'px,0)'; var largo = Math.min(b.height, alto * 1.6) + 'px'; if (tubo.style.height !== largo) tubo.style.height = largo;
+      /* el tubo: solo se pinta la parte que se ve. El lienzo sobresale MARGEN por arriba y por abajo (y a los lados)
+         para que el resplandor se apague solo y no se corte en línea recta */
+      var arriba = Math.max(-MARGEN, Math.min(b.height + MARGEN - alto * 1.6, -b.top - alto * .3));
+      tubo.style.transform = 'translate3d(' + (nodos[0].cx - MARGEN) + 'px,' + (arriba + MARGEN) + 'px,0)';
+      var largo = Math.min(b.height + MARGEN * 2, alto * 1.6) + 'px'; if (tubo.style.height !== largo) tubo.style.height = largo;
       var m = medida(tubo, 2), W = m[0], H = m[1];
       x.setTransform(m[2], 0, 0, m[2], 0, 0); x.clearRect(0, 0, W, H); x.translate(0, -arriba);
-      var cx = 45, a = movil ? 14 : 20, fin = b.height;
+      var cx = MARGEN, a = movil ? 14 : 20, fin = b.height, punta = frente - a / 2;
       function barra(y0, y1, ancho) { x.beginPath(); x.moveTo(cx, y0 + ancho / 2); x.lineTo(cx, Math.max(y0 + ancho / 2, y1 - ancho / 2)); x.lineWidth = ancho; x.stroke(); }
+      function bola(px, py, rx, ry) { x.beginPath(); x.ellipse(px, py, rx, ry, 0, 0, 6.29); x.fill(); }
       x.lineCap = 'round';
       x.strokeStyle = 'rgba(199,210,254,.34)'; barra(0, fin, a + 3);
       x.strokeStyle = 'rgba(8,15,50,.82)'; barra(1.5, fin - 1.5, a);
       if (frente > a) {
-        x.save(); x.shadowColor = 'rgba(249,115,22,.9)'; x.shadowBlur = 18; x.strokeStyle = '#EA580C'; barra(2, frente, a - 3); x.restore();
+        x.save(); x.shadowColor = 'rgba(249,115,22,.85)'; x.shadowBlur = 16; x.strokeStyle = '#EA580C'; barra(2, frente, a - 3); x.restore();
         var g = x.createLinearGradient(cx - a / 2, 0, cx + a / 2, 0);
         g.addColorStop(0, '#C2410C'); g.addColorStop(.3, '#FDBA74'); g.addColorStop(.55, '#F97316'); g.addColorStop(1, '#9A3412');
         x.strokeStyle = g; barra(2, frente, a - 3);
-        /* corriente y burbujas dentro del líquido */
+        /* corriente: destellos largos que bajan, y burbujas que suben */
         var desde = Math.max(a, arriba), hasta = Math.min(frente - a, arriba + H);
-        for (var k = Math.floor(desde / 90); k * 90 < hasta; k++) {
-          var yy = k * 90 + (calma ? 0 : (t * 60) % 90);
-          if (yy > desde && yy < hasta) { x.strokeStyle = 'rgba(255,237,213,.55)'; x.lineWidth = 2; x.beginPath(); x.moveTo(cx - a * .18, yy); x.lineTo(cx - a * .18, Math.min(hasta, yy + 26)); x.stroke(); }
-          var by = k * 90 + 90 - (calma ? 0 : (t * (22 + 26 * azar(k))) % 90);
-          if (by > desde && by < hasta) { x.fillStyle = 'rgba(255,247,237,.75)'; x.beginPath(); x.arc(cx + (azar(k + 3) - .5) * a * .45, by, 1 + 2 * azar(k + 7), 0, 6.29); x.fill(); }
+        for (var k = Math.floor(desde / 130) - 1; k * 130 < hasta; k++) {
+          var yy = k * 130 + (calma ? 0 : (t * 75) % 130), y0 = Math.max(desde, yy), y1 = Math.min(hasta, yy + 80);
+          if (y1 - y0 > 6) {
+            var luz = x.createLinearGradient(0, yy, 0, yy + 80);
+            luz.addColorStop(0, 'rgba(255,237,213,0)'); luz.addColorStop(.7, 'rgba(255,237,213,.6)'); luz.addColorStop(1, 'rgba(255,237,213,0)');
+            x.strokeStyle = luz; x.lineWidth = a * .16; x.beginPath(); x.moveTo(cx - a * .14, y0); x.lineTo(cx - a * .14, y1); x.stroke();
+          }
+          var by = k * 130 + 130 - (calma ? 0 : (t * (22 + 26 * azar(k + 40))) % 130);
+          if (by > desde && by < hasta) { x.fillStyle = 'rgba(255,247,237,.7)'; bola(cx + (azar(k + 43) - .5) * a * .4, by, 1 + 1.6 * azar(k + 47), 1 + 1.6 * azar(k + 47)); }
         }
-        /* la punta: menisco brillante y gotas que se adelantan */
-        var res = x.createRadialGradient(cx, frente - a / 2, 0, cx, frente - a / 2, a * 2.4);
-        res.addColorStop(0, 'rgba(255,186,116,.85)'); res.addColorStop(.35, 'rgba(249,115,22,.45)'); res.addColorStop(1, 'rgba(249,115,22,0)');
-        x.fillStyle = res; x.beginPath(); x.arc(cx, frente - a / 2, a * 2.4, 0, 6.29); x.fill();
-        var gordo = 1 + Math.min(.45, antes * .04) + (calma ? 0 : Math.sin(t * 4) * .04);
-        x.fillStyle = '#FB923C'; x.beginPath(); x.ellipse(cx, frente - a / 2, a * .52 * gordo, a * .62, 0, 0, 6.29); x.fill();
-        x.fillStyle = 'rgba(255,247,237,.9)'; x.beginPath(); x.ellipse(cx - a * .16, frente - a * .68, a * .11, a * .17, -.5, 0, 6.29); x.fill();
-        if (!calma && frente < fin - 40) for (var q = 0; q < 2; q++) {
-          var v = (t * .9 + q * .5) % 1, gy = frente + v * v * 34;
-          x.fillStyle = 'rgba(251,146,60,' + (1 - v) + ')'; x.beginPath(); x.arc(cx, gy, (3.4 - q) * (1 - v * .5), 0, 6.29); x.fill();
+        /* la punta: del ancho del tubo, se estira al correr y tiembla al frenar */
+        var corre = Math.min(1, antes * .07), late = calma ? 0 : Math.sin(t * 3.2) * .03 * (1 - corre);
+        var rx = a * (.5 - .07 * corre + late), ry = a * (.56 + .5 * corre - late);
+        x.fillStyle = '#FB923C'; bola(cx, punta - ry + a / 2, rx, ry);
+        x.fillStyle = 'rgba(255,247,237,.92)'; bola(cx - a * .15, punta - a * .16, a * .09, a * .16);
+        /* parado: una gota se forma, se estrecha, se suelta y cae */
+        if (!calma && corre < .12 && frente < fin - 56) {
+          var v = (t / 2.1) % 1, gr = a * .24;
+          x.fillStyle = '#FB923C';
+          if (v < .55) {
+            var n = v / .55, gy = frente - a * .2 + n * n * a * .95;
+            x.beginPath(); x.moveTo(cx - a * .34, frente - a * .28);
+            x.quadraticCurveTo(cx - a * .08 * (1 - n), gy - gr, cx - gr * n, gy); x.lineTo(cx + gr * n, gy);
+            x.quadraticCurveTo(cx + a * .08 * (1 - n), gy - gr, cx + a * .34, frente - a * .28); x.fill();
+            bola(cx, gy, gr * n, gr * n);
+          } else {
+            var c2 = (v - .55) / .45, cae = frente + a * .75 + c2 * c2 * 40;
+            x.globalAlpha = 1 - c2 * c2; bola(cx, cae, gr * (1 - .3 * c2), gr * (1 + .5 * c2)); x.globalAlpha = 1;
+          }
         }
       }
       /* brillo del cristal */
       x.strokeStyle = 'rgba(255,255,255,.3)'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(cx - a * .36, Math.max(a, arriba)); x.lineTo(cx - a * .36, Math.min(fin - a, arriba + H)); x.stroke();
-      /* las esferas tapan el tubo que pasa por detrás */
+      /* el tubo nace desvanecido: sin borde arriba */
       x.globalCompositeOperation = 'destination-out'; x.shadowBlur = 0;
-      nodos.forEach(function (n) { x.fillStyle = '#000'; x.beginPath(); x.arc(cx, n.y + n.h / 2, n.r - 1, 0, 6.29); x.fill(); });
+      var nace = x.createLinearGradient(0, 0, 0, 90); nace.addColorStop(0, '#000'); nace.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = nace; x.fillRect(cx - a * 2, -a, a * 4, 90 + a);
+      if (frente > a) {
+        x.globalCompositeOperation = 'destination-over';
+        var sale = Math.min(1, (frente - a) / 140);
+        /* resplandor de la punta: suave, por detrás de todo y después del desvanecido para que no lo recorte */
+        var res = x.createRadialGradient(cx, punta, 0, cx, punta, MARGEN - 8);
+        res.addColorStop(0, 'rgba(255,176,102,' + .6 * sale + ')'); res.addColorStop(.22, 'rgba(249,115,22,' + .3 * sale + ')');
+        res.addColorStop(.55, 'rgba(249,115,22,' + .08 * sale + ')'); res.addColorStop(1, 'rgba(249,115,22,0)');
+        x.fillStyle = res; bola(cx, punta, MARGEN - 8, MARGEN - 8);
+        x.globalCompositeOperation = 'destination-out';
+      }
+      /* las esferas tapan el tubo que pasa por detrás */
+      nodos.forEach(function (n) { x.fillStyle = '#000'; bola(cx, n.y + n.h / 2, n.r - 1, n.r - 1); });
       x.globalCompositeOperation = 'source-over';
+      /* al llenarse una esfera suelta una onda, una sola vez */
+      if (!calma) fases.forEach(function (f, i) {
+        if (f.lleno > .96 && !f.llena) f.brindis = t;
+        f.llena = f.lleno > .96;
+        var p = f.brindis === undefined ? 1 : (t - f.brindis) / .9;
+        if (p < 0 || p >= 1 || !f.llena) return;
+        var n = nodos[i], suave = 1 - (1 - p) * (1 - p), radio = n.r + 4 + suave * (MARGEN - n.r - 8);
+        x.strokeStyle = 'rgba(253,186,116,' + (1 - p) * .9 + ')'; x.lineWidth = 3 * (1 - p) + .5;
+        x.beginPath(); x.arc(cx, n.y + n.h / 2, radio, 0, 6.29); x.stroke();
+      });
       if (calma) return false;
     });
     addEventListener('scroll', sigue, { passive: true }); addEventListener('resize', sigue);

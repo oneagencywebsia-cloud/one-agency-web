@@ -41,16 +41,28 @@
   ];
 
   var CSS = '#oa-fab,#oa-saludo,#oa-saludo *,#oa-panel,#oa-panel *{box-sizing:border-box}'
-    /* la cara de ONA: un orbe con dos ojos; solo se mueve con transform, no pesa */
-    + '.oa-orbe{position:relative;display:block;flex:none;width:var(--o,44px);height:var(--o,44px);border-radius:50%;isolation:isolate}'
+    /* la cara de ONA: un orbe con dos ojos, con relieve de cristal; solo se mueve con transform, no pesa */
+    + '.oa-orbe{position:relative;display:block;flex:none;width:var(--o,44px);height:var(--o,44px);border-radius:50%;isolation:isolate;--mx:0;--my:0}'
     + '.oa-orbe::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#93C5FD,#2563EB,#F97316,#FDBA74,#93C5FD);animation:oa-gira 7s linear infinite}'
-    + '.oa-orbe::after{content:"";position:absolute;inset:7%;border-radius:50%;background:radial-gradient(circle at 32% 26%,#BFDBFE 0,#3B82F6 13%,#0B1F52 50%,#07102B 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}'
-    + '.oa-orbe i{position:absolute;z-index:1;top:39%;left:28%;width:14%;height:18%;border-radius:50%;background:#fff;box-shadow:0 0 calc(var(--o,44px) * .12) #93C5FD;animation:oa-parpadea 4.6s infinite}'
+    + '.oa-orbe::after{content:"";position:absolute;inset:7%;border-radius:50%;background:radial-gradient(circle at 32% 26%,#BFDBFE 0,#3B82F6 13%,#0B1F52 50%,#07102B 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 calc(var(--o,44px) * .06) calc(var(--o,44px) * .09) rgba(2,6,23,.45),0 0 calc(var(--o,44px) * .05) rgba(2,6,23,.55)}'
+    /* el volumen: sombra abajo a la derecha, luz arriba a la izquierda y un reflejo que se mueve con la mirada */
+    + '.oa-orbe .oa-relieve{position:absolute;z-index:2;inset:0;border-radius:50%;pointer-events:none;box-shadow:inset calc(var(--o,44px) * -.06) calc(var(--o,44px) * -.08) calc(var(--o,44px) * .13) rgba(2,6,23,.24),inset calc(var(--o,44px) * .035) calc(var(--o,44px) * .045) calc(var(--o,44px) * .06) rgba(255,255,255,.22)}'
+    + '.oa-orbe .oa-relieve::before{content:"";position:absolute;left:17%;top:8%;width:40%;height:23%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,.22) 60%,transparent);transform:translate(calc(var(--mx) * -10%),calc(var(--my) * -14%)) rotate(-28deg)}'
+    + '.oa-orbe .oa-ojos{position:absolute;z-index:1;inset:0;transform:translate(calc(var(--mx) * 9%),calc(var(--my) * 8%));transition:transform .25s ease-out}'
+    + '.oa-orbe i{position:absolute;top:39%;left:28%;width:14%;height:18%;border-radius:50%;background:#fff;box-shadow:0 0 calc(var(--o,44px) * .12) #93C5FD;animation:oa-parpadea 4.6s infinite}'
     + '.oa-orbe i+i{left:58%}'
     + '.oa-piensa::before{animation-duration:1.1s}.oa-piensa i{animation:oa-mira .9s ease-in-out infinite alternate}'
     + '@keyframes oa-gira{to{transform:rotate(1turn)}}'
     + '@keyframes oa-parpadea{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}'
     + '@keyframes oa-mira{from{transform:translateX(-55%)}to{transform:translateX(55%)}}'
+    /* personalidad: flota y da un saltito cuando va a decir algo */
+    + '#oa-fab .oa-cuerpecito{position:relative;display:block;flex:none}'
+    + '#oa-fab .oa-cuerpecito .oa-orbe{animation:oa-flota 3.8s ease-in-out infinite}'
+    + '#oa-fab .oa-sombra{position:absolute;left:16%;right:16%;bottom:-7px;height:8px;border-radius:50%;background:radial-gradient(closest-side,rgba(11,31,82,.42),transparent);animation:oa-sombra 3.8s ease-in-out infinite}'
+    + '#oa-fab.oa-habla .oa-orbe{animation:oa-salta .9s cubic-bezier(.3,.7,.4,1) 2}'
+    + '@keyframes oa-flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}'
+    + '@keyframes oa-sombra{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.78);opacity:.65}}'
+    + '@keyframes oa-salta{0%,100%{transform:translateY(0)}18%{transform:translateY(2px) scale(1.08,.9)}46%{transform:translateY(-12px) rotate(-9deg)}72%{transform:translateY(1px) scale(1.05,.95)}}'
     /* el botón */
     + '#oa-fab{position:fixed;left:calc(1.5rem - 5px);bottom:calc(1.5rem - 5px + env(safe-area-inset-bottom,0px));z-index:10002;display:flex;align-items:center;gap:11px;min-height:0;margin:0;padding:5px;border:0;border-radius:999px;background:none;color:#0B1F52;cursor:pointer;text-align:left;font:400 14px/1.2 Archivo,system-ui,sans-serif;text-transform:none;letter-spacing:normal;transition:transform .2s ease,bottom .3s ease}'
     + '#oa-fab:hover{transform:translateY(-3px)}#oa-fab .oa-orbe{--o:54px;box-shadow:0 12px 24px -8px rgba(11,31,82,.6)}#oa-fab .oa-rot{display:none}'
@@ -61,10 +73,11 @@
     + '@media(min-width:601px) and (max-width:2199px){#oa-fab{left:calc(.75rem - 5px)}#oa-fab .oa-orbe{--o:46px}}'
     + '#oa-fab:focus-visible,#oa-saludo button:focus-visible,#oa-panel :focus-visible{outline:3px solid #93C5FD;outline-offset:2px}'
     + 'body.banner-visible #oa-fab{bottom:calc(var(--banner-h,100px) + 1rem + env(safe-area-inset-bottom,0px))}'
-    /* el saludo */
-    + '#oa-saludo{position:fixed;left:1.5rem;bottom:calc(6.2rem + env(safe-area-inset-bottom,0px));z-index:10002;display:flex;align-items:flex-start;width:min(280px,calc(100vw - 2rem));background:#fff;border:1px solid rgba(37,99,235,.2);border-radius:18px 18px 18px 5px;box-shadow:0 18px 44px -18px rgba(11,31,82,.45);animation:oa-sube .35s ease;font:400 14px/1.45 Archivo,system-ui,sans-serif}'
+    /* lo que ONA suelta en la web, con el chat cerrado */
+    + '#oa-saludo{position:fixed;left:1.5rem;bottom:calc(6.4rem + env(safe-area-inset-bottom,0px));z-index:10002;display:flex;align-items:flex-start;width:min(300px,calc(100vw - 2rem));background:linear-gradient(160deg,#fff 55%,#EEF4FF);border-radius:18px 18px 18px 5px;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(37,99,235,.2),0 3px 0 rgba(37,99,235,.16),0 24px 46px -20px rgba(11,31,82,.55);transform-origin:12% 100%;animation:oa-globo .5s cubic-bezier(.2,.9,.3,1.25);font:400 14px/1.45 Archivo,system-ui,sans-serif}'
     + '#oa-saludo button{margin:0;min-height:0;border:0;background:none;color:#0F172A;cursor:pointer;font:inherit;text-align:left;text-transform:none;letter-spacing:normal}'
-    + '#oa-saludo .oa-di{flex:1;padding:13px 4px 13px 15px}#oa-saludo .oa-di b{display:block;color:#1D4ED8}#oa-saludo .oa-no{width:36px;height:36px;font-size:1.2rem;color:#64748B}'
+    + '#oa-saludo .oa-di{flex:1;padding:13px 2px 12px 15px}#oa-saludo .oa-di small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.06em;color:#1D4ED8}#oa-saludo .oa-di b{display:block;margin:3px 0 7px;font-size:.95rem;line-height:1.38}#oa-saludo .oa-di em{font-style:normal;font-weight:700;font-size:.82rem;color:#C2410C}#oa-saludo .oa-no{width:36px;height:36px;font-size:1.2rem;color:#64748B}'
+    + '@keyframes oa-globo{from{opacity:0;transform:perspective(600px) translateY(14px) rotateX(-38deg) scale(.86)}}'
     /* la ventana */
     + '#oa-panel{position:fixed;left:1.5rem;bottom:1.5rem;z-index:100050;width:392px;height:min(720px,calc(100vh - 3rem));display:flex;flex-direction:column;overflow:hidden;background:#F6F8FF;color:#0F172A;border:1px solid rgba(37,99,235,.18);border-radius:24px;box-shadow:0 40px 90px -32px rgba(11,31,82,.6);font:400 15px/1.5 Archivo,system-ui,sans-serif;text-align:left;animation:oa-sube .22s ease}'
     + '#oa-panel[hidden]{display:none}'
@@ -116,10 +129,10 @@
     + '#oa-panel label.oa-acepto{display:flex;align-items:flex-start;gap:10px;margin:12px 0 0;font-weight:400;font-size:.8rem;line-height:1.4;color:#334155;cursor:pointer}'
     + '#oa-panel .oa-acepto input{-webkit-appearance:auto;appearance:auto;flex:none;width:20px;height:20px;margin:1px 0 0;padding:0;accent-color:#1D4ED8}#oa-panel .oa-acepto a{color:#1D4ED8}'
     + '@media(max-width:600px){#oa-fab{left:calc(.75rem - 5px);bottom:calc(1.25rem - 5px + env(safe-area-inset-bottom,0px))}#oa-fab .oa-orbe{--o:52px}'
-    + '#oa-saludo{left:.75rem;bottom:calc(5.6rem + env(safe-area-inset-bottom,0px))}'
+    + '#oa-saludo{left:.75rem;bottom:calc(5.8rem + env(safe-area-inset-bottom,0px))}'
     + '#oa-panel{left:0;right:0;bottom:auto;top:0;width:100%;height:100vh;height:100dvh;border:0;border-radius:0}#oa-panel .oa-top{padding-top:calc(15px + env(safe-area-inset-top,0px))}}'
     + '@media(min-width:601px){#oa-panel .oa-op{min-height:39px;padding:6px 0}}'
-    + '@media(prefers-reduced-motion:reduce){#oa-panel,#oa-saludo,.oa-orbe::before,.oa-orbe i{animation:none!important}#oa-fab{transition:none}}';
+    + '@media(prefers-reduced-motion:reduce){#oa-panel,#oa-saludo,.oa-orbe,.oa-orbe::before,.oa-orbe i,#oa-fab .oa-orbe,#oa-fab .oa-sombra{animation:none!important}#oa-fab{transition:none}}';
 
   var FLECHA = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
@@ -143,7 +156,9 @@
     for (i = 2; i < arguments.length; i++) if (arguments[i]) n.appendChild(arguments[i]);
     return n;
   }
-  function orbe() { return el('span', { 'class': 'oa-orbe', 'aria-hidden': 'true' }, el('i'), el('i')); }
+  function orbe() {
+    return el('span', { 'class': 'oa-orbe', 'aria-hidden': 'true' }, el('span', { 'class': 'oa-ojos' }, el('i'), el('i')), el('span', { 'class': 'oa-relieve' }));
+  }
   function boton(texto, clase, al) { return el('button', { type: 'button', 'class': clase, texto: texto, click: al }); }
   function enlace(texto, clase, href, fuera) {
     var a = el('a', { 'class': clase, href: href, texto: texto });
@@ -622,7 +637,7 @@
   }
   function abre(enCita) {
     if (!panel) crea();
-    quitaSaludo(); visto();
+    quitaSaludo(); calla();
     var estaba = !panel.hidden;
     panel.hidden = false; fab.hidden = true; fab.style.display = 'none';
     if (movil.matches) document.documentElement.style.overflow = 'hidden';
@@ -639,29 +654,121 @@
     if (!movil.matches) fab.focus();
   }
 
-  /* ── el saludo: una vez por visita, sin tapar las cookies ni molestar al reservar ── */
-  function visto() { try { sessionStorage.setItem('oa-saludo', '1'); } catch (e) {} }
-  function quitaSaludo() { if (saludo) { saludo.remove(); saludo = null; } }
-  function saluda(intentos) {
-    try { if (sessionStorage.getItem('oa-saludo')) return; } catch (e) { return; }
-    if (/^\/(contacto|privacidad)/.test(location.pathname) || (panel && !panel.hidden) || charla.length) return;
-    var banner = document.body.classList.contains('banner-visible'), menu = document.querySelector('[aria-expanded="true"]');
-    if (banner || menu || document.hidden) { if (intentos < 20) setTimeout(function () { saluda(intentos + 1); }, 3000); return; }
-    var no = boton('×', 'oa-no', function () { quitaSaludo(); });
-    no.setAttribute('aria-label', 'Cerrar el saludo');
-    var di = el('button', { type: 'button', 'class': 'oa-di' }, el('b', { texto: 'Hola, soy ' + NOMBRE }), el('span', { texto: '¿Quieres que te encuentren en Google? Pregúntame.' }));
-    di.addEventListener('click', function () { abre(false); });
+  /* ── preguntas fuera del chat: una por tema, según lo que se está mirando ──
+     pregunta, lo que contesta el visitante al pulsarla y lo que le responde ONA (sin gastar IA) */
+  var DUDAS = {
+    google: ['Cuando alguien busca lo que vendes, ¿sales tú o tu competencia?', 'Creo que sale antes mi competencia', 'Eso duele, porque quien busca ya quiere comprar. Suele fallar la ficha de Google, la web o las reseñas, y se puede revisar. ¿Qué vendes y en qué zona?'],
+    horas: ['¿Cuántas horas se te van en lo mismo de todas las semanas?', 'Se me van demasiadas horas en tareas repetidas', 'Presupuestos, citas, facturas, contestar lo de siempre… casi siempre hay algo que puede hacerse solo. ¿Cuál es la que más te cansa?'],
+    web: ['Tienes web, sí. ¿Pero te llama alguien por ella?', 'Mi web casi no me trae clientes', 'Suele ser por dos cosas: no la encuentran, o entran y no les invita a escribir. ¿A qué te dedicas? Te digo qué miraría primero.'],
+    olvido: ['¿Te hicieron una web y nadie volvió a tocarla?', 'Ya me pasó: me dejaron la web abandonada', 'Pasa mucho. Aquí los objetivos se fijan por escrito antes de empezar y cada mes ves lo que se ha hecho. ¿Qué te falló aquella vez?'],
+    solo: ['¿Qué te gustaría que se hiciera solo mientras tú trabajas?', 'Quiero que se atienda y se apunte a los clientes solo', 'Se puede montar: contestar, tomar los datos y dar cita. ¿Por dónde te escriben ahora, por WhatsApp, teléfono o correo?'],
+    ia: ['Pregunta a ChatGPT por un negocio como el tuyo. ¿Sales?', 'ChatGPT no nombra mi negocio', 'La IA nombra lo que puede entender y comprobar. Eso se trabaja, aunque nadie puede garantizar que te cite. ¿Qué ofreces y dónde?'],
+    llamadas: ['¿Cuántos mensajes se quedan sin contestar cuando estás liado?', 'Se me escapan mensajes y llamadas', 'Y cada uno puede acabar escribiendo al siguiente de la lista. Se puede contestar y apuntar solo. ¿Cuándo se te escapan más?'],
+    papel: ['¿Tu equipo aún pasa los partes en papel o por WhatsApp?', 'Seguimos con papel y WhatsApp', 'Ahí se pierden horas y datos. Una app sencilla lo deja todo apuntado desde el móvil. ¿Cuántas personas sois y qué apuntáis?'],
+    paso: ['¿Qué es lo que te frena para dar el paso?', 'No tengo claro si me merece la pena', 'Es lo normal antes de saber qué fallaría y qué no. Cuéntame a qué se dedica tu negocio y qué te gustaría cambiar.']
+  };
+  // en la portada manda la sección que está en pantalla
+  var SECCIONES = { 'que-hacemos': 'horas', 'web-posicionamiento': 'web', 'metodo-orbita': 'olvido', casos: 'solo', blog: 'ia', conocenos: 'llamadas', servicios: 'horas', resultados: 'solo', ia: 'llamadas', herramientas: 'horas', comparacion: 'paso' };
+  var PAGINAS = [
+    [/chatbot/, ['llamadas', 'solo', 'horas']],
+    [/apps-para/, ['papel', 'horas', 'solo']],
+    [/automatiza|soluciones-para|recursos/, ['horas', 'llamadas', 'solo']],
+    [/geo/, ['ia', 'google', 'web']],
+    [/posicionamiento|diseno|webs-para/, ['google', 'web', 'olvido', 'ia']],
+    [/como-trabajamos|sobre-nosotros|casos/, ['olvido', 'solo', 'paso']],
+    [/preguntas/, ['paso', 'google', 'horas']],
+    [/blog/, ['ia', 'google', 'horas']],
+    [/./, ['google', 'horas', 'web', 'llamadas']]
+  ];
+  var TOPE = 4, ENTRE = 22000, DURA = 12000;
+  function guardado() { try { return JSON.parse(sessionStorage.getItem('oa-dudas')) || { n: [], no: 0 }; } catch (e) { return null; } }
+  function apuntaDudas(g) { try { sessionStorage.setItem('oa-dudas', JSON.stringify(g)); } catch (e) {} }
+  // si ya ha abierto el chat o ha cerrado un globo, no se le vuelve a preguntar en esta visita
+  function calla() { var g = guardado(); if (g) { g.no = 1; apuntaDudas(g); } }
+  function quitaSaludo() { if (saludo) { saludo.remove(); saludo = null; } if (fab) fab.classList.remove('oa-habla'); }
+  function enPantalla() {
+    var medio = window.innerHeight / 2, hay = '';
+    [].some.call(document.querySelectorAll('section[id]'), function (x) {
+      var r = x.getBoundingClientRect();
+      if (r.top <= medio && r.bottom > medio) { hay = x.id; return true; }
+      return false;
+    });
+    return hay;
+  }
+  function toca(g) {
+    var sec = enPantalla();
+    // en la zona de contacto ya está el formulario: no se interrumpe
+    if (sec === 'contacto') return null;
+    var clave = location.pathname === '/' || location.pathname === '/index.html' ? SECCIONES[sec] : null;
+    if (clave && g.n.indexOf(clave) < 0) return clave;
+    var lista = PAGINAS.filter(function (x) { return x[0].test(location.pathname); })[0][1];
+    return lista.filter(function (k) { return g.n.indexOf(k) < 0; })[0] || null;
+  }
+  function saluda(clave) {
+    var d = DUDAS[clave];
+    var no = boton('×', 'oa-no', function () { calla(); quitaSaludo(); });
+    no.setAttribute('aria-label', 'Cerrar y no preguntar más');
+    var frase = el('b', { texto: d[0] });
+    var di = el('button', { type: 'button', 'class': 'oa-di' }, el('small', { texto: NOMBRE }), frase, el('em', { texto: 'Me pasa, cuéntame' }));
+    di.addEventListener('click', function () { responder(d); });
     saludo = el('div', { id: 'oa-saludo' }, di, no);
     document.body.appendChild(saludo);
-    teclea(di.lastChild);
-    visto();
-    setTimeout(quitaSaludo, 11000);
+    fab.classList.add('oa-habla');
+    teclea(frase);
+  }
+  function responder(d) {
+    saludado = true;
+    charla.push({ r: 'u', t: d[1] });
+    guarda();
+    var ya = !!panel;
+    abre(false);
+    if (ya) verChat();
+    contesta(d[2]);
+    mide('chat_pregunta_web');
+  }
+  function preguntasEnLaWeb() {
+    if (/^\/(contacto|privacidad)/.test(location.pathname)) return;
+    var llegada = Date.now(), ultima = 0, puesta = 0;
+    var reloj = setInterval(function () {
+      var g = guardado(), ahora = Date.now();
+      if (!g || g.no || g.n.length >= TOPE || charla.length || res) { quitaSaludo(); return clearInterval(reloj); }
+      if (saludo) { if (ahora - puesta > DURA && !saludo.matches(':hover')) { quitaSaludo(); ultima = ahora; } return; }
+      if (document.hidden || (panel && !panel.hidden) || document.body.classList.contains('banner-visible') || document.querySelector('[aria-expanded="true"]')) return;
+      // la primera espera a que se haya pasado la primera pantalla (o a que lleve un rato leyendo)
+      var bajado = window.pageYOffset > window.innerHeight * 0.9;
+      if (!g.n.length ? !(ahora - llegada > 6000 && (bajado || ahora - llegada > 18000)) : ahora - (ultima || llegada) < (ultima ? ENTRE : 9000)) return;
+      var clave = toca(g);
+      if (!clave) return;
+      g.n.push(clave); apuntaDudas(g);
+      puesta = ahora;
+      saluda(clave);
+    }, 1500);
+  }
+  // los ojos siguen al ratón; en el móvil echa un vistazo de vez en cuando
+  function mira() {
+    var cara = fab.querySelector('.oa-orbe'), pendiente = 0, x = 0, y = 0;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    function pon(mx, my) { cara.style.setProperty('--mx', mx); cara.style.setProperty('--my', my); }
+    if (window.matchMedia && matchMedia('(hover:hover)').matches) {
+      addEventListener('pointermove', function (e) {
+        x = e.clientX; y = e.clientY;
+        if (pendiente || fab.hidden) return;
+        pendiente = setTimeout(function () {
+          pendiente = 0;
+          var r = fab.getBoundingClientRect(), dx = x - r.left - 30, dy = y - r.top - 30, d = Math.max(160, Math.sqrt(dx * dx + dy * dy));
+          pon((dx / d).toFixed(2), (dy / d).toFixed(2));
+        }, 90);
+      }, { passive: true });
+    } else {
+      var gestos = [[0, 0], [.8, -.5], [0, 0], [1, 0], [0, 0], [.3, .6]], i = 0;
+      setInterval(function () { if (document.hidden || fab.hidden) return; i = (i + 1) % gestos.length; pon(gestos[i][0], gestos[i][1]); }, 2600);
+    }
   }
 
   function arranca() {
     document.head.appendChild(el('style', { id: 'oa-css', texto: CSS }));
     fab = el('button', { id: 'oa-fab', type: 'button', 'aria-label': 'Habla con ' + NOMBRE + ', la agente de IA: preguntas, reservar y tu cita', click: function () { abre(false); } },
-      orbe(), el('span', { 'class': 'oa-rot', 'aria-hidden': 'true' }, el('b', { texto: NOMBRE }), el('small', { texto: 'Nuestra agente de IA' })));
+      el('span', { 'class': 'oa-cuerpecito' }, el('span', { 'class': 'oa-sombra' }), orbe()), el('span', { 'class': 'oa-rot', 'aria-hidden': 'true' }, el('b', { texto: NOMBRE }), el('small', { texto: 'Nuestra agente de IA' })));
     document.body.appendChild(fab);
     // en las páginas interiores el aviso de cookies es otro (#ck): el botón se sube para no tapar «Aceptar»
     var ck = document.getElementById('ck');
@@ -687,20 +794,8 @@
       else if (panel && !panel.hidden && panel.contains(a) && movil.matches && !a.target) cierra();
     });
     porDireccion();
-    // el saludo espera a que se haya pasado la primera pantalla: ahí están los botones que importan
-    var desde = Date.now();
-    var mirando = 0;
-    function alBajar() {
-      // se mira como mucho dos veces por segundo: preguntar la posición en cada avance frena el deslizamiento
-      if (mirando || Date.now() - desde < 6000) return;
-      mirando = setTimeout(function () {
-        mirando = 0;
-        if (window.pageYOffset < window.innerHeight * 0.9) return;
-        removeEventListener('scroll', alBajar);
-        saluda(0);
-      }, 500);
-    }
-    addEventListener('scroll', alBajar, { passive: true });
+    mira();
+    preguntasEnLaWeb();
   }
   if (document.body) arranca(); else document.addEventListener('DOMContentLoaded', arranca);
 })();
