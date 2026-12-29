@@ -6,10 +6,10 @@
   /* calidad según lo que aguanta cada equipo: 0 todo, 1 y 2 el mismo movimiento con menos puntos por imagen.
      Se mide la fluidez real y solo baja; nada se quita. */
   var calidad = window.__calidad = (function () {
-    var guardada = 0; try { guardada = +sessionStorage.getItem('calidad') || 0; } catch (e) {}
+    var guardada = 0; try { guardada = +sessionStorage.getItem('calidad-2') || 0; } catch (e) {}
     var q = { n: Math.max(guardada, (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 ? 1 : 0),
       sube: function (n) {
-        if (n > q.n) { q.n = Math.min(2, n); try { sessionStorage.setItem('calidad', q.n); } catch (e) {} }
+        if (n > q.n) { q.n = Math.min(2, n); try { sessionStorage.setItem('calidad-2', q.n); } catch (e) {} }
         document.documentElement.classList.toggle('calidad-baja', q.n > 0);
       },
       /* tiempo mínimo entre imágenes: 60 por segundo como mucho, 30 en móviles y equipos justos */
@@ -22,7 +22,9 @@
       if (n >= 40 || suma > 2000) { var media = suma / n; n = suma = 0; if (media > 24) q.sube(media > 45 ? 2 : q.n + 1); }
       if (q.n < 2 && performance.now() < 30000) requestAnimationFrame(mide);
     }
-    setTimeout(function () { requestAnimationFrame(function (ms) { antes = ms; requestAnimationFrame(mide); }); }, 600);
+    /* se mide con la página ya cargada: durante la carga cualquier equipo parece lento */
+    function empieza() { setTimeout(function () { requestAnimationFrame(function (ms) { antes = ms; requestAnimationFrame(mide); }); }, 900); }
+    if (document.readyState === 'complete') empieza(); else addEventListener('load', empieza);
     return q;
   })();
   function toca30(ms, antes) { return ms - antes < calidad.pausa(); }
@@ -30,7 +32,7 @@
   /* motor de seda líquida: un solo lienzo de fondo, sin cortes entre secciones; también pinta el cielo del menú */
   var VS = 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
   var FS = [
-    'precision highp float;varying vec2 v;uniform float t,asp,sc,noche,hp,abre;uniform vec2 m;uniform vec4 pl;uniform vec3 gota[10];uniform sampler2D P;',
+    'precision highp float;varying vec2 v;uniform float t,asp,sc,noche,hp,abre,vivas;uniform vec2 m;uniform vec4 pl;uniform vec3 gota[10];uniform sampler2D P;',
     'float r(vec2 x){return fract(sin(dot(x,vec2(12.9898,78.233)))*43758.5453);}',
     'float n(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(r(i),r(i+vec2(1,0)),f.x),mix(r(i+vec2(0,1)),r(i+vec2(1,1)),f.x),f.y);}',
     'float fbm(vec2 x){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(x);x=x*2.03+17.1;a*=.5;}return s;}',
@@ -38,7 +40,7 @@
     'void main(){ float tl=t*.35;',
     ' vec2 a=vec2(asp,1.),u=v*a;',
     /* las ondas nacen por donde pasa el ratón o el dedo y se abren como en agua */
-    ' for(int i=0;i<10;i++){vec3 g=gota[i];vec2 d=u-g.xy*a;float l=length(d),e=t-g.z;if(e>0.&&e<2.2){float frente=l-e*.42;u+=d/(l+.001)*sin(frente*42.)*exp(-frente*frente*55.)*.01*(1.-e/2.2);}}',
+    ' if(vivas>.5)for(int i=0;i<10;i++){vec3 g=gota[i];vec2 d=u-g.xy*a;float l=length(d),e=t-g.z;if(e>0.&&e<2.2){float frente=l-e*.42;u+=d/(l+.001)*sin(frente*42.)*exp(-frente*frente*55.)*.01*(1.-e/2.2);}}',
     ' vec2 q=m*a,dq=u-q;u+=dq*exp(-dot(dq,dq)*14.)*.1;',
     ' u+=(vec2(fbm(u*2.1+tl*.09),fbm(u*2.1+5.3-tl*.07))-.47)*.11;',
     ' float x=u.x/asp;',
@@ -72,7 +74,7 @@
     gl.useProgram(pr);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     var at = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
-    var U = {}; ['t', 'asp', 'sc', 'noche', 'hp', 'abre', 'm', 'pl', 'gota', 'P'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
+    var U = {}; ['t', 'asp', 'sc', 'noche', 'hp', 'abre', 'vivas', 'm', 'pl', 'gota', 'P'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
     var gotas = new Float32Array(30), n = 0, ultima = 0, m = [-3, -3], meta = [-3, -3], reloj = 0;
     for (var i = 0; i < 10; i++) gotas[i * 3 + 2] = -99;
     return {
@@ -88,11 +90,11 @@
       },
       pinta: function (t, sc, abre, pl) {
         reloj = t;
-        var d = (movil ? .85 : Math.min(1.25, devicePixelRatio || 1)) * [1, .7, .45][calidad.n], W = Math.round(c.clientWidth * d), H = Math.round(c.clientHeight * d);
+        var d = (movil ? .85 : Math.min(1.1, devicePixelRatio || 1)) * [1, .75, .5][calidad.n], W = Math.round(c.clientWidth * d), H = Math.round(c.clientHeight * d);
         if (!W || !H) return;
         if (c.width !== W || c.height !== H) { c.width = W; c.height = H; gl.viewport(0, 0, W, H); }
         m[0] += (meta[0] - m[0]) * .08; m[1] += (meta[1] - m[1]) * .08;
-        gl.uniform1f(U.t, t); gl.uniform1f(U.asp, W / H); gl.uniform1f(U.sc, sc); gl.uniform1f(U.noche, noche); gl.uniform1f(U.abre, abre);
+        gl.uniform1f(U.t, t); gl.uniform1f(U.asp, W / H); gl.uniform1f(U.sc, sc); gl.uniform1f(U.noche, noche); gl.uniform1f(U.abre, abre); gl.uniform1f(U.vivas, t - ultima < 2.4 && ultima ? 1 : 0);
         gl.uniform2f(U.m, m[0], m[1]); gl.uniform3fv(U.gota, gotas); gl.uniform1f(U.hp, pl ? 1 : 0); if (pl) gl.uniform4f(U.pl, pl[0], pl[1], pl[2], pl[3]);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
