@@ -51,14 +51,15 @@ def wrap(draw, text, fnt, maxw):
 
 
 def make(title, kicker, out):
+    # WhatsApp suele recortar la imagen al cuadrado central: todo va dentro de él (x 285-915).
     img = background()
     d = ImageDraw.Draw(img)
-    M = 80
-    img.paste(logo, (M, 56), logo)
+    CX, MAXW = W // 2, 570
+    img.paste(logo, (CX - logo.width // 2, 52), logo)
 
-    def degradado(x, y, text, fnt):
+    def degradado(y, text, fnt):
         m = Image.new('L', (W, H), 0)
-        ImageDraw.Draw(m).text((x, y), text, font=fnt, fill=255)
+        ImageDraw.Draw(m).text((CX, y), text, font=fnt, fill=255, anchor='ma')
         x0, _, x1, _ = m.getbbox()
         g = Image.new('RGB', (W, H))
         g.paste(gradient(x1 - x0, H), (x0, 0))
@@ -66,35 +67,25 @@ def make(title, kicker, out):
 
     # una frase en tinta y, si hay segunda, en degradado (como el titular de la web)
     frases = [f.strip() for f in re.split(r'(?<=[.]) ', title) if f.strip()]
-    size = 66
+    size = 76
     while True:
         tf = font(800, size)
-        bloques = [wrap(d, f, tf, W - 2 * M) for f in frases]
+        bloques = [wrap(d, f, tf, MAXW) for f in frases]
         total = sum(len(b) for b in bloques)
-        if total <= 3 or size <= 36:
+        ancho = max(d.textlength(l, font=tf) for b in bloques for l in b)
+        if (total <= 4 and total * size * 1.16 <= 340 and ancho <= MAXW) or size <= 34:
             break
         size -= 2
     lh = int(size * 1.16)
-    y = 176 + (310 - total * lh) // 2
-    d.text((M, y - 40), kicker.upper(), font=font(700, 19), fill=BLUE)
+    y = 180 + (350 - total * lh) // 2
     for i, lineas in enumerate(bloques):
         for ln in lineas:
             if i:
-                degradado(M, y, ln, tf)
+                degradado(y, ln, tf)
             else:
-                d.text((M, y), ln, font=tf, fill=INK)
+                d.text((CX, y), ln, font=tf, fill=INK, anchor='ma')
             y += lh
-
-    # producto principal destacado; el resto, en una línea discreta
-    pf = font(800, 25)
-    principal = 'Diseño web + Posicionamiento'
-    pw = int(d.textlength(principal, font=pf)) + 56
-    m = Image.new('L', (pw * 4, 64 * 4), 0)
-    ImageDraw.Draw(m).rounded_rectangle((0, 0, pw * 4 - 1, 64 * 4 - 1), radius=32 * 4, fill=255)
-    img.paste(gradient(pw, 64), (M, 484), m.resize((pw, 64), Image.LANCZOS))
-    d.text((M + 28, 516), principal, font=pf, fill=(255, 255, 255), anchor='lm')
-    d.text((M + pw + 26, 516), 'Automatización  ·  Chatbots  ·  Apps', font=font(600, 21), fill=INK2, anchor='lm')
-    d.text((M, H - 62), 'one-agency.es  ·  Santaella, Córdoba', font=font(500, 20), fill=INK2)
+    d.text((CX, H - 56), 'one-agency.es', font=font(700, 30), fill=BLUE, anchor='mm')
     os.makedirs(os.path.dirname(out), exist_ok=True)
     img.save(out, 'JPEG', quality=92, optimize=True, progressive=True, subsampling=0)
 
