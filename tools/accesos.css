@@ -24,6 +24,7 @@ transform:translateY(calc(100% + 10vh));border-radius:0;will-change:transform}
 html #nt .nt-v~.nt-card{margin-bottom:5vh}
 html #nt .nt-v~.nt-card .nt-t{font-size:min(clamp(46px,9vw,118px),calc((92vw - 56px) / (var(--n,9) * .6)))}
 @media (max-aspect-ratio:1/1){html #nt .nt-v~.nt-card{margin-bottom:38vh}html #nt .nt-v~.nt-card .nt-t{font-size:min(clamp(40px,12.5vw,84px),calc((92vw - 56px) / (var(--n,9) * .6)))}}
+@media (max-aspect-ratio:1/1){html #nt .nt-v~.nt-card{position:absolute;left:0;right:0;top:calc(14% + 66vw);margin:0 auto}}
 html #nt .nt-v~.nt-card .nt-s,html #nt .nt-v~.nt-card .nt-bar{display:none}
 /* gana a la regla antigua del azul oscuro que aun traen algunas paginas */
 html #nt:has(.nt-v){background:var(--tapa)}

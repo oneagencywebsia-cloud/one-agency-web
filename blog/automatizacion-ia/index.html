@@ -445,6 +445,7 @@ transform:translateY(calc(100% + 10vh));border-radius:0;will-change:transform}
 html #nt .nt-v~.nt-card{margin-bottom:5vh}
 html #nt .nt-v~.nt-card .nt-t{font-size:min(clamp(46px,9vw,118px),calc((92vw - 56px) / (var(--n,9) * .6)))}
 @media (max-aspect-ratio:1/1){html #nt .nt-v~.nt-card{margin-bottom:38vh}html #nt .nt-v~.nt-card .nt-t{font-size:min(clamp(40px,12.5vw,84px),calc((92vw - 56px) / (var(--n,9) * .6)))}}
+@media (max-aspect-ratio:1/1){html #nt .nt-v~.nt-card{position:absolute;left:0;right:0;top:calc(14% + 66vw);margin:0 auto}}
 html #nt .nt-v~.nt-card .nt-s,html #nt .nt-v~.nt-card .nt-bar{display:none}
 /* gana a la regla antigua del azul oscuro que aun traen algunas paginas */
 html #nt:has(.nt-v){background:var(--tapa)}
@@ -493,7 +494,7 @@ var H={servicios:['servicios','Servicios'],'web-posicionamiento':['web','Dise\u0
 var cache={},fotos={},quieto=!!(navigator.connection&&navigator.connection.saveData);
 function ruta(n){return '/media/nav/'+n+(matchMedia('(max-width:900px)').matches?'-m':'')}
 function foto(n){if(!fotos[n]){fotos[n]=new Image();fotos[n].alt='';fotos[n].className='nt-v';fotos[n].src=ruta(n)+(quieto?'-f':'')+'.webp?v=6'}return fotos[n]}
-function get(n){if(cache[n])return cache[n];foto(n);var v=document.createElement('video');v.className='nt-v';v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.src=ruta(n)+'.mp4?v=6';return cache[n]=v}
+function get(n){if(cache[n])return cache[n];foto(n);var v=document.createElement('video');v.className='nt-v';v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.src=ruta(n)+'.mp4?v=7';v.load();return cache[n]=v}
 /* portada debajo y video encima: mientras el video arranca (o si el movil no lo deja arrancar) se ve la portada, nunca un hueco.
    si la portada aun no ha llegado, entra fundiendose en vez de aparecer de golpe.
    sin video (ahorro de datos o de bateria) la portada se mueve sola: clase quieto */
@@ -514,7 +515,7 @@ function enMenu(e){return e.target.closest&&e.target.closest('#menu-toggle,#nav-
    el video se pide al pasar el raton o al tocar un acceso del menu; en las tarjetas, con el dedo, solo la portada (puede estar bajando la pagina) */
 var espera;function pide(n,e){if(e.type==='pointerover'&&e.pointerType==='mouse'){espera=setTimeout(function(){get(n)},90)}else get(n)}
 function antes(e){clearTimeout(espera);var m=enMenu(e),d=dest(e),a;if(m&&!antes.ya){antes.ya=1;for(var k in P)foto(P[k][0])}
-if(d){if(quieto||(!m&&(e.type==='touchstart'||e.pointerType==='touch')))foto(d.v);else pide(d.v,e)}
+if(d){if(quieto)foto(d.v);else pide(d.v,e)}
 else if(!quieto&&window.__closeMenu&&(a=e.target.closest&&e.target.closest('a[href^="#"]'))&&M[a.getAttribute('href').slice(1)])pide(M[a.getAttribute('href').slice(1)],e)}
 document.addEventListener('pointerover',antes,{passive:true});document.addEventListener('touchstart',antes,{passive:true});
 /* guarda el fotograma en el que se queda el video: la pagina nueva empieza por el (tools/entrada.js).
