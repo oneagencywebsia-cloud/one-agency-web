@@ -50,7 +50,7 @@ e.preventDefault();if(enMarcha)return;enMarcha=1;var mio=++turno;/* doble clic: 
 /* si queda la capa de haber llegado hace un momento, se quita y empieza la nueva */
 var vieja=document.getElementById('nt');if(vieja)vieja.remove();
 var o=document.createElement('div');o.id='nt';var v=capas(d.v,o),c=document.createElement('div'),t=document.createElement('div'),pre=document.createElement('link');
-c.className='nt-card';t.className='nt-t';t.textContent=d.t;c.appendChild(t);o.appendChild(c);
+c.className='nt-card';t.className='nt-t';t.textContent=d.t;t.style.setProperty('--n',Math.max.apply(0,d.t.split(' ').map(function(w){return w.length})));c.appendChild(t);o.appendChild(c);
 document.body.appendChild(o);void o.offsetWidth;o.classList.add('in','show','solo');pre.rel='prefetch';pre.href=d.a.href;document.head.appendChild(pre);
 /* se cambia de pagina cuando el video ya se ha visto moverse; con conexion lenta se le espera un poco mas */
 var t0=performance.now();(function mira(){if(mio!==turno)return;var y=performance.now()-t0;if(y>=1250&&(!v||v.sinVideo||v.currentTime>1.25||y>2300))ir(d.a,d.v,v,d.t,mio);else setTimeout(mira,y<1250?1250-y:50)})();

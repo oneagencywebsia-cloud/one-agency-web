@@ -3816,7 +3816,7 @@ transform:translateY(calc(100% + 10vh));border-radius:0;will-change:transform}
 #nt.out::before{inset:calc(100% - 1px) 0 auto;border-radius:0 0 50% 50%/0 0 100% 100%}
 #nt:not(:has(.nt-v)){--tapa:#0B1224;align-items:center;background:radial-gradient(60% 55% at 22% 18%,rgba(59,130,246,.55),transparent 70%),radial-gradient(55% 55% at 80% 85%,rgba(249,115,22,.5),transparent 70%),#0B1224}
 #nt .nt-card{position:relative;text-align:center;color:#fff;padding:0 24px;max-width:92vw}
-#nt .nt-t{font-weight:800;letter-spacing:-.02em;line-height:1.05;font-size:clamp(34px,7.5vw,73.6px);margin:0;display:flex;flex-wrap:wrap;justify-content:center;column-gap:.28em;overflow:hidden;padding:.08em 0}
+#nt .nt-t{font-weight:800;letter-spacing:-.02em;line-height:1.05;font-size:min(clamp(34px,7.5vw,73.6px),calc((92vw - 56px) / (var(--n,9) * .6)));margin:0;display:flex;flex-wrap:wrap;justify-content:center;column-gap:.28em;overflow:hidden;padding:.08em 0}
 #nt .nt-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:ntv .95s cubic-bezier(.2,.7,.2,1) both}
 #nt .nt-v{opacity:.999}
 #nt .nt-v.espera{opacity:0;transition:opacity .24s ease}#nt .nt-v.espera.ya{opacity:.999}
@@ -3824,8 +3824,8 @@ transform:translateY(calc(100% + 10vh));border-radius:0;will-change:transform}
 #nt .nt-v.quieto{animation:ntq 1.05s cubic-bezier(.3,.6,.3,1) both}@keyframes ntq{from{scale:1.2}to{scale:1}}
 #nt .nt-v~.nt-card{margin-bottom:5vh;text-shadow:0 2px 18px rgba(5,10,30,.9)}
 html #nt .nt-v~.nt-card{margin-bottom:5vh}
-html #nt .nt-v~.nt-card .nt-t{font-size:clamp(46px,9vw,118px)}
-@media (max-aspect-ratio:1/1){html #nt .nt-v~.nt-card{margin-bottom:38vh}html #nt .nt-v~.nt-card .nt-t{font-size:clamp(40px,12.5vw,84px)}}
+html #nt .nt-v~.nt-card .nt-t{font-size:min(clamp(46px,9vw,118px),calc((92vw - 56px) / (var(--n,9) * .6)))}
+@media (max-aspect-ratio:1/1){html #nt .nt-v~.nt-card{margin-bottom:38vh}html #nt .nt-v~.nt-card .nt-t{font-size:min(clamp(40px,12.5vw,84px),calc((92vw - 56px) / (var(--n,9) * .6)))}}
 html #nt .nt-v~.nt-card .nt-s,html #nt .nt-v~.nt-card .nt-bar{display:none}
 html #nt:has(.nt-v){background:var(--tapa)}
 #nt .nt-v~.nt-card .nt-ic{display:none}
@@ -3850,7 +3850,7 @@ var o=document.createElement('div');o.id='nt';o.className='llega';o.setAttribute
 /* primero punto a punto, que se ve ya en el primer pintado; encima, el jpg nitido en cuanto se abre */
 try{if(pts){var h=pts.slice(0,20).split('|')[0],wh=h.split('x'),k=document.createElement('canvas');k.width=+wh[0];k.height=+wh[1];k.className='nt-v';var x=k.getContext('2d'),m=x.createImageData(k.width,k.height),q=m.data,j=h.length+1;for(var y=0;y<q.length;y+=4){var a=pts.charCodeAt(j++)-256,b=pts.charCodeAt(j++)-256;q[y]=a>>4;q[y+1]=(a&15)<<4|b>>8;q[y+2]=b&255;q[y+3]=255}x.putImageData(m,0,0);o.appendChild(k)}}catch(e){}
 var i=new Image();i.className='nt-v';i.alt='';i.decoding='sync';i.src=d.f;o.appendChild(i);
-var c=document.createElement('div');c.className='nt-card';var t=document.createElement('div');t.className='nt-t';t.textContent=d.n;c.appendChild(t);o.appendChild(c);
+var c=document.createElement('div');c.className='nt-card';var t=document.createElement('div');t.className='nt-t';t.textContent=d.n;t.style.setProperty('--n',Math.max.apply(0,d.n.split(' ').map(function(w){return w.length})));c.appendChild(t);o.appendChild(c);
 document.body.appendChild(o);
 /* el fundido empieza cuando la pagina ya esta pintada: seis fotogramas seguidos sin tirones (o 0,8 s como mucho) */
 var ya=0;function va(){o.classList.add('fuera');setTimeout(function(){o.remove()},800)}
@@ -3909,7 +3909,7 @@ e.preventDefault();if(enMarcha)return;enMarcha=1;var mio=++turno;/* doble clic: 
 /* si queda la capa de haber llegado hace un momento, se quita y empieza la nueva */
 var vieja=document.getElementById('nt');if(vieja)vieja.remove();
 var o=document.createElement('div');o.id='nt';var v=capas(d.v,o),c=document.createElement('div'),t=document.createElement('div'),pre=document.createElement('link');
-c.className='nt-card';t.className='nt-t';t.textContent=d.t;c.appendChild(t);o.appendChild(c);
+c.className='nt-card';t.className='nt-t';t.textContent=d.t;t.style.setProperty('--n',Math.max.apply(0,d.t.split(' ').map(function(w){return w.length})));c.appendChild(t);o.appendChild(c);
 document.body.appendChild(o);void o.offsetWidth;o.classList.add('in','show','solo');pre.rel='prefetch';pre.href=d.a.href;document.head.appendChild(pre);
 /* se cambia de pagina cuando el video ya se ha visto moverse; con conexion lenta se le espera un poco mas */
 var t0=performance.now();(function mira(){if(mio!==turno)return;var y=performance.now()-t0;if(y>=1250&&(!v||v.sinVideo||v.currentTime>1.25||y>2300))ir(d.a,d.v,v,d.t,mio);else setTimeout(mira,y<1250?1250-y:50)})();
